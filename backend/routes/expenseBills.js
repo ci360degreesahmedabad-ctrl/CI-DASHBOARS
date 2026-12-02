@@ -35,11 +35,11 @@ function calcTotal(rows) {
   return rows.reduce((sum, r) => sum + (typeof r.amount === 'number' && !isNaN(r.amount) ? r.amount : 0), 0);
 }
 
-// GET /api/expense-bills - List all non-deleted sheets
+// GET /api/expense-bills - List all non-deleted sheets sorted client-wise
 router.get('/', async (req, res) => {
   try {
     const bills = await ExpenseBill.find({ isDeleted: { $ne: true } })
-      .sort({ createdAt: -1 })
+      .sort({ clientName: 1, sheetDate: -1, createdAt: -1 })
       .lean();
     res.json(bills);
   } catch (err) {
@@ -66,23 +66,26 @@ router.post('/', async (req, res) => {
   try {
     const {
       sheetDate,
+      clientId,
+      clientName,
+      totalRevenue,
       rows,
-      preparedBy,
-      checkedBy,
-      approvedBy,
       attachmentNote,
       attachments
     } = req.body;
 
     const cleanRows = sanitizeRows(rows);
     const totalAmount = calcTotal(cleanRows);
+    const revNum = (totalRevenue !== '' && totalRevenue !== null && totalRevenue !== undefined && !isNaN(Number(totalRevenue)))
+      ? Number(totalRevenue)
+      : 0;
 
     const doc = new ExpenseBill({
       sheetDate: sheetDate ? String(sheetDate).trim() : '',
+      clientId: (clientId && mongoose.Types.ObjectId.isValid(clientId)) ? clientId : null,
+      clientName: clientName ? String(clientName).trim() : '',
+      totalRevenue: revNum,
       rows: cleanRows,
-      preparedBy: preparedBy !== undefined ? String(preparedBy).trim() : 'Varsha Jyotishi',
-      checkedBy: checkedBy !== undefined ? String(checkedBy).trim() : 'Urna Banerji',
-      approvedBy: approvedBy !== undefined ? String(approvedBy).trim() : 'Aashit shah',
       attachmentNote: attachmentNote !== undefined ? String(attachmentNote).trim() : 'Attachment Vendor Bill',
       attachments: Array.isArray(attachments) ? attachments : [],
       totalAmount,
@@ -110,22 +113,26 @@ router.put('/:id', async (req, res) => {
 
     const {
       sheetDate,
+      clientId,
+      clientName,
+      totalRevenue,
       rows,
-      preparedBy,
-      checkedBy,
-      approvedBy,
       attachmentNote,
       attachments
     } = req.body;
 
     if (sheetDate !== undefined) doc.sheetDate = String(sheetDate).trim();
+    if (clientId !== undefined) doc.clientId = (clientId && mongoose.Types.ObjectId.isValid(clientId)) ? clientId : null;
+    if (clientName !== undefined) doc.clientName = String(clientName).trim();
+    if (totalRevenue !== undefined) {
+      doc.totalRevenue = (totalRevenue !== '' && totalRevenue !== null && !isNaN(Number(totalRevenue)))
+        ? Number(totalRevenue)
+        : 0;
+    }
     if (Array.isArray(rows)) {
       doc.rows = sanitizeRows(rows);
       doc.totalAmount = calcTotal(doc.rows);
     }
-    if (preparedBy !== undefined) doc.preparedBy = String(preparedBy).trim();
-    if (checkedBy !== undefined) doc.checkedBy = String(checkedBy).trim();
-    if (approvedBy !== undefined) doc.approvedBy = String(approvedBy).trim();
     if (attachmentNote !== undefined) doc.attachmentNote = String(attachmentNote).trim();
     if (Array.isArray(attachments)) doc.attachments = attachments;
 

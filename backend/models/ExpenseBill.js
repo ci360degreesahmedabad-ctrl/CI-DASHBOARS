@@ -13,10 +13,10 @@ const ExpenseBillRowSchema = new mongoose.Schema({
 
 const ExpenseBillSchema = new mongoose.Schema({
   sheetDate: { type: String, default: '' },
+  clientId: { type: mongoose.Schema.Types.ObjectId, ref: 'Client', default: null },
+  clientName: { type: String, default: '', trim: true },
+  totalRevenue: { type: Number, default: 0 },
   rows: { type: [ExpenseBillRowSchema], default: [] },
-  preparedBy: { type: String, default: 'Varsha Jyotishi', trim: true },
-  checkedBy: { type: String, default: 'Urna Banerji', trim: true },
-  approvedBy: { type: String, default: 'Aashit shah', trim: true },
   attachmentNote: { type: String, default: 'Attachment Vendor Bill', trim: true },
   attachments: { type: [mongoose.Schema.Types.Mixed], default: [] },
   totalAmount: { type: Number, default: 0 },

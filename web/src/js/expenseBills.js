@@ -130,13 +130,15 @@ function buildPrintableSheetHTML(bill, logoSrc) {
             <img src="${logoSrc}" alt="CI 360" style="width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 3px;" />
             <div style="font-size:11px;font-weight:800;color:#0369a1;letter-spacing:0.3px;">CI <span style="color:#06b6d4;">360°</span></div>
           </td>
-          <td colspan="5" style="border:1.2px solid #1f2937;padding:12px 10px;text-align:center;vertical-align:middle;background:#ffffff !important;">
+          <td colspan="4" style="border:1.2px solid #1f2937;padding:10px 10px;text-align:center;vertical-align:middle;background:#ffffff !important;">
             <div style="font-size:18px;font-weight:800;letter-spacing:0.8px;color:#111827;text-transform:uppercase;">
               EXPENSES AGAINST REVENUE BILL
             </div>
+            ${bill.clientName ? `<div style="font-size:12.5px;font-weight:700;color:#1f2937;margin-top:4px;">Client: ${escapeHtml(bill.clientName)}</div>` : ''}
           </td>
-          <td colspan="2" style="border:1.2px solid #1f2937;padding:10px 12px;text-align:left;vertical-align:middle;background:#ffffff !important;font-size:13px;font-weight:700;color:#111827;">
-            Date: <span style="font-weight:600;margin-left:6px;">${escapeHtml(formatDisplayDate(bill.sheetDate || ''))}</span>
+          <td colspan="3" style="border:1.2px solid #1f2937;padding:8px 12px;text-align:left;vertical-align:middle;background:#ffffff !important;font-size:12px;font-weight:700;color:#111827;line-height:1.55;">
+            <div>Date: <span style="font-weight:600;margin-left:6px;">${escapeHtml(formatDisplayDate(bill.sheetDate || ''))}</span></div>
+            ${bill.totalRevenue ? `<div>Total Revenue: <span style="font-weight:700;margin-left:4px;">${escapeHtml(formatAmountCell(bill.totalRevenue))}</span></div>` : ''}
           </td>
         </tr>
 
@@ -169,28 +171,13 @@ function buildPrintableSheetHTML(bill, logoSrc) {
         <!-- Light Grey Divider / Total Bar -->
         <tr class="eb-pdf-total-row" style="background:#d1d5db;height:24px;">
           <td colspan="4" style="border:1px solid #1f2937;padding:4px 10px;font-size:11.5px;font-weight:700;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${totalAmt > 0 ? 'Total Amount :' : ''}
+            ${totalAmt > 0 ? 'Total Expense :' : ''}
           </td>
           <td style="border:1px solid #1f2937;padding:4px 8px;font-size:12px;font-weight:800;color:#111827 !important;background:#d1d5db !important;text-align:right;">
             ${totalAmt > 0 ? escapeHtml(formatAmountCell(totalAmt)) : ''}
           </td>
-          <td colspan="3" style="border:1px solid #1f2937;padding:4px 8px;background:#d1d5db !important;"></td>
-        </tr>
-
-        <!-- Signature / Approval Row -->
-        <tr style="height:68px;background:#ffffff;">
-          <td colspan="8" style="border:1.2px solid #1f2937;padding:12px 16px;vertical-align:bottom;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%;">
-              <div style="flex:1;border:1.2px solid #1f2937;padding:18px 12px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#111827;">
-                Prepared by :- ${escapeHtml(bill.preparedBy || 'Varsha Jyotishi')}
-              </div>
-              <div style="flex:1;border:1.2px solid #1f2937;padding:18px 12px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#111827;">
-                Checked by :- ${escapeHtml(bill.checkedBy || 'Urna Banerji')}
-              </div>
-              <div style="flex:1;border:1.2px solid #1f2937;padding:18px 12px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#111827;">
-                Approved by :- ${escapeHtml(bill.approvedBy || 'Aashit shah')}
-              </div>
-            </div>
+          <td colspan="3" style="border:1px solid #1f2937;padding:4px 10px;font-size:11.5px;font-weight:700;color:#111827 !important;background:#d1d5db !important;text-align:right;">
+            ${bill.totalRevenue ? `Total Revenue: ${escapeHtml(formatAmountCell(bill.totalRevenue))}` : ''}
           </td>
         </tr>
       </table>
@@ -305,18 +292,24 @@ export async function initExpenseBills(container) {
 
   const state = {
     bills: [],
+    clients: [],
     loading: true,
     view: 'list', // 'list' | 'editor'
     editingBill: null,
-    search: ''
+    search: '',
+    clientFilter: 'all'
   };
 
   async function loadBills() {
     state.loading = true;
     render();
     try {
-      const data = await apiGet('/expense-bills');
+      const [data, clients] = await Promise.all([
+        apiGet('/expense-bills'),
+        apiGet('/clients').catch(() => [])
+      ]);
       state.bills = Array.isArray(data) ? data : [];
+      state.clients = Array.isArray(clients) ? clients : [];
     } catch (err) {
       flashToast('Failed to load expense bills: ' + err.message, true);
       state.bills = [];
@@ -330,10 +323,10 @@ export async function initExpenseBills(container) {
     state.editingBill = {
       _id: null,
       sheetDate: new Date().toISOString().slice(0, 10),
+      clientId: null,
+      clientName: '',
+      totalRevenue: '',
       rows: emptyRows(7),
-      preparedBy: 'Varsha Jyotishi',
-      checkedBy: 'Urna Banerji',
-      approvedBy: 'Aashit shah',
       attachmentNote: 'Attachment Vendor Bill',
       attachments: []
     };
@@ -358,10 +351,10 @@ export async function initExpenseBills(container) {
     state.editingBill = {
       _id: bill._id,
       sheetDate: bill.sheetDate || '',
+      clientId: bill.clientId || null,
+      clientName: bill.clientName || '',
+      totalRevenue: bill.totalRevenue !== null && bill.totalRevenue !== undefined && bill.totalRevenue !== 0 ? bill.totalRevenue : (bill.totalRevenue === 0 ? '' : ''),
       rows: clonedRows,
-      preparedBy: bill.preparedBy ?? 'Varsha Jyotishi',
-      checkedBy: bill.checkedBy ?? 'Urna Banerji',
-      approvedBy: bill.approvedBy ?? 'Aashit shah',
       attachmentNote: bill.attachmentNote ?? 'Attachment Vendor Bill',
       attachments: Array.isArray(bill.attachments) ? [...bill.attachments] : []
     };
@@ -371,21 +364,42 @@ export async function initExpenseBills(container) {
 
   function renderListView() {
     const q = state.search.toLowerCase().trim();
-    const filtered = state.bills.filter(b => {
-      if (!q) return true;
-      const hay = [
-        b.sheetDate,
-        b.preparedBy,
-        b.checkedBy,
-        b.approvedBy,
-        ...(Array.isArray(b.rows) ? b.rows.flatMap(r => [r.vendorName, r.billNo, r.particulars, r.remarks]) : [])
-      ].filter(Boolean).join(' ').toLowerCase();
-      return hay.includes(q);
-    });
+    const uniqueClients = Array.from(new Set(
+      state.bills.map(b => (b.clientName || '').trim()).filter(Boolean)
+    )).sort((a, b) => a.localeCompare(b));
 
-    const totalSheets = state.bills.length;
-    const grandTotal = state.bills.reduce((sum, b) => sum + (Number(b.totalAmount) || 0), 0);
-    const totalEntries = state.bills.reduce((sum, b) => {
+    const filtered = state.bills
+      .filter(b => {
+        if (state.clientFilter !== 'all') {
+          const cName = (b.clientName || '').trim();
+          if (state.clientFilter === '__unassigned__') {
+            if (cName) return false;
+          } else if (cName.toLowerCase() !== state.clientFilter.toLowerCase()) {
+            return false;
+          }
+        }
+        if (!q) return true;
+        const hay = [
+          b.clientName,
+          b.sheetDate,
+          b.totalRevenue,
+          ...(Array.isArray(b.rows) ? b.rows.flatMap(r => [r.vendorName, r.billNo, r.particulars, r.remarks]) : [])
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => {
+        const ca = (a.clientName || 'zzzz').trim().toLowerCase();
+        const cb = (b.clientName || 'zzzz').trim().toLowerCase();
+        if (ca !== cb) return ca.localeCompare(cb);
+        const da = a.sheetDate || '';
+        const db = b.sheetDate || '';
+        return db.localeCompare(da);
+      });
+
+    const totalSheets = filtered.length;
+    const grandExpense = filtered.reduce((sum, b) => sum + (Number(b.totalAmount) || 0), 0);
+    const grandRevenue = filtered.reduce((sum, b) => sum + (Number(b.totalRevenue) || 0), 0);
+    const totalEntries = filtered.reduce((sum, b) => {
       const filled = (b.rows || []).filter(r => r.vendorName || r.billNo || r.amount || r.particulars).length;
       return sum + filled;
     }, 0);
@@ -398,25 +412,35 @@ export async function initExpenseBills(container) {
               <span>🧾</span> Expenses Against Revenue Bill
             </h2>
             <div style="font-size:12.5px;color:var(--text-3);margin-top:2px;">
-              Admin-only expense voucher sheets — fill, edit, attach vendor bills & export landscape PDF with CI 360° logo
+              Client-wise expense voucher sheets — fill, edit, track Total Revenue & export landscape PDF with CI 360° logo
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search vendor, bill no, date..." value="${escapeHtml(state.search)}" style="width:240px;font-size:12.5px;">
+            <select id="ebClientFilter" class="input" style="width:190px;font-size:12.5px;">
+              <option value="all" ${state.clientFilter === 'all' ? 'selected' : ''}>All Clients</option>
+              ${uniqueClients.map(c => `<option value="${escapeHtml(c)}" ${state.clientFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
+            </select>
+            <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:230px;font-size:12.5px;">
             <button type="button" id="ebNewBtn" class="btn primary">+ New Expense Bill Sheet</button>
           </div>
         </div>
 
-        <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px;">
+        <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px;">
           <div class="kpi-card">
             <div class="kpi-label">Saved Sheets</div>
             <div class="kpi-value">${totalSheets}</div>
-            <div class="kpi-sub">Expense against revenue records</div>
+            <div class="kpi-sub">Sorted client-wise</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value" style="color:#10b981;">${fmtINR(grandRevenue)}</div>
+            <div class="kpi-sub">Across displayed client bills</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Total Billed Expenses</div>
-            <div class="kpi-value">${fmtINR(grandTotal)}</div>
-            <div class="kpi-sub">Across all saved sheets</div>
+            <div class="kpi-value">${fmtINR(grandExpense)}</div>
+            <div class="kpi-sub">Across displayed sheets</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Total Bill Entries</div>
@@ -429,18 +453,19 @@ export async function initExpenseBills(container) {
           <div class="card" style="padding:42px 24px;text-align:center;">
             <div style="font-size:36px;margin-bottom:10px;">🧾</div>
             <h3 style="margin:0 0 6px;color:var(--text-1);">No Expense Against Revenue Bills Yet</h3>
-            <p style="margin:0 0 16px;color:var(--text-3);font-size:13px;">Create your first sheet to log vendor bills, approvals, and export a formatted landscape PDF.</p>
+            <p style="margin:0 0 16px;color:var(--text-3);font-size:13px;">Create your first sheet to log client revenue, vendor bills, and export a formatted landscape PDF.</p>
             <button type="button" id="ebEmptyNewBtn" class="btn primary">+ Create First Sheet</button>
           </div>
         ` : `
           <div class="card" style="overflow-x:auto;">
-            <table class="table" style="width:100%;min-width:760px;">
+            <table class="table" style="width:100%;min-width:780px;">
               <thead>
                 <tr>
+                  <th>Client Name</th>
+                  <th>Total Revenue</th>
+                  <th>Total Expense</th>
                   <th>Sheet Date</th>
                   <th>Vendors / Entries</th>
-                  <th>Total Amount</th>
-                  <th>Prepared / Checked / Approved</th>
                   <th>Updated</th>
                   <th style="text-align:right;">Actions</th>
                 </tr>
@@ -451,15 +476,13 @@ export async function initExpenseBills(container) {
       const vendorsPreview = filledRows.map(r => r.vendorName).filter(Boolean).slice(0, 3).join(', ') || 'Empty draft';
       return `
                     <tr>
-                      <td style="font-weight:700;white-space:nowrap;">${escapeHtml(formatDisplayDate(b.sheetDate) || '—')}</td>
+                      <td style="font-weight:800;color:var(--text-1);">${escapeHtml(b.clientName || '— Unassigned —')}</td>
+                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${fmtINR(b.totalRevenue || 0)}</td>
+                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${fmtINR(b.totalAmount || 0)}</td>
+                      <td style="font-weight:600;white-space:nowrap;">${escapeHtml(formatDisplayDate(b.sheetDate) || '—')}</td>
                       <td>
                         <div style="font-weight:600;color:var(--text-1);">${escapeHtml(vendorsPreview)}${filledRows.length > 3 ? ` +${filledRows.length - 3} more` : ''}</div>
                         <div style="font-size:11.5px;color:var(--text-3);">${filledRows.length} item${filledRows.length === 1 ? '' : 's'}</div>
-                      </td>
-                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${fmtINR(b.totalAmount || 0)}</td>
-                      <td style="font-size:12px;color:var(--text-2);line-height:1.4;">
-                        <div><strong>Prep:</strong> ${escapeHtml(b.preparedBy || '—')}</div>
-                        <div><strong>Chk:</strong> ${escapeHtml(b.checkedBy || '—')} · <strong>Appr:</strong> ${escapeHtml(b.approvedBy || '—')}</div>
                       </td>
                       <td style="font-size:11.5px;color:var(--text-3);white-space:nowrap;">${b.updatedAt ? new Date(b.updatedAt).toLocaleDateString('en-IN') : '—'}</td>
                       <td style="text-align:right;white-space:nowrap;">
@@ -479,6 +502,14 @@ export async function initExpenseBills(container) {
         `}
       </div>
     `;
+
+    const clientFilterEl = container.querySelector('#ebClientFilter');
+    if (clientFilterEl) {
+      clientFilterEl.onchange = (e) => {
+        state.clientFilter = e.target.value;
+        render();
+      };
+    }
 
     const searchInp = container.querySelector('#ebSearchInput');
     if (searchInp) {
@@ -538,15 +569,17 @@ export async function initExpenseBills(container) {
     const b = state.editingBill;
     if (!b) return b;
     const sheetDateEl = container.querySelector('#ebSheetDate');
-    const prepEl = container.querySelector('#ebPreparedBy');
-    const chkEl = container.querySelector('#ebCheckedBy');
-    const apprEl = container.querySelector('#ebApprovedBy');
+    const clientNameEl = container.querySelector('#ebClientName');
+    const totalRevEl = container.querySelector('#ebTotalRevenue');
     const attNoteEl = container.querySelector('#ebAttachmentNote');
 
     if (sheetDateEl) b.sheetDate = sheetDateEl.value;
-    if (prepEl) b.preparedBy = prepEl.value;
-    if (chkEl) b.checkedBy = chkEl.value;
-    if (apprEl) b.approvedBy = apprEl.value;
+    if (clientNameEl) {
+      b.clientName = clientNameEl.value;
+      const matched = (state.clients || []).find(c => (c.name || '').trim().toLowerCase() === (b.clientName || '').trim().toLowerCase());
+      b.clientId = matched ? matched._id : null;
+    }
+    if (totalRevEl) b.totalRevenue = totalRevEl.value;
     if (attNoteEl) b.attachmentNote = attNoteEl.value;
 
     const rowEls = container.querySelectorAll('.eb-editor-row');
@@ -615,6 +648,21 @@ export async function initExpenseBills(container) {
               <div style="padding:10px 14px;display:flex;align-items:center;gap:8px;">
                 <label for="ebSheetDate" style="font-size:12.5px;font-weight:700;color:var(--text-1);white-space:nowrap;margin:0;">Date:</label>
                 <input type="date" id="ebSheetDate" class="input" value="${escapeHtml(b.sheetDate || '')}" style="padding:5px 8px;font-size:12.5px;">
+              </div>
+            </div>
+
+            <!-- Client Name & Total Revenue Bar -->
+            <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding:12px 16px;border-bottom:1.5px solid var(--border-md);background:var(--bg-card);">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <label for="ebClientName" style="font-size:12.5px;font-weight:700;color:var(--text-1);white-space:nowrap;margin:0;">Client Name:</label>
+                <input type="text" id="ebClientName" list="ebClientsDatalist" class="input" placeholder="Select or type client name..." value="${escapeHtml(b.clientName || '')}" style="font-size:12.5px;font-weight:600;">
+                <datalist id="ebClientsDatalist">
+                  ${(state.clients || []).map(c => `<option value="${escapeHtml(c.name)}"></option>`).join('')}
+                </datalist>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <label for="ebTotalRevenue" style="font-size:12.5px;font-weight:700;color:var(--text-1);white-space:nowrap;margin:0;">Total Revenue (₹):</label>
+                <input type="number" step="0.01" id="ebTotalRevenue" class="input" placeholder="0" value="${b.totalRevenue !== '' && b.totalRevenue !== null && b.totalRevenue !== undefined ? escapeHtml(String(b.totalRevenue)) : ''}" style="font-size:12.5px;font-weight:700;text-align:right;">
               </div>
             </div>
 
@@ -690,26 +738,10 @@ export async function initExpenseBills(container) {
             </table>
 
             <!-- Row Add & Total Bar -->
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(100,116,139,0.16);border-top:1px solid var(--border-md);border-bottom:1px solid var(--border-md);">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(100,116,139,0.16);border-top:1px solid var(--border-md);">
               <button type="button" id="ebAddRowBtn" class="btn small ghost" style="border:1px dashed var(--accent);color:var(--accent);font-weight:700;">+ Add Row</button>
               <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">
-                Total Amount: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${fmtINR(total)}</span>
-              </div>
-            </div>
-
-            <!-- Sign-off Boxes -->
-            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:18px;padding:16px;">
-              <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);">
-                <label style="font-size:11.5px;font-weight:700;color:var(--text-3);display:block;margin-bottom:4px;">Prepared by :-</label>
-                <input type="text" id="ebPreparedBy" class="input" value="${escapeHtml(b.preparedBy ?? 'Varsha Jyotishi')}" style="font-size:12.5px;font-weight:600;">
-              </div>
-              <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);">
-                <label style="font-size:11.5px;font-weight:700;color:var(--text-3);display:block;margin-bottom:4px;">Checked by :-</label>
-                <input type="text" id="ebCheckedBy" class="input" value="${escapeHtml(b.checkedBy ?? 'Urna Banerji')}" style="font-size:12.5px;font-weight:600;">
-              </div>
-              <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);">
-                <label style="font-size:11.5px;font-weight:700;color:var(--text-3);display:block;margin-bottom:4px;">Approved by :-</label>
-                <input type="text" id="ebApprovedBy" class="input" value="${escapeHtml(b.approvedBy ?? 'Aashit shah')}" style="font-size:12.5px;font-weight:600;">
+                Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${fmtINR(total)}</span>
               </div>
             </div>
           </div>
@@ -787,10 +819,10 @@ export async function initExpenseBills(container) {
       try {
         const payload = {
           sheetDate: b.sheetDate,
+          clientId: b.clientId,
+          clientName: b.clientName,
+          totalRevenue: b.totalRevenue,
           rows: b.rows,
-          preparedBy: b.preparedBy,
-          checkedBy: b.checkedBy,
-          approvedBy: b.approvedBy,
           attachmentNote: b.attachmentNote,
           attachments: b.attachments
         };
