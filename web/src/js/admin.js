@@ -3,6 +3,7 @@ import { initDailyPlanner } from './planner.js';
 import { initTeamBonding } from './teambonding.js';
 import { initSupportTickets } from './supporttickets.js';
 import { initExpenseBills } from './expenseBills.js';
+import { initBudgetApprovals } from './budgetApprovals.js';
 import {
   renderAccountSettingsCard,
   bindAccountSettingsCard,
@@ -73,6 +74,7 @@ const ADMIN_TABS = [
   { key: 'tickets', label: 'Support Tickets', icon: '🎫' },
   { key: 'billing_dashboard', label: 'Accounts & Billing', icon: '💳', href: '/accounts' },
   { key: 'expensebills', label: 'Expenses vs Revenue', icon: '🧾' },
+  { key: 'budgetapprovals', label: 'Budget Approval', icon: '📑' },
   { key: 'proposals', label: 'Proposal Studio', icon: '📜' },
   { key: 'teambonding', label: 'Team Chat & Lounge', icon: '💬' },
   { key: 'logjob', label: 'Log a Job', icon: '➕' },
@@ -133,6 +135,7 @@ async function renderTab(skipSkeleton = false) {
     else if (ui.tab === 'tickets' || ui.tab === 'supporttickets') await tabSupportTickets(c);
     else if (ui.tab === 'proposals') await tabProposals(c);
     else if (ui.tab === 'expensebills') await tabExpenseBills(c);
+    else if (ui.tab === 'budgetapprovals') await tabBudgetApprovals(c);
     else if (ui.tab === 'teambonding' || ui.tab === 'bonding') await tabTeamBonding(c);
     else if (ui.tab === 'logjob') tabLogJob(c);
     else if (ui.tab === 'jobs') await tabJobs(c);
@@ -159,6 +162,12 @@ async function tabExpenseBills(c) {
   c.innerHTML = '<div id="expensebills-module-root"></div>';
   const root = c.querySelector('#expensebills-module-root');
   await initExpenseBills(root);
+}
+
+async function tabBudgetApprovals(c) {
+  c.innerHTML = '<div id="budgetapprovals-module-root"></div>';
+  const root = c.querySelector('#budgetapprovals-module-root');
+  await initBudgetApprovals(root, { currentUser: user });
 }
 
 async function tabTeamBonding(c) {

@@ -344,15 +344,15 @@ export async function initExpenseBills(container) {
   function startEditSheet(bill) {
     const clonedRows = Array.isArray(bill.rows) && bill.rows.length > 0
       ? bill.rows.map((r, i) => ({
-          srNo: i + 1,
-          date: r.date || '',
-          vendorName: r.vendorName || '',
-          billNo: r.billNo || '',
-          amount: r.amount !== null && r.amount !== undefined ? r.amount : '',
-          particulars: r.particulars || '',
-          originalBillReceived: r.originalBillReceived || '',
-          remarks: r.remarks || ''
-        }))
+        srNo: i + 1,
+        date: r.date || '',
+        vendorName: r.vendorName || '',
+        billNo: r.billNo || '',
+        amount: r.amount !== null && r.amount !== undefined ? r.amount : '',
+        particulars: r.particulars || '',
+        originalBillReceived: r.originalBillReceived || '',
+        remarks: r.remarks || ''
+      }))
       : emptyRows(7);
 
     state.editingBill = {
@@ -447,9 +447,9 @@ export async function initExpenseBills(container) {
               </thead>
               <tbody>
                 ${filtered.map(b => {
-                  const filledRows = (b.rows || []).filter(r => r.vendorName || r.billNo || r.amount || r.particulars);
-                  const vendorsPreview = filledRows.map(r => r.vendorName).filter(Boolean).slice(0, 3).join(', ') || 'Empty draft';
-                  return `
+      const filledRows = (b.rows || []).filter(r => r.vendorName || r.billNo || r.amount || r.particulars);
+      const vendorsPreview = filledRows.map(r => r.vendorName).filter(Boolean).slice(0, 3).join(', ') || 'Empty draft';
+      return `
                     <tr>
                       <td style="font-weight:700;white-space:nowrap;">${escapeHtml(formatDisplayDate(b.sheetDate) || '—')}</td>
                       <td>
@@ -472,7 +472,7 @@ export async function initExpenseBills(container) {
                       </td>
                     </tr>
                   `;
-                }).join('')}
+    }).join('')}
               </tbody>
             </table>
           </div>
@@ -489,7 +489,7 @@ export async function initExpenseBills(container) {
         const nextInp = container.querySelector('#ebSearchInput');
         if (nextInp) {
           nextInp.focus();
-          try { nextInp.setSelectionRange(pos, pos); } catch (_) {}
+          try { nextInp.setSelectionRange(pos, pos); } catch (_) { }
         }
       };
     }
@@ -721,10 +721,10 @@ export async function initExpenseBills(container) {
               <input type="text" id="ebAttachmentNote" class="input" value="${escapeHtml(b.attachmentNote ?? 'Attachment Vendor Bill')}" style="max-width:320px;font-size:12.5px;">
             </div>
             ${renderAttachmentUploader({
-              id: 'eb-attachments-uploader',
-              label: 'Attachment Vendor Bills (Optional Files / Scans)',
-              subtitle: 'Upload vendor bill images or PDF scans for reference'
-            })}
+      id: 'eb-attachments-uploader',
+      label: 'Attachment Vendor Bills (Optional Files / Scans)',
+      subtitle: 'Upload vendor bill images or PDF scans for reference'
+    })}
           </div>
         </div>
       </div>
@@ -804,7 +804,7 @@ export async function initExpenseBills(container) {
           flashToast('Expense bill sheet saved! ✓');
         }
         // Refresh list in background
-        apiGet('/expense-bills').then(d => { if (Array.isArray(d)) state.bills = d; }).catch(() => {});
+        apiGet('/expense-bills').then(d => { if (Array.isArray(d)) state.bills = d; }).catch(() => { });
         return saved;
       } catch (err) {
         flashToast('Failed to save: ' + err.message, true);

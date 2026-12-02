@@ -2,6 +2,7 @@ import { initProposalStudio } from './proposals.js';
 import { initDailyPlanner } from './planner.js';
 import { initTeamBonding } from './teambonding.js';
 import { initSupportTickets } from './supporttickets.js';
+import { initBudgetApprovals } from './budgetApprovals.js';
 import {
   renderAccountSettingsCard,
   bindAccountSettingsCard,
@@ -39,6 +40,7 @@ function getEmployeeTabs() {
     { key: 'dailytasks', label: 'Daily Planner',      icon: '📅' },
     { key: 'tickets',    label: 'Support Tickets',    icon: '🎫' },
     { key: 'billing_dashboard', label: 'Accounts & Billing', icon: '💳', href: '/accounts' },
+    { key: 'budgetapprovals',  label: 'Budget Approval',    icon: '📑' },
     { key: 'proposals',  label: 'Proposal Studio',    icon: '📜' },
     { key: 'teambonding',label: 'Team Chat & Lounge', icon: '💬' },
     { key: 'byclient',   label: 'By Client',          icon: '💼' },
@@ -124,6 +126,7 @@ async function renderTab(skipSkeleton = false){
     else if(ui.tab==='dailytasks' || ui.tab==='mytasks' || ui.tab==='tasks') await tabDailyTasks(c);
     else if(ui.tab==='tickets' || ui.tab==='supporttickets' || ui.tab==='ticket') await tabSupportTickets(c);
     else if(ui.tab==='billing_dashboard')                                   { window.location.href = '/accounts'; return; }
+    else if(ui.tab==='budgetapprovals')                                     await tabBudgetApprovals(c);
     else if(ui.tab==='proposals' || ui.tab==='proposal')                   await tabProposals(c);
     else if(ui.tab==='teambonding' || ui.tab==='bonding')                  await tabTeamBonding(c);
     else if(ui.tab==='byclient')                                            await tabByClient(c);
@@ -146,6 +149,12 @@ async function tabProposals(c) {
   c.innerHTML = '<div id="proposals-module-root"></div>';
   const root = c.querySelector('#proposals-module-root');
   initProposalStudio(root, { userRole: 'employee', currentUser: user });
+}
+
+async function tabBudgetApprovals(c) {
+  c.innerHTML = '<div id="budgetapprovals-module-root"></div>';
+  const root = c.querySelector('#budgetapprovals-module-root');
+  await initBudgetApprovals(root, { currentUser: user });
 }
 
 async function tabTeamBonding(c) {
