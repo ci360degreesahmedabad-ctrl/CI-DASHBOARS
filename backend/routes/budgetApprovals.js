@@ -5,9 +5,9 @@ const { verifyToken, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Accessible to Admin, Superadmin, and Employee dashboards
+// Accessible to Admin, Superadmin, Employee, and Accounts dashboards
 router.use(verifyToken);
-router.use(requireRole('superadmin', 'admin', 'employee'));
+router.use(requireRole('superadmin', 'admin', 'employee', 'accounts'));
 
 function sanitizeRows(rawRows) {
   if (!Array.isArray(rawRows)) return [];

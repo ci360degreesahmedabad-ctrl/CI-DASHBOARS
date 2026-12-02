@@ -54,6 +54,7 @@ const DEFAULT_SIDEBAR_CONFIG = {
     { key: 'payments', label: 'Payments', icon: '💵', visible: true, category: 'Billing' },
     { key: 'receivables', label: 'Pending & Receivables', icon: '⏳', visible: true, category: 'Billing' },
     { key: 'billing', label: 'Billing Profiles', icon: '📑', visible: true, category: 'Billing' },
+    { key: 'budgetapprovals', label: 'Budget Approval', icon: '📑', visible: true, category: 'Finance' },
     { key: 'tally', label: 'TallyPrime Silver', icon: '🏛️', visible: true, category: 'Integration' },
     { key: 'logjob', label: 'Log a Job', icon: '➕', visible: true, category: 'Operations' },
     { key: 'jobs', label: 'All Jobs', icon: '📁', visible: true, category: 'Operations' },

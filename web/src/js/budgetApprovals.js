@@ -84,7 +84,7 @@ function buildPrintableBudgetHTML(doc) {
   const justText = justLines.join(' ');
 
   return `
-    <div class="ba-pdf-sheet" style="width:760px;background:#ffffff;color:#111827;font-family:Arial,Helvetica,sans-serif;padding:32px 42px;box-sizing:border-box;">
+    <div class="ba-pdf-sheet" style="width:760px;min-height:1040px;background:#ffffff;color:#111827;font-family:Arial,Helvetica,sans-serif;padding:36px 46px 64px;box-sizing:border-box;">
       <style>
         .ba-pdf-sheet, .ba-pdf-sheet * {
           -webkit-print-color-adjust: exact !important;
@@ -165,32 +165,32 @@ function buildPrintableBudgetHTML(doc) {
       </div>
 
       <!-- Justification -->
-      <div style="margin-bottom:26px;font-size:13px;color:#111827;">
+      <div style="margin-bottom:32px;font-size:13px;color:#111827;">
         <div style="font-weight:700;margin-bottom:8px;">Justification</div>
-        <div style="min-height:92px;border-top:1px solid #d1d5db;padding:6px 4px;line-height:24px;background:repeating-linear-gradient(to bottom, transparent, transparent 23px, #1f2937 23px, #1f2937 24px);font-size:12.5px;">
+        <div style="min-height:112px;border-top:1px solid #d1d5db;padding:6px 4px;line-height:28px;background:repeating-linear-gradient(to bottom, transparent, transparent 27px, #1f2937 27px, #1f2937 28px);font-size:12.5px;">
           ${escapeHtml(justText)}
         </div>
       </div>
 
-      <!-- 4 Approval Signature Boxes -->
+      <!-- 4 Approval Signature Boxes (with generous blank space above names for signing) -->
       <table style="width:100%;border-collapse:collapse;border:1.2px solid #1f2937;table-layout:fixed;">
         <tr>
-          <td style="border:1.2px solid #1f2937;padding:10px 8px 8px;text-align:center;vertical-align:bottom;height:86px;">
+          <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
             ${approvalStampHtml(doc.approver1Status)}
             <div style="font-size:12px;font-weight:700;color:#111827;">${escapeHtml(doc.approver1Name || 'Pramit Ghosh')}</div>
             <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
           </td>
-          <td style="border:1.2px solid #1f2937;padding:10px 8px 8px;text-align:center;vertical-align:bottom;height:86px;">
+          <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
             ${approvalStampHtml(doc.approver2Status)}
             <div style="font-size:12px;font-weight:700;color:#111827;">${escapeHtml(doc.approver2Name || 'Aashit Shah')}</div>
             <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
           </td>
-          <td style="border:1.2px solid #1f2937;padding:10px 8px 8px;text-align:center;vertical-align:bottom;height:86px;">
+          <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
             ${approvalStampHtml(doc.approver3Status)}
             <div style="font-size:12px;font-weight:700;color:#111827;">${escapeHtml(doc.approver3Name || 'Urna Banerji')}</div>
             <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
           </td>
-          <td style="border:1.2px solid #1f2937;padding:10px 8px 8px;text-align:center;vertical-align:bottom;height:86px;">
+          <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
             <div style="height:20px;"></div>
             <div style="font-size:12px;font-weight:700;color:#111827;">Name: ${escapeHtml(doc.clientServicingName || '')}</div>
             <div style="font-size:11px;color:#374151;margin-top:2px;">${escapeHtml(doc.clientServicingRole || 'Client Servicing')}</div>
