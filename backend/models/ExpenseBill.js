@@ -17,6 +17,7 @@ const ExpenseBillSchema = new mongoose.Schema({
   clientName: { type: String, default: '', trim: true },
   totalRevenue: { type: Number, default: 0 },
   rows: { type: [ExpenseBillRowSchema], default: [] },
+  description: { type: String, default: '', trim: true },
   attachmentNote: { type: String, default: 'Attachment Vendor Bill', trim: true },
   attachments: { type: [mongoose.Schema.Types.Mixed], default: [] },
   totalAmount: { type: Number, default: 0 },

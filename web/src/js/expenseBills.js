@@ -184,8 +184,13 @@ function buildPrintableSheetHTML(bill, logoSrc) {
         </tr>
       </table>
 
+      ${bill.description ? `
+        <div style="margin-top:10px;font-size:12px;color:#111827;white-space:pre-wrap;">
+          <strong>Description:</strong> ${escapeHtml(bill.description)}
+        </div>
+      ` : ''}
       <div style="margin-top:8px;font-size:13px;font-weight:600;color:#111827;">
-        ${escapeHtml(bill.attachmentNote || 'Attachment Vendor Bill')}
+        Attachment Vendor Bill
       </div>
     </div>
   `;
@@ -329,7 +334,7 @@ export async function initExpenseBills(container) {
       clientName: '',
       totalRevenue: '',
       rows: emptyRows(7),
-      attachmentNote: 'Attachment Vendor Bill',
+      description: '',
       attachments: []
     };
     state.view = 'editor';
@@ -357,7 +362,7 @@ export async function initExpenseBills(container) {
       clientName: bill.clientName || '',
       totalRevenue: bill.totalRevenue !== null && bill.totalRevenue !== undefined && bill.totalRevenue !== 0 ? bill.totalRevenue : (bill.totalRevenue === 0 ? '' : ''),
       rows: clonedRows,
-      attachmentNote: bill.attachmentNote ?? 'Attachment Vendor Bill',
+      description: bill.description || '',
       attachments: Array.isArray(bill.attachments) ? [...bill.attachments] : []
     };
     state.view = 'editor';
@@ -578,7 +583,7 @@ export async function initExpenseBills(container) {
     const sheetDateEl = container.querySelector('#ebSheetDate');
     const clientNameEl = container.querySelector('#ebClientName');
     const totalRevEl = container.querySelector('#ebTotalRevenue');
-    const attNoteEl = container.querySelector('#ebAttachmentNote');
+    const descEl = container.querySelector('#ebDescription');
 
     if (sheetDateEl) b.sheetDate = sheetDateEl.value;
     if (clientNameEl) {
@@ -587,7 +592,7 @@ export async function initExpenseBills(container) {
       b.clientId = matched ? matched._id : null;
     }
     if (totalRevEl) b.totalRevenue = totalRevEl.value;
-    if (attNoteEl) b.attachmentNote = attNoteEl.value;
+    if (descEl) b.description = descEl.value;
 
     const rowEls = container.querySelectorAll('.eb-editor-row');
     b.rows = Array.from(rowEls).map((tr, i) => ({
@@ -769,11 +774,11 @@ export async function initExpenseBills(container) {
             </div>
           </div>
 
-          <!-- Attachment Vendor Bill Section -->
+          <!-- Description & Attachment Vendor Bill Section -->
           <div style="margin-top:16px;padding:14px;border:1px solid var(--border-sm);border-radius:8px;background:var(--bg-elevated);">
-            <div style="margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <label for="ebAttachmentNote" style="font-size:12.5px;font-weight:700;color:var(--text-1);margin:0;">Footer Note:</label>
-              <input type="text" id="ebAttachmentNote" class="input" value="${escapeHtml(b.attachmentNote ?? 'Attachment Vendor Bill')}" style="max-width:320px;font-size:12.5px;">
+            <div style="margin-bottom:14px;">
+              <label for="ebDescription" style="font-size:12.5px;font-weight:700;color:var(--text-1);display:block;margin-bottom:6px;">Description:</label>
+              <textarea id="ebDescription" class="input" rows="3" placeholder="Enter description or notes for this expense bill..." style="font-size:12.5px;resize:vertical;">${escapeHtml(b.description || '')}</textarea>
             </div>
             ${renderAttachmentUploader({
       id: 'eb-attachments-uploader',
@@ -850,7 +855,7 @@ export async function initExpenseBills(container) {
           clientName: b.clientName,
           totalRevenue: b.totalRevenue,
           rows: b.rows,
-          attachmentNote: b.attachmentNote,
+          description: b.description,
           attachments: b.attachments
         };
         let saved;

@@ -70,6 +70,7 @@ router.post('/', async (req, res) => {
       clientName,
       totalRevenue,
       rows,
+      description,
       attachmentNote,
       attachments
     } = req.body;
@@ -86,6 +87,7 @@ router.post('/', async (req, res) => {
       clientName: clientName ? String(clientName).trim() : '',
       totalRevenue: revNum,
       rows: cleanRows,
+      description: description ? String(description).trim() : '',
       attachmentNote: attachmentNote !== undefined ? String(attachmentNote).trim() : 'Attachment Vendor Bill',
       attachments: Array.isArray(attachments) ? attachments : [],
       totalAmount,
@@ -117,6 +119,7 @@ router.put('/:id', async (req, res) => {
       clientName,
       totalRevenue,
       rows,
+      description,
       attachmentNote,
       attachments
     } = req.body;
@@ -133,6 +136,7 @@ router.put('/:id', async (req, res) => {
       doc.rows = sanitizeRows(rows);
       doc.totalAmount = calcTotal(doc.rows);
     }
+    if (description !== undefined) doc.description = String(description).trim();
     if (attachmentNote !== undefined) doc.attachmentNote = String(attachmentNote).trim();
     if (Array.isArray(attachments)) doc.attachments = attachments;
 
