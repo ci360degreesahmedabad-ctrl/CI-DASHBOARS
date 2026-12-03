@@ -305,7 +305,8 @@ export async function initExpenseBills(container) {
     editingBill: null,
     search: '',
     clientFilter: 'all',
-    sortBy: 'client_asc' // 'client_asc' | 'date_desc' | 'date_asc'
+    monthFilter: 'all',
+    sortBy: 'client_asc' // 'client_asc' | 'month_desc' | 'month_asc' | 'date_desc' | 'date_asc'
   };
 
   async function loadBills() {
@@ -370,11 +371,28 @@ export async function initExpenseBills(container) {
     render();
   }
 
+  function getMonthKey(b) {
+    const raw = (b.sheetDate || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '')).trim();
+    const m = raw.match(/^(\d{4}-\d{2})/);
+    return m ? m[1] : '';
+  }
+
+  function formatMonthLabel(ym) {
+    if (!ym) return '';
+    const [y, m] = ym.split('-');
+    const dt = new Date(Number(y), Number(m) - 1, 1);
+    return isNaN(dt.getTime()) ? ym : dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+
   function renderListView() {
     const q = state.search.toLowerCase().trim();
     const uniqueClients = Array.from(new Set(
       state.bills.map(b => (b.clientName || '').trim()).filter(Boolean)
     )).sort((a, b) => a.localeCompare(b));
+
+    const uniqueMonths = Array.from(new Set(
+      state.bills.map(getMonthKey).filter(Boolean)
+    )).sort((a, b) => b.localeCompare(a));
 
     const filtered = state.bills
       .filter(b => {
@@ -385,6 +403,9 @@ export async function initExpenseBills(container) {
           } else if (cName.toLowerCase() !== state.clientFilter.toLowerCase()) {
             return false;
           }
+        }
+        if (state.monthFilter !== 'all') {
+          if (getMonthKey(b) !== state.monthFilter) return false;
         }
         if (!q) return true;
         const hay = [
@@ -398,6 +419,18 @@ export async function initExpenseBills(container) {
       .sort((a, b) => {
         const da = a.sheetDate || (a.createdAt ? new Date(a.createdAt).toISOString().slice(0, 10) : '');
         const db = b.sheetDate || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '');
+        const ma = getMonthKey(a);
+        const mb = getMonthKey(b);
+        if (state.sortBy === 'month_desc') {
+          if (ma !== mb) return mb.localeCompare(ma);
+          if (da !== db) return db.localeCompare(da);
+          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
+        }
+        if (state.sortBy === 'month_asc') {
+          if (ma !== mb) return ma.localeCompare(mb);
+          if (da !== db) return da.localeCompare(db);
+          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
+        }
         if (state.sortBy === 'date_desc') {
           if (da !== db) return db.localeCompare(da);
           return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
@@ -432,12 +465,18 @@ export async function initExpenseBills(container) {
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <select id="ebSortBy" class="input" style="width:185px;font-size:12.5px;">
+            <select id="ebSortBy" class="input" style="width:205px;font-size:12.5px;">
               <option value="client_asc" ${state.sortBy === 'client_asc' ? 'selected' : ''}>Sort: Client-Wise (A–Z)</option>
+              <option value="month_desc" ${state.sortBy === 'month_desc' ? 'selected' : ''}>Sort: Month-Wise (Newest)</option>
+              <option value="month_asc" ${state.sortBy === 'month_asc' ? 'selected' : ''}>Sort: Month-Wise (Oldest)</option>
               <option value="date_desc" ${state.sortBy === 'date_desc' ? 'selected' : ''}>Sort: Date (Newest First)</option>
               <option value="date_asc" ${state.sortBy === 'date_asc' ? 'selected' : ''}>Sort: Date (Oldest First)</option>
             </select>
-            <select id="ebClientFilter" class="input" style="width:180px;font-size:12.5px;">
+            <select id="ebMonthFilter" class="input" style="width:170px;font-size:12.5px;">
+              <option value="all" ${state.monthFilter === 'all' ? 'selected' : ''}>All Months</option>
+              ${uniqueMonths.map(ym => `<option value="${escapeHtml(ym)}" ${state.monthFilter === ym ? 'selected' : ''}>${escapeHtml(formatMonthLabel(ym))}</option>`).join('')}
+            </select>
+            <select id="ebClientFilter" class="input" style="width:170px;font-size:12.5px;">
               <option value="all" ${state.clientFilter === 'all' ? 'selected' : ''}>All Clients</option>
               ${uniqueClients.map(c => `<option value="${escapeHtml(c)}" ${state.clientFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
               ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
@@ -533,6 +572,14 @@ export async function initExpenseBills(container) {
     if (sortByEl) {
       sortByEl.onchange = (e) => {
         state.sortBy = e.target.value;
+        render();
+      };
+    }
+
+    const monthFilterEl = container.querySelector('#ebMonthFilter');
+    if (monthFilterEl) {
+      monthFilterEl.onchange = (e) => {
+        state.monthFilter = e.target.value;
         render();
       };
     }

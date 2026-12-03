@@ -311,7 +311,9 @@ export async function initBudgetApprovals(container, options = {}) {
     loading: true,
     view: 'list',
     editingDoc: null,
-    search: ''
+    search: '',
+    monthFilter: 'all',
+    sortBy: 'month_desc'
   };
 
   async function loadDocs() {
@@ -404,22 +406,58 @@ export async function initBudgetApprovals(container, options = {}) {
     return '<span class="badge amber">Pending Approval</span>';
   }
 
+  function getMonthKey(d) {
+    const raw = (d.date || (d.createdAt ? new Date(d.createdAt).toISOString().slice(0, 10) : '')).trim();
+    const m = raw.match(/^(\d{4}-\d{2})/);
+    return m ? m[1] : '';
+  }
+
+  function formatMonthLabel(ym) {
+    if (!ym) return '';
+    const [y, m] = ym.split('-');
+    const dt = new Date(Number(y), Number(m) - 1, 1);
+    return isNaN(dt.getTime()) ? ym : dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+
   function renderListView() {
     const q = state.search.toLowerCase().trim();
-    const filtered = state.docs.filter(d => {
-      if (!q) return true;
-      const hay = [
-        d.date,
-        d.vendorName,
-        d.taskDeliverables,
-        d.amount,
-        d.justification,
-        d.clientServicingName,
-        d.createdByName,
-        ...(Array.isArray(d.rows) ? d.rows.flatMap(r => [r.task, r.quantity]) : [])
-      ].filter(Boolean).join(' ').toLowerCase();
-      return hay.includes(q);
-    });
+    const uniqueMonths = Array.from(new Set(
+      state.docs.map(getMonthKey).filter(Boolean)
+    )).sort((a, b) => b.localeCompare(a));
+
+    const filtered = state.docs
+      .filter(d => {
+        if (state.monthFilter !== 'all' && getMonthKey(d) !== state.monthFilter) {
+          return false;
+        }
+        if (!q) return true;
+        const hay = [
+          d.date,
+          d.vendorName,
+          d.taskDeliverables,
+          d.amount,
+          d.justification,
+          d.clientServicingName,
+          d.createdByName,
+          ...(Array.isArray(d.rows) ? d.rows.flatMap(r => [r.task, r.quantity]) : [])
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => {
+        const da = a.date || (a.createdAt ? new Date(a.createdAt).toISOString().slice(0, 10) : '');
+        const db = b.date || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '');
+        const ma = getMonthKey(a);
+        const mb = getMonthKey(b);
+        if (state.sortBy === 'month_asc' || state.sortBy === 'date_asc') {
+          if (ma !== mb) return ma.localeCompare(mb);
+          return da.localeCompare(db);
+        }
+        if (state.sortBy === 'vendor_asc') {
+          return (a.vendorName || 'zzzz').trim().toLowerCase().localeCompare((b.vendorName || 'zzzz').trim().toLowerCase());
+        }
+        if (ma !== mb) return mb.localeCompare(ma);
+        return db.localeCompare(da);
+      });
 
     const totalCount = state.docs.length;
     const approvedCount = state.docs.filter(d =>
@@ -439,7 +477,18 @@ export async function initBudgetApprovals(container, options = {}) {
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <input type="text" id="baSearchInput" class="input" placeholder="🔍 Search vendor, task, amount..." value="${escapeHtml(state.search)}" style="width:240px;font-size:12.5px;">
+            <select id="baSortBy" class="input" style="width:195px;font-size:12.5px;">
+              <option value="month_desc" ${state.sortBy === 'month_desc' ? 'selected' : ''}>Sort: Month-Wise (Newest)</option>
+              <option value="month_asc" ${state.sortBy === 'month_asc' ? 'selected' : ''}>Sort: Month-Wise (Oldest)</option>
+              <option value="date_desc" ${state.sortBy === 'date_desc' ? 'selected' : ''}>Sort: Date (Newest First)</option>
+              <option value="date_asc" ${state.sortBy === 'date_asc' ? 'selected' : ''}>Sort: Date (Oldest First)</option>
+              <option value="vendor_asc" ${state.sortBy === 'vendor_asc' ? 'selected' : ''}>Sort: Vendor (A–Z)</option>
+            </select>
+            <select id="baMonthFilter" class="input" style="width:165px;font-size:12.5px;">
+              <option value="all" ${state.monthFilter === 'all' ? 'selected' : ''}>All Months</option>
+              ${uniqueMonths.map(ym => `<option value="${escapeHtml(ym)}" ${state.monthFilter === ym ? 'selected' : ''}>${escapeHtml(formatMonthLabel(ym))}</option>`).join('')}
+            </select>
+            <input type="text" id="baSearchInput" class="input" placeholder="🔍 Search vendor, task, amount..." value="${escapeHtml(state.search)}" style="width:220px;font-size:12.5px;">
             <button type="button" id="baNewBtn" class="btn primary">+ New Budget Approval</button>
           </div>
         </div>
@@ -511,6 +560,22 @@ export async function initBudgetApprovals(container, options = {}) {
         `}
       </div>
     `;
+
+    const sortByEl = container.querySelector('#baSortBy');
+    if (sortByEl) {
+      sortByEl.onchange = (e) => {
+        state.sortBy = e.target.value;
+        render();
+      };
+    }
+
+    const monthFilterEl = container.querySelector('#baMonthFilter');
+    if (monthFilterEl) {
+      monthFilterEl.onchange = (e) => {
+        state.monthFilter = e.target.value;
+        render();
+      };
+    }
 
     const searchInp = container.querySelector('#baSearchInput');
     if (searchInp) {

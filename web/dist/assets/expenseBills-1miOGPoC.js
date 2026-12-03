@@ -1,4 +1,4 @@
-import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}from"./api-D6hmLVFE.js";import{P as j}from"./proposalLogo-CEzMQcIk.js";const L={html2canvas:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"};function T(i,t){return t&&window[t]?Promise.resolve(window[t]):new Promise((u,f)=>{const y=document.querySelector(`script[src="${i}"]`);if(y){if(t&&window[t])return u(window[t]);y.addEventListener("load",()=>u(t?window[t]:!0)),y.addEventListener("error",()=>f(new Error("Failed to load "+i)));return}const v=document.createElement("script");v.src=i,v.async=!0,v.onload=()=>u(t?window[t]:!0),v.onerror=()=>f(new Error("Failed to load "+i)),document.head.appendChild(v)})}async function O(){return j}function P(i=7){return Array.from({length:i},(t,u)=>({srNo:u+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}))}function C(i){if(!i)return"";const t=String(i).trim(),u=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);return u?`${u[3]}-${u[2]}-${u[1]}`:t}function E(i){return i===""||i===null||i===void 0||isNaN(Number(i))?"":"₹ "+Number(i).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2})}function H(i,t){const u=Array.isArray(i.rows)?i.rows:[],f=Math.max(1,u.length),y=[];for(let c=0;c<f;c++){const x=u[c]||{};y.push({srNo:c+1,date:C(x.date||""),vendorName:x.vendorName||"",billNo:x.billNo||"",amount:E(x.amount),particulars:x.particulars||"",originalBillReceived:x.originalBillReceived||"",remarks:x.remarks||""})}const v=u.reduce((c,x)=>c+(x.amount!==""&&x.amount!=null&&!isNaN(Number(x.amount))?Number(x.amount):0),0);return`
+import{c as P,k as $,e as r,g as S,l as Y,x as X,y as Z,z as T,m as K,j as J}from"./api-D6hmLVFE.js";import{P as V}from"./proposalLogo-CEzMQcIk.js";const O={html2canvas:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"};function M(i,t){return t&&window[t]?Promise.resolve(window[t]):new Promise((c,g)=>{const v=document.querySelector(`script[src="${i}"]`);if(v){if(t&&window[t])return c(window[t]);v.addEventListener("load",()=>c(t?window[t]:!0)),v.addEventListener("error",()=>g(new Error("Failed to load "+i)));return}const h=document.createElement("script");h.src=i,h.async=!0,h.onload=()=>c(t?window[t]:!0),h.onerror=()=>g(new Error("Failed to load "+i)),document.head.appendChild(h)})}async function G(){return V}function I(i=7){return Array.from({length:i},(t,c)=>({srNo:c+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}))}function F(i){if(!i)return"";const t=String(i).trim(),c=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);return c?`${c[3]}-${c[2]}-${c[1]}`:t}function L(i){return i===""||i===null||i===void 0||isNaN(Number(i))?"":"₹ "+Number(i).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2})}function W(i,t){const c=Array.isArray(i.rows)?i.rows:[],g=Math.max(1,c.length),v=[];for(let m=0;m<g;m++){const b=c[m]||{};v.push({srNo:m+1,date:F(b.date||""),vendorName:b.vendorName||"",billNo:b.billNo||"",amount:L(b.amount),particulars:b.particulars||"",originalBillReceived:b.originalBillReceived||"",remarks:b.remarks||""})}const h=c.reduce((m,b)=>m+(b.amount!==""&&b.amount!=null&&!isNaN(Number(b.amount))?Number(b.amount):0),0);return`
     <div class="eb-pdf-sheet" style="width:1050px;background:#ffffff;color:#111827;font-family:Arial,Helvetica,sans-serif;padding:24px 28px;box-sizing:border-box;">
       <style>
         .eb-pdf-sheet, .eb-pdf-sheet * {
@@ -48,8 +48,8 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
             ${i.clientName?`<div style="font-size:12.5px;font-weight:700;color:#1f2937;margin-top:4px;">Client: ${r(i.clientName)}</div>`:""}
           </td>
           <td colspan="3" style="border:1.2px solid #1f2937;padding:8px 12px;text-align:left;vertical-align:middle;background:#ffffff !important;font-size:12px;font-weight:700;color:#111827;line-height:1.55;">
-            <div>Date: <span style="font-weight:600;margin-left:6px;">${r(C(i.sheetDate||""))}</span></div>
-            ${i.totalRevenue?`<div>Total Revenue: <span style="font-weight:700;margin-left:4px;">${r(E(i.totalRevenue))}</span></div>`:""}
+            <div>Date: <span style="font-weight:600;margin-left:6px;">${r(F(i.sheetDate||""))}</span></div>
+            ${i.totalRevenue?`<div>Total Revenue: <span style="font-weight:700;margin-left:4px;">${r(L(i.totalRevenue))}</span></div>`:""}
           </td>
         </tr>
 
@@ -66,29 +66,29 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
         </tr>
 
         <!-- Data Rows -->
-        ${y.map(c=>`
+        ${v.map(m=>`
           <tr style="height:34px;background:#ffffff;">
-            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;">${c.srNo}</td>
-            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;">${r(c.date)}</td>
-            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:left;color:#111827;background:#ffffff !important;word-break:break-word;">${r(c.vendorName)}</td>
-            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;word-break:break-word;">${r(c.billNo)}</td>
-            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:right;color:#111827;background:#ffffff !important;font-weight:600;">${r(c.amount)}</td>
-            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:left;color:#111827;background:#ffffff !important;word-break:break-word;">${r(c.particulars)}</td>
-            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;font-weight:600;">${r(c.originalBillReceived)}</td>
-            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:left;color:#111827;background:#ffffff !important;word-break:break-word;">${r(c.remarks)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;">${m.srNo}</td>
+            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;">${r(m.date)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:left;color:#111827;background:#ffffff !important;word-break:break-word;">${r(m.vendorName)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;word-break:break-word;">${r(m.billNo)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:right;color:#111827;background:#ffffff !important;font-weight:600;">${r(m.amount)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:left;color:#111827;background:#ffffff !important;word-break:break-word;">${r(m.particulars)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 6px;font-size:12px;text-align:center;color:#111827;background:#ffffff !important;font-weight:600;">${r(m.originalBillReceived)}</td>
+            <td style="border:1px solid #1f2937;padding:6px 8px;font-size:12px;text-align:left;color:#111827;background:#ffffff !important;word-break:break-word;">${r(m.remarks)}</td>
           </tr>
         `).join("")}
 
         <!-- Light Grey Divider / Total Bar -->
         <tr class="eb-pdf-total-row" style="background:#d1d5db;height:24px;">
           <td colspan="4" style="border:1px solid #1f2937;padding:4px 10px;font-size:11.5px;font-weight:700;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${v>0?"Total Expense :":""}
+            ${h>0?"Total Expense :":""}
           </td>
           <td style="border:1px solid #1f2937;padding:4px 8px;font-size:12px;font-weight:800;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${v>0?r(E(v)):""}
+            ${h>0?r(L(h)):""}
           </td>
           <td colspan="3" style="border:1px solid #1f2937;padding:4px 10px;font-size:11.5px;font-weight:700;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${i.totalRevenue!==""&&i.totalRevenue!==null&&i.totalRevenue!==void 0&&Number(i.totalRevenue)>0?`Total Revenue: ${r(E(i.totalRevenue))} &nbsp;|&nbsp; Net Revenue: ${r(E(Number(i.totalRevenue)-v))}`:""}
+            ${i.totalRevenue!==""&&i.totalRevenue!==null&&i.totalRevenue!==void 0&&Number(i.totalRevenue)>0?`Total Revenue: ${r(L(i.totalRevenue))} &nbsp;|&nbsp; Net Revenue: ${r(L(Number(i.totalRevenue)-h))}`:""}
           </td>
         </tr>
       </table>
@@ -102,11 +102,11 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
         Attachment Vendor Bill
       </div>
     </div>
-  `}async function I(i,t){const u=t?t.textContent:"";t&&(t.disabled=!0,t.textContent="Generating PDF…");const f=document.createElement("div");f.style.cssText="position:fixed;top:-99999px;left:-99999px;width:1050px;background:#ffffff;z-index:-1;",document.body.appendChild(f);try{const[y,v,c]=await Promise.all([T(L.html2canvas,"html2canvas"),T(L.jspdf,"jspdf"),O()]),{jsPDF:x}=v||window.jspdf;f.innerHTML=H(i,c);const D=f.querySelector(".eb-pdf-sheet"),k=D.querySelectorAll("img");await Promise.all(Array.from(k).map(l=>l.complete?Promise.resolve():new Promise(g=>{l.onload=g,l.onerror=g})));const e=await y(D,{scale:2,useCORS:!0,backgroundColor:"#ffffff",logging:!1}),b=e.toDataURL("image/png"),s=new x({unit:"mm",format:"a4",orientation:"landscape"}),m=s.internal.pageSize.getWidth(),w=s.internal.pageSize.getHeight(),N=8,a=m-N*2,d=w-N*2;let p=a,h=e.height*p/e.width;h>d&&(h=d,p=e.width*h/e.height);const R=(m-p)/2,o=(w-h)/2;s.addImage(b,"PNG",R,o,p,h);const n=(i.sheetDate||new Date().toISOString().slice(0,10)).replace(/[^a-zA-Z0-9_-]/g,"_");s.save(`Expenses_Against_Revenue_Bill_${n}.pdf`),z("PDF downloaded successfully! 📄")}catch(y){console.error("Expense Bill PDF Error:",y),z("Failed to generate PDF: "+y.message,!0)}finally{f.remove(),t&&(t.disabled=!1,t.textContent=u)}}async function F(i){const t=await O(),u=H(i,t),f=window.open("","_blank","width=1150,height=780");if(!f){z("Popup blocked. Please allow popups to print.",!0);return}f.document.write(`
+  `}async function U(i,t){const c=t?t.textContent:"";t&&(t.disabled=!0,t.textContent="Generating PDF…");const g=document.createElement("div");g.style.cssText="position:fixed;top:-99999px;left:-99999px;width:1050px;background:#ffffff;z-index:-1;",document.body.appendChild(g);try{const[v,h,m]=await Promise.all([M(O.html2canvas,"html2canvas"),M(O.jspdf,"jspdf"),G()]),{jsPDF:b}=h||window.jspdf;g.innerHTML=W(i,m);const R=g.querySelector(".eb-pdf-sheet"),q=R.querySelectorAll("img");await Promise.all(Array.from(q).map(C=>C.complete?Promise.resolve():new Promise(_=>{C.onload=_,C.onerror=_})));const B=await v(R,{scale:2,useCORS:!0,backgroundColor:"#ffffff",logging:!1}),y=B.toDataURL("image/png"),e=new b({unit:"mm",format:"a4",orientation:"landscape"}),f=e.internal.pageSize.getWidth(),d=e.internal.pageSize.getHeight(),p=8,k=f-p*2,w=d-p*2;let n=k,s=B.height*n/B.width;s>w&&(s=w,n=B.width*s/B.height);const u=(f-n)/2,N=(d-s)/2;e.addImage(y,"PNG",u,N,n,s);const A=(i.sheetDate||new Date().toISOString().slice(0,10)).replace(/[^a-zA-Z0-9_-]/g,"_");e.save(`Expenses_Against_Revenue_Bill_${A}.pdf`),$("PDF downloaded successfully! 📄")}catch(v){console.error("Expense Bill PDF Error:",v),$("Failed to generate PDF: "+v.message,!0)}finally{g.remove(),t&&(t.disabled=!1,t.textContent=c)}}async function H(i){const t=await G(),c=W(i,t),g=window.open("","_blank","width=1150,height=780");if(!g){$("Popup blocked. Please allow popups to print.",!0);return}g.document.write(`
     <!doctype html>
     <html>
       <head>
-        <title>Expenses Against Revenue Bill - ${r(C(i.sheetDate||""))}</title>
+        <title>Expenses Against Revenue Bill - ${r(F(i.sheetDate||""))}</title>
         <style>
           @page { size: A4 landscape; margin: 10mm; }
           body { margin: 0; padding: 0; background: #fff; display: flex; justify-content: center; }
@@ -114,7 +114,7 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
         </style>
       </head>
       <body>
-        ${u}
+        ${c}
         <script>
           window.onload = function() {
             setTimeout(function() { window.focus(); window.print(); }, 300);
@@ -122,7 +122,7 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
         <\/script>
       </body>
     </html>
-  `),f.document.close()}async function Z(i){if(!i)return;const t={bills:[],clients:[],loading:!0,view:"list",editingBill:null,search:"",clientFilter:"all",sortBy:"client_asc"};async function u(){t.loading=!0,k();try{const[e,b]=await Promise.all([_("/expense-bills"),_("/clients").catch(()=>[])]);t.bills=Array.isArray(e)?e:[],t.clients=Array.isArray(b)?b:[]}catch(e){z("Failed to load expense bills: "+e.message,!0),t.bills=[]}finally{t.loading=!1,k()}}function f(){t.editingBill={_id:null,sheetDate:new Date().toISOString().slice(0,10),clientId:null,clientName:"",totalRevenue:"",rows:P(7),description:"",attachments:[]},t.view="editor",k()}function y(e){const b=Array.isArray(e.rows)&&e.rows.length>0?e.rows.map((s,m)=>({srNo:m+1,date:s.date||"",vendorName:s.vendorName||"",billNo:s.billNo||"",amount:s.amount!==null&&s.amount!==void 0?s.amount:"",particulars:s.particulars||"",originalBillReceived:s.originalBillReceived||"",remarks:s.remarks||""})):P(7);t.editingBill={_id:e._id,sheetDate:e.sheetDate||"",clientId:e.clientId||null,clientName:e.clientName||"",totalRevenue:e.totalRevenue!==null&&e.totalRevenue!==void 0&&e.totalRevenue!==0?e.totalRevenue:(e.totalRevenue===0,""),rows:b,description:e.description||"",attachments:Array.isArray(e.attachments)?[...e.attachments]:[]},t.view="editor",k()}function v(){const e=t.search.toLowerCase().trim(),b=Array.from(new Set(t.bills.map(o=>(o.clientName||"").trim()).filter(Boolean))).sort((o,n)=>o.localeCompare(n)),s=t.bills.filter(o=>{if(t.clientFilter!=="all"){const l=(o.clientName||"").trim();if(t.clientFilter==="__unassigned__"){if(l)return!1}else if(l.toLowerCase()!==t.clientFilter.toLowerCase())return!1}return e?[o.clientName,o.sheetDate,o.totalRevenue,...Array.isArray(o.rows)?o.rows.flatMap(l=>[l.vendorName,l.billNo,l.particulars,l.remarks]):[]].filter(Boolean).join(" ").toLowerCase().includes(e):!0}).sort((o,n)=>{const l=o.sheetDate||(o.createdAt?new Date(o.createdAt).toISOString().slice(0,10):""),g=n.sheetDate||(n.createdAt?new Date(n.createdAt).toISOString().slice(0,10):"");if(t.sortBy==="date_desc")return l!==g?g.localeCompare(l):(o.clientName||"zzzz").trim().toLowerCase().localeCompare((n.clientName||"zzzz").trim().toLowerCase());if(t.sortBy==="date_asc")return l!==g?l.localeCompare(g):(o.clientName||"zzzz").trim().toLowerCase().localeCompare((n.clientName||"zzzz").trim().toLowerCase());const B=(o.clientName||"zzzz").trim().toLowerCase(),A=(n.clientName||"zzzz").trim().toLowerCase();return B!==A?B.localeCompare(A):g.localeCompare(l)}),m=s.length,w=s.reduce((o,n)=>o+(Number(n.totalAmount)||0),0),N=s.reduce((o,n)=>o+(Number(n.totalRevenue)||0),0);s.reduce((o,n)=>{const l=(n.rows||[]).filter(g=>g.vendorName||g.billNo||g.amount||g.particulars).length;return o+l},0),i.innerHTML=`
+  `),g.document.close()}async function te(i){if(!i)return;const t={bills:[],clients:[],loading:!0,view:"list",editingBill:null,search:"",clientFilter:"all",monthFilter:"all",sortBy:"client_asc"};async function c(){t.loading=!0,y();try{const[e,f]=await Promise.all([P("/expense-bills"),P("/clients").catch(()=>[])]);t.bills=Array.isArray(e)?e:[],t.clients=Array.isArray(f)?f:[]}catch(e){$("Failed to load expense bills: "+e.message,!0),t.bills=[]}finally{t.loading=!1,y()}}function g(){t.editingBill={_id:null,sheetDate:new Date().toISOString().slice(0,10),clientId:null,clientName:"",totalRevenue:"",rows:I(7),description:"",attachments:[]},t.view="editor",y()}function v(e){const f=Array.isArray(e.rows)&&e.rows.length>0?e.rows.map((d,p)=>({srNo:p+1,date:d.date||"",vendorName:d.vendorName||"",billNo:d.billNo||"",amount:d.amount!==null&&d.amount!==void 0?d.amount:"",particulars:d.particulars||"",originalBillReceived:d.originalBillReceived||"",remarks:d.remarks||""})):I(7);t.editingBill={_id:e._id,sheetDate:e.sheetDate||"",clientId:e.clientId||null,clientName:e.clientName||"",totalRevenue:e.totalRevenue!==null&&e.totalRevenue!==void 0&&e.totalRevenue!==0?e.totalRevenue:(e.totalRevenue===0,""),rows:f,description:e.description||"",attachments:Array.isArray(e.attachments)?[...e.attachments]:[]},t.view="editor",y()}function h(e){const d=(e.sheetDate||(e.createdAt?new Date(e.createdAt).toISOString().slice(0,10):"")).trim().match(/^(\d{4}-\d{2})/);return d?d[1]:""}function m(e){if(!e)return"";const[f,d]=e.split("-"),p=new Date(Number(f),Number(d)-1,1);return isNaN(p.getTime())?e:p.toLocaleDateString("en-US",{month:"long",year:"numeric"})}function b(){const e=t.search.toLowerCase().trim(),f=Array.from(new Set(t.bills.map(o=>(o.clientName||"").trim()).filter(Boolean))).sort((o,a)=>o.localeCompare(a)),d=Array.from(new Set(t.bills.map(h).filter(Boolean))).sort((o,a)=>a.localeCompare(o)),p=t.bills.filter(o=>{if(t.clientFilter!=="all"){const l=(o.clientName||"").trim();if(t.clientFilter==="__unassigned__"){if(l)return!1}else if(l.toLowerCase()!==t.clientFilter.toLowerCase())return!1}return t.monthFilter!=="all"&&h(o)!==t.monthFilter?!1:e?[o.clientName,o.sheetDate,o.totalRevenue,...Array.isArray(o.rows)?o.rows.flatMap(l=>[l.vendorName,l.billNo,l.particulars,l.remarks]):[]].filter(Boolean).join(" ").toLowerCase().includes(e):!0}).sort((o,a)=>{const l=o.sheetDate||(o.createdAt?new Date(o.createdAt).toISOString().slice(0,10):""),x=a.sheetDate||(a.createdAt?new Date(a.createdAt).toISOString().slice(0,10):""),E=h(o),D=h(a);if(t.sortBy==="month_desc")return E!==D?D.localeCompare(E):l!==x?x.localeCompare(l):(o.clientName||"zzzz").trim().toLowerCase().localeCompare((a.clientName||"zzzz").trim().toLowerCase());if(t.sortBy==="month_asc")return E!==D?E.localeCompare(D):l!==x?l.localeCompare(x):(o.clientName||"zzzz").trim().toLowerCase().localeCompare((a.clientName||"zzzz").trim().toLowerCase());if(t.sortBy==="date_desc")return l!==x?x.localeCompare(l):(o.clientName||"zzzz").trim().toLowerCase().localeCompare((a.clientName||"zzzz").trim().toLowerCase());if(t.sortBy==="date_asc")return l!==x?l.localeCompare(x):(o.clientName||"zzzz").trim().toLowerCase().localeCompare((a.clientName||"zzzz").trim().toLowerCase());const z=(o.clientName||"zzzz").trim().toLowerCase(),j=(a.clientName||"zzzz").trim().toLowerCase();return z!==j?z.localeCompare(j):x.localeCompare(l)}),k=p.length,w=p.reduce((o,a)=>o+(Number(a.totalAmount)||0),0),n=p.reduce((o,a)=>o+(Number(a.totalRevenue)||0),0);p.reduce((o,a)=>{const l=(a.rows||[]).filter(x=>x.vendorName||x.billNo||x.amount||x.particulars).length;return o+l},0),i.innerHTML=`
       <div class="eb-wrap" style="max-width:1280px;margin:0 auto;">
         <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
           <div>
@@ -134,14 +134,20 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <select id="ebSortBy" class="input" style="width:185px;font-size:12.5px;">
+            <select id="ebSortBy" class="input" style="width:205px;font-size:12.5px;">
               <option value="client_asc" ${t.sortBy==="client_asc"?"selected":""}>Sort: Client-Wise (A–Z)</option>
+              <option value="month_desc" ${t.sortBy==="month_desc"?"selected":""}>Sort: Month-Wise (Newest)</option>
+              <option value="month_asc" ${t.sortBy==="month_asc"?"selected":""}>Sort: Month-Wise (Oldest)</option>
               <option value="date_desc" ${t.sortBy==="date_desc"?"selected":""}>Sort: Date (Newest First)</option>
               <option value="date_asc" ${t.sortBy==="date_asc"?"selected":""}>Sort: Date (Oldest First)</option>
             </select>
-            <select id="ebClientFilter" class="input" style="width:180px;font-size:12.5px;">
+            <select id="ebMonthFilter" class="input" style="width:170px;font-size:12.5px;">
+              <option value="all" ${t.monthFilter==="all"?"selected":""}>All Months</option>
+              ${d.map(o=>`<option value="${r(o)}" ${t.monthFilter===o?"selected":""}>${r(m(o))}</option>`).join("")}
+            </select>
+            <select id="ebClientFilter" class="input" style="width:170px;font-size:12.5px;">
               <option value="all" ${t.clientFilter==="all"?"selected":""}>All Clients</option>
-              ${b.map(o=>`<option value="${r(o)}" ${t.clientFilter===o?"selected":""}>${r(o)}</option>`).join("")}
+              ${f.map(o=>`<option value="${r(o)}" ${t.clientFilter===o?"selected":""}>${r(o)}</option>`).join("")}
               ${t.bills.some(o=>!(o.clientName||"").trim())?`<option value="__unassigned__" ${t.clientFilter==="__unassigned__"?"selected":""}>Unassigned Client</option>`:""}
             </select>
             <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${r(t.search)}" style="width:230px;font-size:12.5px;">
@@ -152,12 +158,12 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
         <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px;">
           <div class="kpi-card">
             <div class="kpi-label">Saved Sheets</div>
-            <div class="kpi-value">${m}</div>
+            <div class="kpi-value">${k}</div>
             <div class="kpi-sub">Sorted client-wise</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Total Revenue</div>
-            <div class="kpi-value" style="color:#10b981;">${S(N)}</div>
+            <div class="kpi-value" style="color:#10b981;">${S(n)}</div>
             <div class="kpi-sub">Across displayed client bills</div>
           </div>
           <div class="kpi-card">
@@ -167,12 +173,12 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Net Revenue</div>
-            <div class="kpi-value" style="color:${N-w>=0?"#10b981":"#ef4444"};">${S(N-w)}</div>
+            <div class="kpi-value" style="color:${n-w>=0?"#10b981":"#ef4444"};">${S(n-w)}</div>
             <div class="kpi-sub">Total Revenue − Total Expense</div>
           </div>
         </div>
 
-        ${t.loading?'<div class="empty">Loading expense bill sheets…</div>':s.length===0?`
+        ${t.loading?'<div class="empty">Loading expense bill sheets…</div>':p.length===0?`
           <div class="card" style="padding:42px 24px;text-align:center;">
             <div style="font-size:36px;margin-bottom:10px;">🧾</div>
             <h3 style="margin:0 0 6px;color:var(--text-1);">No Expense Against Revenue Bills Yet</h3>
@@ -195,16 +201,16 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
                 </tr>
               </thead>
               <tbody>
-                ${s.map(o=>{const n=(o.rows||[]).filter($=>$.vendorName||$.billNo||$.amount||$.particulars),l=n.map($=>$.vendorName).filter(Boolean).slice(0,3).join(", ")||"Empty draft",g=Number(o.totalRevenue)||0,B=Number(o.totalAmount)||0,A=g-B;return`
+                ${p.map(o=>{const a=(o.rows||[]).filter(z=>z.vendorName||z.billNo||z.amount||z.particulars),l=a.map(z=>z.vendorName).filter(Boolean).slice(0,3).join(", ")||"Empty draft",x=Number(o.totalRevenue)||0,E=Number(o.totalAmount)||0,D=x-E;return`
                     <tr>
                       <td style="font-weight:800;color:var(--text-1);">${r(o.clientName||"— Unassigned —")}</td>
-                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${S(g)}</td>
-                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${S(B)}</td>
-                      <td style="font-weight:800;color:${A>=0?"#10b981":"#ef4444"};white-space:nowrap;">${S(A)}</td>
-                      <td style="font-weight:600;white-space:nowrap;">${r(C(o.sheetDate)||"—")}</td>
+                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${S(x)}</td>
+                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${S(E)}</td>
+                      <td style="font-weight:800;color:${D>=0?"#10b981":"#ef4444"};white-space:nowrap;">${S(D)}</td>
+                      <td style="font-weight:600;white-space:nowrap;">${r(F(o.sheetDate)||"—")}</td>
                       <td>
-                        <div style="font-weight:600;color:var(--text-1);">${r(l)}${n.length>3?` +${n.length-3} more`:""}</div>
-                        <div style="font-size:11.5px;color:var(--text-3);">${n.length} item${n.length===1?"":"s"}</div>
+                        <div style="font-weight:600;color:var(--text-1);">${r(l)}${a.length>3?` +${a.length-3} more`:""}</div>
+                        <div style="font-size:11.5px;color:var(--text-3);">${a.length} item${a.length===1?"":"s"}</div>
                       </td>
                       <td style="font-size:11.5px;color:var(--text-3);white-space:nowrap;">${o.updatedAt?new Date(o.updatedAt).toLocaleDateString("en-IN"):"—"}</td>
                       <td style="text-align:right;white-space:nowrap;">
@@ -222,7 +228,7 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
           </div>
         `}
       </div>
-    `;const a=i.querySelector("#ebSortBy");a&&(a.onchange=o=>{t.sortBy=o.target.value,k()});const d=i.querySelector("#ebClientFilter");d&&(d.onchange=o=>{t.clientFilter=o.target.value,k()});const p=i.querySelector("#ebSearchInput");p&&(p.oninput=o=>{t.search=o.target.value;const n=o.target.selectionStart;k();const l=i.querySelector("#ebSearchInput");if(l){l.focus();try{l.setSelectionRange(n,n)}catch{}}});const h=i.querySelector("#ebNewBtn"),R=i.querySelector("#ebEmptyNewBtn");h&&(h.onclick=f),R&&(R.onclick=f),i.querySelectorAll(".eb-edit-btn").forEach(o=>{o.onclick=()=>{const n=t.bills.find(l=>String(l._id)===String(o.dataset.id));n&&y(n)}}),i.querySelectorAll(".eb-pdf-btn").forEach(o=>{o.onclick=()=>{const n=t.bills.find(l=>String(l._id)===String(o.dataset.id));n&&I(n,o)}}),i.querySelectorAll(".eb-print-btn").forEach(o=>{o.onclick=()=>{const n=t.bills.find(l=>String(l._id)===String(o.dataset.id));n&&F(n)}}),i.querySelectorAll(".eb-del-btn").forEach(o=>{o.onclick=async()=>{if(confirm("Are you sure you want to delete this Expense Against Revenue Bill sheet?"))try{await U(`/expense-bills/${o.dataset.id}`),z("Expense bill sheet deleted"),await u()}catch(n){z("Delete failed: "+n.message,!0)}}})}function c(){const e=t.editingBill;if(!e)return e;const b=i.querySelector("#ebSheetDate"),s=i.querySelector("#ebClientName"),m=i.querySelector("#ebTotalRevenue"),w=i.querySelector("#ebDescription");if(b&&(e.sheetDate=b.value),s){e.clientName=s.value;const a=(t.clients||[]).find(d=>(d.name||"").trim().toLowerCase()===(e.clientName||"").trim().toLowerCase());e.clientId=a?a._id:null}m&&(e.totalRevenue=m.value),w&&(e.description=w.value);const N=i.querySelectorAll(".eb-editor-row");return e.rows=Array.from(N).map((a,d)=>({srNo:d+1,date:a.querySelector(".eb-r-date")?.value||"",vendorName:a.querySelector(".eb-r-vendor")?.value||"",billNo:a.querySelector(".eb-r-billno")?.value||"",amount:a.querySelector(".eb-r-amount")?.value??"",particulars:a.querySelector(".eb-r-part")?.value||"",originalBillReceived:a.querySelector(".eb-r-orig")?.value||"",remarks:a.querySelector(".eb-r-remarks")?.value||""})),e}function x(){if(!t.editingBill)return;const b=i.querySelectorAll(".eb-r-amount");let s=0;b.forEach(p=>{const h=Number(p.value);!isNaN(h)&&p.value!==""&&(s+=h)});const m=i.querySelector("#ebTotalRevenue"),N=(m&&m.value!==""&&!isNaN(Number(m.value))?Number(m.value):0)-s,a=i.querySelector("#ebLiveTotal");a&&(a.textContent=S(s));const d=i.querySelector("#ebLiveNetRevenue");d&&(d.textContent=S(N),d.style.color=N>=0?"#10b981":"#ef4444")}function D(){const e=t.editingBill;if(!e)return;const b=(e.rows||[]).reduce((a,d)=>a+(d.amount!==""&&d.amount!=null&&!isNaN(Number(d.amount))?Number(d.amount):0),0),m=(e.totalRevenue!==""&&e.totalRevenue!==null&&e.totalRevenue!==void 0&&!isNaN(Number(e.totalRevenue))?Number(e.totalRevenue):0)-b;i.innerHTML=`
+    `;const s=i.querySelector("#ebSortBy");s&&(s.onchange=o=>{t.sortBy=o.target.value,y()});const u=i.querySelector("#ebMonthFilter");u&&(u.onchange=o=>{t.monthFilter=o.target.value,y()});const N=i.querySelector("#ebClientFilter");N&&(N.onchange=o=>{t.clientFilter=o.target.value,y()});const A=i.querySelector("#ebSearchInput");A&&(A.oninput=o=>{t.search=o.target.value;const a=o.target.selectionStart;y();const l=i.querySelector("#ebSearchInput");if(l){l.focus();try{l.setSelectionRange(a,a)}catch{}}});const C=i.querySelector("#ebNewBtn"),_=i.querySelector("#ebEmptyNewBtn");C&&(C.onclick=g),_&&(_.onclick=g),i.querySelectorAll(".eb-edit-btn").forEach(o=>{o.onclick=()=>{const a=t.bills.find(l=>String(l._id)===String(o.dataset.id));a&&v(a)}}),i.querySelectorAll(".eb-pdf-btn").forEach(o=>{o.onclick=()=>{const a=t.bills.find(l=>String(l._id)===String(o.dataset.id));a&&U(a,o)}}),i.querySelectorAll(".eb-print-btn").forEach(o=>{o.onclick=()=>{const a=t.bills.find(l=>String(l._id)===String(o.dataset.id));a&&H(a)}}),i.querySelectorAll(".eb-del-btn").forEach(o=>{o.onclick=async()=>{if(confirm("Are you sure you want to delete this Expense Against Revenue Bill sheet?"))try{await Y(`/expense-bills/${o.dataset.id}`),$("Expense bill sheet deleted"),await c()}catch(a){$("Delete failed: "+a.message,!0)}}})}function R(){const e=t.editingBill;if(!e)return e;const f=i.querySelector("#ebSheetDate"),d=i.querySelector("#ebClientName"),p=i.querySelector("#ebTotalRevenue"),k=i.querySelector("#ebDescription");if(f&&(e.sheetDate=f.value),d){e.clientName=d.value;const n=(t.clients||[]).find(s=>(s.name||"").trim().toLowerCase()===(e.clientName||"").trim().toLowerCase());e.clientId=n?n._id:null}p&&(e.totalRevenue=p.value),k&&(e.description=k.value);const w=i.querySelectorAll(".eb-editor-row");return e.rows=Array.from(w).map((n,s)=>({srNo:s+1,date:n.querySelector(".eb-r-date")?.value||"",vendorName:n.querySelector(".eb-r-vendor")?.value||"",billNo:n.querySelector(".eb-r-billno")?.value||"",amount:n.querySelector(".eb-r-amount")?.value??"",particulars:n.querySelector(".eb-r-part")?.value||"",originalBillReceived:n.querySelector(".eb-r-orig")?.value||"",remarks:n.querySelector(".eb-r-remarks")?.value||""})),e}function q(){if(!t.editingBill)return;const f=i.querySelectorAll(".eb-r-amount");let d=0;f.forEach(u=>{const N=Number(u.value);!isNaN(N)&&u.value!==""&&(d+=N)});const p=i.querySelector("#ebTotalRevenue"),w=(p&&p.value!==""&&!isNaN(Number(p.value))?Number(p.value):0)-d,n=i.querySelector("#ebLiveTotal");n&&(n.textContent=S(d));const s=i.querySelector("#ebLiveNetRevenue");s&&(s.textContent=S(w),s.style.color=w>=0?"#10b981":"#ef4444")}function B(){const e=t.editingBill;if(!e)return;const f=(e.rows||[]).reduce((n,s)=>n+(s.amount!==""&&s.amount!=null&&!isNaN(Number(s.amount))?Number(s.amount):0),0),p=(e.totalRevenue!==""&&e.totalRevenue!==null&&e.totalRevenue!==void 0&&!isNaN(Number(e.totalRevenue))?Number(e.totalRevenue):0)-f;i.innerHTML=`
       <div class="eb-editor-wrap" style="max-width:1320px;margin:0 auto;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
           <div style="display:flex;align-items:center;gap:10px;">
@@ -244,7 +250,7 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
             <!-- Header Bar matching printed layout -->
             <div style="display:grid;grid-template-columns:110px 1fr 220px;border-bottom:1.5px solid var(--border-md);background:var(--bg-elevated);">
               <div style="padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1.5px solid var(--border-md);">
-                <img src="${j}" alt="CI 360°" style="width:42px;height:42px;object-fit:contain;margin-bottom:3px;" />
+                <img src="${V}" alt="CI 360°" style="width:42px;height:42px;object-fit:contain;margin-bottom:3px;" />
                 <span style="font-size:11.5px;font-weight:800;color:#0284c7;">CI <span style="color:#06b6d4;">360°</span></span>
               </div>
               <div style="padding:12px;display:flex;align-items:center;justify-content:center;border-right:1.5px solid var(--border-md);">
@@ -264,7 +270,7 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
                 <label for="ebClientName" style="font-size:12.5px;font-weight:700;color:var(--text-1);white-space:nowrap;margin:0;">Client Name:</label>
                 <input type="text" id="ebClientName" list="ebClientsDatalist" class="input" placeholder="Select or type client name..." value="${r(e.clientName||"")}" style="font-size:12.5px;font-weight:600;">
                 <datalist id="ebClientsDatalist">
-                  ${(t.clients||[]).map(a=>`<option value="${r(a.name)}"></option>`).join("")}
+                  ${(t.clients||[]).map(n=>`<option value="${r(n.name)}"></option>`).join("")}
                 </datalist>
               </div>
               <div style="display:flex;align-items:center;gap:10px;">
@@ -300,44 +306,44 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
                 </tr>
               </thead>
               <tbody>
-                ${e.rows.map((a,d)=>`
+                ${e.rows.map((n,s)=>`
                   <tr class="eb-editor-row" style="border-bottom:1px solid var(--border-sm);">
-                    <td style="padding:6px;text-align:center;font-weight:700;font-size:12.5px;border-right:1px solid var(--border-sm);">${d+1}</td>
+                    <td style="padding:6px;text-align:center;font-weight:700;font-size:12.5px;border-right:1px solid var(--border-sm);">${s+1}</td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
-                      <input type="date" class="input eb-r-date" value="${r(a.date||"")}" style="padding:5px 6px;font-size:12px;">
+                      <input type="date" class="input eb-r-date" value="${r(n.date||"")}" style="padding:5px 6px;font-size:12px;">
                     </td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
-                      <input type="text" class="input eb-r-vendor" placeholder="Vendor name..." value="${r(a.vendorName||"")}" style="padding:5px 7px;font-size:12px;">
+                      <input type="text" class="input eb-r-vendor" placeholder="Vendor name..." value="${r(n.vendorName||"")}" style="padding:5px 7px;font-size:12px;">
                     </td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
-                      <input type="text" class="input eb-r-billno" placeholder="Bill no..." value="${r(a.billNo||"")}" style="padding:5px 7px;font-size:12px;">
+                      <input type="text" class="input eb-r-billno" placeholder="Bill no..." value="${r(n.billNo||"")}" style="padding:5px 7px;font-size:12px;">
                     </td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
-                      <input type="number" step="0.01" class="input eb-r-amount" placeholder="0" value="${a.amount!==""&&a.amount!=null?r(String(a.amount)):""}" style="padding:5px 7px;font-size:12px;text-align:right;">
+                      <input type="number" step="0.01" class="input eb-r-amount" placeholder="0" value="${n.amount!==""&&n.amount!=null?r(String(n.amount)):""}" style="padding:5px 7px;font-size:12px;text-align:right;">
                     </td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
                       <select class="input eb-r-part" style="padding:5px 6px;font-size:12px;">
-                        <option value="" ${a.particulars?"":"selected"}>— Select Activity —</option>
-                        ${["SEO Optimization","Creators & Reels","Makeup","Collaboration"].map(p=>`
-                          <option value="${r(p)}" ${a.particulars===p?"selected":""}>${r(p)}</option>
+                        <option value="" ${n.particulars?"":"selected"}>— Select Activity —</option>
+                        ${["SEO Optimization","Creators & Reels","Makeup","Collaboration"].map(u=>`
+                          <option value="${r(u)}" ${n.particulars===u?"selected":""}>${r(u)}</option>
                         `).join("")}
-                        ${a.particulars&&!["SEO Optimization","Creators & Reels","Makeup","Collaboration"].includes(a.particulars)?`
-                          <option value="${r(a.particulars)}" selected>${r(a.particulars)}</option>
+                        ${n.particulars&&!["SEO Optimization","Creators & Reels","Makeup","Collaboration"].includes(n.particulars)?`
+                          <option value="${r(n.particulars)}" selected>${r(n.particulars)}</option>
                         `:""}
                       </select>
                     </td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
                       <select class="input eb-r-orig" style="padding:5px 6px;font-size:12px;">
-                        <option value="" ${a.originalBillReceived?"":"selected"}>— Select —</option>
-                        <option value="Yes" ${a.originalBillReceived==="Yes"?"selected":""}>Yes</option>
-                        <option value="No" ${a.originalBillReceived==="No"?"selected":""}>No</option>
+                        <option value="" ${n.originalBillReceived?"":"selected"}>— Select —</option>
+                        <option value="Yes" ${n.originalBillReceived==="Yes"?"selected":""}>Yes</option>
+                        <option value="No" ${n.originalBillReceived==="No"?"selected":""}>No</option>
                       </select>
                     </td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
-                      <input type="text" class="input eb-r-remarks" placeholder="Remarks..." value="${r(a.remarks||"")}" style="padding:5px 7px;font-size:12px;">
+                      <input type="text" class="input eb-r-remarks" placeholder="Remarks..." value="${r(n.remarks||"")}" style="padding:5px 7px;font-size:12px;">
                     </td>
                     <td style="padding:4px;text-align:center;">
-                      <button type="button" class="btn ghost small eb-remove-row-btn" data-idx="${d}" title="Remove row" style="padding:3px 7px;color:#ef4444;font-weight:800;">×</button>
+                      <button type="button" class="btn ghost small eb-remove-row-btn" data-idx="${s}" title="Remove row" style="padding:3px 7px;color:#ef4444;font-weight:800;">×</button>
                     </td>
                   </tr>
                 `).join("")}
@@ -349,10 +355,10 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
               <button type="button" id="ebAddRowBtn" class="btn small ghost" style="border:1px dashed var(--accent);color:var(--accent);font-weight:700;">+ Add Row</button>
               <div style="text-align:right;line-height:1.6;">
                 <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">
-                  Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${S(b)}</span>
+                  Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${S(f)}</span>
                 </div>
                 <div style="font-size:14px;font-weight:800;color:var(--text-1);">
-                  Net Revenue: <span id="ebLiveNetRevenue" style="color:${m>=0?"#10b981":"#ef4444"};margin-left:6px;">${S(m)}</span>
+                  Net Revenue: <span id="ebLiveNetRevenue" style="color:${p>=0?"#10b981":"#ef4444"};margin-left:6px;">${S(p)}</span>
                 </div>
               </div>
             </div>
@@ -364,8 +370,8 @@ import{c as _,k as z,e as r,g as S,l as U,x as V,y as M,z as q,m as G,j as Y}fro
               <label for="ebDescription" style="font-size:12.5px;font-weight:700;color:var(--text-1);display:block;margin-bottom:6px;">Description:</label>
               <textarea id="ebDescription" class="input" rows="3" placeholder="Enter description or notes for this expense bill..." style="font-size:12.5px;resize:vertical;">${r(e.description||"")}</textarea>
             </div>
-            ${V({id:"eb-attachments-uploader",label:"Attachment Vendor Bills (Optional Files / Scans)",subtitle:"Upload vendor bill images or PDF scans for reference"})}
+            ${X({id:"eb-attachments-uploader",label:"Attachment Vendor Bills (Optional Files / Scans)",subtitle:"Upload vendor bill images or PDF scans for reference"})}
           </div>
         </div>
       </div>
-    `,M("eb-attachments-uploader",{existing:Array.isArray(e.attachments)?e.attachments:[]}),i.querySelector("#ebBackBtn").onclick=()=>{t.view="list",t.editingBill=null,k()},i.querySelectorAll(".eb-r-amount").forEach(a=>{a.addEventListener("input",x)});const w=i.querySelector("#ebTotalRevenue");w&&w.addEventListener("input",x),i.querySelector("#ebAddRowBtn").onclick=()=>{c(),e.attachments=q("eb-attachments-uploader"),e.rows.push({srNo:e.rows.length+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}),k()},i.querySelectorAll(".eb-remove-row-btn").forEach(a=>{a.onclick=d=>{d.preventDefault(),d.stopPropagation(),c(),e.attachments=q("eb-attachments-uploader");const p=parseInt(a.dataset.idx,10);e.rows.length<=1?e.rows=P(1):!isNaN(p)&&p>=0&&p<e.rows.length&&e.rows.splice(p,1),k()}});const N=async()=>{c(),e.attachments=q("eb-attachments-uploader");const a=i.querySelector("#ebSaveBtn"),d=a.textContent;a.disabled=!0,a.textContent="Saving…";try{const p={sheetDate:e.sheetDate,clientId:e.clientId,clientName:e.clientName,totalRevenue:e.totalRevenue,rows:e.rows,description:e.description,attachments:e.attachments};let h;return e._id?(h=await G(`/expense-bills/${e._id}`,p),z("Expense bill sheet updated! ✓")):(h=await Y("/expense-bills",p),e._id=h._id,z("Expense bill sheet saved! ✓")),_("/expense-bills").then(R=>{Array.isArray(R)&&(t.bills=R)}).catch(()=>{}),h}catch(p){return z("Failed to save: "+p.message,!0),null}finally{a.disabled=!1,a.textContent=d}};i.querySelector("#ebSaveBtn").onclick=N,i.querySelector("#ebPdfEditorBtn").onclick=async a=>{c(),await I(e,a.currentTarget)},i.querySelector("#ebPrintEditorBtn").onclick=async()=>{c(),await F(e)}}function k(){t.view==="editor"?D():v()}await u()}export{Z as i};
+    `,Z("eb-attachments-uploader",{existing:Array.isArray(e.attachments)?e.attachments:[]}),i.querySelector("#ebBackBtn").onclick=()=>{t.view="list",t.editingBill=null,y()},i.querySelectorAll(".eb-r-amount").forEach(n=>{n.addEventListener("input",q)});const k=i.querySelector("#ebTotalRevenue");k&&k.addEventListener("input",q),i.querySelector("#ebAddRowBtn").onclick=()=>{R(),e.attachments=T("eb-attachments-uploader"),e.rows.push({srNo:e.rows.length+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}),y()},i.querySelectorAll(".eb-remove-row-btn").forEach(n=>{n.onclick=s=>{s.preventDefault(),s.stopPropagation(),R(),e.attachments=T("eb-attachments-uploader");const u=parseInt(n.dataset.idx,10);e.rows.length<=1?e.rows=I(1):!isNaN(u)&&u>=0&&u<e.rows.length&&e.rows.splice(u,1),y()}});const w=async()=>{R(),e.attachments=T("eb-attachments-uploader");const n=i.querySelector("#ebSaveBtn"),s=n.textContent;n.disabled=!0,n.textContent="Saving…";try{const u={sheetDate:e.sheetDate,clientId:e.clientId,clientName:e.clientName,totalRevenue:e.totalRevenue,rows:e.rows,description:e.description,attachments:e.attachments};let N;return e._id?(N=await K(`/expense-bills/${e._id}`,u),$("Expense bill sheet updated! ✓")):(N=await J("/expense-bills",u),e._id=N._id,$("Expense bill sheet saved! ✓")),P("/expense-bills").then(A=>{Array.isArray(A)&&(t.bills=A)}).catch(()=>{}),N}catch(u){return $("Failed to save: "+u.message,!0),null}finally{n.disabled=!1,n.textContent=s}};i.querySelector("#ebSaveBtn").onclick=w,i.querySelector("#ebPdfEditorBtn").onclick=async n=>{R(),await U(e,n.currentTarget)},i.querySelector("#ebPrintEditorBtn").onclick=async()=>{R(),await H(e)}}function y(){t.view==="editor"?B():b()}await c()}export{te as i};
