@@ -1,4 +1,4 @@
-import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as qe,f as _e,d as Pe,u as He,v as Me,n as Le,o as Ue,D as G,w as Se,x as oe,y as je,z as Fe}from"./api-E5FGZ_ku.js";import{initProposalStudio as Oe}from"./proposals-Sf_mK-9_.js";import{i as Je,a as Ge,b as Ve}from"./supporttickets-ZWd44RAY.js";import{P as $e}from"./proposalLogo-CEzMQcIk.js";import{i as We}from"./budgetApprovals-CshFyhSU.js";const pe={html2canvas:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"};function ue(t,i){return i&&window[i]?Promise.resolve(window[i]):new Promise((e,a)=>{const n=document.querySelector(`script[src="${t}"]`);if(n){if(i&&window[i])return e(window[i]);n.addEventListener("load",()=>e(i?window[i]:!0)),n.addEventListener("error",()=>a(new Error("Failed to load "+t)));return}const s=document.createElement("script");s.src=t,s.async=!0,s.onload=()=>e(i?window[i]:!0),s.onerror=()=>a(new Error("Failed to load "+t)),document.head.appendChild(s)})}async function ke(){return $e}function ne(t=7){return Array.from({length:t},(i,e)=>({srNo:e+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}))}function te(t){if(!t)return"";const i=String(t).trim(),e=i.match(/^(\d{4})-(\d{2})-(\d{2})$/);return e?`${e[3]}-${e[2]}-${e[1]}`:i}function Z(t){return t===""||t===null||t===void 0||isNaN(Number(t))?"":"₹ "+Number(t).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2})}function Ae(t,i){const e=Array.isArray(t.rows)?t.rows:[],a=Math.max(1,e.length),n=[];for(let r=0;r<a;r++){const u=e[r]||{};n.push({srNo:r+1,date:te(u.date||""),vendorName:u.vendorName||"",billNo:u.billNo||"",amount:Z(u.amount),particulars:u.particulars||"",originalBillReceived:u.originalBillReceived||"",remarks:u.remarks||""})}const s=e.reduce((r,u)=>r+(u.amount!==""&&u.amount!=null&&!isNaN(Number(u.amount))?Number(u.amount):0),0);return`
+import{c as se,k as P,e as C,g as _,l as Re,q as De,s as ze,t as ae,m as Be,j as qe,f as _e,d as Pe,u as He,v as Me,n as Le,o as Ue,D as G,w as Se,x as oe,y as je,z as Fe}from"./api-E5FGZ_ku.js";import{initProposalStudio as Oe}from"./proposals-Sf_mK-9_.js";import{i as Je,a as Ge,b as Ve}from"./supporttickets-ZWd44RAY.js";import{P as $e}from"./proposalLogo-CEzMQcIk.js";import{i as We}from"./budgetApprovals-CshFyhSU.js";const pe={html2canvas:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"};function ue(t,i){return i&&window[i]?Promise.resolve(window[i]):new Promise((e,a)=>{const n=document.querySelector(`script[src="${t}"]`);if(n){if(i&&window[i])return e(window[i]);n.addEventListener("load",()=>e(i?window[i]:!0)),n.addEventListener("error",()=>a(new Error("Failed to load "+t)));return}const s=document.createElement("script");s.src=t,s.async=!0,s.onload=()=>e(i?window[i]:!0),s.onerror=()=>a(new Error("Failed to load "+t)),document.head.appendChild(s)})}async function ke(){return $e}function ne(t=7){return Array.from({length:t},(i,e)=>({srNo:e+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}))}function te(t){if(!t)return"";const i=String(t).trim(),e=i.match(/^(\d{4})-(\d{2})-(\d{2})$/);return e?`${e[3]}-${e[2]}-${e[1]}`:i}function V(t){return t===""||t===null||t===void 0||isNaN(Number(t))?"":"₹ "+Number(t).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2})}function Ae(t,i){const e=Array.isArray(t.rows)?t.rows:[],a=Math.max(1,e.length),n=[];for(let r=0;r<a;r++){const m=e[r]||{};n.push({srNo:r+1,date:te(m.date||""),vendorName:m.vendorName||"",billNo:m.billNo||"",amount:V(m.amount),particulars:m.particulars||"",originalBillReceived:m.originalBillReceived||"",remarks:m.remarks||""})}const s=e.reduce((r,m)=>r+(m.amount!==""&&m.amount!=null&&!isNaN(Number(m.amount))?Number(m.amount):0),0);return`
     <div class="eb-pdf-sheet" style="width:1050px;background:#ffffff;color:#111827;font-family:Arial,Helvetica,sans-serif;padding:24px 28px;box-sizing:border-box;">
       <style>
         .eb-pdf-sheet, .eb-pdf-sheet * {
@@ -49,7 +49,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           </td>
           <td colspan="3" style="border:1.2px solid #1f2937;padding:8px 12px;text-align:left;vertical-align:middle;background:#ffffff !important;font-size:12px;font-weight:700;color:#111827;line-height:1.55;">
             <div>Date: <span style="font-weight:600;margin-left:6px;">${C(te(t.sheetDate||""))}</span></div>
-            ${t.totalRevenue?`<div>Total Revenue: <span style="font-weight:700;margin-left:4px;">${C(Z(t.totalRevenue))}</span></div>`:""}
+            ${t.totalRevenue?`<div>Total Revenue: <span style="font-weight:700;margin-left:4px;">${C(V(t.totalRevenue))}</span></div>`:""}
           </td>
         </tr>
 
@@ -85,10 +85,10 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             ${s>0?"Total Expense :":""}
           </td>
           <td style="border:1px solid #1f2937;padding:4px 8px;font-size:12px;font-weight:800;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${s>0?C(Z(s)):""}
+            ${s>0?C(V(s)):""}
           </td>
           <td colspan="3" style="border:1px solid #1f2937;padding:4px 10px;font-size:11.5px;font-weight:700;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${t.totalRevenue?`Total Revenue: ${C(Z(t.totalRevenue))}`:""}
+            ${t.totalRevenue!==""&&t.totalRevenue!==null&&t.totalRevenue!==void 0&&Number(t.totalRevenue)>0?`Total Revenue: ${C(V(t.totalRevenue))} &nbsp;|&nbsp; Net Revenue: ${C(V(Number(t.totalRevenue)-s))}`:""}
           </td>
         </tr>
       </table>
@@ -97,7 +97,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         ${C(t.attachmentNote||"Attachment Vendor Bill")}
       </div>
     </div>
-  `}async function me(t,i){const e=i?i.textContent:"";i&&(i.disabled=!0,i.textContent="Generating PDF…");const a=document.createElement("div");a.style.cssText="position:fixed;top:-99999px;left:-99999px;width:1050px;background:#ffffff;z-index:-1;",document.body.appendChild(a);try{const[n,s,r]=await Promise.all([ue(pe.html2canvas,"html2canvas"),ue(pe.jspdf,"jspdf"),ke()]),{jsPDF:u}=s||window.jspdf;a.innerHTML=Ae(t,r);const g=a.querySelector(".eb-pdf-sheet"),p=g.querySelectorAll("img");await Promise.all(Array.from(p).map(E=>E.complete?Promise.resolve():new Promise(v=>{E.onload=v,E.onerror=v})));const o=await n(g,{scale:2,useCORS:!0,backgroundColor:"#ffffff",logging:!1}),d=o.toDataURL("image/png"),m=new u({unit:"mm",format:"a4",orientation:"landscape"}),l=m.internal.pageSize.getWidth(),y=m.internal.pageSize.getHeight(),h=8,c=l-h*2,b=y-h*2;let $=c,A=o.height*$/o.width;A>b&&(A=b,$=o.width*A/o.height);const N=(l-$)/2,f=(y-A)/2;m.addImage(d,"PNG",N,f,$,A);const k=(t.sheetDate||new Date().toISOString().slice(0,10)).replace(/[^a-zA-Z0-9_-]/g,"_");m.save(`Expenses_Against_Revenue_Bill_${k}.pdf`),_("PDF downloaded successfully! 📄")}catch(n){console.error("Expense Bill PDF Error:",n),_("Failed to generate PDF: "+n.message,!0)}finally{a.remove(),i&&(i.disabled=!1,i.textContent=e)}}async function ve(t){const i=await ke(),e=Ae(t,i),a=window.open("","_blank","width=1150,height=780");if(!a){_("Popup blocked. Please allow popups to print.",!0);return}a.document.write(`
+  `}async function me(t,i){const e=i?i.textContent:"";i&&(i.disabled=!0,i.textContent="Generating PDF…");const a=document.createElement("div");a.style.cssText="position:fixed;top:-99999px;left:-99999px;width:1050px;background:#ffffff;z-index:-1;",document.body.appendChild(a);try{const[n,s,r]=await Promise.all([ue(pe.html2canvas,"html2canvas"),ue(pe.jspdf,"jspdf"),ke()]),{jsPDF:m}=s||window.jspdf;a.innerHTML=Ae(t,r);const b=a.querySelector(".eb-pdf-sheet"),u=b.querySelectorAll("img");await Promise.all(Array.from(u).map(R=>R.complete?Promise.resolve():new Promise(f=>{R.onload=f,R.onerror=f})));const o=await n(b,{scale:2,useCORS:!0,backgroundColor:"#ffffff",logging:!1}),d=o.toDataURL("image/png"),v=new m({unit:"mm",format:"a4",orientation:"landscape"}),p=v.internal.pageSize.getWidth(),k=v.internal.pageSize.getHeight(),x=8,l=p-x*2,c=k-x*2;let h=l,A=o.height*h/o.width;A>c&&(A=c,h=o.width*A/o.height);const g=(p-h)/2,w=(k-A)/2;v.addImage(d,"PNG",g,w,h,A);const E=(t.sheetDate||new Date().toISOString().slice(0,10)).replace(/[^a-zA-Z0-9_-]/g,"_");v.save(`Expenses_Against_Revenue_Bill_${E}.pdf`),P("PDF downloaded successfully! 📄")}catch(n){console.error("Expense Bill PDF Error:",n),P("Failed to generate PDF: "+n.message,!0)}finally{a.remove(),i&&(i.disabled=!1,i.textContent=e)}}async function ve(t){const i=await ke(),e=Ae(t,i),a=window.open("","_blank","width=1150,height=780");if(!a){P("Popup blocked. Please allow popups to print.",!0);return}a.document.write(`
     <!doctype html>
     <html>
       <head>
@@ -117,7 +117,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <\/script>
       </body>
     </html>
-  `),a.document.close()}async function Ye(t){if(!t)return;const i={bills:[],clients:[],loading:!0,view:"list",editingBill:null,search:"",clientFilter:"all"};async function e(){i.loading=!0,p();try{const[o,d]=await Promise.all([se("/expense-bills"),se("/clients").catch(()=>[])]);i.bills=Array.isArray(o)?o:[],i.clients=Array.isArray(d)?d:[]}catch(o){_("Failed to load expense bills: "+o.message,!0),i.bills=[]}finally{i.loading=!1,p()}}function a(){i.editingBill={_id:null,sheetDate:new Date().toISOString().slice(0,10),clientId:null,clientName:"",totalRevenue:"",rows:ne(7),attachmentNote:"Attachment Vendor Bill",attachments:[]},i.view="editor",p()}function n(o){const d=Array.isArray(o.rows)&&o.rows.length>0?o.rows.map((m,l)=>({srNo:l+1,date:m.date||"",vendorName:m.vendorName||"",billNo:m.billNo||"",amount:m.amount!==null&&m.amount!==void 0?m.amount:"",particulars:m.particulars||"",originalBillReceived:m.originalBillReceived||"",remarks:m.remarks||""})):ne(7);i.editingBill={_id:o._id,sheetDate:o.sheetDate||"",clientId:o.clientId||null,clientName:o.clientName||"",totalRevenue:o.totalRevenue!==null&&o.totalRevenue!==void 0&&o.totalRevenue!==0?o.totalRevenue:(o.totalRevenue===0,""),rows:d,attachmentNote:o.attachmentNote??"Attachment Vendor Bill",attachments:Array.isArray(o.attachments)?[...o.attachments]:[]},i.view="editor",p()}function s(){const o=i.search.toLowerCase().trim(),d=Array.from(new Set(i.bills.map(f=>(f.clientName||"").trim()).filter(Boolean))).sort((f,k)=>f.localeCompare(k)),m=i.bills.filter(f=>{if(i.clientFilter!=="all"){const E=(f.clientName||"").trim();if(i.clientFilter==="__unassigned__"){if(E)return!1}else if(E.toLowerCase()!==i.clientFilter.toLowerCase())return!1}return o?[f.clientName,f.sheetDate,f.totalRevenue,...Array.isArray(f.rows)?f.rows.flatMap(E=>[E.vendorName,E.billNo,E.particulars,E.remarks]):[]].filter(Boolean).join(" ").toLowerCase().includes(o):!0}).sort((f,k)=>{const E=(f.clientName||"zzzz").trim().toLowerCase(),v=(k.clientName||"zzzz").trim().toLowerCase();if(E!==v)return E.localeCompare(v);const I=f.sheetDate||"";return(k.sheetDate||"").localeCompare(I)}),l=m.length,y=m.reduce((f,k)=>f+(Number(k.totalAmount)||0),0),h=m.reduce((f,k)=>f+(Number(k.totalRevenue)||0),0),c=m.reduce((f,k)=>{const E=(k.rows||[]).filter(v=>v.vendorName||v.billNo||v.amount||v.particulars).length;return f+E},0);t.innerHTML=`
+  `),a.document.close()}async function Ye(t){if(!t)return;const i={bills:[],clients:[],loading:!0,view:"list",editingBill:null,search:"",clientFilter:"all"};async function e(){i.loading=!0,u();try{const[o,d]=await Promise.all([se("/expense-bills"),se("/clients").catch(()=>[])]);i.bills=Array.isArray(o)?o:[],i.clients=Array.isArray(d)?d:[]}catch(o){P("Failed to load expense bills: "+o.message,!0),i.bills=[]}finally{i.loading=!1,u()}}function a(){i.editingBill={_id:null,sheetDate:new Date().toISOString().slice(0,10),clientId:null,clientName:"",totalRevenue:"",rows:ne(7),attachmentNote:"Attachment Vendor Bill",attachments:[]},i.view="editor",u()}function n(o){const d=Array.isArray(o.rows)&&o.rows.length>0?o.rows.map((v,p)=>({srNo:p+1,date:v.date||"",vendorName:v.vendorName||"",billNo:v.billNo||"",amount:v.amount!==null&&v.amount!==void 0?v.amount:"",particulars:v.particulars||"",originalBillReceived:v.originalBillReceived||"",remarks:v.remarks||""})):ne(7);i.editingBill={_id:o._id,sheetDate:o.sheetDate||"",clientId:o.clientId||null,clientName:o.clientName||"",totalRevenue:o.totalRevenue!==null&&o.totalRevenue!==void 0&&o.totalRevenue!==0?o.totalRevenue:(o.totalRevenue===0,""),rows:d,attachmentNote:o.attachmentNote??"Attachment Vendor Bill",attachments:Array.isArray(o.attachments)?[...o.attachments]:[]},i.view="editor",u()}function s(){const o=i.search.toLowerCase().trim(),d=Array.from(new Set(i.bills.map(g=>(g.clientName||"").trim()).filter(Boolean))).sort((g,w)=>g.localeCompare(w)),v=i.bills.filter(g=>{if(i.clientFilter!=="all"){const E=(g.clientName||"").trim();if(i.clientFilter==="__unassigned__"){if(E)return!1}else if(E.toLowerCase()!==i.clientFilter.toLowerCase())return!1}return o?[g.clientName,g.sheetDate,g.totalRevenue,...Array.isArray(g.rows)?g.rows.flatMap(E=>[E.vendorName,E.billNo,E.particulars,E.remarks]):[]].filter(Boolean).join(" ").toLowerCase().includes(o):!0}).sort((g,w)=>{const E=(g.clientName||"zzzz").trim().toLowerCase(),R=(w.clientName||"zzzz").trim().toLowerCase();if(E!==R)return E.localeCompare(R);const f=g.sheetDate||"";return(w.sheetDate||"").localeCompare(f)}),p=v.length,k=v.reduce((g,w)=>g+(Number(w.totalAmount)||0),0),x=v.reduce((g,w)=>g+(Number(w.totalRevenue)||0),0);v.reduce((g,w)=>{const E=(w.rows||[]).filter(R=>R.vendorName||R.billNo||R.amount||R.particulars).length;return g+E},0),t.innerHTML=`
       <div class="eb-wrap" style="max-width:1280px;margin:0 auto;">
         <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
           <div>
@@ -131,8 +131,8 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             <select id="ebClientFilter" class="input" style="width:190px;font-size:12.5px;">
               <option value="all" ${i.clientFilter==="all"?"selected":""}>All Clients</option>
-              ${d.map(f=>`<option value="${C(f)}" ${i.clientFilter===f?"selected":""}>${C(f)}</option>`).join("")}
-              ${i.bills.some(f=>!(f.clientName||"").trim())?`<option value="__unassigned__" ${i.clientFilter==="__unassigned__"?"selected":""}>Unassigned Client</option>`:""}
+              ${d.map(g=>`<option value="${C(g)}" ${i.clientFilter===g?"selected":""}>${C(g)}</option>`).join("")}
+              ${i.bills.some(g=>!(g.clientName||"").trim())?`<option value="__unassigned__" ${i.clientFilter==="__unassigned__"?"selected":""}>Unassigned Client</option>`:""}
             </select>
             <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${C(i.search)}" style="width:230px;font-size:12.5px;">
             <button type="button" id="ebNewBtn" class="btn primary">+ New Expense Bill Sheet</button>
@@ -142,27 +142,27 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <div class="kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px;">
           <div class="kpi-card">
             <div class="kpi-label">Saved Sheets</div>
-            <div class="kpi-value">${l}</div>
+            <div class="kpi-value">${p}</div>
             <div class="kpi-sub">Sorted client-wise</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Total Revenue</div>
-            <div class="kpi-value" style="color:#10b981;">${J(h)}</div>
+            <div class="kpi-value" style="color:#10b981;">${_(x)}</div>
             <div class="kpi-sub">Across displayed client bills</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Total Billed Expenses</div>
-            <div class="kpi-value">${J(y)}</div>
+            <div class="kpi-value">${_(k)}</div>
             <div class="kpi-sub">Across displayed sheets</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Bill Entries</div>
-            <div class="kpi-value">${c}</div>
-            <div class="kpi-sub">Line items logged</div>
+            <div class="kpi-label">Net Revenue</div>
+            <div class="kpi-value" style="color:${x-k>=0?"#10b981":"#ef4444"};">${_(x-k)}</div>
+            <div class="kpi-sub">Total Revenue − Total Expense</div>
           </div>
         </div>
 
-        ${i.loading?'<div class="empty">Loading expense bill sheets…</div>':m.length===0?`
+        ${i.loading?'<div class="empty">Loading expense bill sheets…</div>':v.length===0?`
           <div class="card" style="padding:42px 24px;text-align:center;">
             <div style="font-size:36px;margin-bottom:10px;">🧾</div>
             <h3 style="margin:0 0 6px;color:var(--text-1);">No Expense Against Revenue Bills Yet</h3>
@@ -171,12 +171,13 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           </div>
         `:`
           <div class="card" style="overflow-x:auto;">
-            <table class="table" style="width:100%;min-width:780px;">
+            <table class="table" style="width:100%;min-width:840px;">
               <thead>
                 <tr>
                   <th>Client Name</th>
                   <th>Total Revenue</th>
                   <th>Total Expense</th>
+                  <th>Net Revenue</th>
                   <th>Sheet Date</th>
                   <th>Vendors / Entries</th>
                   <th>Updated</th>
@@ -184,23 +185,24 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
                 </tr>
               </thead>
               <tbody>
-                ${m.map(f=>{const k=(f.rows||[]).filter(v=>v.vendorName||v.billNo||v.amount||v.particulars),E=k.map(v=>v.vendorName).filter(Boolean).slice(0,3).join(", ")||"Empty draft";return`
+                ${v.map(g=>{const w=(g.rows||[]).filter(I=>I.vendorName||I.billNo||I.amount||I.particulars),E=w.map(I=>I.vendorName).filter(Boolean).slice(0,3).join(", ")||"Empty draft",R=Number(g.totalRevenue)||0,f=Number(g.totalAmount)||0,T=R-f;return`
                     <tr>
-                      <td style="font-weight:800;color:var(--text-1);">${C(f.clientName||"— Unassigned —")}</td>
-                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${J(f.totalRevenue||0)}</td>
-                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${J(f.totalAmount||0)}</td>
-                      <td style="font-weight:600;white-space:nowrap;">${C(te(f.sheetDate)||"—")}</td>
+                      <td style="font-weight:800;color:var(--text-1);">${C(g.clientName||"— Unassigned —")}</td>
+                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${_(R)}</td>
+                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${_(f)}</td>
+                      <td style="font-weight:800;color:${T>=0?"#10b981":"#ef4444"};white-space:nowrap;">${_(T)}</td>
+                      <td style="font-weight:600;white-space:nowrap;">${C(te(g.sheetDate)||"—")}</td>
                       <td>
-                        <div style="font-weight:600;color:var(--text-1);">${C(E)}${k.length>3?` +${k.length-3} more`:""}</div>
-                        <div style="font-size:11.5px;color:var(--text-3);">${k.length} item${k.length===1?"":"s"}</div>
+                        <div style="font-weight:600;color:var(--text-1);">${C(E)}${w.length>3?` +${w.length-3} more`:""}</div>
+                        <div style="font-size:11.5px;color:var(--text-3);">${w.length} item${w.length===1?"":"s"}</div>
                       </td>
-                      <td style="font-size:11.5px;color:var(--text-3);white-space:nowrap;">${f.updatedAt?new Date(f.updatedAt).toLocaleDateString("en-IN"):"—"}</td>
+                      <td style="font-size:11.5px;color:var(--text-3);white-space:nowrap;">${g.updatedAt?new Date(g.updatedAt).toLocaleDateString("en-IN"):"—"}</td>
                       <td style="text-align:right;white-space:nowrap;">
                         <div style="display:inline-flex;gap:6px;">
-                          <button type="button" class="btn small ghost eb-edit-btn" data-id="${f._id}">✏️ Edit</button>
-                          <button type="button" class="btn small primary eb-pdf-btn" data-id="${f._id}">📄 PDF</button>
-                          <button type="button" class="btn small ghost eb-print-btn" data-id="${f._id}" title="Print">🖨️</button>
-                          <button type="button" class="btn small danger eb-del-btn" data-id="${f._id}" title="Delete">🗑️</button>
+                          <button type="button" class="btn small ghost eb-edit-btn" data-id="${g._id}">✏️ Edit</button>
+                          <button type="button" class="btn small primary eb-pdf-btn" data-id="${g._id}">📄 PDF</button>
+                          <button type="button" class="btn small ghost eb-print-btn" data-id="${g._id}" title="Print">🖨️</button>
+                          <button type="button" class="btn small danger eb-del-btn" data-id="${g._id}" title="Delete">🗑️</button>
                         </div>
                       </td>
                     </tr>
@@ -210,7 +212,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           </div>
         `}
       </div>
-    `;const b=t.querySelector("#ebClientFilter");b&&(b.onchange=f=>{i.clientFilter=f.target.value,p()});const $=t.querySelector("#ebSearchInput");$&&($.oninput=f=>{i.search=f.target.value;const k=f.target.selectionStart;p();const E=t.querySelector("#ebSearchInput");if(E){E.focus();try{E.setSelectionRange(k,k)}catch{}}});const A=t.querySelector("#ebNewBtn"),N=t.querySelector("#ebEmptyNewBtn");A&&(A.onclick=a),N&&(N.onclick=a),t.querySelectorAll(".eb-edit-btn").forEach(f=>{f.onclick=()=>{const k=i.bills.find(E=>String(E._id)===String(f.dataset.id));k&&n(k)}}),t.querySelectorAll(".eb-pdf-btn").forEach(f=>{f.onclick=()=>{const k=i.bills.find(E=>String(E._id)===String(f.dataset.id));k&&me(k,f)}}),t.querySelectorAll(".eb-print-btn").forEach(f=>{f.onclick=()=>{const k=i.bills.find(E=>String(E._id)===String(f.dataset.id));k&&ve(k)}}),t.querySelectorAll(".eb-del-btn").forEach(f=>{f.onclick=async()=>{if(confirm("Are you sure you want to delete this Expense Against Revenue Bill sheet?"))try{await De(`/expense-bills/${f.dataset.id}`),_("Expense bill sheet deleted"),await e()}catch(k){_("Delete failed: "+k.message,!0)}}})}function r(){const o=i.editingBill;if(!o)return o;const d=t.querySelector("#ebSheetDate"),m=t.querySelector("#ebClientName"),l=t.querySelector("#ebTotalRevenue"),y=t.querySelector("#ebAttachmentNote");if(d&&(o.sheetDate=d.value),m){o.clientName=m.value;const c=(i.clients||[]).find(b=>(b.name||"").trim().toLowerCase()===(o.clientName||"").trim().toLowerCase());o.clientId=c?c._id:null}l&&(o.totalRevenue=l.value),y&&(o.attachmentNote=y.value);const h=t.querySelectorAll(".eb-editor-row");return o.rows=Array.from(h).map((c,b)=>({srNo:b+1,date:c.querySelector(".eb-r-date")?.value||"",vendorName:c.querySelector(".eb-r-vendor")?.value||"",billNo:c.querySelector(".eb-r-billno")?.value||"",amount:c.querySelector(".eb-r-amount")?.value??"",particulars:c.querySelector(".eb-r-part")?.value||"",originalBillReceived:c.querySelector(".eb-r-orig")?.value||"",remarks:c.querySelector(".eb-r-remarks")?.value||""})),o}function u(){if(!i.editingBill)return;const d=t.querySelectorAll(".eb-r-amount");let m=0;d.forEach(y=>{const h=Number(y.value);!isNaN(h)&&y.value!==""&&(m+=h)});const l=t.querySelector("#ebLiveTotal");l&&(l.textContent=J(m))}function g(){const o=i.editingBill;if(!o)return;const d=(o.rows||[]).reduce((l,y)=>l+(y.amount!==""&&y.amount!=null&&!isNaN(Number(y.amount))?Number(y.amount):0),0);t.innerHTML=`
+    `;const l=t.querySelector("#ebClientFilter");l&&(l.onchange=g=>{i.clientFilter=g.target.value,u()});const c=t.querySelector("#ebSearchInput");c&&(c.oninput=g=>{i.search=g.target.value;const w=g.target.selectionStart;u();const E=t.querySelector("#ebSearchInput");if(E){E.focus();try{E.setSelectionRange(w,w)}catch{}}});const h=t.querySelector("#ebNewBtn"),A=t.querySelector("#ebEmptyNewBtn");h&&(h.onclick=a),A&&(A.onclick=a),t.querySelectorAll(".eb-edit-btn").forEach(g=>{g.onclick=()=>{const w=i.bills.find(E=>String(E._id)===String(g.dataset.id));w&&n(w)}}),t.querySelectorAll(".eb-pdf-btn").forEach(g=>{g.onclick=()=>{const w=i.bills.find(E=>String(E._id)===String(g.dataset.id));w&&me(w,g)}}),t.querySelectorAll(".eb-print-btn").forEach(g=>{g.onclick=()=>{const w=i.bills.find(E=>String(E._id)===String(g.dataset.id));w&&ve(w)}}),t.querySelectorAll(".eb-del-btn").forEach(g=>{g.onclick=async()=>{if(confirm("Are you sure you want to delete this Expense Against Revenue Bill sheet?"))try{await Re(`/expense-bills/${g.dataset.id}`),P("Expense bill sheet deleted"),await e()}catch(w){P("Delete failed: "+w.message,!0)}}})}function r(){const o=i.editingBill;if(!o)return o;const d=t.querySelector("#ebSheetDate"),v=t.querySelector("#ebClientName"),p=t.querySelector("#ebTotalRevenue"),k=t.querySelector("#ebAttachmentNote");if(d&&(o.sheetDate=d.value),v){o.clientName=v.value;const l=(i.clients||[]).find(c=>(c.name||"").trim().toLowerCase()===(o.clientName||"").trim().toLowerCase());o.clientId=l?l._id:null}p&&(o.totalRevenue=p.value),k&&(o.attachmentNote=k.value);const x=t.querySelectorAll(".eb-editor-row");return o.rows=Array.from(x).map((l,c)=>({srNo:c+1,date:l.querySelector(".eb-r-date")?.value||"",vendorName:l.querySelector(".eb-r-vendor")?.value||"",billNo:l.querySelector(".eb-r-billno")?.value||"",amount:l.querySelector(".eb-r-amount")?.value??"",particulars:l.querySelector(".eb-r-part")?.value||"",originalBillReceived:l.querySelector(".eb-r-orig")?.value||"",remarks:l.querySelector(".eb-r-remarks")?.value||""})),o}function m(){if(!i.editingBill)return;const d=t.querySelectorAll(".eb-r-amount");let v=0;d.forEach(h=>{const A=Number(h.value);!isNaN(A)&&h.value!==""&&(v+=A)});const p=t.querySelector("#ebTotalRevenue"),x=(p&&p.value!==""&&!isNaN(Number(p.value))?Number(p.value):0)-v,l=t.querySelector("#ebLiveTotal");l&&(l.textContent=_(v));const c=t.querySelector("#ebLiveNetRevenue");c&&(c.textContent=_(x),c.style.color=x>=0?"#10b981":"#ef4444")}function b(){const o=i.editingBill;if(!o)return;const d=(o.rows||[]).reduce((l,c)=>l+(c.amount!==""&&c.amount!=null&&!isNaN(Number(c.amount))?Number(c.amount):0),0),p=(o.totalRevenue!==""&&o.totalRevenue!==null&&o.totalRevenue!==void 0&&!isNaN(Number(o.totalRevenue))?Number(o.totalRevenue):0)-d;t.innerHTML=`
       <div class="eb-editor-wrap" style="max-width:1320px;margin:0 auto;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
           <div style="display:flex;align-items:center;gap:10px;">
@@ -288,9 +290,9 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
                 </tr>
               </thead>
               <tbody>
-                ${o.rows.map((l,y)=>`
+                ${o.rows.map((l,c)=>`
                   <tr class="eb-editor-row" style="border-bottom:1px solid var(--border-sm);">
-                    <td style="padding:6px;text-align:center;font-weight:700;font-size:12.5px;border-right:1px solid var(--border-sm);">${y+1}</td>
+                    <td style="padding:6px;text-align:center;font-weight:700;font-size:12.5px;border-right:1px solid var(--border-sm);">${c+1}</td>
                     <td style="padding:4px;border-right:1px solid var(--border-sm);">
                       <input type="date" class="input eb-r-date" value="${C(l.date||"")}" style="padding:5px 6px;font-size:12px;">
                     </td>
@@ -325,7 +327,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
                       <input type="text" class="input eb-r-remarks" placeholder="Remarks..." value="${C(l.remarks||"")}" style="padding:5px 7px;font-size:12px;">
                     </td>
                     <td style="padding:4px;text-align:center;">
-                      <button type="button" class="btn ghost small eb-remove-row-btn" data-idx="${y}" title="Remove row" style="padding:3px 7px;color:#ef4444;font-weight:800;">×</button>
+                      <button type="button" class="btn ghost small eb-remove-row-btn" data-idx="${c}" title="Remove row" style="padding:3px 7px;color:#ef4444;font-weight:800;">×</button>
                     </td>
                   </tr>
                 `).join("")}
@@ -333,10 +335,15 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             </table>
 
             <!-- Row Add & Total Bar -->
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(100,116,139,0.16);border-top:1px solid var(--border-md);">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(100,116,139,0.16);border-top:1px solid var(--border-md);">
               <button type="button" id="ebAddRowBtn" class="btn small ghost" style="border:1px dashed var(--accent);color:var(--accent);font-weight:700;">+ Add Row</button>
-              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">
-                Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${J(d)}</span>
+              <div style="text-align:right;line-height:1.6;">
+                <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">
+                  Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${_(d)}</span>
+                </div>
+                <div style="font-size:14px;font-weight:800;color:var(--text-1);">
+                  Net Revenue: <span id="ebLiveNetRevenue" style="color:${p>=0?"#10b981":"#ef4444"};margin-left:6px;">${_(p)}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -347,18 +354,18 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
               <label for="ebAttachmentNote" style="font-size:12.5px;font-weight:700;color:var(--text-1);margin:0;">Footer Note:</label>
               <input type="text" id="ebAttachmentNote" class="input" value="${C(o.attachmentNote??"Attachment Vendor Bill")}" style="max-width:320px;font-size:12.5px;">
             </div>
-            ${Re({id:"eb-attachments-uploader",label:"Attachment Vendor Bills (Optional Files / Scans)",subtitle:"Upload vendor bill images or PDF scans for reference"})}
+            ${De({id:"eb-attachments-uploader",label:"Attachment Vendor Bills (Optional Files / Scans)",subtitle:"Upload vendor bill images or PDF scans for reference"})}
           </div>
         </div>
       </div>
-    `,ze("eb-attachments-uploader",{existing:Array.isArray(o.attachments)?o.attachments:[]}),t.querySelector("#ebBackBtn").onclick=()=>{i.view="list",i.editingBill=null,p()},t.querySelectorAll(".eb-r-amount").forEach(l=>{l.addEventListener("input",u)}),t.querySelector("#ebAddRowBtn").onclick=()=>{r(),o.attachments=ae("eb-attachments-uploader"),o.rows.push({srNo:o.rows.length+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}),p()},t.querySelectorAll(".eb-remove-row-btn").forEach(l=>{l.onclick=y=>{y.preventDefault(),y.stopPropagation(),r(),o.attachments=ae("eb-attachments-uploader");const h=parseInt(l.dataset.idx,10);o.rows.length<=1?o.rows=ne(1):!isNaN(h)&&h>=0&&h<o.rows.length&&o.rows.splice(h,1),p()}});const m=async()=>{r(),o.attachments=ae("eb-attachments-uploader");const l=t.querySelector("#ebSaveBtn"),y=l.textContent;l.disabled=!0,l.textContent="Saving…";try{const h={sheetDate:o.sheetDate,clientId:o.clientId,clientName:o.clientName,totalRevenue:o.totalRevenue,rows:o.rows,attachmentNote:o.attachmentNote,attachments:o.attachments};let c;return o._id?(c=await Be(`/expense-bills/${o._id}`,h),_("Expense bill sheet updated! ✓")):(c=await qe("/expense-bills",h),o._id=c._id,_("Expense bill sheet saved! ✓")),se("/expense-bills").then(b=>{Array.isArray(b)&&(i.bills=b)}).catch(()=>{}),c}catch(h){return _("Failed to save: "+h.message,!0),null}finally{l.disabled=!1,l.textContent=y}};t.querySelector("#ebSaveBtn").onclick=m,t.querySelector("#ebPdfEditorBtn").onclick=async l=>{r(),await me(o,l.currentTarget)},t.querySelector("#ebPrintEditorBtn").onclick=async()=>{r(),await ve(o)}}function p(){i.view==="editor"?g():s()}await e()}let z=null,x={personnel:[],clients:[],services:[],salaryGrades:[],salaryAssignments:[],users:[]},P=null,S={tab:"dashboard",period:"month",jobsFilter:"all"},w={title:"",clientId:"",serviceIds:[],date:new Date().toISOString().slice(0,10),completion:"",value:"",desc:"",assignments:[{personId:"",percent:100,hours:""},{personId:"",percent:0,hours:""}]},F="admin",O="",ee=null,D="__global__";async function Qe(){initTheme(),z=requireAuth("superadmin"),z&&(await Promise.all([q(),Pe().catch(()=>{})]),L())}async function q(){const[t,i,e,a]=await Promise.all([apiGet("/personnel").catch(()=>[]),apiGet("/clients").catch(()=>[]),apiGet("/services").catch(()=>[]),apiGet("/users").catch(()=>[])]);x.personnel=t||[],x.clients=i||[],x.services=e||[],x.users=a||[]}function ie(){const t=x.personnel.find(a=>/mansi/i.test(a.name)),i=x.personnel.find(a=>/urna/i.test(a.name)),e=[];return t&&e.push({personId:t._id,percent:"",hours:""}),i&&e.push({personId:i._id,percent:"",hours:""}),e.length===0&&e.push({personId:"",percent:"",hours:""}),e}function Ce(t){const i=x.personnel.find(e=>e._id===t);return i?i.name:"—"}function de(t){const i=x.clients.find(e=>e._id===t);return i?i.name:"—"}const Xe=[{key:"dashboard",label:"Dashboard",icon:"📊"},{key:"dailytasks",label:"Daily Planner",icon:"📅"},{key:"tickets",label:"Support Tickets",icon:"🎫"},{key:"billing_dashboard",label:"Accounts & Billing",icon:"💳",href:"/accounts"},{key:"expensebills",label:"Expenses vs Revenue",icon:"🧾"},{key:"budgetapprovals",label:"Budget Approval",icon:"📑"},{key:"proposals",label:"Proposal Studio",icon:"📜"},{key:"teambonding",label:"Team Chat & Lounge",icon:"💬"},{key:"logjob",label:"Log a Job",icon:"➕"},{key:"jobs",label:"All Jobs",icon:"📁"},{key:"byclient",label:"By Client",icon:"💼"},{key:"byperson",label:"By Person",icon:"👥"},{key:"accounts",label:"Client Roster",icon:"🏢"},{key:"targets",label:"Targets",icon:"🎯"},{key:"salaries",label:"Salaries",icon:"💰"},{key:"users",label:"Users",icon:"👤"},{key:"manage",label:"Settings & Manage",icon:"⚙️"}];function L(){const t=document.getElementById("app"),i=z?.role==="superadmin",e=_e("admin",Xe,i),a=e.find(n=>n.key===S.tab)||e[0];e.some(n=>n.key===S.tab)||(S.tab=a?a.key:"dashboard"),t.innerHTML=renderAppShell({user:z,currentRole:i?"superadmin":"admin",activeTab:S.tab,tabs:e,title:a.label,subtitle:"Productivity & Revenue Intelligence"}),bindAppShellEvents(n=>{S.tab=n,L()}),T()}window.ci360NavTab=(t,i={})=>{S.tab=t,S.tabParams=i,L()};async function T(t=!1){const i=document.getElementById("content");if(!i)return;const e=z?.role==="superadmin";if((S.tab==="salaries"||S.tab==="users")&&!e){S.tab="dashboard",flashToast("Access restricted: Superadmin permission required",!0),L();return}!t&&!i.dataset.loaded&&(i.innerHTML=renderSkeletonCards(4)),i.dataset.loaded="true";try{if(S.tab==="dashboard")await st(i);else if(S.tab==="dailytasks")await ht(i);else if(S.tab==="tickets"||S.tab==="supporttickets")await it(i);else if(S.tab==="proposals")await Ze(i);else if(S.tab==="expensebills")await Ke(i);else if(S.tab==="budgetapprovals")await et(i);else if(S.tab==="teambonding"||S.tab==="bonding")await tt(i);else if(S.tab==="logjob")H(i);else if(S.tab==="jobs")await rt(i);else if(S.tab==="byclient")await ct(i);else if(S.tab==="byperson")await le(i);else if(S.tab==="accounts")await pt(i);else if(S.tab==="billing_dashboard"){window.location.href="/accounts";return}else S.tab==="targets"?await mt(i):S.tab==="salaries"?await vt(i):S.tab==="settings"||S.tab==="manage"?ft(i):S.tab==="users"&&await Ne(i)}catch(a){i.innerHTML=`<div class="empty"><h3>Something went wrong</h3>${escapeHtml(a.message)}</div>`}}async function Ze(t){t.innerHTML='<div id="proposals-module-root"></div>';const i=t.querySelector("#proposals-module-root");Oe(i)}async function Ke(t){t.innerHTML='<div id="expensebills-module-root"></div>';const i=t.querySelector("#expensebills-module-root");await Ye(i)}async function et(t){t.innerHTML='<div id="budgetapprovals-module-root"></div>';const i=t.querySelector("#budgetapprovals-module-root");await We(i,{currentUser:z})}async function tt(t){t.innerHTML='<div id="teambonding-module-root"></div>';const i=t.querySelector("#teambonding-module-root");Ve(i,{userRole:z?.role||"admin",currentUser:z})}async function it(t){t.innerHTML='<div id="support-tickets-module-root"></div>';const i=t.querySelector("#support-tickets-module-root"),e=S.tabParams||{};Ge(i,{userRole:"superadmin",currentUser:z,initialJobId:e.jobId||null})}function Ee(){return renderPeriodPicker(S.period)}function ce(){document.querySelectorAll("[data-period]").forEach(i=>{i.onclick=()=>{S.period=i.dataset.period,T()}});const t=document.getElementById("dashPeriodSelect");t&&(t.onchange=i=>{S.period=i.target.value,T()})}async function st(t){P=await apiGet("/dashboard/admin?period="+S.period);const i=P.overview;t.innerHTML=`
+    `,ze("eb-attachments-uploader",{existing:Array.isArray(o.attachments)?o.attachments:[]}),t.querySelector("#ebBackBtn").onclick=()=>{i.view="list",i.editingBill=null,u()},t.querySelectorAll(".eb-r-amount").forEach(l=>{l.addEventListener("input",m)});const k=t.querySelector("#ebTotalRevenue");k&&k.addEventListener("input",m),t.querySelector("#ebAddRowBtn").onclick=()=>{r(),o.attachments=ae("eb-attachments-uploader"),o.rows.push({srNo:o.rows.length+1,date:"",vendorName:"",billNo:"",amount:"",particulars:"",originalBillReceived:"",remarks:""}),u()},t.querySelectorAll(".eb-remove-row-btn").forEach(l=>{l.onclick=c=>{c.preventDefault(),c.stopPropagation(),r(),o.attachments=ae("eb-attachments-uploader");const h=parseInt(l.dataset.idx,10);o.rows.length<=1?o.rows=ne(1):!isNaN(h)&&h>=0&&h<o.rows.length&&o.rows.splice(h,1),u()}});const x=async()=>{r(),o.attachments=ae("eb-attachments-uploader");const l=t.querySelector("#ebSaveBtn"),c=l.textContent;l.disabled=!0,l.textContent="Saving…";try{const h={sheetDate:o.sheetDate,clientId:o.clientId,clientName:o.clientName,totalRevenue:o.totalRevenue,rows:o.rows,attachmentNote:o.attachmentNote,attachments:o.attachments};let A;return o._id?(A=await Be(`/expense-bills/${o._id}`,h),P("Expense bill sheet updated! ✓")):(A=await qe("/expense-bills",h),o._id=A._id,P("Expense bill sheet saved! ✓")),se("/expense-bills").then(g=>{Array.isArray(g)&&(i.bills=g)}).catch(()=>{}),A}catch(h){return P("Failed to save: "+h.message,!0),null}finally{l.disabled=!1,l.textContent=c}};t.querySelector("#ebSaveBtn").onclick=x,t.querySelector("#ebPdfEditorBtn").onclick=async l=>{r(),await me(o,l.currentTarget)},t.querySelector("#ebPrintEditorBtn").onclick=async()=>{r(),await ve(o)}}function u(){i.view==="editor"?b():s()}await e()}let z=null,y={personnel:[],clients:[],services:[],salaryGrades:[],salaryAssignments:[],users:[]},H=null,$={tab:"dashboard",period:"month",jobsFilter:"all"},S={title:"",clientId:"",serviceIds:[],date:new Date().toISOString().slice(0,10),completion:"",value:"",desc:"",assignments:[{personId:"",percent:100,hours:""},{personId:"",percent:0,hours:""}]},O="admin",J="",ee=null,D="__global__";async function Qe(){initTheme(),z=requireAuth("superadmin"),z&&(await Promise.all([q(),Pe().catch(()=>{})]),U())}async function q(){const[t,i,e,a]=await Promise.all([apiGet("/personnel").catch(()=>[]),apiGet("/clients").catch(()=>[]),apiGet("/services").catch(()=>[]),apiGet("/users").catch(()=>[])]);y.personnel=t||[],y.clients=i||[],y.services=e||[],y.users=a||[]}function ie(){const t=y.personnel.find(a=>/mansi/i.test(a.name)),i=y.personnel.find(a=>/urna/i.test(a.name)),e=[];return t&&e.push({personId:t._id,percent:"",hours:""}),i&&e.push({personId:i._id,percent:"",hours:""}),e.length===0&&e.push({personId:"",percent:"",hours:""}),e}function Ce(t){const i=y.personnel.find(e=>e._id===t);return i?i.name:"—"}function de(t){const i=y.clients.find(e=>e._id===t);return i?i.name:"—"}const Xe=[{key:"dashboard",label:"Dashboard",icon:"📊"},{key:"dailytasks",label:"Daily Planner",icon:"📅"},{key:"tickets",label:"Support Tickets",icon:"🎫"},{key:"billing_dashboard",label:"Accounts & Billing",icon:"💳",href:"/accounts"},{key:"expensebills",label:"Expenses vs Revenue",icon:"🧾"},{key:"budgetapprovals",label:"Budget Approval",icon:"📑"},{key:"proposals",label:"Proposal Studio",icon:"📜"},{key:"teambonding",label:"Team Chat & Lounge",icon:"💬"},{key:"logjob",label:"Log a Job",icon:"➕"},{key:"jobs",label:"All Jobs",icon:"📁"},{key:"byclient",label:"By Client",icon:"💼"},{key:"byperson",label:"By Person",icon:"👥"},{key:"accounts",label:"Client Roster",icon:"🏢"},{key:"targets",label:"Targets",icon:"🎯"},{key:"salaries",label:"Salaries",icon:"💰"},{key:"users",label:"Users",icon:"👤"},{key:"manage",label:"Settings & Manage",icon:"⚙️"}];function U(){const t=document.getElementById("app"),i=z?.role==="superadmin",e=_e("admin",Xe,i),a=e.find(n=>n.key===$.tab)||e[0];e.some(n=>n.key===$.tab)||($.tab=a?a.key:"dashboard"),t.innerHTML=renderAppShell({user:z,currentRole:i?"superadmin":"admin",activeTab:$.tab,tabs:e,title:a.label,subtitle:"Productivity & Revenue Intelligence"}),bindAppShellEvents(n=>{$.tab=n,U()}),N()}window.ci360NavTab=(t,i={})=>{$.tab=t,$.tabParams=i,U()};async function N(t=!1){const i=document.getElementById("content");if(!i)return;const e=z?.role==="superadmin";if(($.tab==="salaries"||$.tab==="users")&&!e){$.tab="dashboard",flashToast("Access restricted: Superadmin permission required",!0),U();return}!t&&!i.dataset.loaded&&(i.innerHTML=renderSkeletonCards(4)),i.dataset.loaded="true";try{if($.tab==="dashboard")await st(i);else if($.tab==="dailytasks")await ht(i);else if($.tab==="tickets"||$.tab==="supporttickets")await it(i);else if($.tab==="proposals")await Ze(i);else if($.tab==="expensebills")await Ke(i);else if($.tab==="budgetapprovals")await et(i);else if($.tab==="teambonding"||$.tab==="bonding")await tt(i);else if($.tab==="logjob")M(i);else if($.tab==="jobs")await rt(i);else if($.tab==="byclient")await ct(i);else if($.tab==="byperson")await le(i);else if($.tab==="accounts")await pt(i);else if($.tab==="billing_dashboard"){window.location.href="/accounts";return}else $.tab==="targets"?await mt(i):$.tab==="salaries"?await vt(i):$.tab==="settings"||$.tab==="manage"?ft(i):$.tab==="users"&&await Ie(i)}catch(a){i.innerHTML=`<div class="empty"><h3>Something went wrong</h3>${escapeHtml(a.message)}</div>`}}async function Ze(t){t.innerHTML='<div id="proposals-module-root"></div>';const i=t.querySelector("#proposals-module-root");Oe(i)}async function Ke(t){t.innerHTML='<div id="expensebills-module-root"></div>';const i=t.querySelector("#expensebills-module-root");await Ye(i)}async function et(t){t.innerHTML='<div id="budgetapprovals-module-root"></div>';const i=t.querySelector("#budgetapprovals-module-root");await We(i,{currentUser:z})}async function tt(t){t.innerHTML='<div id="teambonding-module-root"></div>';const i=t.querySelector("#teambonding-module-root");Ve(i,{userRole:z?.role||"admin",currentUser:z})}async function it(t){t.innerHTML='<div id="support-tickets-module-root"></div>';const i=t.querySelector("#support-tickets-module-root"),e=$.tabParams||{};Ge(i,{userRole:"superadmin",currentUser:z,initialJobId:e.jobId||null})}function Ee(){return renderPeriodPicker($.period)}function ce(){document.querySelectorAll("[data-period]").forEach(i=>{i.onclick=()=>{$.period=i.dataset.period,N()}});const t=document.getElementById("dashPeriodSelect");t&&(t.onchange=i=>{$.period=i.target.value,N()})}async function st(t){H=await apiGet("/dashboard/admin?period="+$.period);const i=H.overview;t.innerHTML=`
     <div class="dash-overview-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
       <div class="dash-overview-title-wrap">
         <h2 style="font-size:24px;font-weight:800;color:var(--text-1);margin:0 0 4px 0;letter-spacing:-0.4px;">${He(z?.name||"Admin")}</h2>
         <p style="font-size:13px;color:var(--text-3);margin:0;">Real-time workload, capacity, and deliverable performance</p>
       </div>
       <div class="dash-period-dropdown-wrap" style="display:inline-flex;align-items:center;gap:8px;">
-        ${Me(S.period,"dashPeriodSelect")}
+        ${Me($.period,"dashPeriodSelect")}
       </div>
     </div>
 
@@ -425,17 +432,17 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
     <div class="grid grid-2">
       <section class="block">
         <h2>Work Value by Client</h2>
-        <div class="card">${ge(P.clients.slice(0,8).map(e=>[e.name,e.value]))}</div>
+        <div class="card">${ge(H.clients.slice(0,8).map(e=>[e.name,e.value]))}</div>
       </section>
       <section class="block">
         <h2>Work Value by Service</h2>
-        <div class="card">${ge(P.services.slice(0,8).map(e=>[e.name,e.value]),!0)}</div>
+        <div class="card">${ge(H.services.slice(0,8).map(e=>[e.name,e.value]),!0)}</div>
       </section>
     </div>
 
     <section class="block">
       <h2>Team Load at a Glance</h2>
-      <div class="card">${P.personnel.filter(e=>e.status!=="inactive").map(at).join("")||'<div class="empty">No personnel yet.</div>'}</div>
+      <div class="card">${H.personnel.filter(e=>e.status!=="inactive").map(at).join("")||'<div class="empty">No personnel yet.</div>'}</div>
     </section>
   `,ce()}function ge(t,i){if(!t.length)return'<div class="empty">No data yet.</div>';const e=Math.max(1,...t.map(a=>a[1]));return t.map(([a,n])=>`
     <div class="bar-row">
@@ -455,7 +462,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <div class="gauge-zone" style="left:90%;width:10%;background:var(--red-bg);"></div>
         <div class="gauge-fill" style="left:${Math.min(i/1.6,99)}%;"></div>
       </div>
-    </div>`}function H(t){(!w.assignments||w.assignments.every(e=>!e.personId))&&(w.assignments=ie());const i=w.assignments.reduce((e,a)=>e+(Number(a.percent)||0),0);t.innerHTML=`
+    </div>`}function M(t){(!S.assignments||S.assignments.every(e=>!e.personId))&&(S.assignments=ie());const i=S.assignments.reduce((e,a)=>e+(Number(a.percent)||0),0);t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -475,7 +482,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             <div class="select-with-btn">
               <select id="jClient">
                 <option value="">Select client…</option>
-                ${x.clients.map(e=>`<option value="${e._id}" ${e._id===w.clientId?"selected":""}>${escapeHtml(e.name)}</option>`).join("")}
+                ${y.clients.map(e=>`<option value="${e._id}" ${e._id===S.clientId?"selected":""}>${escapeHtml(e.name)}</option>`).join("")}
               </select>
               <button class="btn ghost small" type="button" id="addNewClientBtn">+ New Client</button>
             </div>
@@ -484,11 +491,11 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <div class="log-job-row">
             <div class="field" style="margin-bottom:0;">
               <label>START DATE *</label>
-              <input type="date" id="jDate" value="${w.date||new Date().toISOString().slice(0,10)}">
+              <input type="date" id="jDate" value="${S.date||new Date().toISOString().slice(0,10)}">
             </div>
             <div class="field" style="margin-bottom:0;">
               <label>COMPLETION DATE (OPTIONAL)</label>
-              <input type="date" id="jCompletion" value="${w.completion||""}" placeholder="dd.mm.yyyy">
+              <input type="date" id="jCompletion" value="${S.completion||""}" placeholder="dd.mm.yyyy">
             </div>
           </div>
         </div>
@@ -500,13 +507,13 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             <div class="select-with-btn">
               <select id="jService">
                 <option value="">Select service to add…</option>
-                ${x.services.map(e=>`<option value="${e._id}">${escapeHtml(e.name)}</option>`).join("")}
+                ${y.services.map(e=>`<option value="${e._id}">${escapeHtml(e.name)}</option>`).join("")}
               </select>
               <button class="btn ghost small" type="button" id="addNewServiceBtn">+ New Service</button>
             </div>
-            ${w.serviceIds.length?`
+            ${S.serviceIds.length?`
               <div class="selected-services-tags" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-                ${w.serviceIds.map(e=>{const a=x.services.find(n=>n._id===e);return a?`
+                ${S.serviceIds.map(e=>{const a=y.services.find(n=>n._id===e);return a?`
                     <span class="badge blue" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:12px;border-radius:20px;">
                       ${escapeHtml(a.name)}
                       <span class="remove-service-tag" data-id="${a._id}" style="cursor:pointer;font-weight:bold;margin-left:4px;" title="Remove service">✕</span>
@@ -518,12 +525,12 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
 
           <div class="field" style="margin-bottom:16px;">
             <label>JOB VALUE (₹ ATTRIBUTABLE VALUE)</label>
-            <input type="number" id="jValue" value="${w.value||""}" placeholder="e.g. 25000" min="0">
+            <input type="number" id="jValue" value="${S.value||""}" placeholder="e.g. 25000" min="0">
           </div>
 
           <div class="field" style="margin-bottom:0;">
             <label>DELIVERABLE DESCRIPTION & SPECIFICS</label>
-            <textarea id="jDesc" placeholder="Describe the scope of work, completed artifacts, or client notes..." style="height:90px;resize:vertical;">${escapeHtml(w.desc||"")}</textarea>
+            <textarea id="jDesc" placeholder="Describe the scope of work, completed artifacts, or client notes..." style="height:90px;resize:vertical;">${escapeHtml(S.desc||"")}</textarea>
           </div>
         </div>
 
@@ -537,7 +544,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
               <div></div>
             </div>
             <div id="assignRows">
-              ${w.assignments.map((e,a)=>nt(e,a)).join("")}
+              ${S.assignments.map((e,a)=>nt(e,a)).join("")}
             </div>
             <button class="btn ghost small" id="addAssignRow" type="button" style="margin-top:10px;">+ Add Team Member</button>
             <div style="margin-top:14px;">
@@ -565,7 +572,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <div class="field">
         <select class="a-person">
           <option value="">Select…</option>
-          ${x.personnel.map(e=>`<option value="${e._id}" ${e._id===t.personId?"selected":""}>${escapeHtml(e.name)}${e.duties?` (${escapeHtml(e.duties)})`:""}</option>`).join("")}
+          ${y.personnel.map(e=>`<option value="${e._id}" ${e._id===t.personId?"selected":""}>${escapeHtml(e.name)}${e.duties?` (${escapeHtml(e.duties)})`:""}</option>`).join("")}
         </select>
       </div>
       <div class="field">
@@ -578,7 +585,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <button class="btn-remove-person a-remove" type="button" title="Remove person">✕</button>
       </div>
     </div>
-  `}function ot(){const t=document.getElementById("jClient");t&&(t.onchange=d=>w.clientId=d.target.value);const i=document.getElementById("addNewClientBtn");i&&(i.onclick=()=>{const d=openModal(`
+  `}function ot(){const t=document.getElementById("jClient");t&&(t.onchange=d=>S.clientId=d.target.value);const i=document.getElementById("addNewClientBtn");i&&(i.onclick=()=>{const d=openModal(`
         <h3>Add New Client</h3>
         <div class="field">
           <label>Client Name *</label>
@@ -592,7 +599,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <button class="btn ghost" id="mCancel">Cancel</button>
           <button class="btn gold" id="mSave">Add Client</button>
         </div>
-      `);d.querySelector("#mCancel").onclick=()=>d.remove(),d.querySelector("#mSave").onclick=async()=>{const m=d.querySelector("#newClientName").value.trim(),l=d.querySelector("#newClientNotes").value.trim();if(!m){flashToast("Client name is required",!0);return}try{const y=await apiPost("/clients",{name:m,notes:l});await q(),w.clientId=y._id,flashToast("Client added"),d.remove(),H(document.getElementById("content"))}catch(y){flashToast(y.message,!0)}}});const e=document.getElementById("jDate");e&&(e.onchange=d=>w.date=d.target.value);const a=document.getElementById("jCompletion");a&&(a.onchange=d=>w.completion=d.target.value);const n=document.getElementById("jService");n&&(n.onchange=d=>{const m=d.target.value;m&&(w.serviceIds.includes(m)||w.serviceIds.push(m),H(document.getElementById("content")))}),document.querySelectorAll(".remove-service-tag").forEach(d=>{d.onclick=m=>{m.stopPropagation();const l=d.dataset.id;w.serviceIds=w.serviceIds.filter(y=>y!==l),H(document.getElementById("content"))}});const s=document.getElementById("addNewServiceBtn");s&&(s.onclick=()=>{const d=openModal(`
+      `);d.querySelector("#mCancel").onclick=()=>d.remove(),d.querySelector("#mSave").onclick=async()=>{const v=d.querySelector("#newClientName").value.trim(),p=d.querySelector("#newClientNotes").value.trim();if(!v){flashToast("Client name is required",!0);return}try{const k=await apiPost("/clients",{name:v,notes:p});await q(),S.clientId=k._id,flashToast("Client added"),d.remove(),M(document.getElementById("content"))}catch(k){flashToast(k.message,!0)}}});const e=document.getElementById("jDate");e&&(e.onchange=d=>S.date=d.target.value);const a=document.getElementById("jCompletion");a&&(a.onchange=d=>S.completion=d.target.value);const n=document.getElementById("jService");n&&(n.onchange=d=>{const v=d.target.value;v&&(S.serviceIds.includes(v)||S.serviceIds.push(v),M(document.getElementById("content")))}),document.querySelectorAll(".remove-service-tag").forEach(d=>{d.onclick=v=>{v.stopPropagation();const p=d.dataset.id;S.serviceIds=S.serviceIds.filter(k=>k!==p),M(document.getElementById("content"))}});const s=document.getElementById("addNewServiceBtn");s&&(s.onclick=()=>{const d=openModal(`
         <h3>Add New Service</h3>
         <div class="field">
           <label>Service Name *</label>
@@ -602,7 +609,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <button class="btn ghost" id="mCancel">Cancel</button>
           <button class="btn gold" id="mSave">Add Service</button>
         </div>
-      `);d.querySelector("#mCancel").onclick=()=>d.remove(),d.querySelector("#mSave").onclick=async()=>{const m=d.querySelector("#newServiceName").value.trim();if(!m){flashToast("Service name is required",!0);return}try{const l=await apiPost("/services",{name:m});await q(),w.serviceIds.includes(l._id)||w.serviceIds.push(l._id),flashToast("Service added"),d.remove(),H(document.getElementById("content"))}catch(l){flashToast(l.message,!0)}}});const r=document.getElementById("jDesc");r&&(r.oninput=d=>w.desc=d.target.value);const u=document.getElementById("jValue");u&&(u.oninput=d=>w.value=d.target.value),document.querySelectorAll(".person-assign-row").forEach(d=>{const m=Number(d.dataset.idx),l=d.querySelector(".a-person");l&&(l.onchange=b=>w.assignments[m].personId=b.target.value);const y=d.querySelector(".a-percent");y&&(y.oninput=b=>{w.assignments[m].percent=b.target.value,lt()});const h=d.querySelector(".a-hours");h&&(h.oninput=b=>w.assignments[m].hours=b.target.value);const c=d.querySelector(".a-remove");c&&(c.onclick=()=>{w.assignments.length>1&&(w.assignments.splice(m,1),H(document.getElementById("content")))})});const g=document.getElementById("addAssignRow");g&&(g.onclick=()=>{w.assignments.push({personId:"",percent:0,hours:""}),H(document.getElementById("content"))}),bindAttachmentUploader("jAttachments",{existing:w.attachments||[]});const p=document.getElementById("clearJobBtn");p&&(p.onclick=()=>{w={title:"",assignments:ie(),serviceIds:[],clientId:"",date:new Date().toISOString().slice(0,10),completion:"",value:"",desc:"",attachments:[]},setUploaderAttachments("jAttachments",[]),H(document.getElementById("content"))});const o=document.getElementById("saveJobBtn");o&&(o.onclick=async()=>{try{if(typeof Notification<"u"&&Notification.permission==="default")try{await Notification.requestPermission()}catch{}if(!w.clientId){flashToast("Please select a client",!0);return}if(!w.serviceIds||!w.serviceIds.length){flashToast("Please select at least one service",!0);return}const d=w.assignments.filter(b=>b.personId);if(!d.length){flashToast("Please assign at least one person",!0);return}for(const b of d)if(b.hours===""||b.hours==null){flashToast("Enter hours spent for every assigned person",!0);return}const m=x.clients.find(b=>b._id===w.clientId),y=x.services.filter(b=>w.serviceIds.includes(b._id)).map(b=>b.name).join(", "),h=w.title||(m?`${m.name} — ${y||"Deliverable"}`:y||"Untitled Job"),c=getUploaderAttachments("jAttachments");await apiPost("/jobs",{title:h,clientId:w.clientId,serviceIds:w.serviceIds,date:w.date||new Date().toISOString().slice(0,10),completionDate:w.completion||null,value:Number(w.value)||0,description:w.desc||"",assignments:d,attachments:c}),flashToast("Job saved successfully! 📁"),typeof window.ci360FetchNotifications=="function"&&window.ci360FetchNotifications(),w={title:"",assignments:ie(),serviceIds:[],clientId:"",date:new Date().toISOString().slice(0,10),completion:"",value:"",desc:"",attachments:[]},S.tab="jobs",T()}catch(d){flashToast(d.message,!0)}})}function lt(){const t=w.assignments.reduce((e,a)=>e+(Number(a.percent)||0),0),i=document.querySelector(".assign-total");i&&(i.textContent=`${t}% of work allocated ${t!==100?"— should total 100%":"✓"}`,i.classList.toggle("warn",t!==100))}async function rt(t){let i=await apiGet("/jobs");i.sort((e,a)=>new Date(a.date)-new Date(e.date)),S.jobsFilter==="progress"&&(i=i.filter(e=>!e.completionDate)),S.jobsFilter==="done"&&(i=i.filter(e=>e.completionDate)),t.innerHTML=`
+      `);d.querySelector("#mCancel").onclick=()=>d.remove(),d.querySelector("#mSave").onclick=async()=>{const v=d.querySelector("#newServiceName").value.trim();if(!v){flashToast("Service name is required",!0);return}try{const p=await apiPost("/services",{name:v});await q(),S.serviceIds.includes(p._id)||S.serviceIds.push(p._id),flashToast("Service added"),d.remove(),M(document.getElementById("content"))}catch(p){flashToast(p.message,!0)}}});const r=document.getElementById("jDesc");r&&(r.oninput=d=>S.desc=d.target.value);const m=document.getElementById("jValue");m&&(m.oninput=d=>S.value=d.target.value),document.querySelectorAll(".person-assign-row").forEach(d=>{const v=Number(d.dataset.idx),p=d.querySelector(".a-person");p&&(p.onchange=c=>S.assignments[v].personId=c.target.value);const k=d.querySelector(".a-percent");k&&(k.oninput=c=>{S.assignments[v].percent=c.target.value,lt()});const x=d.querySelector(".a-hours");x&&(x.oninput=c=>S.assignments[v].hours=c.target.value);const l=d.querySelector(".a-remove");l&&(l.onclick=()=>{S.assignments.length>1&&(S.assignments.splice(v,1),M(document.getElementById("content")))})});const b=document.getElementById("addAssignRow");b&&(b.onclick=()=>{S.assignments.push({personId:"",percent:0,hours:""}),M(document.getElementById("content"))}),bindAttachmentUploader("jAttachments",{existing:S.attachments||[]});const u=document.getElementById("clearJobBtn");u&&(u.onclick=()=>{S={title:"",assignments:ie(),serviceIds:[],clientId:"",date:new Date().toISOString().slice(0,10),completion:"",value:"",desc:"",attachments:[]},setUploaderAttachments("jAttachments",[]),M(document.getElementById("content"))});const o=document.getElementById("saveJobBtn");o&&(o.onclick=async()=>{try{if(typeof Notification<"u"&&Notification.permission==="default")try{await Notification.requestPermission()}catch{}if(!S.clientId){flashToast("Please select a client",!0);return}if(!S.serviceIds||!S.serviceIds.length){flashToast("Please select at least one service",!0);return}const d=S.assignments.filter(c=>c.personId);if(!d.length){flashToast("Please assign at least one person",!0);return}for(const c of d)if(c.hours===""||c.hours==null){flashToast("Enter hours spent for every assigned person",!0);return}const v=y.clients.find(c=>c._id===S.clientId),k=y.services.filter(c=>S.serviceIds.includes(c._id)).map(c=>c.name).join(", "),x=S.title||(v?`${v.name} — ${k||"Deliverable"}`:k||"Untitled Job"),l=getUploaderAttachments("jAttachments");await apiPost("/jobs",{title:x,clientId:S.clientId,serviceIds:S.serviceIds,date:S.date||new Date().toISOString().slice(0,10),completionDate:S.completion||null,value:Number(S.value)||0,description:S.desc||"",assignments:d,attachments:l}),flashToast("Job saved successfully! 📁"),typeof window.ci360FetchNotifications=="function"&&window.ci360FetchNotifications(),S={title:"",assignments:ie(),serviceIds:[],clientId:"",date:new Date().toISOString().slice(0,10),completion:"",value:"",desc:"",attachments:[]},$.tab="jobs",N()}catch(d){flashToast(d.message,!0)}})}function lt(){const t=S.assignments.reduce((e,a)=>e+(Number(a.percent)||0),0),i=document.querySelector(".assign-total");i&&(i.textContent=`${t}% of work allocated ${t!==100?"— should total 100%":"✓"}`,i.classList.toggle("warn",t!==100))}async function rt(t){let i=await apiGet("/jobs");i.sort((e,a)=>new Date(a.date)-new Date(e.date)),$.jobsFilter==="progress"&&(i=i.filter(e=>!e.completionDate)),$.jobsFilter==="done"&&(i=i.filter(e=>e.completionDate)),t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -619,16 +626,16 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         </div>
       </header>
       <div style="margin-bottom:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <button class="pchip ${S.jobsFilter==="all"?"active":""}" data-jf="all">All (${i.length})</button>
-        <button class="pchip ${S.jobsFilter==="progress"?"active":""}" data-jf="progress">In Progress</button>
-        <button class="pchip ${S.jobsFilter==="done"?"active":""}" data-jf="done">Completed</button>
+        <button class="pchip ${$.jobsFilter==="all"?"active":""}" data-jf="all">All (${i.length})</button>
+        <button class="pchip ${$.jobsFilter==="progress"?"active":""}" data-jf="progress">In Progress</button>
+        <button class="pchip ${$.jobsFilter==="done"?"active":""}" data-jf="done">Completed</button>
       </div>
       ${i.length===0?'<div class="empty">No jobs logged yet.</div>':`
       <div class="card" style="overflow-x:auto;">
         <table>
           <thead><tr><th>Job Title</th><th>Files &amp; Artifacts</th><th>Start</th><th>Status &amp; Sign-Off</th><th>Client</th><th>Service(s)</th><th>Assigned Personnel</th><th class="num">Hours</th><th style="text-align:right;">Actions</th></tr></thead>
           <tbody>
-          ${i.map(e=>{const a=e.status==="Completed",n=(e.assignments||[]).map(u=>`${escapeHtml(Ce(u.personId))} (${u.percent}%)`).join(", "),s=(e.attachments||[]).length,r=(e.deliverables||[]).length;return`<tr>
+          ${i.map(e=>{const a=e.status==="Completed",n=(e.assignments||[]).map(m=>`${escapeHtml(Ce(m.personId))} (${m.percent}%)`).join(", "),s=(e.attachments||[]).length,r=(e.deliverables||[]).length;return`<tr>
               <td><strong>${escapeHtml(e.title||"Untitled Job")}</strong></td>
               <td>
                 <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
@@ -649,12 +656,12 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
                 </div>
               </td>
               <td>${escapeHtml(de(e.clientId))}</td>
-              <td>${(e.serviceNames||[]).map(u=>`<span class="badge gray">${escapeHtml(u)}</span>`).join(" ")}</td>
+              <td>${(e.serviceNames||[]).map(m=>`<span class="badge gray">${escapeHtml(m)}</span>`).join(" ")}</td>
               <td class="assign-cell-click" data-id="${e._id}" style="cursor:pointer;" title="Click to assign or change personnel">
                 ${n||'<span class="muted">Unassigned</span>'}
                 <span style="font-size:11px;color:var(--gold-600);margin-left:4px;">✏️</span>
               </td>
-              <td class="num">${fmtHours((e.assignments||[]).reduce((u,g)=>u+(Number(g.hours)||0),0))}</td>
+              <td class="num">${fmtHours((e.assignments||[]).reduce((m,b)=>m+(Number(b.hours)||0),0))}</td>
               <td style="text-align:right;white-space:nowrap;">
                 <button class="btn ghost small job-ticket-btn" data-id="${e._id}" title="Support Tickets linked to this Job" style="margin-right:4px;padding:3px 8px;font-size:11px;">🎫 Ticket</button>
                 <button class="btn ghost small view-job-files" data-id="${e._id}" style="margin-right:4px;padding:3px 8px;font-size:11px;">📁 Files</button>
@@ -666,7 +673,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         </table>
       </div>`}
     </section>
-  `,document.querySelectorAll("[data-jf]").forEach(e=>e.onclick=()=>{S.jobsFilter=e.dataset.jf,T()}),document.querySelectorAll(".job-ticket-btn").forEach(e=>{e.onclick=()=>{window.ci360NavTab("tickets",{jobId:e.dataset.id})}}),document.querySelectorAll(".admin-resubmit-btn").forEach(e=>{e.onclick=()=>yt(e.dataset.id,e.dataset.title,e.dataset.reason,e.dataset.type)}),document.querySelectorAll(".view-job-files").forEach(e=>{e.onclick=()=>{const a=e.dataset.id,n=i.find(g=>g._id===a);if(!n)return;const s=encodeURIComponent(JSON.stringify(n.attachments||[])),r=encodeURIComponent(JSON.stringify(n.deliverables||[])),u=openModal(`
+  `,document.querySelectorAll("[data-jf]").forEach(e=>e.onclick=()=>{$.jobsFilter=e.dataset.jf,N()}),document.querySelectorAll(".job-ticket-btn").forEach(e=>{e.onclick=()=>{window.ci360NavTab("tickets",{jobId:e.dataset.id})}}),document.querySelectorAll(".admin-resubmit-btn").forEach(e=>{e.onclick=()=>yt(e.dataset.id,e.dataset.title,e.dataset.reason,e.dataset.type)}),document.querySelectorAll(".view-job-files").forEach(e=>{e.onclick=()=>{const a=e.dataset.id,n=i.find(b=>b._id===a);if(!n)return;const s=encodeURIComponent(JSON.stringify(n.attachments||[])),r=encodeURIComponent(JSON.stringify(n.deliverables||[])),m=openModal(`
         <div style="margin-bottom:14px;border-bottom:1px solid var(--border-sm);padding-bottom:10px">
           <h3 style="margin-bottom:4px">📁 Job Files &amp; Artifacts</h3>
           <div style="font-size:12.5px;color:var(--text-3)">${escapeHtml(n.title||"Untitled Job")}</div>
@@ -741,24 +748,24 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <div class="modal-actions">
           <button class="btn ghost" id="mCloseFiles">Close</button>
         </div>
-      `);bindAttachmentUploader("mDelUpload"),u.querySelector("#mDelSaveBtn").onclick=async()=>{const g=getUploaderAttachments("mDelUpload"),p=u.querySelector("#mDelNote").value.trim(),o=(u.querySelector("#mDelUrl")||{}).value?.trim()||"",d=u.querySelector("#mDelMarkComplete")?.checked??!0,m=g.map(l=>({...l,notes:p}));if(o){let l=o;/^https?:\/\//i.test(l)||(l="https://"+l),m.unshift({name:p?`${p} (Live URL)`:"Live Deliverable URL / Website",url:l,type:"url",size:0,notes:p||"Live URL"})}if(!m.length){flashToast("Please enter a deliverable URL or select files",!0);return}try{await apiPost(`/jobs/${a}/deliverables`,{deliverables:m,markComplete:d}),flashToast(d?"Deliverables added & sent to Client for Approval! 📦🎉":"Deliverables added! 📦"),u.remove(),T()}catch(l){flashToast(l.message,!0)}},u.querySelector("#mCloseFiles").onclick=()=>u.remove()}}),document.querySelectorAll(".edit-job, .assign-cell-click").forEach(e=>{e.onclick=()=>{const a=e.dataset.id,n=i.find(s=>s._id===a);n&&dt(n,()=>T())}}),document.querySelectorAll(".toggle-status-btn").forEach(e=>e.onclick=async()=>{const a=e.dataset.id,n=e.dataset.done==="false",s=i.find(u=>u._id===a);let r=s?s.completionDate:null;n&&!r&&(r=new Date().toISOString().slice(0,10)),await apiPut("/jobs/"+a,{status:n?"Completed":"In Progress",completionDate:r}),flashToast(n?"Job marked as Completed!":"Job marked as In Progress"),T()}),document.querySelectorAll(".del-job").forEach(e=>e.onclick=async()=>{confirm("Delete this job?")&&(await apiDelete("/jobs/"+e.dataset.id),flashToast("Deleted"),T())})}function dt(t,i){let e={title:t.title||"",clientId:t.clientId?t.clientId._id||t.clientId:"",serviceIds:t.serviceIds?t.serviceIds.map(v=>v._id||v):[],date:t.date?new Date(t.date).toISOString().slice(0,10):new Date().toISOString().slice(0,10),completionDate:t.completionDate?new Date(t.completionDate).toISOString().slice(0,10):"",status:t.status||"In Progress",priority:t.priority||"Medium",value:t.value!=null?t.value:"",description:t.description||"",preferredPersonId:t.preferredPersonId?t.preferredPersonId._id||t.preferredPersonId:"",assignments:t.assignments&&t.assignments.length?t.assignments.map(v=>({personId:String(v.personId._id||v.personId),percent:v.percent!=null?v.percent:0,hours:v.hours!=null?v.hours:0})):ie()};function a(){return e.serviceIds.length?e.serviceIds.map(v=>{const I=x.services.find(R=>String(R._id)===String(v));return I?`
+      `);bindAttachmentUploader("mDelUpload"),m.querySelector("#mDelSaveBtn").onclick=async()=>{const b=getUploaderAttachments("mDelUpload"),u=m.querySelector("#mDelNote").value.trim(),o=(m.querySelector("#mDelUrl")||{}).value?.trim()||"",d=m.querySelector("#mDelMarkComplete")?.checked??!0,v=b.map(p=>({...p,notes:u}));if(o){let p=o;/^https?:\/\//i.test(p)||(p="https://"+p),v.unshift({name:u?`${u} (Live URL)`:"Live Deliverable URL / Website",url:p,type:"url",size:0,notes:u||"Live URL"})}if(!v.length){flashToast("Please enter a deliverable URL or select files",!0);return}try{await apiPost(`/jobs/${a}/deliverables`,{deliverables:v,markComplete:d}),flashToast(d?"Deliverables added & sent to Client for Approval! 📦🎉":"Deliverables added! 📦"),m.remove(),N()}catch(p){flashToast(p.message,!0)}},m.querySelector("#mCloseFiles").onclick=()=>m.remove()}}),document.querySelectorAll(".edit-job, .assign-cell-click").forEach(e=>{e.onclick=()=>{const a=e.dataset.id,n=i.find(s=>s._id===a);n&&dt(n,()=>N())}}),document.querySelectorAll(".toggle-status-btn").forEach(e=>e.onclick=async()=>{const a=e.dataset.id,n=e.dataset.done==="false",s=i.find(m=>m._id===a);let r=s?s.completionDate:null;n&&!r&&(r=new Date().toISOString().slice(0,10)),await apiPut("/jobs/"+a,{status:n?"Completed":"In Progress",completionDate:r}),flashToast(n?"Job marked as Completed!":"Job marked as In Progress"),N()}),document.querySelectorAll(".del-job").forEach(e=>e.onclick=async()=>{confirm("Delete this job?")&&(await apiDelete("/jobs/"+e.dataset.id),flashToast("Deleted"),N())})}function dt(t,i){let e={title:t.title||"",clientId:t.clientId?t.clientId._id||t.clientId:"",serviceIds:t.serviceIds?t.serviceIds.map(f=>f._id||f):[],date:t.date?new Date(t.date).toISOString().slice(0,10):new Date().toISOString().slice(0,10),completionDate:t.completionDate?new Date(t.completionDate).toISOString().slice(0,10):"",status:t.status||"In Progress",priority:t.priority||"Medium",value:t.value!=null?t.value:"",description:t.description||"",preferredPersonId:t.preferredPersonId?t.preferredPersonId._id||t.preferredPersonId:"",assignments:t.assignments&&t.assignments.length?t.assignments.map(f=>({personId:String(f.personId._id||f.personId),percent:f.percent!=null?f.percent:0,hours:f.hours!=null?f.hours:0})):ie()};function a(){return e.serviceIds.length?e.serviceIds.map(f=>{const T=y.services.find(I=>String(I._id)===String(f));return T?`
         <span class="badge blue" style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-size:12px;border-radius:20px;">
-          ${escapeHtml(I.name)}
-          <span class="m-remove-service" data-id="${I._id}" style="cursor:pointer;font-weight:bold;margin-left:4px;" title="Remove service">✕</span>
+          ${escapeHtml(T.name)}
+          <span class="m-remove-service" data-id="${T._id}" style="cursor:pointer;font-weight:bold;margin-left:4px;" title="Remove service">✕</span>
         </span>
-      `:""}).join(""):'<span class="muted" style="font-size:12px;">No services selected</span>'}function n(){return e.assignments.map((v,I)=>`
-      <div class="m-person-assign-row" data-idx="${I}" style="display:grid;grid-template-columns:2fr 1fr 1fr 32px;gap:8px;align-items:center;margin-bottom:8px;">
+      `:""}).join(""):'<span class="muted" style="font-size:12px;">No services selected</span>'}function n(){return e.assignments.map((f,T)=>`
+      <div class="m-person-assign-row" data-idx="${T}" style="display:grid;grid-template-columns:2fr 1fr 1fr 32px;gap:8px;align-items:center;margin-bottom:8px;">
         <div class="field" style="margin-bottom:0;">
           <select class="m-a-person" style="padding:6px 8px;font-size:13px;width:100%;">
             <option value="">Select team member…</option>
-            ${x.personnel.map(R=>`<option value="${R._id}" ${String(R._id)===String(v.personId)?"selected":""}>${escapeHtml(R.name)}${R.duties?` (${escapeHtml(R.duties)})`:""}</option>`).join("")}
+            ${y.personnel.map(I=>`<option value="${I._id}" ${String(I._id)===String(f.personId)?"selected":""}>${escapeHtml(I.name)}${I.duties?` (${escapeHtml(I.duties)})`:""}</option>`).join("")}
           </select>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <input type="number" class="m-a-percent" value="${v.percent!=null?v.percent:""}" placeholder="100" min="0" max="100" style="padding:6px 8px;font-size:13px;width:100%;">
+          <input type="number" class="m-a-percent" value="${f.percent!=null?f.percent:""}" placeholder="100" min="0" max="100" style="padding:6px 8px;font-size:13px;width:100%;">
         </div>
         <div class="field" style="margin-bottom:0;">
-          <input type="number" class="m-a-hours" value="${v.hours!=null?v.hours:""}" placeholder="0" min="0" step="0.5" style="padding:6px 8px;font-size:13px;width:100%;">
+          <input type="number" class="m-a-hours" value="${f.hours!=null?f.hours:""}" placeholder="0" min="0" step="0.5" style="padding:6px 8px;font-size:13px;width:100%;">
         </div>
         <div style="display:flex;justify-content:center;">
           <button class="btn-remove-person m-a-remove" type="button" title="Remove person" style="cursor:pointer;background:none;border:none;color:var(--red);font-weight:bold;font-size:16px;">✕</button>
@@ -784,7 +791,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <label>CLIENT *</label>
           <select id="mEditClient">
             <option value="">Select client…</option>
-            ${x.clients.map(v=>`<option value="${v._id}" ${String(v._id)===String(e.clientId)?"selected":""}>${escapeHtml(v.name)}</option>`).join("")}
+            ${y.clients.map(f=>`<option value="${f._id}" ${String(f._id)===String(e.clientId)?"selected":""}>${escapeHtml(f.name)}</option>`).join("")}
           </select>
         </div>
         <div class="field" style="margin-bottom:0;">
@@ -811,7 +818,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <label>SERVICE(S) DELIVERED *</label>
         <select id="mEditServiceSelect">
           <option value="">Select service to add…</option>
-          ${x.services.map(v=>`<option value="${v._id}">${escapeHtml(v.name)}</option>`).join("")}
+          ${y.services.map(f=>`<option value="${f._id}">${escapeHtml(f.name)}</option>`).join("")}
         </select>
         <div id="mEditServicesTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
           ${a()}
@@ -885,8 +892,8 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         </div>
       </div>
     </div>
-  `),r=s.querySelector(".modal");r&&(r.style.maxWidth="680px"),bindAttachmentUploader("mEditAttachments",{existing:t.attachments||[]}),bindAttachmentUploader("mEditDeliverables",{existing:t.deliverables||[]});const u=()=>{const v=e.assignments.reduce((R,U)=>R+(Number(U.percent)||0),0),I=s.querySelector("#mAssignTotalInfo");I&&(I.innerHTML=v===100?'<span style="color:var(--green, #10b981);">✓ 100% Allocated</span>':`<span style="color:var(--amber, #f59e0b);">⚠️ ${v}% Allocated (should be 100%)</span>`)},g=()=>{s.querySelectorAll(".m-remove-service").forEach(v=>{v.onclick=()=>{const I=v.dataset.id;e.serviceIds=e.serviceIds.filter(R=>String(R)!==String(I)),s.querySelector("#mEditServicesTags").innerHTML=a(),g()}})},p=()=>{s.querySelectorAll(".m-person-assign-row").forEach(v=>{const I=Number(v.dataset.idx),R=v.querySelector(".m-a-person");R&&(R.onchange=j=>e.assignments[I].personId=j.target.value);const U=v.querySelector(".m-a-percent");U&&(U.oninput=j=>{e.assignments[I].percent=j.target.value,u()});const Q=v.querySelector(".m-a-hours");Q&&(Q.oninput=j=>e.assignments[I].hours=j.target.value);const X=v.querySelector(".m-a-remove");X&&(X.onclick=()=>{e.assignments.length>1?(e.assignments.splice(I,1),s.querySelector("#mEditAssignRows").innerHTML=n(),p(),u()):flashToast("Job must have at least one team member row",!0)})})},o=s.querySelector("#mCloseJobEdit"),d=s.querySelector("#mEditCancel");o&&(o.onclick=()=>s.remove()),d&&(d.onclick=()=>s.remove());const m=s.querySelector("#mEditDeleteJob");m&&(m.onclick=async()=>{const v=t.title||"this job";if(confirm(`Are you sure you want to delete "${v}"?
-(It will be safely retained in the database archive.)`))try{await apiDelete("/jobs/"+t._id),flashToast("Job deleted"),s.remove(),i&&i()}catch(I){flashToast(I.message,!0)}});const l=s.querySelector("#mEditTitle");l&&(l.oninput=v=>e.title=v.target.value);const y=s.querySelector("#mEditClient");y&&(y.onchange=v=>e.clientId=v.target.value);const h=s.querySelector("#mEditStatus");h&&(h.onchange=v=>e.status=v.target.value);const c=s.querySelector("#mEditDate");c&&(c.onchange=v=>e.date=v.target.value);const b=s.querySelector("#mEditCompletionDate");b&&(b.onchange=v=>e.completionDate=v.target.value);const $=s.querySelector("#mEditPriority");$&&($.onchange=v=>e.priority=v.target.value);const A=s.querySelector("#mEditValue");A&&(A.oninput=v=>e.value=v.target.value);const N=s.querySelector("#mEditDesc");N&&(N.oninput=v=>e.description=v.target.value);const f=s.querySelector("#mEditServiceSelect");f&&(f.onchange=v=>{const I=v.target.value;I&&!e.serviceIds.map(String).includes(String(I))&&(e.serviceIds.push(I),s.querySelector("#mEditServicesTags").innerHTML=a(),g()),f.value=""}),g(),p(),u();const k=s.querySelector("#mAddAssignRow");k&&(k.onclick=()=>{e.assignments.push({personId:"",percent:0,hours:0}),s.querySelector("#mEditAssignRows").innerHTML=n(),p(),u()});const E=s.querySelector("#mEditSave");E&&(E.onclick=async()=>{try{if(!e.clientId){flashToast("Client is required",!0);return}if(!e.serviceIds||!e.serviceIds.length){flashToast("At least one service is required",!0);return}const v=e.assignments.filter(B=>B.personId&&String(B.personId).trim()!=="");if(!v.length){flashToast("Please select at least one assigned team member",!0);return}for(const B of v)if(B.hours===""||B.hours==null){flashToast("Enter hours spent for every assigned person",!0);return}const I=x.clients.find(B=>String(B._id)===String(e.clientId)),U=x.services.filter(B=>e.serviceIds.map(String).includes(String(B._id))).map(B=>B.name).join(", "),Q=e.title||(I?`${I.name} — ${U||"Deliverable"}`:U||"Untitled Job"),X=getUploaderAttachments("mEditAttachments"),j=getUploaderAttachments("mEditDeliverables");await apiPut("/jobs/"+t._id,{title:Q,clientId:e.clientId,serviceIds:e.serviceIds,date:e.date,completionDate:e.completionDate||null,status:e.status,priority:e.priority,value:Number(e.value)||0,description:e.description||"",assignments:v,attachments:X,deliverables:j});const xt=v.map(B=>Ce(B.personId)).join(", ");flashToast("Job updated & saved! 📁"),s.remove(),i&&i()}catch(v){flashToast(v.message,!0)}finally{E.disabled=!1,E.textContent="Save & Update Assignments"}})}async function ct(t){P=await apiGet("/dashboard/admin?period="+S.period),t.innerHTML=`
+  `),r=s.querySelector(".modal");r&&(r.style.maxWidth="680px"),bindAttachmentUploader("mEditAttachments",{existing:t.attachments||[]}),bindAttachmentUploader("mEditDeliverables",{existing:t.deliverables||[]});const m=()=>{const f=e.assignments.reduce((I,j)=>I+(Number(j.percent)||0),0),T=s.querySelector("#mAssignTotalInfo");T&&(T.innerHTML=f===100?'<span style="color:var(--green, #10b981);">✓ 100% Allocated</span>':`<span style="color:var(--amber, #f59e0b);">⚠️ ${f}% Allocated (should be 100%)</span>`)},b=()=>{s.querySelectorAll(".m-remove-service").forEach(f=>{f.onclick=()=>{const T=f.dataset.id;e.serviceIds=e.serviceIds.filter(I=>String(I)!==String(T)),s.querySelector("#mEditServicesTags").innerHTML=a(),b()}})},u=()=>{s.querySelectorAll(".m-person-assign-row").forEach(f=>{const T=Number(f.dataset.idx),I=f.querySelector(".m-a-person");I&&(I.onchange=F=>e.assignments[T].personId=F.target.value);const j=f.querySelector(".m-a-percent");j&&(j.oninput=F=>{e.assignments[T].percent=F.target.value,m()});const X=f.querySelector(".m-a-hours");X&&(X.oninput=F=>e.assignments[T].hours=F.target.value);const Z=f.querySelector(".m-a-remove");Z&&(Z.onclick=()=>{e.assignments.length>1?(e.assignments.splice(T,1),s.querySelector("#mEditAssignRows").innerHTML=n(),u(),m()):flashToast("Job must have at least one team member row",!0)})})},o=s.querySelector("#mCloseJobEdit"),d=s.querySelector("#mEditCancel");o&&(o.onclick=()=>s.remove()),d&&(d.onclick=()=>s.remove());const v=s.querySelector("#mEditDeleteJob");v&&(v.onclick=async()=>{const f=t.title||"this job";if(confirm(`Are you sure you want to delete "${f}"?
+(It will be safely retained in the database archive.)`))try{await apiDelete("/jobs/"+t._id),flashToast("Job deleted"),s.remove(),i&&i()}catch(T){flashToast(T.message,!0)}});const p=s.querySelector("#mEditTitle");p&&(p.oninput=f=>e.title=f.target.value);const k=s.querySelector("#mEditClient");k&&(k.onchange=f=>e.clientId=f.target.value);const x=s.querySelector("#mEditStatus");x&&(x.onchange=f=>e.status=f.target.value);const l=s.querySelector("#mEditDate");l&&(l.onchange=f=>e.date=f.target.value);const c=s.querySelector("#mEditCompletionDate");c&&(c.onchange=f=>e.completionDate=f.target.value);const h=s.querySelector("#mEditPriority");h&&(h.onchange=f=>e.priority=f.target.value);const A=s.querySelector("#mEditValue");A&&(A.oninput=f=>e.value=f.target.value);const g=s.querySelector("#mEditDesc");g&&(g.oninput=f=>e.description=f.target.value);const w=s.querySelector("#mEditServiceSelect");w&&(w.onchange=f=>{const T=f.target.value;T&&!e.serviceIds.map(String).includes(String(T))&&(e.serviceIds.push(T),s.querySelector("#mEditServicesTags").innerHTML=a(),b()),w.value=""}),b(),u(),m();const E=s.querySelector("#mAddAssignRow");E&&(E.onclick=()=>{e.assignments.push({personId:"",percent:0,hours:0}),s.querySelector("#mEditAssignRows").innerHTML=n(),u(),m()});const R=s.querySelector("#mEditSave");R&&(R.onclick=async()=>{try{if(!e.clientId){flashToast("Client is required",!0);return}if(!e.serviceIds||!e.serviceIds.length){flashToast("At least one service is required",!0);return}const f=e.assignments.filter(B=>B.personId&&String(B.personId).trim()!=="");if(!f.length){flashToast("Please select at least one assigned team member",!0);return}for(const B of f)if(B.hours===""||B.hours==null){flashToast("Enter hours spent for every assigned person",!0);return}const T=y.clients.find(B=>String(B._id)===String(e.clientId)),j=y.services.filter(B=>e.serviceIds.map(String).includes(String(B._id))).map(B=>B.name).join(", "),X=e.title||(T?`${T.name} — ${j||"Deliverable"}`:j||"Untitled Job"),Z=getUploaderAttachments("mEditAttachments"),F=getUploaderAttachments("mEditDeliverables");await apiPut("/jobs/"+t._id,{title:X,clientId:e.clientId,serviceIds:e.serviceIds,date:e.date,completionDate:e.completionDate||null,status:e.status,priority:e.priority,value:Number(e.value)||0,description:e.description||"",assignments:f,attachments:Z,deliverables:F});const xt=f.map(B=>Ce(B.personId)).join(", ");flashToast("Job updated & saved! 📁"),s.remove(),i&&i()}catch(f){flashToast(f.message,!0)}finally{R.disabled=!1,R.textContent="Save & Update Assignments"}})}async function ct(t){H=await apiGet("/dashboard/admin?period="+$.period),t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -901,7 +908,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         </div>
       </header>
       <div class="grid grid-3">
-        ${P.clients.map(i=>`
+        ${H.clients.map(i=>`
           <div class="card">
             <h3 style="font-size:17px;">${escapeHtml(i.name)}</h3>
             <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="muted">Work Value</span><strong>${fmtINR(i.value)}</strong></div>
@@ -910,7 +917,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             <div style="display:flex;justify-content:space-between;"><span class="muted">People Involved</span><strong>${i.peopleCount}</strong></div>
           </div>`).join("")||'<div class="empty">No clients yet.</div>'}
       </div>
-    </section>`,ce()}async function le(t){P=await apiGet("/dashboard/admin?period="+S.period);const i=z?.role==="superadmin";t.innerHTML=`
+    </section>`,ce()}async function le(t){H=await apiGet("/dashboard/admin?period="+$.period);const i=z?.role==="superadmin";t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -936,7 +943,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             <th class="num">Work Credit</th>
             ${i?'<th class="num" style="padding-right:22px;text-align:right">Actions</th>':""}
           </tr></thead>
-          <tbody>${P.personnel.map(e=>{const a=(e.status||"active").toLowerCase(),n=e.personId||e._id;return`<tr>
+          <tbody>${H.personnel.map(e=>{const a=(e.status||"active").toLowerCase(),n=e.personId||e._id;return`<tr>
               <td style="padding-left:22px"><strong>${escapeHtml(e.name)}</strong></td><td class="muted">${escapeHtml(e.duties||"")}</td>
               <td>
                 <select class="person-status-sel" data-id="${n}" style="padding:4px 10px;font-size:12.5px;font-weight:700;border-radius:6px;border:1px solid var(--border-sm);background:var(--bg-input);color:var(--text-1);cursor:pointer;">
@@ -960,8 +967,8 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
             </tr>`}).join("")}</tbody></table>
         </div>
       </div>
-    </section>`,ce(),document.querySelectorAll(".person-status-sel").forEach(e=>{e.onchange=async a=>{const n=e.dataset.id,s=a.target.value;try{await apiPut("/personnel/"+n,{status:s}),await q(),flashToast("Status updated to "+s),le(t)}catch(r){flashToast(r.message,!0)}}}),document.querySelectorAll(".edit-person-direct").forEach(e=>{e.onclick=()=>{const a=x.personnel.find(n=>String(n._id)===String(e.dataset.id));a&&re(a)}}),document.querySelectorAll(".del-person-direct").forEach(e=>{e.onclick=async()=>{const a=x.personnel.find(s=>String(s._id)===String(e.dataset.id)),n=a?a.name:"this person";if(confirm(`Are you sure you want to remove ${n}?
-(They will be safely retained in the database archive.)`))try{await apiDelete("/personnel/"+e.dataset.id),await q(),flashToast(`${n} removed`),le(t)}catch(s){flashToast(s.message,!0)}}})}const W=[["strategy","Strategy"],["cs","CS"],["website","Website"],["design","Design"],["copy","Copy"],["edit","Edit"],["shoot","Shoot"],["seo","SEO"],["smo","SMO"],["qc","QC"]];async function pt(t){const i=await apiGet("/roster");t.innerHTML=`
+    </section>`,ce(),document.querySelectorAll(".person-status-sel").forEach(e=>{e.onchange=async a=>{const n=e.dataset.id,s=a.target.value;try{await apiPut("/personnel/"+n,{status:s}),await q(),flashToast("Status updated to "+s),le(t)}catch(r){flashToast(r.message,!0)}}}),document.querySelectorAll(".edit-person-direct").forEach(e=>{e.onclick=()=>{const a=y.personnel.find(n=>String(n._id)===String(e.dataset.id));a&&re(a)}}),document.querySelectorAll(".del-person-direct").forEach(e=>{e.onclick=async()=>{const a=y.personnel.find(s=>String(s._id)===String(e.dataset.id)),n=a?a.name:"this person";if(confirm(`Are you sure you want to remove ${n}?
+(They will be safely retained in the database archive.)`))try{await apiDelete("/personnel/"+e.dataset.id),await q(),flashToast(`${n} removed`),le(t)}catch(s){flashToast(s.message,!0)}}})}const Y=[["strategy","Strategy"],["cs","CS"],["website","Website"],["design","Design"],["copy","Copy"],["edit","Edit"],["shoot","Shoot"],["seo","SEO"],["smo","SMO"],["qc","QC"]];async function pt(t){const i=await apiGet("/roster");t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -977,26 +984,26 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       </header>
       <div class="card table-card" style="padding:0;overflow:hidden">
         <div class="table-wrapper">
-          <table><thead><tr><th style="padding-left:22px">Client</th><th>Nature</th>${W.map(e=>`<th>${e[1]}</th>`).join("")}<th class="num">Difficulty</th><th class="num" style="padding-right:22px"></th></tr></thead>
+          <table><thead><tr><th style="padding-left:22px">Client</th><th>Nature</th>${Y.map(e=>`<th>${e[1]}</th>`).join("")}<th class="num">Difficulty</th><th class="num" style="padding-right:22px"></th></tr></thead>
           <tbody>${i.map(e=>`<tr>
             <td style="padding-left:22px"><strong>${escapeHtml(de(e.clientId))}</strong></td>
             <td><span class="badge ${e.nature==="Existing"?"green":"blue"}">${e.nature}</span></td>
-            ${W.map(a=>`<td>${escapeHtml(e.roles[a[0]]||"—")}</td>`).join("")}
+            ${Y.map(a=>`<td>${escapeHtml(e.roles[a[0]]||"—")}</td>`).join("")}
             <td class="num"><span class="badge ${e.difficulty>=9?"red":e.difficulty>=7?"amber":e.difficulty>=4?"blue":"green"}">${e.difficulty}</span></td>
             <td class="num" style="padding-right:22px"><button class="btn ghost small edit-roster" data-id="${e._id}">Edit</button></td>
           </tr>`).join("")||'<tr><td colspan="13"><div class="empty">No accounts yet.</div></td></tr>'}</tbody></table>
         </div>
       </div>
-    </section>`,document.getElementById("addAccountBtn").onclick=()=>be(null),document.querySelectorAll(".edit-roster").forEach(e=>e.onclick=()=>be(i.find(a=>a._id===e.dataset.id)))}function be(t){const i=!t,e=t||{_id:null,clientId:"",nature:"Existing",roles:{},difficulty:5,comments:""};W.forEach(n=>{e.roles[n[0]]==null&&(e.roles[n[0]]="")});const a=openModal(`
+    </section>`,document.getElementById("addAccountBtn").onclick=()=>be(null),document.querySelectorAll(".edit-roster").forEach(e=>e.onclick=()=>be(i.find(a=>a._id===e.dataset.id)))}function be(t){const i=!t,e=t||{_id:null,clientId:"",nature:"Existing",roles:{},difficulty:5,comments:""};Y.forEach(n=>{e.roles[n[0]]==null&&(e.roles[n[0]]="")});const a=openModal(`
     <h3>${i?"Add Account":"Edit Account"}</h3>
     <div class="field-row">
       <div class="field"><label>Client</label>
-        ${i?`<select id="rClient"><option value="">Select…</option>${x.clients.map(n=>`<option value="${n._id}">${escapeHtml(n.name)}</option>`).join("")}</select>`:`<input type="text" value="${escapeHtml(de(e.clientId))}" disabled>`}
+        ${i?`<select id="rClient"><option value="">Select…</option>${y.clients.map(n=>`<option value="${n._id}">${escapeHtml(n.name)}</option>`).join("")}</select>`:`<input type="text" value="${escapeHtml(de(e.clientId))}" disabled>`}
       </div>
       <div class="field"><label>Nature</label><select id="rNature"><option value="Existing" ${e.nature==="Existing"?"selected":""}>Existing</option><option value="Prospect" ${e.nature==="Prospect"?"selected":""}>Prospect</option></select></div>
     </div>
-    <div class="field-row">${W.slice(0,5).map(n=>`<div class="field"><label>${n[1]}</label><input type="text" class="r-role" data-key="${n[0]}" value="${escapeHtml(e.roles[n[0]])}"></div>`).join("")}</div>
-    <div class="field-row">${W.slice(5,10).map(n=>`<div class="field"><label>${n[1]}</label><input type="text" class="r-role" data-key="${n[0]}" value="${escapeHtml(e.roles[n[0]])}"></div>`).join("")}</div>
+    <div class="field-row">${Y.slice(0,5).map(n=>`<div class="field"><label>${n[1]}</label><input type="text" class="r-role" data-key="${n[0]}" value="${escapeHtml(e.roles[n[0]])}"></div>`).join("")}</div>
+    <div class="field-row">${Y.slice(5,10).map(n=>`<div class="field"><label>${n[1]}</label><input type="text" class="r-role" data-key="${n[0]}" value="${escapeHtml(e.roles[n[0]])}"></div>`).join("")}</div>
     <div class="field-row">
       <div class="field"><label>Difficulty (1-10)</label><input id="rDifficulty" type="number" min="1" max="10" value="${e.difficulty}"></div>
     </div>
@@ -1005,7 +1012,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       ${i?"":'<button class="btn danger" id="mDelete" style="margin-right:auto;">Remove</button>'}
       <button class="btn ghost" id="mCancel">Cancel</button>
       <button class="btn gold" id="mSave">Save</button>
-    </div>`);a.querySelector("#mCancel").onclick=()=>a.remove(),i||(a.querySelector("#mDelete").onclick=async()=>{confirm("Remove this account?")&&(await apiDelete("/roster/"+e._id),a.remove(),T())}),a.querySelector("#mSave").onclick=async()=>{const n={};a.querySelectorAll(".r-role").forEach(r=>n[r.dataset.key]=r.value.trim());const s={nature:a.querySelector("#rNature").value,roles:n,difficulty:Number(a.querySelector("#rDifficulty").value)||1,comments:a.querySelector("#rComments").value.trim()};try{if(i){const r=a.querySelector("#rClient").value;if(!r){flashToast("Select a client",!0);return}await apiPost("/roster",Object.assign({clientId:r},s))}else await apiPut("/roster/"+e._id,s);a.remove(),T()}catch(r){flashToast(r.message,!0)}}}function ut(t){if(!t)return"Deliverables";const i={count:"Deliverables",hours:"Hours",reels:"Reels",stories:"Stories",posts:"Posts"};return i[t]?i[t]:t.charAt(0).toUpperCase()+t.slice(1)}async function mt(t){const i=await apiGet("/targets"),e={day:"Daily",week:"Weekly",month:"Monthly"};t.innerHTML=`
+    </div>`);a.querySelector("#mCancel").onclick=()=>a.remove(),i||(a.querySelector("#mDelete").onclick=async()=>{confirm("Remove this account?")&&(await apiDelete("/roster/"+e._id),a.remove(),N())}),a.querySelector("#mSave").onclick=async()=>{const n={};a.querySelectorAll(".r-role").forEach(r=>n[r.dataset.key]=r.value.trim());const s={nature:a.querySelector("#rNature").value,roles:n,difficulty:Number(a.querySelector("#rDifficulty").value)||1,comments:a.querySelector("#rComments").value.trim()};try{if(i){const r=a.querySelector("#rClient").value;if(!r){flashToast("Select a client",!0);return}await apiPost("/roster",Object.assign({clientId:r},s))}else await apiPut("/roster/"+e._id,s);a.remove(),N()}catch(r){flashToast(r.message,!0)}}}function ut(t){if(!t)return"Deliverables";const i={count:"Deliverables",hours:"Hours",reels:"Reels",stories:"Stories",posts:"Posts"};return i[t]?i[t]:t.charAt(0).toUpperCase()+t.slice(1)}async function mt(t){const i=await apiGet("/targets"),e={day:"Daily",week:"Weekly",month:"Monthly"};t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -1037,21 +1044,21 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
               </tr>
             </thead>
             <tbody>
-              ${i.map(a=>{const n=a.personId?.name||"—",s=a.serviceId?.name||"—",r=ut(a.unit),u=e[a.period]||(a.period?a.period.toUpperCase():"Daily"),g=a.actual||0,p=a.quantity>0?g/a.quantity:0,o=Math.round(p*100),d=p>=1?"green":p>=.6?"amber":"red",m=p>=1?"✓ Met":p>=.6?"Behind":"Off Pace",l=Math.min(o,100);return`
+              ${i.map(a=>{const n=a.personId?.name||"—",s=a.serviceId?.name||"—",r=ut(a.unit),m=e[a.period]||(a.period?a.period.toUpperCase():"Daily"),b=a.actual||0,u=a.quantity>0?b/a.quantity:0,o=Math.round(u*100),d=u>=1?"green":u>=.6?"amber":"red",v=u>=1?"✓ Met":u>=.6?"Behind":"Off Pace",p=Math.min(o,100);return`
                 <tr>
                   <td style="padding-left:22px"><strong>${escapeHtml(n)}</strong></td>
                   <td><span class="badge blue" style="white-space:normal;line-height:1.3;display:inline-block;padding:4px 8px;font-size:12px">${escapeHtml(s)}</span></td>
                   <td><span style="font-size:14px;font-weight:700;color:var(--text-1)">${a.quantity}</span></td>
                   <td><span class="badge gray">${escapeHtml(r)}</span></td>
-                  <td><span class="badge gray" style="font-weight:600">${u}</span></td>
+                  <td><span class="badge gray" style="font-weight:600">${m}</span></td>
                   <td>
                     <div style="display:flex;flex-direction:column;gap:4px">
                       <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px">
-                        <span style="font-weight:700;color:var(--text-1)">${g} / ${a.quantity} <span style="font-weight:500;color:var(--text-3)">(${o}%)</span></span>
-                        <span class="badge ${d}" style="font-size:10px;padding:1px 5px">${m}</span>
+                        <span style="font-weight:700;color:var(--text-1)">${b} / ${a.quantity} <span style="font-weight:500;color:var(--text-3)">(${o}%)</span></span>
+                        <span class="badge ${d}" style="font-size:10px;padding:1px 5px">${v}</span>
                       </div>
                       <div style="height:5px;width:100%;background:var(--bg-surface);border-radius:10px;overflow:hidden;border:1px solid var(--border-xs)">
-                        <div style="width:${l}%;height:100%;background:var(--${d==="green"?"green":"amber"}-500);border-radius:10px;transition:width 0.6s ease"></div>
+                        <div style="width:${p}%;height:100%;background:var(--${d==="green"?"green":"amber"}-500);border-radius:10px;transition:width 0.6s ease"></div>
                       </div>
                     </div>
                   </td>
@@ -1067,21 +1074,21 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         </div>
       </div>
     </section>
-  `,document.getElementById("addAdminTargetBtn").onclick=()=>fe(null),document.querySelectorAll(".edit-target").forEach(a=>{a.onclick=()=>fe(i.find(n=>n._id===a.dataset.id))}),document.querySelectorAll(".del-target").forEach(a=>{a.onclick=async()=>{if(confirm("Remove this target?"))try{await apiDelete("/targets/"+a.dataset.id),flashToast("Target removed"),T()}catch(n){flashToast(n.message,!0)}}})}function fe(t){const i=!t;t=t||{personId:x.personnel[0]?._id,serviceId:x.services[0]?._id,quantity:5,unit:"reels",period:"day"};const e=t.personId?._id||t.personId||"",a=t.serviceId?._id||t.serviceId||"",s=["reels","stories","posts","count","hours"].includes(t.unit),r=openModal(`
+  `,document.getElementById("addAdminTargetBtn").onclick=()=>fe(null),document.querySelectorAll(".edit-target").forEach(a=>{a.onclick=()=>fe(i.find(n=>n._id===a.dataset.id))}),document.querySelectorAll(".del-target").forEach(a=>{a.onclick=async()=>{if(confirm("Remove this target?"))try{await apiDelete("/targets/"+a.dataset.id),flashToast("Target removed"),N()}catch(n){flashToast(n.message,!0)}}})}function fe(t){const i=!t;t=t||{personId:y.personnel[0]?._id,serviceId:y.services[0]?._id,quantity:5,unit:"reels",period:"day"};const e=t.personId?._id||t.personId||"",a=t.serviceId?._id||t.serviceId||"",s=["reels","stories","posts","count","hours"].includes(t.unit),r=openModal(`
     <h3>${i?"Assign New":"Edit"} Target</h3>
     <p style="font-size:12.5px;color:var(--text-3);margin-bottom:16px">Set output goals for reels, stories, posts, hours, or any custom deliverable.</p>
 
     <div class="field" style="margin-bottom:12px">
       <label>Personnel Member *</label>
       <select id="mTgtPerson">
-        ${x.personnel.map(o=>`<option value="${o._id}" ${String(o._id)===String(e)?"selected":""}>${escapeHtml(o.name)}</option>`).join("")}
+        ${y.personnel.map(o=>`<option value="${o._id}" ${String(o._id)===String(e)?"selected":""}>${escapeHtml(o.name)}</option>`).join("")}
       </select>
     </div>
 
     <div class="field" style="margin-bottom:12px">
       <label>Service / Deliverable Type *</label>
       <select id="mTgtService">
-        ${x.services.map(o=>`<option value="${o._id}" ${String(o._id)===String(a)?"selected":""}>${escapeHtml(o.name)}</option>`).join("")}
+        ${y.services.map(o=>`<option value="${o._id}" ${String(o._id)===String(a)?"selected":""}>${escapeHtml(o.name)}</option>`).join("")}
       </select>
     </div>
 
@@ -1125,7 +1132,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <button class="btn ghost" id="mCancel">Cancel</button>
       <button class="btn gold" id="mSave">Save Target</button>
     </div>
-  `);bindAttachmentUploader("mTgtAttachments",{existing:t.attachments||[]});const u=r.querySelector("#mTgtUnit"),g=r.querySelector("#mTgtCustomUnitWrap"),p=r.querySelector("#mTgtCustomUnit");u.onchange=()=>{u.value==="custom"?(g.style.display="flex",p.focus()):g.style.display="none"},r.querySelector("#mCancel").onclick=()=>r.remove(),r.querySelector("#mSave").onclick=async()=>{let o=u.value;o==="custom"&&(o=p.value.trim()||"Deliverables");const d=getUploaderAttachments("mTgtAttachments"),m={personId:r.querySelector("#mTgtPerson").value,serviceId:r.querySelector("#mTgtService").value,quantity:Number(r.querySelector("#mTgtQty").value)||1,unit:o,period:r.querySelector("#mTgtPeriod").value,attachments:d};if(!m.personId||!m.serviceId){flashToast("Person and Service are required",!0);return}try{i?await apiPost("/targets",m):await apiPut("/targets/"+t._id,m),flashToast("Target saved successfully! 🎯"),r.remove(),T()}catch(l){flashToast(l.message,!0)}}}async function vt(t){const[i,e]=await Promise.all([apiGet("/salary/grades"),apiGet("/salary/assignments")]);x.salaryGrades=i,x.salaryAssignments=e;const a={};e.forEach(n=>a[n.personId]=n.gradeId),t.innerHTML=`
+  `);bindAttachmentUploader("mTgtAttachments",{existing:t.attachments||[]});const m=r.querySelector("#mTgtUnit"),b=r.querySelector("#mTgtCustomUnitWrap"),u=r.querySelector("#mTgtCustomUnit");m.onchange=()=>{m.value==="custom"?(b.style.display="flex",u.focus()):b.style.display="none"},r.querySelector("#mCancel").onclick=()=>r.remove(),r.querySelector("#mSave").onclick=async()=>{let o=m.value;o==="custom"&&(o=u.value.trim()||"Deliverables");const d=getUploaderAttachments("mTgtAttachments"),v={personId:r.querySelector("#mTgtPerson").value,serviceId:r.querySelector("#mTgtService").value,quantity:Number(r.querySelector("#mTgtQty").value)||1,unit:o,period:r.querySelector("#mTgtPeriod").value,attachments:d};if(!v.personId||!v.serviceId){flashToast("Person and Service are required",!0);return}try{i?await apiPost("/targets",v):await apiPut("/targets/"+t._id,v),flashToast("Target saved successfully! 🎯"),r.remove(),N()}catch(p){flashToast(p.message,!0)}}}async function vt(t){const[i,e]=await Promise.all([apiGet("/salary/grades"),apiGet("/salary/assignments")]);y.salaryGrades=i,y.salaryAssignments=e;const a={};e.forEach(n=>a[n.personId]=n.gradeId),t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -1144,14 +1151,14 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <div style="margin:10px 0 24px;"><button class="btn ghost small" id="addGradeBtn">+ Add Grade</button></div>
       <h3 style="font-size:15px;margin-bottom:8px;">Assign Grades</h3>
       <div class="card"><table><thead><tr><th>Person</th><th>Status</th><th class="num">Grade</th></tr></thead>
-      <tbody>${x.personnel.map(n=>`<tr><td><strong>${escapeHtml(n.name)}</strong><div class="muted">${escapeHtml(n.duties||"")}</div></td>
+      <tbody>${y.personnel.map(n=>`<tr><td><strong>${escapeHtml(n.name)}</strong><div class="muted">${escapeHtml(n.duties||"")}</div></td>
         <td><span class="badge green">${n.status}</span></td>
         <td class="num"><select class="grade-select" data-id="${n._id}"><option value="">Not set</option>${i.map(s=>`<option value="${s._id}" ${a[n._id]===s._id?"selected":""}>${escapeHtml(s.label)}</option>`).join("")}</select></td>
       </tr>`).join("")}</tbody></table></div>
-    </section>`,document.getElementById("addGradeBtn").onclick=()=>he(null),document.querySelectorAll(".edit-grade").forEach(n=>n.onclick=()=>he(i.find(s=>s._id===n.dataset.id))),document.querySelectorAll(".del-grade").forEach(n=>n.onclick=async()=>{confirm("Remove grade?")&&(await apiDelete("/salary/grades/"+n.dataset.id),T())}),document.querySelectorAll(".grade-select").forEach(n=>{n.onchange=async()=>{await apiPut("/salary/assignments/"+n.dataset.id,{gradeId:n.value||null}),flashToast("Saved")}})}function he(t){const i=!t;t=t||{label:"",min:0,max:0};const e=openModal(`<h3>${i?"Add":"Edit"} Grade</h3>
+    </section>`,document.getElementById("addGradeBtn").onclick=()=>he(null),document.querySelectorAll(".edit-grade").forEach(n=>n.onclick=()=>he(i.find(s=>s._id===n.dataset.id))),document.querySelectorAll(".del-grade").forEach(n=>n.onclick=async()=>{confirm("Remove grade?")&&(await apiDelete("/salary/grades/"+n.dataset.id),N())}),document.querySelectorAll(".grade-select").forEach(n=>{n.onchange=async()=>{await apiPut("/salary/assignments/"+n.dataset.id,{gradeId:n.value||null}),flashToast("Saved")}})}function he(t){const i=!t;t=t||{label:"",min:0,max:0};const e=openModal(`<h3>${i?"Add":"Edit"} Grade</h3>
     <div class="field"><label>Label</label><input id="gLabel" type="text" value="${escapeHtml(t.label)}"></div>
     <div class="field-row"><div class="field"><label>Range Start (₹)</label><input id="gMin" type="number" value="${t.min}"></div><div class="field"><label>Range End (₹)</label><input id="gMax" type="number" value="${t.max}"></div></div>
-    <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save</button></div>`);e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a={label:e.querySelector("#gLabel").value.trim(),min:Number(e.querySelector("#gMin").value)||0,max:Number(e.querySelector("#gMax").value)||0};if(!a.label){flashToast("Label required",!0);return}try{i?await apiPost("/salary/grades",a):await apiPut("/salary/grades/"+t._id,a),e.remove(),T()}catch(n){flashToast(n.message,!0)}}}function Te(t){const i={active:"green","work from home":"blue",wfh:"blue","on leave":"amber",inactive:"gray"};t.innerHTML=`
+    <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save</button></div>`);e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a={label:e.querySelector("#gLabel").value.trim(),min:Number(e.querySelector("#gMin").value)||0,max:Number(e.querySelector("#gMax").value)||0};if(!a.label){flashToast("Label required",!0);return}try{i?await apiPost("/salary/grades",a):await apiPut("/salary/grades/"+t._id,a),e.remove(),N()}catch(n){flashToast(n.message,!0)}}}function Ne(t){const i={active:"green","work from home":"blue",wfh:"blue","on leave":"amber",inactive:"gray"};t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -1175,7 +1182,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <div class="card" style="margin-bottom:24px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
           <div>
-            <h3 style="font-size:16px;font-weight:800;color:var(--text-1);margin:0 0 2px 0">Team Personnel (${x.personnel.length})</h3>
+            <h3 style="font-size:16px;font-weight:800;color:var(--text-1);margin:0 0 2px 0">Team Personnel (${y.personnel.length})</h3>
             <div style="font-size:12px;color:var(--text-3)">Active team members, capacities, and working arrangements</div>
           </div>
           <button class="btn gold small" id="addPersonBtn" type="button">+ Add Person</button>
@@ -1192,7 +1199,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
               </tr>
             </thead>
             <tbody>
-              ${x.personnel.map(s=>`
+              ${y.personnel.map(s=>`
                 <tr>
                   <td><strong>${escapeHtml(s.name)}</strong></td>
                   <td>${escapeHtml(s.duties||"—")}</td>
@@ -1216,7 +1223,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <div class="card" style="margin-bottom:24px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
           <div>
-            <h3 style="font-size:16px;font-weight:800;color:var(--text-1);margin:0 0 2px 0">Client Accounts (${x.clients.length})</h3>
+            <h3 style="font-size:16px;font-weight:800;color:var(--text-1);margin:0 0 2px 0">Client Accounts (${y.clients.length})</h3>
             <div style="font-size:12px;color:var(--text-3)">Corporate clients, account details, and brand specifications</div>
           </div>
           <button class="btn gold small" id="addClientBtn" type="button">+ Add Client</button>
@@ -1231,7 +1238,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
               </tr>
             </thead>
             <tbody>
-              ${x.clients.map(s=>`
+              ${y.clients.map(s=>`
                 <tr>
                   <td><strong>${escapeHtml(s.name)}</strong></td>
                   <td>${s.notes?escapeHtml(s.notes):'<span class="muted">—</span>'}</td>
@@ -1250,7 +1257,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
           <div>
-            <h3 style="font-size:16px;font-weight:800;color:var(--text-1);margin:0 0 2px 0">Service Offerings (${x.services.length})</h3>
+            <h3 style="font-size:16px;font-weight:800;color:var(--text-1);margin:0 0 2px 0">Service Offerings (${y.services.length})</h3>
             <div style="font-size:12px;color:var(--text-3)">Standard deliverable offerings and reference effort hours</div>
           </div>
           <button class="btn gold small" id="addServiceBtn" type="button">+ Add Service</button>
@@ -1265,7 +1272,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
               </tr>
             </thead>
             <tbody>
-              ${x.services.map(s=>`
+              ${y.services.map(s=>`
                 <tr>
                   <td><strong>${escapeHtml(s.name)}</strong></td>
                   <td class="num"><strong>${s.hours||0} hrs</strong> baseline</td>
@@ -1280,7 +1287,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         </div>
       </div>
     </section>
-  `;const e=document.getElementById("addPersonBtn");e&&(e.onclick=()=>re(null)),document.querySelectorAll(".edit-person").forEach(s=>s.onclick=()=>re(x.personnel.find(r=>r._id===s.dataset.id))),document.querySelectorAll(".del-person").forEach(s=>s.onclick=async()=>{confirm("Remove this person?")&&(await apiDelete("/personnel/"+s.dataset.id),await q(),T())}),document.querySelectorAll(".person-modules-btn").forEach(s=>{s.onclick=()=>{const r=s.dataset.id,u=s.dataset.name||"",g=(x.users||[]).find(p=>String(p.personnelId?._id||p.personnelId)===String(r))||(x.users||[]).find(p=>p.name&&p.name.toLowerCase()===u.toLowerCase());g?Ie(g):flashToast(`No user login account found for ${u} yet. Create one in the Users tab to set modules!`,"info")}});const a=document.getElementById("addClientBtn");a&&(a.onclick=()=>ye(null)),document.querySelectorAll(".edit-client").forEach(s=>s.onclick=()=>ye(x.clients.find(r=>r._id===s.dataset.id))),document.querySelectorAll(".del-client").forEach(s=>s.onclick=async()=>{confirm("Remove this client?")&&(await apiDelete("/clients/"+s.dataset.id),await q(),T())});const n=document.getElementById("addServiceBtn");n&&(n.onclick=()=>xe(null)),document.querySelectorAll(".edit-service").forEach(s=>s.onclick=()=>xe(x.services.find(r=>r._id===s.dataset.id))),document.querySelectorAll(".del-service").forEach(s=>s.onclick=async()=>{confirm("Remove this service?")&&(await apiDelete("/services/"+s.dataset.id),await q(),T())}),Ue(t),z?.role==="superadmin"&&bt(),S.tabParams?.section==="sidebar-customizer"&&setTimeout(()=>{const s=document.getElementById("sidebarCustomizerCard");s&&(s.scrollIntoView({behavior:"smooth",block:"start"}),s.style.outline="2px solid #0070F3",setTimeout(()=>s.style.outline="",1500))},120)}function M(){return ee||(ee=JSON.parse(JSON.stringify(Se()))),ee}function gt(){const t=M(),i=D!=="__global__",e=i?(x.users||[]).find(s=>s._id===D):null,a=i&&e?e.role==="superadmin"?"admin":e.role:F||"admin",n=[{key:"admin",label:"🛡️ Admin Dashboard"},{key:"employee",label:"💼 Employee Workspace"},{key:"accounts",label:"💳 Accounts & Billing"},{key:"client",label:"🏢 Client Portal"}];return`
+  `;const e=document.getElementById("addPersonBtn");e&&(e.onclick=()=>re(null)),document.querySelectorAll(".edit-person").forEach(s=>s.onclick=()=>re(y.personnel.find(r=>r._id===s.dataset.id))),document.querySelectorAll(".del-person").forEach(s=>s.onclick=async()=>{confirm("Remove this person?")&&(await apiDelete("/personnel/"+s.dataset.id),await q(),N())}),document.querySelectorAll(".person-modules-btn").forEach(s=>{s.onclick=()=>{const r=s.dataset.id,m=s.dataset.name||"",b=(y.users||[]).find(u=>String(u.personnelId?._id||u.personnelId)===String(r))||(y.users||[]).find(u=>u.name&&u.name.toLowerCase()===m.toLowerCase());b?Te(b):flashToast(`No user login account found for ${m} yet. Create one in the Users tab to set modules!`,"info")}});const a=document.getElementById("addClientBtn");a&&(a.onclick=()=>ye(null)),document.querySelectorAll(".edit-client").forEach(s=>s.onclick=()=>ye(y.clients.find(r=>r._id===s.dataset.id))),document.querySelectorAll(".del-client").forEach(s=>s.onclick=async()=>{confirm("Remove this client?")&&(await apiDelete("/clients/"+s.dataset.id),await q(),N())});const n=document.getElementById("addServiceBtn");n&&(n.onclick=()=>xe(null)),document.querySelectorAll(".edit-service").forEach(s=>s.onclick=()=>xe(y.services.find(r=>r._id===s.dataset.id))),document.querySelectorAll(".del-service").forEach(s=>s.onclick=async()=>{confirm("Remove this service?")&&(await apiDelete("/services/"+s.dataset.id),await q(),N())}),Ue(t),z?.role==="superadmin"&&bt(),$.tabParams?.section==="sidebar-customizer"&&setTimeout(()=>{const s=document.getElementById("sidebarCustomizerCard");s&&(s.scrollIntoView({behavior:"smooth",block:"start"}),s.style.outline="2px solid #0070F3",setTimeout(()=>s.style.outline="",1500))},120)}function L(){return ee||(ee=JSON.parse(JSON.stringify(Se()))),ee}function gt(){const t=L(),i=D!=="__global__",e=i?(y.users||[]).find(s=>s._id===D):null,a=i&&e?e.role==="superadmin"?"admin":e.role:O||"admin",n=[{key:"admin",label:"🛡️ Admin Dashboard"},{key:"employee",label:"💼 Employee Workspace"},{key:"accounts",label:"💳 Accounts & Billing"},{key:"client",label:"🏢 Client Portal"}];return`
     <div class="nav-customizer-card" id="sidebarCustomizerCard">
       <div class="nav-customizer-header">
         <div>
@@ -1321,7 +1328,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <select id="customizerPersonSelect" class="input small" style="min-width:290px;font-weight:600;">
             <option value="__global__" ${i?"":"selected"}>🌐 Global Role Defaults (All Users)</option>
             <optgroup label="── Customize Specific Person ──">
-              ${(x.users||[]).map(s=>{const r=s.customModules&&Object.keys(s.customModules).length>0;return`
+              ${(y.users||[]).map(s=>{const r=s.customModules&&Object.keys(s.customModules).length>0;return`
                   <option value="${s._id}" ${D===s._id?"selected":""}>
                     👤 ${escapeHtml(s.name)} (${s.role.toUpperCase()})${r?" ★ Custom":""}
                   </option>
@@ -1347,10 +1354,10 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <span class="pill-counter" id="dashCount_user" style="background:#0070F3;color:#fff;padding:3px 9px;border-radius:10px;font-weight:700;font-size:11.5px;"></span>
       </div>`:`
       <div class="nav-customizer-dash-tabs" id="navDashTabs">
-        ${n.map(s=>{const r=t[s.key]||[],u=r.filter(p=>p.visible!==!1).length,g=r.length;return`
+        ${n.map(s=>{const r=t[s.key]||[],m=r.filter(u=>u.visible!==!1).length,b=r.length;return`
             <button type="button" class="nav-dash-pill ${a===s.key?"active":""}" data-dash="${s.key}">
               <span>${s.label}</span>
-              <span class="pill-counter" id="dashCount_${s.key}">${u} / ${g} visible</span>
+              <span class="pill-counter" id="dashCount_${s.key}">${m} / ${b} visible</span>
             </button>
           `}).join("")}
       </div>`}
@@ -1358,7 +1365,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <!-- Toolbar with Quick All-Module Show / Hide -->
       <div class="nav-customizer-toolbar">
         <div style="display:flex;align-items:center;gap:10px;flex:1;max-width:320px;">
-          <input type="text" class="input small" id="navItemSearch" placeholder="Search sidebar tabs..." value="${escapeHtml(O)}" style="width:100%;">
+          <input type="text" class="input small" id="navItemSearch" placeholder="Search sidebar tabs..." value="${escapeHtml(J)}" style="width:100%;">
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="btn ghost small" id="navShowAllBtn" style="color:#10b981;border-color:rgba(16,185,129,0.3);font-weight:600;" title="Make all modules visible for this scope">
@@ -1372,38 +1379,38 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
 
       <!-- Nav Items Grid -->
       <div class="nav-items-grid" id="navItemsGrid">
-        ${V(a,t,O)}
+        ${W(a,t,J)}
       </div>
     </div>
-  `}function V(t,i,e=""){const a=D!=="__global__",n=a?(x.users||[]).find(g=>g._id===D):null,s=i[t]||G[t]||[],r=(e||"").toLowerCase().trim(),u=s.filter(g=>r?g.label&&g.label.toLowerCase().includes(r)||g.key&&g.key.toLowerCase().includes(r)||g.category&&g.category.toLowerCase().includes(r):!0);return u.length===0?`<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--text-3);font-size:13px;">No sidebar tabs found matching "${escapeHtml(e)}"</div>`:u.map(g=>{let p=g.visible!==!1;a&&n&&n.customModules&&n.customModules[g.key]!==void 0&&(p=!!n.customModules[g.key]);const o=!!g.locked;return`
-      <div class="nav-item-card ${p?"":"is-hidden"}" data-dash="${t}" data-key="${g.key}">
+  `}function W(t,i,e=""){const a=D!=="__global__",n=a?(y.users||[]).find(b=>b._id===D):null,s=i[t]||G[t]||[],r=(e||"").toLowerCase().trim(),m=s.filter(b=>r?b.label&&b.label.toLowerCase().includes(r)||b.key&&b.key.toLowerCase().includes(r)||b.category&&b.category.toLowerCase().includes(r):!0);return m.length===0?`<div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--text-3);font-size:13px;">No sidebar tabs found matching "${escapeHtml(e)}"</div>`:m.map(b=>{let u=b.visible!==!1;a&&n&&n.customModules&&n.customModules[b.key]!==void 0&&(u=!!n.customModules[b.key]);const o=!!b.locked;return`
+      <div class="nav-item-card ${u?"":"is-hidden"}" data-dash="${t}" data-key="${b.key}">
         <div style="display:flex;align-items:center;gap:12px;overflow:hidden;">
           <div style="font-size:22px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06);border-radius:8px;flex-shrink:0;">
-            ${g.icon||"📌"}
+            ${b.icon||"📌"}
           </div>
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <strong style="font-size:13px;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(g.label)}</strong>
+              <strong style="font-size:13px;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(b.label)}</strong>
               ${o?'<span class="badge blue" style="font-size:10px;padding:1px 5px;">🔒 System Required</span>':""}
-              ${g.superadminOnly?'<span class="badge purple" style="font-size:10px;padding:1px 5px;">👑 Superadmin</span>':""}
+              ${b.superadminOnly?'<span class="badge purple" style="font-size:10px;padding:1px 5px;">👑 Superadmin</span>':""}
             </div>
             <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
-              <span style="font-size:11px;color:var(--text-3);font-family:monospace;">${g.key}</span>
-              ${g.category?`<span style="font-size:11px;color:var(--text-3);">· ${g.category}</span>`:""}
-              <span class="nav-status-indicator" style="font-size:11px;font-weight:600;color:${p?"#10b981":"#f59e0b"};">
-                ${p?"● Visible":"○ Hidden"}
+              <span style="font-size:11px;color:var(--text-3);font-family:monospace;">${b.key}</span>
+              ${b.category?`<span style="font-size:11px;color:var(--text-3);">· ${b.category}</span>`:""}
+              <span class="nav-status-indicator" style="font-size:11px;font-weight:600;color:${u?"#10b981":"#f59e0b"};">
+                ${u?"● Visible":"○ Hidden"}
               </span>
             </div>
           </div>
         </div>
         <div style="margin-left:12px;flex-shrink:0;">
-          <label class="ci-switch" title="${o?"Cannot hide settings to prevent lockout":p?"Click to hide from sidebar":"Click to show in sidebar"}">
-            <input type="checkbox" class="nav-toggle-input" data-dash="${t}" data-key="${g.key}" ${p?"checked":""} ${o?"disabled":""}>
+          <label class="ci-switch" title="${o?"Cannot hide settings to prevent lockout":u?"Click to hide from sidebar":"Click to show in sidebar"}">
+            <input type="checkbox" class="nav-toggle-input" data-dash="${t}" data-key="${b.key}" ${u?"checked":""} ${o?"disabled":""}>
             <span class="ci-switch-slider"></span>
           </label>
         </div>
       </div>
-    `}).join("")}function K(){const t=M(),i=D!=="__global__",e=i?(x.users||[]).find(a=>a._id===D):null;if(i&&e){const a=e.role==="superadmin"?"admin":e.role,n=t[a]||G[a]||[];let s=0;n.forEach(u=>{e.customModules&&e.customModules[u.key]!==void 0?e.customModules[u.key]&&s++:u.visible!==!1&&s++});const r=document.getElementById("dashCount_user");r&&(r.textContent=`${s} / ${n.length} modules visible`)}else["admin","employee","accounts","client"].forEach(a=>{const n=document.getElementById(`dashCount_${a}`);if(n){const s=t[a]||[],r=s.filter(u=>u.visible!==!1).length;n.textContent=`${r} / ${s.length} visible`}})}function bt(t){const i=document.getElementById("sidebarCustomizerCard");if(!i)return;const e=document.getElementById("customizerPersonSelect");e&&(e.onchange=p=>{if(D=p.target.value,D!=="__global__"){const d=(x.users||[]).find(m=>m._id===D);d&&(F=d.role==="superadmin"?"admin":d.role,d.customModules||(d.customModules={}))}const o=document.getElementById("content");o&&Te(o)}),i.querySelectorAll(".nav-dash-pill").forEach(p=>{p.onclick=()=>{F=p.dataset.dash,i.querySelectorAll(".nav-dash-pill").forEach(d=>d.classList.toggle("active",d===p));const o=document.getElementById("navItemsGrid");o&&(o.innerHTML=V(F,M(),O),r())}});const a=document.getElementById("navItemSearch");a&&(a.oninput=p=>{O=p.target.value;const o=document.getElementById("navItemsGrid");o&&(o.innerHTML=V(F,M(),O),r())});const n=document.getElementById("navShowAllBtn");n&&(n.onclick=()=>{const p=D!=="__global__",o=p?(x.users||[]).find(h=>h._id===D):null,d=M(),m=p&&o?o.role==="superadmin"?"admin":o.role:F,l=d[m]||G[m]||[];p&&o?(o.customModules||(o.customModules={}),l.forEach(h=>{o.customModules[h.key]=!0})):l.forEach(h=>{h.visible=!0});const y=document.getElementById("navItemsGrid");y&&(y.innerHTML=V(m,d,O),r()),K()});const s=document.getElementById("navHideAllBtn");s&&(s.onclick=()=>{const p=D!=="__global__",o=p?(x.users||[]).find(h=>h._id===D):null,d=M(),m=p&&o?o.role==="superadmin"?"admin":o.role:F,l=d[m]||G[m]||[];p&&o?(o.customModules||(o.customModules={}),l.forEach(h=>{o.customModules[h.key]=!!h.locked})):l.forEach(h=>{h.locked||(h.visible=!1)});const y=document.getElementById("navItemsGrid");y&&(y.innerHTML=V(m,d,O),r()),K()});function r(){i.querySelectorAll(".nav-toggle-input").forEach(p=>{p.onchange=()=>{const o=p.dataset.dash,d=p.dataset.key,m=D!=="__global__",l=m?(x.users||[]).find(c=>c._id===D):null,y=M();if(m&&l)l.customModules||(l.customModules={}),l.customModules[d]=p.checked;else{const c=(y[o]||[]).find(b=>b.key===d);c&&!c.locked&&(c.visible=p.checked)}const h=p.closest(".nav-item-card");if(h){h.classList.toggle("is-hidden",!p.checked);const c=h.querySelector(".nav-status-indicator");c&&(c.textContent=p.checked?"● Visible":"○ Hidden",c.style.color=p.checked?"#10b981":"#f59e0b")}K()}})}r(),K();const u=document.getElementById("saveNavConfigBtn");u&&(u.onclick=async()=>{u.disabled=!0,u.textContent="Saving…";try{const p=D!=="__global__",o=p?(x.users||[]).find(d=>d._id===D):null;if(p&&o)await oe(o._id,o.customModules||{}),flashToast(`✅ Module permissions saved for ${o.name}!`,"success");else{const d=M();await je(d),flashToast("✅ Dashboard sidebar settings saved! Updating navigation...","success")}setTimeout(()=>{L()},300)}catch(p){flashToast("❌ Failed to save navigation: "+p.message,"error"),u.disabled=!1,u.textContent="💾 Save Navigation Settings"}});const g=document.getElementById("resetNavDefaultsBtn");g&&(g.onclick=async()=>{const p=D!=="__global__",o=p?(x.users||[]).find(d=>d._id===D):null;if(p&&o){if(!confirm(`Reset ${o.name}'s module permissions back to role defaults?`))return;g.disabled=!0,g.textContent="Resetting…";try{o.customModules={},await oe(o._id,{}),flashToast(`↺ ${o.name}'s modules reset to role default!`,"success"),L()}catch(d){flashToast("❌ Failed to reset: "+d.message,"error"),g.disabled=!1,g.textContent="↺ Reset to Role Default"}}else{if(!confirm("Are you sure you want to reset sidebar navigation for all dashboards back to default visible tabs?"))return;g.disabled=!0,g.textContent="Resetting…";try{const d=await Fe();ee=JSON.parse(JSON.stringify(d.config||G)),flashToast("↺ Sidebar navigation reset to defaults!","success"),L()}catch(d){flashToast("❌ Failed to reset navigation: "+d.message,"error"),g.disabled=!1,g.textContent="↺ Reset to Defaults"}}})}function Ie(t){if(!t)return;const i=t.role==="superadmin"?"admin":t.role,e=G[i]||[],a=Se()[i]||e;let n={...t.customModules||{}};function s(o){if(n[o]!==void 0)return!!n[o];const d=a.find(m=>m.key===o);return d?d.visible!==!1:!0}function r(){return e.filter(o=>s(o.key)).length}function u(){return`
+    `}).join("")}function K(){const t=L(),i=D!=="__global__",e=i?(y.users||[]).find(a=>a._id===D):null;if(i&&e){const a=e.role==="superadmin"?"admin":e.role,n=t[a]||G[a]||[];let s=0;n.forEach(m=>{e.customModules&&e.customModules[m.key]!==void 0?e.customModules[m.key]&&s++:m.visible!==!1&&s++});const r=document.getElementById("dashCount_user");r&&(r.textContent=`${s} / ${n.length} modules visible`)}else["admin","employee","accounts","client"].forEach(a=>{const n=document.getElementById(`dashCount_${a}`);if(n){const s=t[a]||[],r=s.filter(m=>m.visible!==!1).length;n.textContent=`${r} / ${s.length} visible`}})}function bt(t){const i=document.getElementById("sidebarCustomizerCard");if(!i)return;const e=document.getElementById("customizerPersonSelect");e&&(e.onchange=u=>{if(D=u.target.value,D!=="__global__"){const d=(y.users||[]).find(v=>v._id===D);d&&(O=d.role==="superadmin"?"admin":d.role,d.customModules||(d.customModules={}))}const o=document.getElementById("content");o&&Ne(o)}),i.querySelectorAll(".nav-dash-pill").forEach(u=>{u.onclick=()=>{O=u.dataset.dash,i.querySelectorAll(".nav-dash-pill").forEach(d=>d.classList.toggle("active",d===u));const o=document.getElementById("navItemsGrid");o&&(o.innerHTML=W(O,L(),J),r())}});const a=document.getElementById("navItemSearch");a&&(a.oninput=u=>{J=u.target.value;const o=document.getElementById("navItemsGrid");o&&(o.innerHTML=W(O,L(),J),r())});const n=document.getElementById("navShowAllBtn");n&&(n.onclick=()=>{const u=D!=="__global__",o=u?(y.users||[]).find(x=>x._id===D):null,d=L(),v=u&&o?o.role==="superadmin"?"admin":o.role:O,p=d[v]||G[v]||[];u&&o?(o.customModules||(o.customModules={}),p.forEach(x=>{o.customModules[x.key]=!0})):p.forEach(x=>{x.visible=!0});const k=document.getElementById("navItemsGrid");k&&(k.innerHTML=W(v,d,J),r()),K()});const s=document.getElementById("navHideAllBtn");s&&(s.onclick=()=>{const u=D!=="__global__",o=u?(y.users||[]).find(x=>x._id===D):null,d=L(),v=u&&o?o.role==="superadmin"?"admin":o.role:O,p=d[v]||G[v]||[];u&&o?(o.customModules||(o.customModules={}),p.forEach(x=>{o.customModules[x.key]=!!x.locked})):p.forEach(x=>{x.locked||(x.visible=!1)});const k=document.getElementById("navItemsGrid");k&&(k.innerHTML=W(v,d,J),r()),K()});function r(){i.querySelectorAll(".nav-toggle-input").forEach(u=>{u.onchange=()=>{const o=u.dataset.dash,d=u.dataset.key,v=D!=="__global__",p=v?(y.users||[]).find(l=>l._id===D):null,k=L();if(v&&p)p.customModules||(p.customModules={}),p.customModules[d]=u.checked;else{const l=(k[o]||[]).find(c=>c.key===d);l&&!l.locked&&(l.visible=u.checked)}const x=u.closest(".nav-item-card");if(x){x.classList.toggle("is-hidden",!u.checked);const l=x.querySelector(".nav-status-indicator");l&&(l.textContent=u.checked?"● Visible":"○ Hidden",l.style.color=u.checked?"#10b981":"#f59e0b")}K()}})}r(),K();const m=document.getElementById("saveNavConfigBtn");m&&(m.onclick=async()=>{m.disabled=!0,m.textContent="Saving…";try{const u=D!=="__global__",o=u?(y.users||[]).find(d=>d._id===D):null;if(u&&o)await oe(o._id,o.customModules||{}),flashToast(`✅ Module permissions saved for ${o.name}!`,"success");else{const d=L();await je(d),flashToast("✅ Dashboard sidebar settings saved! Updating navigation...","success")}setTimeout(()=>{U()},300)}catch(u){flashToast("❌ Failed to save navigation: "+u.message,"error"),m.disabled=!1,m.textContent="💾 Save Navigation Settings"}});const b=document.getElementById("resetNavDefaultsBtn");b&&(b.onclick=async()=>{const u=D!=="__global__",o=u?(y.users||[]).find(d=>d._id===D):null;if(u&&o){if(!confirm(`Reset ${o.name}'s module permissions back to role defaults?`))return;b.disabled=!0,b.textContent="Resetting…";try{o.customModules={},await oe(o._id,{}),flashToast(`↺ ${o.name}'s modules reset to role default!`,"success"),U()}catch(d){flashToast("❌ Failed to reset: "+d.message,"error"),b.disabled=!1,b.textContent="↺ Reset to Role Default"}}else{if(!confirm("Are you sure you want to reset sidebar navigation for all dashboards back to default visible tabs?"))return;b.disabled=!0,b.textContent="Resetting…";try{const d=await Fe();ee=JSON.parse(JSON.stringify(d.config||G)),flashToast("↺ Sidebar navigation reset to defaults!","success"),U()}catch(d){flashToast("❌ Failed to reset navigation: "+d.message,"error"),b.disabled=!1,b.textContent="↺ Reset to Defaults"}}})}function Te(t){if(!t)return;const i=t.role==="superadmin"?"admin":t.role,e=G[i]||[],a=Se()[i]||e;let n={...t.customModules||{}};function s(o){if(n[o]!==void 0)return!!n[o];const d=a.find(v=>v.key===o);return d?d.visible!==!1:!0}function r(){return e.filter(o=>s(o.key)).length}function m(){return`
       <div style="padding:4px 0 16px 0;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <div>
@@ -1439,7 +1446,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
 
         <!-- Modules Grid -->
         <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:10px;max-height:55vh;overflow-y:auto;padding-right:4px;" id="mModulesGrid">
-          ${e.map(o=>{const d=s(o.key),m=!!o.locked;return`
+          ${e.map(o=>{const d=s(o.key),v=!!o.locked;return`
               <div class="nav-item-card ${d?"":"is-hidden"}" data-key="${o.key}" style="padding:10px 12px;">
                 <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                   <span style="font-size:20px;flex-shrink:0;">${o.icon||"📌"}</span>
@@ -1449,7 +1456,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
                   </div>
                 </div>
                 <label class="ci-switch">
-                  <input type="checkbox" class="m-toggle-input" data-key="${o.key}" ${d?"checked":""} ${m?"disabled":""}>
+                  <input type="checkbox" class="m-toggle-input" data-key="${o.key}" ${d?"checked":""} ${v?"disabled":""}>
                   <span class="ci-switch-slider"></span>
                 </label>
               </div>
@@ -1462,21 +1469,21 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           <button type="button" class="btn gold" id="mSaveBtn">💾 Save Permissions for ${escapeHtml(t.name)}</button>
         </div>
       </div>
-    `}const g=openModal(u(),"medium");function p(){const o=g.querySelector("#modalVisCounter"),d=g.querySelector("#mShowAllBtn");d&&(d.onclick=()=>{e.forEach($=>{n[$.key]=!0}),c()});const m=g.querySelector("#mHideAllBtn");m&&(m.onclick=()=>{e.forEach($=>{n[$.key]=!!$.locked}),c()});const l=g.querySelector("#mResetDefaultBtn");l&&(l.onclick=()=>{n={},c()});const y=g.querySelector("#mCancelBtn");y&&(y.onclick=()=>g.remove());function h(){g.querySelectorAll(".m-toggle-input").forEach($=>{$.onchange=()=>{const A=$.dataset.key;n[A]=$.checked;const N=$.closest(".nav-item-card");if(N){N.classList.toggle("is-hidden",!$.checked);const f=N.querySelector(".m-status-lbl");f&&(f.textContent=$.checked?"● Visible":"○ Hidden",f.style.color=$.checked?"#10b981":"#f59e0b")}o&&(o.textContent=`${r()} / ${e.length} modules visible`)}})}function c(){const $=g.querySelector("#mModulesGrid");$&&($.innerHTML=e.map(A=>{const N=s(A.key),f=!!A.locked;return`
-            <div class="nav-item-card ${N?"":"is-hidden"}" data-key="${A.key}" style="padding:10px 12px;">
+    `}const b=openModal(m(),"medium");function u(){const o=b.querySelector("#modalVisCounter"),d=b.querySelector("#mShowAllBtn");d&&(d.onclick=()=>{e.forEach(h=>{n[h.key]=!0}),l()});const v=b.querySelector("#mHideAllBtn");v&&(v.onclick=()=>{e.forEach(h=>{n[h.key]=!!h.locked}),l()});const p=b.querySelector("#mResetDefaultBtn");p&&(p.onclick=()=>{n={},l()});const k=b.querySelector("#mCancelBtn");k&&(k.onclick=()=>b.remove());function x(){b.querySelectorAll(".m-toggle-input").forEach(h=>{h.onchange=()=>{const A=h.dataset.key;n[A]=h.checked;const g=h.closest(".nav-item-card");if(g){g.classList.toggle("is-hidden",!h.checked);const w=g.querySelector(".m-status-lbl");w&&(w.textContent=h.checked?"● Visible":"○ Hidden",w.style.color=h.checked?"#10b981":"#f59e0b")}o&&(o.textContent=`${r()} / ${e.length} modules visible`)}})}function l(){const h=b.querySelector("#mModulesGrid");h&&(h.innerHTML=e.map(A=>{const g=s(A.key),w=!!A.locked;return`
+            <div class="nav-item-card ${g?"":"is-hidden"}" data-key="${A.key}" style="padding:10px 12px;">
               <div style="display:flex;align-items:center;gap:10px;min-width:0;">
                 <span style="font-size:20px;flex-shrink:0;">${A.icon||"📌"}</span>
                 <div style="min-width:0;">
                   <div style="font-size:13px;font-weight:700;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(A.label)}</div>
-                  <div style="font-size:11px;font-weight:600;color:${N?"#10b981":"#f59e0b"};" class="m-status-lbl">${N?"● Visible":"○ Hidden"}</div>
+                  <div style="font-size:11px;font-weight:600;color:${g?"#10b981":"#f59e0b"};" class="m-status-lbl">${g?"● Visible":"○ Hidden"}</div>
                 </div>
               </div>
               <label class="ci-switch">
-                <input type="checkbox" class="m-toggle-input" data-key="${A.key}" ${N?"checked":""} ${f?"disabled":""}>
+                <input type="checkbox" class="m-toggle-input" data-key="${A.key}" ${g?"checked":""} ${w?"disabled":""}>
                 <span class="ci-switch-slider"></span>
               </label>
             </div>
-          `}).join(""),h()),o&&(o.textContent=`${r()} / ${e.length} modules visible`)}h();const b=g.querySelector("#mSaveBtn");b&&(b.onclick=async()=>{b.disabled=!0,b.textContent="Saving…";try{await oe(t._id||t.id,n),t.customModules=n,flashToast(`✅ Module permissions updated for ${t.name}!`,"success"),g.remove(),setTimeout(()=>{L()},300)}catch($){flashToast("❌ Failed to save: "+$.message,"error"),b.disabled=!1,b.textContent=`💾 Save Permissions for ${escapeHtml(t.name)}`}})}p()}const ft=Te;function re(t){const i=!t;t=t||{name:"",duties:"",capacity:48,status:"active",attachments:[]};const e=openModal(`
+          `}).join(""),x()),o&&(o.textContent=`${r()} / ${e.length} modules visible`)}x();const c=b.querySelector("#mSaveBtn");c&&(c.onclick=async()=>{c.disabled=!0,c.textContent="Saving…";try{await oe(t._id||t.id,n),t.customModules=n,flashToast(`✅ Module permissions updated for ${t.name}!`,"success"),b.remove(),setTimeout(()=>{U()},300)}catch(h){flashToast("❌ Failed to save: "+h.message,"error"),c.disabled=!1,c.textContent=`💾 Save Permissions for ${escapeHtml(t.name)}`}})}u()}const ft=Ne;function re(t){const i=!t;t=t||{name:"",duties:"",capacity:48,status:"active",attachments:[]};const e=openModal(`
     <h3>${i?"Add New":"Edit"} Person</h3>
     <div class="field"><label>Full Name *</label><input id="mName" type="text" value="${escapeHtml(t.name)}" placeholder="e.g. Shatayu Verma"></div>
     <div class="field"><label>Duties / Role</label><input id="mDuties" type="text" value="${escapeHtml(t.duties)}" placeholder="e.g. Lead Designer / Frontend"></div>
@@ -1493,7 +1500,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       ${renderAttachmentUploader({id:"mPersonFiles",label:"Documents & Contracts",subtitle:"Upload resumes, ID proofs, employment contracts or certificates"})}
     </div>
     <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save Person</button></div>
-  `);bindAttachmentUploader("mPersonFiles",{existing:t.attachments||[]}),e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a=getUploaderAttachments("mPersonFiles"),n={name:e.querySelector("#mName").value.trim(),duties:e.querySelector("#mDuties").value.trim(),capacity:Number(e.querySelector("#mCapacity").value)||48,status:e.querySelector("#mStatus").value,attachments:a};if(!n.name){flashToast("Name is required",!0);return}try{i?await apiPost("/personnel",n):await apiPut("/personnel/"+t._id,n),await q(),flashToast("Person saved! 📁"),e.remove(),T()}catch(s){flashToast(s.message,!0)}}}function ye(t){const i=!t;t=t||{name:"",notes:"",attachments:[]};const e=openModal(`
+  `);bindAttachmentUploader("mPersonFiles",{existing:t.attachments||[]}),e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a=getUploaderAttachments("mPersonFiles"),n={name:e.querySelector("#mName").value.trim(),duties:e.querySelector("#mDuties").value.trim(),capacity:Number(e.querySelector("#mCapacity").value)||48,status:e.querySelector("#mStatus").value,attachments:a};if(!n.name){flashToast("Name is required",!0);return}try{i?await apiPost("/personnel",n):await apiPut("/personnel/"+t._id,n),await q(),flashToast("Person saved! 📁"),e.remove(),N()}catch(s){flashToast(s.message,!0)}}}function ye(t){const i=!t;t=t||{name:"",notes:"",attachments:[]};const e=openModal(`
     <h3>${i?"Add New":"Edit"} Client</h3>
     <div class="field"><label>Client Name *</label><input id="mCName" type="text" value="${escapeHtml(t.name)}" placeholder="e.g. Network 18"></div>
     <div class="field"><label>Notes / Contract Details</label><textarea id="mCNotes" placeholder="Client specific notes, contact terms...">${escapeHtml(t.notes||"")}</textarea></div>
@@ -1501,29 +1508,29 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       ${renderAttachmentUploader({id:"mClientFiles",label:"Brand Assets & Agreements",subtitle:"Upload brand guidelines, contracts, briefs or logos"})}
     </div>
     <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save Client</button></div>
-  `);bindAttachmentUploader("mClientFiles",{existing:t.attachments||[]}),e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a=getUploaderAttachments("mClientFiles"),n={name:e.querySelector("#mCName").value.trim(),notes:e.querySelector("#mCNotes").value.trim(),attachments:a};if(!n.name){flashToast("Name is required",!0);return}try{i?await apiPost("/clients",n):await apiPut("/clients/"+t._id,n),await q(),flashToast("Client saved! 📁"),e.remove(),T()}catch(s){flashToast(s.message,!0)}}}function xe(t){const i=!t;t=t||{name:"",hours:4};const e=openModal(`
+  `);bindAttachmentUploader("mClientFiles",{existing:t.attachments||[]}),e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a=getUploaderAttachments("mClientFiles"),n={name:e.querySelector("#mCName").value.trim(),notes:e.querySelector("#mCNotes").value.trim(),attachments:a};if(!n.name){flashToast("Name is required",!0);return}try{i?await apiPost("/clients",n):await apiPut("/clients/"+t._id,n),await q(),flashToast("Client saved! 📁"),e.remove(),N()}catch(s){flashToast(s.message,!0)}}}function xe(t){const i=!t;t=t||{name:"",hours:4};const e=openModal(`
     <h3>${i?"Add New":"Edit"} Service</h3>
     <div class="field"><label>Service Name *</label><input id="mSName" type="text" value="${escapeHtml(t.name)}" placeholder="e.g. UI/UX Design"></div>
     <div class="field"><label>Reference Effort (hrs)</label><input id="mSHours" type="number" value="${t.hours||4}" min="0"></div>
     <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save Service</button></div>
-  `);e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a={name:e.querySelector("#mSName").value.trim(),hours:Number(e.querySelector("#mSHours").value)||0};if(!a.name){flashToast("Name is required",!0);return}try{i?await apiPost("/services",a):await apiPut("/services/"+t._id,a),await q(),e.remove(),T()}catch(n){flashToast(n.message,!0)}}}async function Ne(t){const i=await apiGet("/users");let e="all",a="role",n="";function s(){let l=[...i];if(n){const c=n.toLowerCase();l=l.filter(b=>b.name&&b.name.toLowerCase().includes(c)||b.email&&b.email.toLowerCase().includes(c)||b.role&&b.role.toLowerCase().includes(c))}e==="admin"?l=l.filter(c=>c.role==="superadmin"||c.role==="admin"):e==="accounts"?l=l.filter(c=>c.role==="accounts"):e==="employee"?l=l.filter(c=>c.role==="employee"):e==="client"&&(l=l.filter(c=>c.role==="client"));const y={superadmin:1,admin:1,accounts:2,employee:3,client:4};a==="role"?l.sort((c,b)=>{const $=y[c.role]||9,A=y[b.role]||9;return $!==A?$-A:(c.name||"").localeCompare(b.name||"")}):a==="role-desc"?l.sort((c,b)=>{const $=y[c.role]||9,A=y[b.role]||9;return $!==A?A-$:(c.name||"").localeCompare(b.name||"")}):a==="name-asc"?l.sort((c,b)=>(c.name||"").localeCompare(b.name||"")):a==="name-desc"?l.sort((c,b)=>(b.name||"").localeCompare(c.name||"")):a==="status"&&l.sort((c,b)=>(b.active?1:0)-(c.active?1:0));const h=t.querySelector("#userTableBody");if(h){if(l.length===0){h.innerHTML='<tr><td colspan="6"><div class="empty" style="padding:32px 16px">No users found matching the selected filters.</div></td></tr>';return}h.innerHTML=l.map(c=>{const b=c.role==="superadmin",$=c.role==="admin",A=c.role==="accounts",N=c.role==="employee",f=b?'<span class="badge gold" style="font-weight:700">👑 Superadmin</span>':$?'<span class="badge gold" style="font-weight:700">🛡️ Admin</span>':A?'<span class="badge amber" style="font-weight:700">💳 Accounts</span>':N?'<span class="badge blue" style="font-weight:700">💼 Employee</span>':'<span class="badge green" style="font-weight:700">🤝 Client</span>',k=c.personnelId?escapeHtml(c.personnelId.name):c.clientId?escapeHtml(c.clientId.name):'<span class="muted">—</span>';return`
+  `);e.querySelector("#mCancel").onclick=()=>e.remove(),e.querySelector("#mSave").onclick=async()=>{const a={name:e.querySelector("#mSName").value.trim(),hours:Number(e.querySelector("#mSHours").value)||0};if(!a.name){flashToast("Name is required",!0);return}try{i?await apiPost("/services",a):await apiPut("/services/"+t._id,a),await q(),e.remove(),N()}catch(n){flashToast(n.message,!0)}}}async function Ie(t){const i=await apiGet("/users");let e="all",a="role",n="";function s(){let p=[...i];if(n){const l=n.toLowerCase();p=p.filter(c=>c.name&&c.name.toLowerCase().includes(l)||c.email&&c.email.toLowerCase().includes(l)||c.role&&c.role.toLowerCase().includes(l))}e==="admin"?p=p.filter(l=>l.role==="superadmin"||l.role==="admin"):e==="accounts"?p=p.filter(l=>l.role==="accounts"):e==="employee"?p=p.filter(l=>l.role==="employee"):e==="client"&&(p=p.filter(l=>l.role==="client"));const k={superadmin:1,admin:1,accounts:2,employee:3,client:4};a==="role"?p.sort((l,c)=>{const h=k[l.role]||9,A=k[c.role]||9;return h!==A?h-A:(l.name||"").localeCompare(c.name||"")}):a==="role-desc"?p.sort((l,c)=>{const h=k[l.role]||9,A=k[c.role]||9;return h!==A?A-h:(l.name||"").localeCompare(c.name||"")}):a==="name-asc"?p.sort((l,c)=>(l.name||"").localeCompare(c.name||"")):a==="name-desc"?p.sort((l,c)=>(c.name||"").localeCompare(l.name||"")):a==="status"&&p.sort((l,c)=>(c.active?1:0)-(l.active?1:0));const x=t.querySelector("#userTableBody");if(x){if(p.length===0){x.innerHTML='<tr><td colspan="6"><div class="empty" style="padding:32px 16px">No users found matching the selected filters.</div></td></tr>';return}x.innerHTML=p.map(l=>{const c=l.role==="superadmin",h=l.role==="admin",A=l.role==="accounts",g=l.role==="employee",w=c?'<span class="badge gold" style="font-weight:700">👑 Superadmin</span>':h?'<span class="badge gold" style="font-weight:700">🛡️ Admin</span>':A?'<span class="badge amber" style="font-weight:700">💳 Accounts</span>':g?'<span class="badge blue" style="font-weight:700">💼 Employee</span>':'<span class="badge green" style="font-weight:700">🤝 Client</span>',E=l.personnelId?escapeHtml(l.personnelId.name):l.clientId?escapeHtml(l.clientId.name):'<span class="muted">—</span>';return`
         <tr>
           <td style="padding-left:22px">
-            <div style="font-weight:700;color:var(--text-1)">${escapeHtml(c.name)}</div>
+            <div style="font-weight:700;color:var(--text-1)">${escapeHtml(l.name)}</div>
           </td>
-          <td><span style="color:var(--text-2);font-size:13px">${escapeHtml(c.email)}</span></td>
-          <td>${f}</td>
-          <td>${k}</td>
-          <td><span class="badge ${c.active?"green":"gray"}">${c.active?"🟢 Active":"⚪ Disabled"}</span></td>
+          <td><span style="color:var(--text-2);font-size:13px">${escapeHtml(l.email)}</span></td>
+          <td>${w}</td>
+          <td>${E}</td>
+          <td><span class="badge ${l.active?"green":"gray"}">${l.active?"🟢 Active":"⚪ Disabled"}</span></td>
           <td class="num" style="padding-right:22px;text-align:right;white-space:nowrap">
             <div style="display:inline-flex;gap:6px;align-items:center;justify-content:flex-end">
-              <button class="btn ghost small user-modules-btn" data-id="${c._id}" style="padding:4px 8px;font-size:11.5px;color:#0070F3;border-color:rgba(0,112,243,0.35);font-weight:600;" title="Customize Sidebar Modules for this Person">🧭 Modules</button>
-              <button class="btn ghost small reset-pw-user" data-id="${c._id}" style="padding:4px 8px;font-size:11.5px" title="Change Password">🔑 Password</button>
-              <button class="btn ghost small edit-user" data-id="${c._id}" style="padding:4px 8px;font-size:11.5px">Edit</button>
-              <button class="btn danger small del-user" data-id="${c._id}" style="padding:4px 8px;font-size:11.5px">Remove</button>
+              <button class="btn ghost small user-modules-btn" data-id="${l._id}" style="padding:4px 8px;font-size:11.5px;color:#0070F3;border-color:rgba(0,112,243,0.35);font-weight:600;" title="Customize Sidebar Modules for this Person">🧭 Modules</button>
+              <button class="btn ghost small reset-pw-user" data-id="${l._id}" style="padding:4px 8px;font-size:11.5px" title="Change Password">🔑 Password</button>
+              <button class="btn ghost small edit-user" data-id="${l._id}" style="padding:4px 8px;font-size:11.5px">Edit</button>
+              <button class="btn danger small del-user" data-id="${l._id}" style="padding:4px 8px;font-size:11.5px">Remove</button>
             </div>
           </td>
-        </tr>`}).join(""),h.querySelectorAll(".user-modules-btn").forEach(c=>{c.onclick=()=>{const b=i.find($=>$._id===c.dataset.id);b&&Ie(b)}}),h.querySelectorAll(".reset-pw-user").forEach(c=>{c.onclick=async()=>{const b=i.find(A=>A._id===c.dataset.id);if(!b)return;const $=prompt(`Enter new password for ${b.name} (${b.email}):`);if(!(!$||!$.trim()))try{await apiPut("/users/"+b._id,{password:$.trim()}),flashToast(`Password successfully changed for ${b.name}! 🔑`)}catch(A){flashToast(A.message,!0)}}}),h.querySelectorAll(".edit-user").forEach(c=>c.onclick=()=>we(i.find(b=>b._id===c.dataset.id))),h.querySelectorAll(".del-user").forEach(c=>c.onclick=async()=>{const b=c.dataset.id,$=i.find(N=>N._id===b),A=$?$.name:"this user";if(confirm(`Permanently remove ${A} from CI360?`))try{await apiDelete("/users/"+b),flashToast(`User ${A} removed`);const N=i.findIndex(f=>f._id===b);N!==-1&&i.splice(N,1),s(),await Ne(t)}catch(N){flashToast(N.message,!0)}})}}const r=i.filter(l=>l.role==="superadmin"||l.role==="admin").length,u=i.filter(l=>l.role==="accounts").length,g=i.filter(l=>l.role==="employee").length,p=i.filter(l=>l.role==="client").length;t.innerHTML=`
+        </tr>`}).join(""),x.querySelectorAll(".user-modules-btn").forEach(l=>{l.onclick=()=>{const c=i.find(h=>h._id===l.dataset.id);c&&Te(c)}}),x.querySelectorAll(".reset-pw-user").forEach(l=>{l.onclick=async()=>{const c=i.find(A=>A._id===l.dataset.id);if(!c)return;const h=prompt(`Enter new password for ${c.name} (${c.email}):`);if(!(!h||!h.trim()))try{await apiPut("/users/"+c._id,{password:h.trim()}),flashToast(`Password successfully changed for ${c.name}! 🔑`)}catch(A){flashToast(A.message,!0)}}}),x.querySelectorAll(".edit-user").forEach(l=>l.onclick=()=>we(i.find(c=>c._id===l.dataset.id))),x.querySelectorAll(".del-user").forEach(l=>l.onclick=async()=>{const c=l.dataset.id,h=i.find(g=>g._id===c),A=h?h.name:"this user";if(confirm(`Permanently remove ${A} from CI360?`))try{await apiDelete("/users/"+c),flashToast(`User ${A} removed`);const g=i.findIndex(w=>w._id===c);g!==-1&&i.splice(g,1),s(),await Ie(t)}catch(g){flashToast(g.message,!0)}})}}const r=i.filter(p=>p.role==="superadmin"||p.role==="admin").length,m=i.filter(p=>p.role==="accounts").length,b=i.filter(p=>p.role==="employee").length,u=i.filter(p=>p.role==="client").length;t.innerHTML=`
     <section class="block">
       <header class="ci360-hero-banner">
         <div class="ci360-hero-left">
@@ -1544,9 +1551,9 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="pchip active user-role-filter" data-role="all">All (${i.length})</button>
           <button class="pchip user-role-filter" data-role="admin">👑 Admins (${r})</button>
-          <button class="pchip user-role-filter" data-role="accounts">💳 Accounts (${u})</button>
-          <button class="pchip user-role-filter" data-role="employee">💼 Employees (${g})</button>
-          <button class="pchip user-role-filter" data-role="client">🤝 Clients (${p})</button>
+          <button class="pchip user-role-filter" data-role="accounts">💳 Accounts (${m})</button>
+          <button class="pchip user-role-filter" data-role="employee">💼 Employees (${b})</button>
+          <button class="pchip user-role-filter" data-role="client">🤝 Clients (${u})</button>
         </div>
 
         <!-- Search & Sort Controls -->
@@ -1583,7 +1590,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
           </table>
         </div>
       </div>
-    </section>`,s(),t.querySelectorAll(".user-role-filter").forEach(l=>{l.onclick=()=>{t.querySelectorAll(".user-role-filter").forEach(y=>y.classList.remove("active")),l.classList.add("active"),e=l.dataset.role,s()}});const o=t.querySelector("#userSortSel");o&&(o.onchange=()=>{a=o.value,s()});const d=t.querySelector("#userSearchInp");d&&(d.oninput=()=>{n=d.value.trim(),s()});const m=t.querySelector("#addUserBtn");m&&(m.onclick=()=>we(null))}function we(t){const i=!t;t=t||{name:"",email:"",role:"employee",personnelId:"",clientId:"",active:!0};const e=t.role,a=openModal(`<h3>${i?"Add":"Edit"} User</h3>
+    </section>`,s(),t.querySelectorAll(".user-role-filter").forEach(p=>{p.onclick=()=>{t.querySelectorAll(".user-role-filter").forEach(k=>k.classList.remove("active")),p.classList.add("active"),e=p.dataset.role,s()}});const o=t.querySelector("#userSortSel");o&&(o.onchange=()=>{a=o.value,s()});const d=t.querySelector("#userSearchInp");d&&(d.oninput=()=>{n=d.value.trim(),s()});const v=t.querySelector("#addUserBtn");v&&(v.onclick=()=>we(null))}function we(t){const i=!t;t=t||{name:"",email:"",role:"employee",personnelId:"",clientId:"",active:!0};const e=t.role,a=openModal(`<h3>${i?"Add":"Edit"} User</h3>
     <div class="field-row">
       <div class="field"><label>Name</label><input id="uName" type="text" value="${escapeHtml(t.name)}"></div>
       <div class="field"><label>Email</label><input id="uEmail" type="email" value="${escapeHtml(t.email)}"></div>
@@ -1599,7 +1606,7 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
     </div>
     <div class="field" id="uLinkWrap"></div>
     <div class="field"><label><input type="checkbox" id="uActive" ${t.active?"checked":""}> Active</label></div>
-    <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save</button></div>`);function n(){const s=a.querySelector("#uRole").value,r=a.querySelector("#uLinkWrap");s==="employee"?r.innerHTML=`<label>Linked Personnel</label><select id="uPersonnel"><option value="">Select…</option>${x.personnel.map(u=>`<option value="${u._id}" ${t.personnelId&&(t.personnelId._id||t.personnelId)===u._id?"selected":""}>${escapeHtml(u.name)}</option>`).join("")}</select>`:s==="client"?r.innerHTML=`<label>Linked Client</label><select id="uClient"><option value="">Select…</option>${x.clients.map(u=>`<option value="${u._id}" ${t.clientId&&(t.clientId._id||t.clientId)===u._id?"selected":""}>${escapeHtml(u.name)}</option>`).join("")}</select>`:r.innerHTML=""}a.querySelector("#uRole").onchange=n,n(),a.querySelector("#mCancel").onclick=()=>a.remove(),a.querySelector("#mSave").onclick=async()=>{const s=a.querySelector("#uRole").value,r={name:a.querySelector("#uName").value.trim(),email:a.querySelector("#uEmail").value.trim(),role:s,active:a.querySelector("#uActive").checked,personnelId:s==="employee"&&a.querySelector("#uPersonnel")?.value||null,clientId:s==="client"&&a.querySelector("#uClient")?.value||null},u=a.querySelector("#uPassword").value;if(u&&(r.password=u),!r.name||!r.email){flashToast("Name and email required",!0);return}if(i&&!u){flashToast("Password required for a new user",!0);return}try{i?await apiPost("/users",r):await apiPut("/users/"+t._id,r),a.remove(),T()}catch(g){flashToast(g.message,!0)}}}let Y={date:new Date().toISOString().slice(0,10),personnelId:"all",filter:"all",search:""};async function ht(t){Je(t,{userRole:"superadmin",currentUser:z})}window.adminToggleTask=async function(t){try{await apiPatch("/tasks/"+t+"/toggle",{}),flashToast("Task status updated"),T()}catch(i){flashToast(i.message,!0)}};window.adminEditTask=async function(t){try{const e=(await apiGet("/tasks")).find(u=>u._id===t);if(!e)return;const a=e.completionDateStr||e.dateStr||(e.dueDate?new Date(e.dueDate).toISOString().slice(0,10):""),n=prompt("Edit task title:",e.title);if(n===null)return;const s=prompt("Edit completion date (YYYY-MM-DD):",a),r={};n.trim()&&(r.title=n.trim()),s&&s.trim()&&(r.completionDateStr=s.trim(),r.completionDate=s.trim(),r.dateStr=s.trim()),await apiPut("/tasks/"+t,r),flashToast("Task updated"),T()}catch(i){flashToast(i.message,!0)}};window.adminQuickAddTaskForEmp=async function(t){const i=prompt("Enter task for this employee:");if(!(!i||!i.trim()))try{const e=new Date,a=`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`,n=Y.date==="all"?a:Y.date;await apiPost("/tasks",{title:i.trim(),personnelId:t,dueDate:n,priority:"Medium",status:"Todo"}),flashToast("Task assigned to employee! ✍️"),T()}catch(e){flashToast(e.message,!0)}};window.adminDeleteTask=async function(t){if(confirm("Delete this task?"))try{await apiDelete("/tasks/"+t),flashToast("Task deleted"),T()}catch(i){flashToast(i.message,!0)}};window.adminClearCompletedTasks=async function(t){if(confirm("Delete completed tasks?"))try{const i={date:Y.date};t&&t!=="all"?i.personnelId=t:Y.personnelId&&Y.personnelId;const e=await apiPost("/tasks/clear-completed",i);flashToast(`Completed tasks deleted (${e.deletedCount||0} removed) 🗑️`),T()}catch(i){flashToast(i.message,!0)}};window.addEventListener("ci360:dataUpdated",()=>{const t=document.activeElement,i=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable),e=document.querySelector(".modal-bg, .modal-backdrop, #jobModal, .modal");!i&&!e&&S.tab!=="logjob"&&T(!0)});Qe();function yt(t,i,e,a="denial"){const n=a==="revision",s=openModal(`
+    <div class="modal-actions"><button class="btn ghost" id="mCancel">Cancel</button><button class="btn gold" id="mSave">Save</button></div>`);function n(){const s=a.querySelector("#uRole").value,r=a.querySelector("#uLinkWrap");s==="employee"?r.innerHTML=`<label>Linked Personnel</label><select id="uPersonnel"><option value="">Select…</option>${y.personnel.map(m=>`<option value="${m._id}" ${t.personnelId&&(t.personnelId._id||t.personnelId)===m._id?"selected":""}>${escapeHtml(m.name)}</option>`).join("")}</select>`:s==="client"?r.innerHTML=`<label>Linked Client</label><select id="uClient"><option value="">Select…</option>${y.clients.map(m=>`<option value="${m._id}" ${t.clientId&&(t.clientId._id||t.clientId)===m._id?"selected":""}>${escapeHtml(m.name)}</option>`).join("")}</select>`:r.innerHTML=""}a.querySelector("#uRole").onchange=n,n(),a.querySelector("#mCancel").onclick=()=>a.remove(),a.querySelector("#mSave").onclick=async()=>{const s=a.querySelector("#uRole").value,r={name:a.querySelector("#uName").value.trim(),email:a.querySelector("#uEmail").value.trim(),role:s,active:a.querySelector("#uActive").checked,personnelId:s==="employee"&&a.querySelector("#uPersonnel")?.value||null,clientId:s==="client"&&a.querySelector("#uClient")?.value||null},m=a.querySelector("#uPassword").value;if(m&&(r.password=m),!r.name||!r.email){flashToast("Name and email required",!0);return}if(i&&!m){flashToast("Password required for a new user",!0);return}try{i?await apiPost("/users",r):await apiPut("/users/"+t._id,r),a.remove(),N()}catch(b){flashToast(b.message,!0)}}}let Q={date:new Date().toISOString().slice(0,10),personnelId:"all",filter:"all",search:""};async function ht(t){Je(t,{userRole:"superadmin",currentUser:z})}window.adminToggleTask=async function(t){try{await apiPatch("/tasks/"+t+"/toggle",{}),flashToast("Task status updated"),N()}catch(i){flashToast(i.message,!0)}};window.adminEditTask=async function(t){try{const e=(await apiGet("/tasks")).find(m=>m._id===t);if(!e)return;const a=e.completionDateStr||e.dateStr||(e.dueDate?new Date(e.dueDate).toISOString().slice(0,10):""),n=prompt("Edit task title:",e.title);if(n===null)return;const s=prompt("Edit completion date (YYYY-MM-DD):",a),r={};n.trim()&&(r.title=n.trim()),s&&s.trim()&&(r.completionDateStr=s.trim(),r.completionDate=s.trim(),r.dateStr=s.trim()),await apiPut("/tasks/"+t,r),flashToast("Task updated"),N()}catch(i){flashToast(i.message,!0)}};window.adminQuickAddTaskForEmp=async function(t){const i=prompt("Enter task for this employee:");if(!(!i||!i.trim()))try{const e=new Date,a=`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`,n=Q.date==="all"?a:Q.date;await apiPost("/tasks",{title:i.trim(),personnelId:t,dueDate:n,priority:"Medium",status:"Todo"}),flashToast("Task assigned to employee! ✍️"),N()}catch(e){flashToast(e.message,!0)}};window.adminDeleteTask=async function(t){if(confirm("Delete this task?"))try{await apiDelete("/tasks/"+t),flashToast("Task deleted"),N()}catch(i){flashToast(i.message,!0)}};window.adminClearCompletedTasks=async function(t){if(confirm("Delete completed tasks?"))try{const i={date:Q.date};t&&t!=="all"?i.personnelId=t:Q.personnelId&&Q.personnelId;const e=await apiPost("/tasks/clear-completed",i);flashToast(`Completed tasks deleted (${e.deletedCount||0} removed) 🗑️`),N()}catch(i){flashToast(i.message,!0)}};window.addEventListener("ci360:dataUpdated",()=>{const t=document.activeElement,i=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable),e=document.querySelector(".modal-bg, .modal-backdrop, #jobModal, .modal");!i&&!e&&$.tab!=="logjob"&&N(!0)});Qe();function yt(t,i,e,a="denial"){const n=a==="revision",s=openModal(`
     <div style="margin-bottom:14px">
       <div style="font-size:18px;font-weight:800;color:var(--text-1);margin-bottom:4px;display:flex;align-items:center;gap:8px">
         <span>🔁</span> Resubmit Work to Client for Approval
@@ -1633,4 +1640,4 @@ import{c as se,k as _,e as C,g as J,l as De,q as Re,s as ze,t as ae,m as Be,j as
       <button class="btn ghost" id="mAdmResubCancel">Cancel</button>
       <button class="btn gold" id="mAdmResubConfirm" style="font-weight:700">🔁 Resubmit to Client for Approval</button>
     </div>
-  `);bindAttachmentUploader("mAdmResubUp"),s.querySelector("#mAdmResubCancel").onclick=()=>s.remove(),s.querySelector("#mAdmResubConfirm").onclick=async()=>{const r=s.querySelector("#mAdmResubNotes").value.trim(),u=s.querySelector("#mAdmResubUrl").value.trim(),g=getUploaderAttachments("mAdmResubUp"),p=s.querySelector("#mAdmResubConfirm");p.disabled=!0,p.textContent="Resubmitting…";try{await apiPost(`/jobs/${t}/resubmit`,{notes:r,url:u,deliverables:g}),flashToast("Job resubmitted to client for re-approval! 🔁🎉"),s.remove(),T()}catch(o){flashToast(o.message,!0),p.disabled=!1,p.textContent="🔁 Resubmit to Client for Approval"}}}
+  `);bindAttachmentUploader("mAdmResubUp"),s.querySelector("#mAdmResubCancel").onclick=()=>s.remove(),s.querySelector("#mAdmResubConfirm").onclick=async()=>{const r=s.querySelector("#mAdmResubNotes").value.trim(),m=s.querySelector("#mAdmResubUrl").value.trim(),b=getUploaderAttachments("mAdmResubUp"),u=s.querySelector("#mAdmResubConfirm");u.disabled=!0,u.textContent="Resubmitting…";try{await apiPost(`/jobs/${t}/resubmit`,{notes:r,url:m,deliverables:b}),flashToast("Job resubmitted to client for re-approval! 🔁🎉"),s.remove(),N()}catch(o){flashToast(o.message,!0),u.disabled=!1,u.textContent="🔁 Resubmit to Client for Approval"}}}

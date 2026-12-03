@@ -177,7 +177,9 @@ function buildPrintableSheetHTML(bill, logoSrc) {
             ${totalAmt > 0 ? escapeHtml(formatAmountCell(totalAmt)) : ''}
           </td>
           <td colspan="3" style="border:1px solid #1f2937;padding:4px 10px;font-size:11.5px;font-weight:700;color:#111827 !important;background:#d1d5db !important;text-align:right;">
-            ${bill.totalRevenue ? `Total Revenue: ${escapeHtml(formatAmountCell(bill.totalRevenue))}` : ''}
+            ${(bill.totalRevenue !== '' && bill.totalRevenue !== null && bill.totalRevenue !== undefined && Number(bill.totalRevenue) > 0)
+              ? `Total Revenue: ${escapeHtml(formatAmountCell(bill.totalRevenue))} &nbsp;|&nbsp; Net Revenue: ${escapeHtml(formatAmountCell(Number(bill.totalRevenue) - totalAmt))}`
+              : ''}
           </td>
         </tr>
       </table>
@@ -443,9 +445,9 @@ export async function initExpenseBills(container) {
             <div class="kpi-sub">Across displayed sheets</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Bill Entries</div>
-            <div class="kpi-value">${totalEntries}</div>
-            <div class="kpi-sub">Line items logged</div>
+            <div class="kpi-label">Net Revenue</div>
+            <div class="kpi-value" style="color:${(grandRevenue - grandExpense) >= 0 ? '#10b981' : '#ef4444'};">${fmtINR(grandRevenue - grandExpense)}</div>
+            <div class="kpi-sub">Total Revenue − Total Expense</div>
           </div>
         </div>
 
@@ -458,12 +460,13 @@ export async function initExpenseBills(container) {
           </div>
         ` : `
           <div class="card" style="overflow-x:auto;">
-            <table class="table" style="width:100%;min-width:780px;">
+            <table class="table" style="width:100%;min-width:840px;">
               <thead>
                 <tr>
                   <th>Client Name</th>
                   <th>Total Revenue</th>
                   <th>Total Expense</th>
+                  <th>Net Revenue</th>
                   <th>Sheet Date</th>
                   <th>Vendors / Entries</th>
                   <th>Updated</th>
@@ -474,11 +477,15 @@ export async function initExpenseBills(container) {
                 ${filtered.map(b => {
       const filledRows = (b.rows || []).filter(r => r.vendorName || r.billNo || r.amount || r.particulars);
       const vendorsPreview = filledRows.map(r => r.vendorName).filter(Boolean).slice(0, 3).join(', ') || 'Empty draft';
+      const rev = Number(b.totalRevenue) || 0;
+      const exp = Number(b.totalAmount) || 0;
+      const net = rev - exp;
       return `
                     <tr>
                       <td style="font-weight:800;color:var(--text-1);">${escapeHtml(b.clientName || '— Unassigned —')}</td>
-                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${fmtINR(b.totalRevenue || 0)}</td>
-                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${fmtINR(b.totalAmount || 0)}</td>
+                      <td style="font-weight:800;color:#10b981;white-space:nowrap;">${fmtINR(rev)}</td>
+                      <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${fmtINR(exp)}</td>
+                      <td style="font-weight:800;color:${net >= 0 ? '#10b981' : '#ef4444'};white-space:nowrap;">${fmtINR(net)}</td>
                       <td style="font-weight:600;white-space:nowrap;">${escapeHtml(formatDisplayDate(b.sheetDate) || '—')}</td>
                       <td>
                         <div style="font-weight:600;color:var(--text-1);">${escapeHtml(vendorsPreview)}${filledRows.length > 3 ? ` +${filledRows.length - 3} more` : ''}</div>
@@ -605,8 +612,17 @@ export async function initExpenseBills(container) {
       const n = Number(inp.value);
       if (!isNaN(n) && inp.value !== '') total += n;
     });
+    const revInput = container.querySelector('#ebTotalRevenue');
+    const rev = (revInput && revInput.value !== '' && !isNaN(Number(revInput.value))) ? Number(revInput.value) : 0;
+    const net = rev - total;
+
     const totalEl = container.querySelector('#ebLiveTotal');
     if (totalEl) totalEl.textContent = fmtINR(total);
+    const netEl = container.querySelector('#ebLiveNetRevenue');
+    if (netEl) {
+      netEl.textContent = fmtINR(net);
+      netEl.style.color = net >= 0 ? '#10b981' : '#ef4444';
+    }
   }
 
   function renderEditorView() {
@@ -614,6 +630,8 @@ export async function initExpenseBills(container) {
     if (!b) return;
 
     const total = (b.rows || []).reduce((s, r) => s + (r.amount !== '' && r.amount != null && !isNaN(Number(r.amount)) ? Number(r.amount) : 0), 0);
+    const revNum = (b.totalRevenue !== '' && b.totalRevenue !== null && b.totalRevenue !== undefined && !isNaN(Number(b.totalRevenue))) ? Number(b.totalRevenue) : 0;
+    const netRev = revNum - total;
 
     container.innerHTML = `
       <div class="eb-editor-wrap" style="max-width:1320px;margin:0 auto;">
@@ -738,10 +756,15 @@ export async function initExpenseBills(container) {
             </table>
 
             <!-- Row Add & Total Bar -->
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(100,116,139,0.16);border-top:1px solid var(--border-md);">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(100,116,139,0.16);border-top:1px solid var(--border-md);">
               <button type="button" id="ebAddRowBtn" class="btn small ghost" style="border:1px dashed var(--accent);color:var(--accent);font-weight:700;">+ Add Row</button>
-              <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">
-                Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${fmtINR(total)}</span>
+              <div style="text-align:right;line-height:1.6;">
+                <div style="font-size:13.5px;font-weight:800;color:var(--text-1);">
+                  Total Expense: <span id="ebLiveTotal" style="color:var(--accent);margin-left:6px;">${fmtINR(total)}</span>
+                </div>
+                <div style="font-size:14px;font-weight:800;color:var(--text-1);">
+                  Net Revenue: <span id="ebLiveNetRevenue" style="color:${netRev >= 0 ? '#10b981' : '#ef4444'};margin-left:6px;">${fmtINR(netRev)}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -775,6 +798,10 @@ export async function initExpenseBills(container) {
     container.querySelectorAll('.eb-r-amount').forEach(inp => {
       inp.addEventListener('input', updateTotalDisplay);
     });
+    const revInpEl = container.querySelector('#ebTotalRevenue');
+    if (revInpEl) {
+      revInpEl.addEventListener('input', updateTotalDisplay);
+    }
 
     container.querySelector('#ebAddRowBtn').onclick = () => {
       readEditorDOMIntoState();
