@@ -1,4 +1,4 @@
-import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api-D6hmLVFE.js";import{P as M}from"./proposalLogo-CEzMQcIk.js";const L={html2canvas:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"};function O(e,s){return s&&window[s]?Promise.resolve(window[s]):new Promise((l,u)=>{const i=document.querySelector(`script[src="${e}"]`);if(i){if(s&&window[s])return l(window[s]);i.addEventListener("load",()=>l(s?window[s]:!0)),i.addEventListener("error",()=>u(new Error("Failed to load "+e)));return}const h=document.createElement("script");h.src=e,h.async=!0,h.onload=()=>l(s?window[s]:!0),h.onerror=()=>u(new Error("Failed to load "+e)),document.head.appendChild(h)})}function R(e=4){return Array.from({length:e},(s,l)=>({no:l+1,task:"",quantity:""}))}function T(e){if(!e)return"";const s=String(e).trim(),l=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(l){const u=new Date(`${l[1]}-${l[2]}-${l[3]}T00:00:00`);return isNaN(u.getTime())?`${l[3]}-${l[2]}-${l[1]}`:u.toLocaleDateString("en-US",{month:"long",day:"2-digit",year:"numeric"})}return s}function E(e){return e==="Approved"?'<div style="font-size:10px;font-weight:800;color:#059669;border:1px solid #059669;border-radius:4px;padding:1px 6px;display:inline-block;margin-bottom:6px;letter-spacing:0.4px;">✓ APPROVED</div>':e==="Rejected"?'<div style="font-size:10px;font-weight:800;color:#dc2626;border:1px solid #dc2626;border-radius:4px;padding:1px 6px;display:inline-block;margin-bottom:6px;letter-spacing:0.4px;">✕ REJECTED</div>':'<div style="height:20px;"></div>'}function H(e){const s=Array.isArray(e.rows)?e.rows:[],l=Math.max(1,s.length),u=[];for(let b=0;b<l;b++){const k=s[b]||{};u.push({no:b+1,task:k.task||"",quantity:k.quantity||""})}const h=(e.justification||"").split(/\r?\n/).filter(Boolean).join(" ");return`
+import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api-D6hmLVFE.js";import{P as M}from"./proposalLogo-CEzMQcIk.js";const F={html2canvas:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"};function L(e,s){return s&&window[s]?Promise.resolve(window[s]):new Promise((l,u)=>{const i=document.querySelector(`script[src="${e}"]`);if(i){if(s&&window[s])return l(window[s]);i.addEventListener("load",()=>l(s?window[s]:!0)),i.addEventListener("error",()=>u(new Error("Failed to load "+e)));return}const h=document.createElement("script");h.src=e,h.async=!0,h.onload=()=>l(s?window[s]:!0),h.onerror=()=>u(new Error("Failed to load "+e)),document.head.appendChild(h)})}function R(e=4){return Array.from({length:e},(s,l)=>({no:l+1,task:"",quantity:""}))}function E(e){if(!e)return"";const s=String(e).trim(),l=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(l){const u=new Date(`${l[1]}-${l[2]}-${l[3]}T00:00:00`);return isNaN(u.getTime())?`${l[3]}-${l[2]}-${l[1]}`:u.toLocaleDateString("en-US",{month:"long",day:"2-digit",year:"numeric"})}return s}function O(e){return e==="Approved"?'<div style="font-size:10px;font-weight:800;color:#059669;border:1px solid #059669;border-radius:4px;padding:1px 6px;display:inline-block;margin-bottom:6px;letter-spacing:0.4px;">✓ APPROVED</div>':e==="Rejected"?'<div style="font-size:10px;font-weight:800;color:#dc2626;border:1px solid #dc2626;border-radius:4px;padding:1px 6px;display:inline-block;margin-bottom:6px;letter-spacing:0.4px;">✕ REJECTED</div>':'<div style="height:20px;"></div>'}function H(e){const s=Array.isArray(e.rows)?e.rows:[],l=Math.max(1,s.length),u=[];for(let b=0;b<l;b++){const $=s[b]||{};u.push({no:b+1,task:$.task||"",quantity:$.quantity||""})}const h=(e.justification||"").split(/\r?\n/).filter(Boolean).join(" ");return`
     <div class="ba-pdf-sheet" style="width:760px;min-height:1040px;background:#ffffff;color:#111827;font-family:Arial,Helvetica,sans-serif;padding:36px 46px 64px;box-sizing:border-box;">
       <style>
         .ba-pdf-sheet, .ba-pdf-sheet * {
@@ -36,7 +36,7 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
       <div style="margin-bottom:16px;font-size:13px;color:#111827;">
         <div style="display:flex;align-items:flex-end;margin-bottom:10px;">
           <span style="font-weight:700;min-width:125px;">Date:</span>
-          <span style="flex:1;border-bottom:1.2px solid #1f2937;padding:0 6px 3px;font-weight:600;">${o(T(e.date||""))}</span>
+          <span style="flex:1;border-bottom:1.2px solid #1f2937;padding:0 6px 3px;font-weight:600;">${o(E(e.date||""))}</span>
         </div>
         <div style="display:flex;align-items:flex-end;margin-bottom:10px;">
           <span style="font-weight:700;min-width:125px;">Vendor Name:</span>
@@ -87,21 +87,16 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
         </div>
       </div>
 
-      <!-- 4 Approval Signature Boxes (with generous blank space above names for signing) -->
+      <!-- 3 Approval Signature Boxes (with generous blank space above names for signing) -->
       <table style="width:100%;border-collapse:collapse;border:1.2px solid #1f2937;table-layout:fixed;">
         <tr>
           <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
-            ${E(e.approver1Status)}
-            <div style="font-size:12px;font-weight:700;color:#111827;">${o(e.approver1Name||"Pramit Ghosh")}</div>
-            <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
-          </td>
-          <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
-            ${E(e.approver2Status)}
+            ${O(e.approver2Status)}
             <div style="font-size:12px;font-weight:700;color:#111827;">${o(e.approver2Name||"Aashit Shah")}</div>
             <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
           </td>
           <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
-            ${E(e.approver3Status)}
+            ${O(e.approver3Status)}
             <div style="font-size:12px;font-weight:700;color:#111827;">${o(e.approver3Name||"Urna Banerji")}</div>
             <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
           </td>
@@ -117,11 +112,11 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
         <div style="margin-top:16px;font-size:12px;color:#374151;white-space:pre-wrap;">${o(e.footerNotes)}</div>
       `:""}
     </div>
-  `}async function I(e,s){const l=s?s.textContent:"";s&&(s.disabled=!0,s.textContent="Generating PDF…");const u=document.createElement("div");u.style.cssText="position:fixed;top:-99999px;left:-99999px;width:760px;background:#ffffff;z-index:-1;",document.body.appendChild(u);try{const[i,h]=await Promise.all([O(L.html2canvas,"html2canvas"),O(L.jspdf,"jspdf")]),{jsPDF:b}=h||window.jspdf;u.innerHTML=H(e);const k=u.querySelector(".ba-pdf-sheet"),D=k.querySelectorAll("img");await Promise.all(Array.from(D).map(x=>x.complete?Promise.resolve():new Promise(w=>{x.onload=w,x.onerror=w})));const y=await i(k,{scale:2,useCORS:!0,backgroundColor:"#ffffff",logging:!1}),P=y.toDataURL("image/png"),N=new b({unit:"mm",format:"a4",orientation:"portrait"}),A=N.internal.pageSize.getWidth(),j=N.internal.pageSize.getHeight(),f=10,t=A-f*2,n=j-f*2;let d=t,c=y.height*d/y.width;c>n&&(c=n,d=y.width*c/y.height);const $=(A-d)/2,r=f;N.addImage(P,"PNG",$,r,d,c);const v=(e.vendorName||"Budget_Approval").replace(/[^a-zA-Z0-9_-]/g,"_"),g=(e.date||new Date().toISOString().slice(0,10)).replace(/[^a-zA-Z0-9_-]/g,"_");N.save(`Budget_Approval_${v}_${g}.pdf`),S("Budget Approval PDF downloaded! 📄")}catch(i){console.error("Budget Approval PDF Error:",i),S("Failed to generate PDF: "+i.message,!0)}finally{u.remove(),s&&(s.disabled=!1,s.textContent=l)}}function U(e){const s=H(e),l=window.open("","_blank","width=850,height=1050");if(!l){S("Popup blocked. Please allow popups to print.",!0);return}l.document.write(`
+  `}async function I(e,s){const l=s?s.textContent:"";s&&(s.disabled=!0,s.textContent="Generating PDF…");const u=document.createElement("div");u.style.cssText="position:fixed;top:-99999px;left:-99999px;width:760px;background:#ffffff;z-index:-1;",document.body.appendChild(u);try{const[i,h]=await Promise.all([L(F.html2canvas,"html2canvas"),L(F.jspdf,"jspdf")]),{jsPDF:b}=h||window.jspdf;u.innerHTML=H(e);const $=u.querySelector(".ba-pdf-sheet"),D=$.querySelectorAll("img");await Promise.all(Array.from(D).map(x=>x.complete?Promise.resolve():new Promise(w=>{x.onload=w,x.onerror=w})));const y=await i($,{scale:2,useCORS:!0,backgroundColor:"#ffffff",logging:!1}),j=y.toDataURL("image/png"),N=new b({unit:"mm",format:"a4",orientation:"portrait"}),A=N.internal.pageSize.getWidth(),P=N.internal.pageSize.getHeight(),f=10,t=A-f*2,r=P-f*2;let d=t,c=y.height*d/y.width;c>r&&(c=r,d=y.width*c/y.height);const k=(A-d)/2,n=f;N.addImage(j,"PNG",k,n,d,c);const v=(e.vendorName||"Budget_Approval").replace(/[^a-zA-Z0-9_-]/g,"_"),g=(e.date||new Date().toISOString().slice(0,10)).replace(/[^a-zA-Z0-9_-]/g,"_");N.save(`Budget_Approval_${v}_${g}.pdf`),S("Budget Approval PDF downloaded! 📄")}catch(i){console.error("Budget Approval PDF Error:",i),S("Failed to generate PDF: "+i.message,!0)}finally{u.remove(),s&&(s.disabled=!1,s.textContent=l)}}function U(e){const s=H(e),l=window.open("","_blank","width=850,height=1050");if(!l){S("Popup blocked. Please allow popups to print.",!0);return}l.document.write(`
     <!doctype html>
     <html>
       <head>
-        <title>Budget Approval - ${o(e.vendorName||T(e.date||""))}</title>
+        <title>Budget Approval - ${o(e.vendorName||E(e.date||""))}</title>
         <style>
           @page { size: A4 portrait; margin: 10mm; }
           body { margin: 0; padding: 0; background: #fff; display: flex; justify-content: center; }
@@ -137,7 +132,7 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
         <\/script>
       </body>
     </html>
-  `),l.document.close()}async function Y(e,s={}){if(!e)return;const l=s.currentUser||{},u=l.role==="superadmin"||l.role==="admin",i={docs:[],personnel:[],loading:!0,view:"list",editingDoc:null,search:"",monthFilter:"all",sortBy:"month_desc"};async function h(){i.loading=!0,f();try{const[t,n]=await Promise.all([_("/budget-approvals"),_("/personnel").catch(()=>[])]);i.docs=Array.isArray(t)?t:[],i.personnel=Array.isArray(n)?n:[]}catch(t){S("Failed to load budget approvals: "+t.message,!0),i.docs=[]}finally{i.loading=!1,f()}}function b(){i.editingDoc={_id:null,date:new Date().toISOString().slice(0,10),vendorName:"",taskDeliverables:"",rows:R(4),amount:"",justification:"",approver1Name:"Pramit Ghosh",approver1Status:"Pending",approver2Name:"Aashit Shah",approver2Status:"Pending",approver3Name:"Urna Banerji",approver3Status:"Pending",clientServicingName:l.name||"",clientServicingRole:"Client Servicing",footerNotes:"",attachments:[]},i.view="editor",f()}function k(t){const n=Array.isArray(t.rows)&&t.rows.length>0?t.rows.map((d,c)=>({no:c+1,task:d.task||"",quantity:d.quantity||""})):R(4);i.editingDoc={_id:t._id,date:t.date||"",vendorName:t.vendorName||"",taskDeliverables:t.taskDeliverables||"",rows:n,amount:t.amount||"",justification:t.justification||"",approver1Name:t.approver1Name??"Pramit Ghosh",approver1Status:t.approver1Status||"Pending",approver2Name:t.approver2Name??"Aashit Shah",approver2Status:t.approver2Status||"Pending",approver3Name:t.approver3Name??"Urna Banerji",approver3Status:t.approver3Status||"Pending",clientServicingName:t.clientServicingName??"",clientServicingRole:t.clientServicingRole??"Client Servicing",footerNotes:t.footerNotes||"",attachments:Array.isArray(t.attachments)?[...t.attachments]:[]},i.view="editor",f()}function D(t){const n=[t.approver1Status,t.approver2Status,t.approver3Status];if(n.some(c=>c==="Rejected"))return'<span class="badge red">Rejected</span>';const d=n.filter(c=>c==="Approved").length;return d===3?'<span class="badge green">Fully Approved (3/3)</span>':d>0?`<span class="badge blue">Approved (${d}/3)</span>`:'<span class="badge amber">Pending Approval</span>'}function y(t){const d=(t.date||(t.createdAt?new Date(t.createdAt).toISOString().slice(0,10):"")).trim().match(/^(\d{4}-\d{2})/);return d?d[1]:""}function P(t){if(!t)return"";const[n,d]=t.split("-"),c=new Date(Number(n),Number(d)-1,1);return isNaN(c.getTime())?t:c.toLocaleDateString("en-US",{month:"long",year:"numeric"})}function N(){const t=i.search.toLowerCase().trim(),n=Array.from(new Set(i.docs.map(y).filter(Boolean))).sort((a,p)=>p.localeCompare(a)),d=i.docs.filter(a=>i.monthFilter!=="all"&&y(a)!==i.monthFilter?!1:t?[a.date,a.vendorName,a.taskDeliverables,a.amount,a.justification,a.clientServicingName,a.createdByName,...Array.isArray(a.rows)?a.rows.flatMap(m=>[m.task,m.quantity]):[]].filter(Boolean).join(" ").toLowerCase().includes(t):!0).sort((a,p)=>{const m=a.date||(a.createdAt?new Date(a.createdAt).toISOString().slice(0,10):""),C=p.date||(p.createdAt?new Date(p.createdAt).toISOString().slice(0,10):""),z=y(a),B=y(p);return i.sortBy==="month_asc"||i.sortBy==="date_asc"?z!==B?z.localeCompare(B):m.localeCompare(C):i.sortBy==="vendor_asc"?(a.vendorName||"zzzz").trim().toLowerCase().localeCompare((p.vendorName||"zzzz").trim().toLowerCase()):z!==B?B.localeCompare(z):C.localeCompare(m)}),c=i.docs.length,$=i.docs.filter(a=>a.approver1Status==="Approved"||a.approver2Status==="Approved"||a.approver3Status==="Approved").length,r=c-$;e.innerHTML=`
+  `),l.document.close()}async function Y(e,s={}){if(!e)return;const l=s.currentUser||{},u=l.role==="superadmin"||l.role==="admin",i={docs:[],personnel:[],loading:!0,view:"list",editingDoc:null,search:"",monthFilter:"all",sortBy:"month_desc"};async function h(){i.loading=!0,f();try{const[t,r]=await Promise.all([_("/budget-approvals"),_("/personnel").catch(()=>[])]);i.docs=Array.isArray(t)?t:[],i.personnel=Array.isArray(r)?r:[]}catch(t){S("Failed to load budget approvals: "+t.message,!0),i.docs=[]}finally{i.loading=!1,f()}}function b(){i.editingDoc={_id:null,date:new Date().toISOString().slice(0,10),vendorName:"",taskDeliverables:"",rows:R(4),amount:"",justification:"",approver1Name:"Pramit Ghosh",approver1Status:"Pending",approver2Name:"Aashit Shah",approver2Status:"Pending",approver3Name:"Urna Banerji",approver3Status:"Pending",clientServicingName:l.name||"",clientServicingRole:"Client Servicing",footerNotes:"",attachments:[]},i.view="editor",f()}function $(t){const r=Array.isArray(t.rows)&&t.rows.length>0?t.rows.map((d,c)=>({no:c+1,task:d.task||"",quantity:d.quantity||""})):R(4);i.editingDoc={_id:t._id,date:t.date||"",vendorName:t.vendorName||"",taskDeliverables:t.taskDeliverables||"",rows:r,amount:t.amount||"",justification:t.justification||"",approver1Name:t.approver1Name??"Pramit Ghosh",approver1Status:t.approver1Status||"Pending",approver2Name:t.approver2Name??"Aashit Shah",approver2Status:t.approver2Status||"Pending",approver3Name:t.approver3Name??"Urna Banerji",approver3Status:t.approver3Status||"Pending",clientServicingName:t.clientServicingName??"",clientServicingRole:t.clientServicingRole??"Client Servicing",footerNotes:t.footerNotes||"",attachments:Array.isArray(t.attachments)?[...t.attachments]:[]},i.view="editor",f()}function D(t){const r=[t.approver2Status,t.approver3Status];if(r.some(c=>c==="Rejected"))return'<span class="badge red">Rejected</span>';const d=r.filter(c=>c==="Approved").length;return d===2?'<span class="badge green">Fully Approved (2/2)</span>':d>0?`<span class="badge blue">Approved (${d}/2)</span>`:'<span class="badge amber">Pending Approval</span>'}function y(t){const d=(t.date||(t.createdAt?new Date(t.createdAt).toISOString().slice(0,10):"")).trim().match(/^(\d{4}-\d{2})/);return d?d[1]:""}function j(t){if(!t)return"";const[r,d]=t.split("-"),c=new Date(Number(r),Number(d)-1,1);return isNaN(c.getTime())?t:c.toLocaleDateString("en-US",{month:"long",year:"numeric"})}function N(){const t=i.search.toLowerCase().trim(),r=Array.from(new Set(i.docs.map(y).filter(Boolean))).sort((a,p)=>p.localeCompare(a)),d=i.docs.filter(a=>i.monthFilter!=="all"&&y(a)!==i.monthFilter?!1:t?[a.date,a.vendorName,a.taskDeliverables,a.amount,a.justification,a.clientServicingName,a.createdByName,...Array.isArray(a.rows)?a.rows.flatMap(m=>[m.task,m.quantity]):[]].filter(Boolean).join(" ").toLowerCase().includes(t):!0).sort((a,p)=>{const m=a.date||(a.createdAt?new Date(a.createdAt).toISOString().slice(0,10):""),C=p.date||(p.createdAt?new Date(p.createdAt).toISOString().slice(0,10):""),z=y(a),B=y(p);return i.sortBy==="month_asc"||i.sortBy==="date_asc"?z!==B?z.localeCompare(B):m.localeCompare(C):i.sortBy==="vendor_asc"?(a.vendorName||"zzzz").trim().toLowerCase().localeCompare((p.vendorName||"zzzz").trim().toLowerCase()):z!==B?B.localeCompare(z):C.localeCompare(m)}),c=i.docs.length,k=i.docs.filter(a=>a.approver1Status==="Approved"||a.approver2Status==="Approved"||a.approver3Status==="Approved").length,n=c-k;e.innerHTML=`
       <div class="ba-wrap" style="max-width:1280px;margin:0 auto;">
         <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
           <div>
@@ -158,7 +153,7 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
             </select>
             <select id="baMonthFilter" class="input" style="width:165px;font-size:12.5px;">
               <option value="all" ${i.monthFilter==="all"?"selected":""}>All Months</option>
-              ${n.map(a=>`<option value="${o(a)}" ${i.monthFilter===a?"selected":""}>${o(P(a))}</option>`).join("")}
+              ${r.map(a=>`<option value="${o(a)}" ${i.monthFilter===a?"selected":""}>${o(j(a))}</option>`).join("")}
             </select>
             <input type="text" id="baSearchInput" class="input" placeholder="🔍 Search vendor, task, amount..." value="${o(i.search)}" style="width:220px;font-size:12.5px;">
             <button type="button" id="baNewBtn" class="btn primary">+ New Budget Approval</button>
@@ -173,12 +168,12 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Approved / In Progress</div>
-            <div class="kpi-value">${$}</div>
+            <div class="kpi-value">${k}</div>
             <div class="kpi-sub">With at least 1 approval</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Pending Approval</div>
-            <div class="kpi-value">${r}</div>
+            <div class="kpi-value">${n}</div>
             <div class="kpi-sub">Awaiting approver sign-off</div>
           </div>
         </div>
@@ -207,7 +202,7 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
               <tbody>
                 ${d.map(a=>`
                   <tr>
-                    <td style="font-weight:700;white-space:nowrap;">${o(T(a.date)||"—")}</td>
+                    <td style="font-weight:700;white-space:nowrap;">${o(E(a.date)||"—")}</td>
                     <td style="font-weight:600;color:var(--text-1);">${o(a.vendorName||"—")}</td>
                     <td>
                       <div style="font-weight:600;color:var(--text-1);">${o(a.taskDeliverables||"—")}</div>
@@ -231,28 +226,28 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
           </div>
         `}
       </div>
-    `;const v=e.querySelector("#baSortBy");v&&(v.onchange=a=>{i.sortBy=a.target.value,f()});const g=e.querySelector("#baMonthFilter");g&&(g.onchange=a=>{i.monthFilter=a.target.value,f()});const x=e.querySelector("#baSearchInput");x&&(x.oninput=a=>{i.search=a.target.value;const p=a.target.selectionStart;f();const m=e.querySelector("#baSearchInput");if(m){m.focus();try{m.setSelectionRange(p,p)}catch{}}});const w=e.querySelector("#baNewBtn"),F=e.querySelector("#baEmptyNewBtn");w&&(w.onclick=b),F&&(F.onclick=b),e.querySelectorAll(".ba-edit-btn").forEach(a=>{a.onclick=()=>{const p=i.docs.find(m=>String(m._id)===String(a.dataset.id));p&&k(p)}}),e.querySelectorAll(".ba-pdf-btn").forEach(a=>{a.onclick=()=>{const p=i.docs.find(m=>String(m._id)===String(a.dataset.id));p&&I(p,a)}}),e.querySelectorAll(".ba-print-btn").forEach(a=>{a.onclick=()=>{const p=i.docs.find(m=>String(m._id)===String(a.dataset.id));p&&U(p)}}),e.querySelectorAll(".ba-del-btn").forEach(a=>{a.onclick=async()=>{if(confirm("Are you sure you want to delete this Budget Approval sheet?"))try{await G(`/budget-approvals/${a.dataset.id}`),S("Budget approval deleted"),await h()}catch(p){S("Delete failed: "+p.message,!0)}}})}function A(){const t=i.editingDoc;if(!t)return t;const n=c=>e.querySelector(c)?.value??"";t.date=n("#baDate"),t.vendorName=n("#baVendorName"),t.taskDeliverables=n("#baTaskDeliverables"),t.amount=n("#baAmount"),t.justification=n("#baJustification"),t.approver1Name=n("#baApp1Name"),t.approver1Status=n("#baApp1Status")||t.approver1Status||"Pending",t.approver2Name=n("#baApp2Name"),t.approver2Status=n("#baApp2Status")||t.approver2Status||"Pending",t.approver3Name=n("#baApp3Name"),t.approver3Status=n("#baApp3Status")||t.approver3Status||"Pending",t.clientServicingName=n("#baCsName"),t.clientServicingRole=n("#baCsRole")||"Client Servicing",t.footerNotes=n("#baFooterNotes");const d=e.querySelectorAll(".ba-editor-row");return t.rows=Array.from(d).map((c,$)=>({no:$+1,task:c.querySelector(".ba-r-task")?.value||"",quantity:c.querySelector(".ba-r-qty")?.value||""})),t}function j(){const t=i.editingDoc;if(!t)return;const n=Array.from(new Set(["Urna Banerji",...(i.personnel||[]).map(r=>(r.name||"").trim()).filter(Boolean),t.approver3Name?t.approver3Name.trim():""].filter(Boolean))),d=(r,v)=>u?`
+    `;const v=e.querySelector("#baSortBy");v&&(v.onchange=a=>{i.sortBy=a.target.value,f()});const g=e.querySelector("#baMonthFilter");g&&(g.onchange=a=>{i.monthFilter=a.target.value,f()});const x=e.querySelector("#baSearchInput");x&&(x.oninput=a=>{i.search=a.target.value;const p=a.target.selectionStart;f();const m=e.querySelector("#baSearchInput");if(m){m.focus();try{m.setSelectionRange(p,p)}catch{}}});const w=e.querySelector("#baNewBtn"),T=e.querySelector("#baEmptyNewBtn");w&&(w.onclick=b),T&&(T.onclick=b),e.querySelectorAll(".ba-edit-btn").forEach(a=>{a.onclick=()=>{const p=i.docs.find(m=>String(m._id)===String(a.dataset.id));p&&$(p)}}),e.querySelectorAll(".ba-pdf-btn").forEach(a=>{a.onclick=()=>{const p=i.docs.find(m=>String(m._id)===String(a.dataset.id));p&&I(p,a)}}),e.querySelectorAll(".ba-print-btn").forEach(a=>{a.onclick=()=>{const p=i.docs.find(m=>String(m._id)===String(a.dataset.id));p&&U(p)}}),e.querySelectorAll(".ba-del-btn").forEach(a=>{a.onclick=async()=>{if(confirm("Are you sure you want to delete this Budget Approval sheet?"))try{await G(`/budget-approvals/${a.dataset.id}`),S("Budget approval deleted"),await h()}catch(p){S("Delete failed: "+p.message,!0)}}})}function A(){const t=i.editingDoc;if(!t)return t;const r=c=>e.querySelector(c)?.value??"";t.date=r("#baDate"),t.vendorName=r("#baVendorName"),t.taskDeliverables=r("#baTaskDeliverables"),t.amount=r("#baAmount"),t.justification=r("#baJustification"),t.approver1Name="",t.approver1Status="Pending",t.approver2Name=r("#baApp2Name")||"Aashit Shah",t.approver2Status=r("#baApp2Status")||t.approver2Status||"Pending",t.approver3Name=r("#baApp3Name")||"Urna Banerji",t.approver3Status=r("#baApp3Status")||t.approver3Status||"Pending",t.clientServicingName=r("#baCsName"),t.clientServicingRole=r("#baCsRole")||"Client Servicing",t.footerNotes=r("#baFooterNotes");const d=e.querySelectorAll(".ba-editor-row");return t.rows=Array.from(d).map((c,k)=>({no:k+1,task:c.querySelector(".ba-r-task")?.value||"",quantity:c.querySelector(".ba-r-qty")?.value||""})),t}function P(){const t=i.editingDoc;if(!t)return;const r=["Urna Banerji","Pramit Ghosh"],d=(n,v)=>u?`
       <select id="${v}" class="input" style="font-size:11.5px;padding:4px 6px;">
-        <option value="Pending" ${r==="Pending"?"selected":""}>⏳ Pending</option>
-        <option value="Approved" ${r==="Approved"?"selected":""}>✓ Approved</option>
-        <option value="Rejected" ${r==="Rejected"?"selected":""}>✕ Rejected</option>
+        <option value="Pending" ${n==="Pending"?"selected":""}>⏳ Pending</option>
+        <option value="Approved" ${n==="Approved"?"selected":""}>✓ Approved</option>
+        <option value="Rejected" ${n==="Rejected"?"selected":""}>✕ Rejected</option>
       </select>
     `:`
-      <div style="text-align:center;font-size:11px;font-weight:700;color:${r==="Approved"?"#10b981":r==="Rejected"?"#ef4444":"var(--text-3)"};">
-        ${r==="Approved"?"✓ Approved":r==="Rejected"?"✕ Rejected":"⏳ Pending"}
+      <div style="text-align:center;font-size:11px;font-weight:700;color:${n==="Approved"?"#10b981":n==="Rejected"?"#ef4444":"var(--text-3)"};">
+        ${n==="Approved"?"✓ Approved":n==="Rejected"?"✕ Rejected":"⏳ Pending"}
       </div>
-      <input type="hidden" id="${v}" value="${o(r)}" />
-    `,c=(r,v,g,x)=>`
+      <input type="hidden" id="${v}" value="${o(n)}" />
+    `,c=(n,v,g,x)=>`
       <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text-1);text-align:center;padding:6px 4px 2px;">${o(r)}</div>
-        <input type="hidden" id="${g}" value="${o(r)}" />
+        <div style="font-size:13px;font-weight:700;color:var(--text-1);text-align:center;padding:6px 4px 2px;">${o(n)}</div>
+        <input type="hidden" id="${g}" value="${o(n)}" />
         <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Approver</div>
         ${d(v,x)}
       </div>
-    `,$=(r,v,g,x)=>`
+    `,k=(n,v,g,x)=>`
       <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
         <select id="${g}" class="input" style="font-size:12.5px;font-weight:700;text-align:center;padding:5px 6px;">
-          ${n.map(w=>`<option value="${o(w)}" ${r===w?"selected":""}>${o(w)}</option>`).join("")}
+          ${r.map(w=>`<option value="${o(w)}" ${(n||"Urna Banerji")===w?"selected":""}>${o(w)}</option>`).join("")}
         </select>
         <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Approver</div>
         ${d(v,x)}
@@ -319,14 +314,14 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
                 </tr>
               </thead>
               <tbody>
-                ${t.rows.map((r,v)=>`
+                ${t.rows.map((n,v)=>`
                   <tr class="ba-editor-row" style="border-bottom:1px solid var(--border-sm);">
                     <td style="padding:6px;text-align:center;font-weight:700;font-size:12.5px;border-right:1px solid var(--border-sm);">${v+1}</td>
                     <td style="padding:5px;border-right:1px solid var(--border-sm);">
-                      <input type="text" class="input ba-r-task" placeholder="Task description..." value="${o(r.task||"")}" style="padding:6px 8px;font-size:12.5px;" />
+                      <input type="text" class="input ba-r-task" placeholder="Task description..." value="${o(n.task||"")}" style="padding:6px 8px;font-size:12.5px;" />
                     </td>
                     <td style="padding:5px;border-right:1px solid var(--border-sm);">
-                      <input type="text" class="input ba-r-qty" placeholder="e.g. 9 reels" value="${o(r.quantity||"")}" style="padding:6px 8px;font-size:12.5px;" />
+                      <input type="text" class="input ba-r-qty" placeholder="e.g. 9 reels" value="${o(n.quantity||"")}" style="padding:6px 8px;font-size:12.5px;" />
                     </td>
                     <td style="padding:4px;text-align:center;">
                       <button type="button" class="btn ghost small ba-remove-row-btn" data-idx="${v}" title="Remove row" style="padding:3px 7px;color:#ef4444;font-weight:800;">×</button>
@@ -352,11 +347,10 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
               <textarea id="baJustification" class="input" rows="3" placeholder="Enter justification details..." style="font-size:12.5px;resize:vertical;">${o(t.justification||"")}</textarea>
             </div>
 
-            <!-- 4 Sign-Off Boxes -->
-            <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;margin-bottom:16px;">
-              ${c("Pramit Ghosh",t.approver1Status,"baApp1Name","baApp1Status")}
+            <!-- 3 Sign-Off Boxes -->
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;margin-bottom:16px;">
               ${c("Aashit Shah",t.approver2Status,"baApp2Name","baApp2Status")}
-              ${$(t.approver3Name||"Urna Banerji",t.approver3Status,"baApp3Name","baApp3Status")}
+              ${k(r.includes(t.approver3Name)?t.approver3Name:"Urna Banerji",t.approver3Status,"baApp3Name","baApp3Status")}
               <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:center;gap:6px;">
                 <input type="text" id="baCsName" class="input" placeholder="Client Servicing Name..." value="${o(t.clientServicingName||"")}" style="font-size:12.5px;font-weight:700;text-align:center;" />
                 <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Client Servicing</div>
@@ -375,4 +369,4 @@ import{c as _,k as S,e as o,l as G,x as J,y as V,z as q,m as W,j as Q}from"./api
           </div>
         </div>
       </div>
-    `,V("ba-attachments-uploader",{existing:Array.isArray(t.attachments)?t.attachments:[]}),e.querySelector("#baBackBtn").onclick=()=>{i.view="list",i.editingDoc=null,f()},e.querySelector("#baAddRowBtn").onclick=()=>{A(),t.attachments=q("ba-attachments-uploader"),t.rows.push({no:t.rows.length+1,task:"",quantity:""}),f()},e.querySelectorAll(".ba-remove-row-btn").forEach(r=>{r.onclick=v=>{v.preventDefault(),v.stopPropagation(),A(),t.attachments=q("ba-attachments-uploader");const g=parseInt(r.dataset.idx,10);t.rows.length<=1?t.rows=R(1):!isNaN(g)&&g>=0&&g<t.rows.length&&t.rows.splice(g,1),f()}}),e.querySelector("#baSaveBtn").onclick=async()=>{A(),t.attachments=q("ba-attachments-uploader");const r=e.querySelector("#baSaveBtn"),v=r.textContent;r.disabled=!0,r.textContent="Saving…";try{const g={date:t.date,vendorName:t.vendorName,taskDeliverables:t.taskDeliverables,rows:t.rows,amount:t.amount,justification:t.justification,approver1Name:t.approver1Name,approver1Status:t.approver1Status,approver2Name:t.approver2Name,approver2Status:t.approver2Status,approver3Name:t.approver3Name,approver3Status:t.approver3Status,clientServicingName:t.clientServicingName,clientServicingRole:t.clientServicingRole,footerNotes:t.footerNotes,attachments:t.attachments};if(t._id)await W(`/budget-approvals/${t._id}`,g),S("Budget approval updated! ✓");else{const x=await Q("/budget-approvals",g);t._id=x._id,S("Budget approval saved! ✓")}_("/budget-approvals").then(x=>{Array.isArray(x)&&(i.docs=x)}).catch(()=>{})}catch(g){S("Failed to save: "+g.message,!0)}finally{r.disabled=!1,r.textContent=v}},e.querySelector("#baPdfEditorBtn").onclick=async r=>{A(),await I(t,r.currentTarget)},e.querySelector("#baPrintEditorBtn").onclick=()=>{A(),U(t)}}function f(){i.view==="editor"?j():N()}await h()}export{Y as i};
+    `,V("ba-attachments-uploader",{existing:Array.isArray(t.attachments)?t.attachments:[]}),e.querySelector("#baBackBtn").onclick=()=>{i.view="list",i.editingDoc=null,f()},e.querySelector("#baAddRowBtn").onclick=()=>{A(),t.attachments=q("ba-attachments-uploader"),t.rows.push({no:t.rows.length+1,task:"",quantity:""}),f()},e.querySelectorAll(".ba-remove-row-btn").forEach(n=>{n.onclick=v=>{v.preventDefault(),v.stopPropagation(),A(),t.attachments=q("ba-attachments-uploader");const g=parseInt(n.dataset.idx,10);t.rows.length<=1?t.rows=R(1):!isNaN(g)&&g>=0&&g<t.rows.length&&t.rows.splice(g,1),f()}}),e.querySelector("#baSaveBtn").onclick=async()=>{A(),t.attachments=q("ba-attachments-uploader");const n=e.querySelector("#baSaveBtn"),v=n.textContent;n.disabled=!0,n.textContent="Saving…";try{const g={date:t.date,vendorName:t.vendorName,taskDeliverables:t.taskDeliverables,rows:t.rows,amount:t.amount,justification:t.justification,approver1Name:t.approver1Name,approver1Status:t.approver1Status,approver2Name:t.approver2Name,approver2Status:t.approver2Status,approver3Name:t.approver3Name,approver3Status:t.approver3Status,clientServicingName:t.clientServicingName,clientServicingRole:t.clientServicingRole,footerNotes:t.footerNotes,attachments:t.attachments};if(t._id)await W(`/budget-approvals/${t._id}`,g),S("Budget approval updated! ✓");else{const x=await Q("/budget-approvals",g);t._id=x._id,S("Budget approval saved! ✓")}_("/budget-approvals").then(x=>{Array.isArray(x)&&(i.docs=x)}).catch(()=>{})}catch(g){S("Failed to save: "+g.message,!0)}finally{n.disabled=!1,n.textContent=v}},e.querySelector("#baPdfEditorBtn").onclick=async n=>{A(),await I(t,n.currentTarget)},e.querySelector("#baPrintEditorBtn").onclick=()=>{A(),U(t)}}function f(){i.view==="editor"?P():N()}await h()}export{Y as i};

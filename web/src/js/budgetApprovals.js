@@ -172,14 +172,9 @@ function buildPrintableBudgetHTML(doc) {
         </div>
       </div>
 
-      <!-- 4 Approval Signature Boxes (with generous blank space above names for signing) -->
+      <!-- 3 Approval Signature Boxes (with generous blank space above names for signing) -->
       <table style="width:100%;border-collapse:collapse;border:1.2px solid #1f2937;table-layout:fixed;">
         <tr>
-          <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
-            ${approvalStampHtml(doc.approver1Status)}
-            <div style="font-size:12px;font-weight:700;color:#111827;">${escapeHtml(doc.approver1Name || 'Pramit Ghosh')}</div>
-            <div style="font-size:11px;color:#374151;margin-top:2px;">Approver</div>
-          </td>
           <td style="border:1.2px solid #1f2937;padding:52px 8px 10px;text-align:center;vertical-align:bottom;height:112px;">
             ${approvalStampHtml(doc.approver2Status)}
             <div style="font-size:12px;font-weight:700;color:#111827;">${escapeHtml(doc.approver2Name || 'Aashit Shah')}</div>
@@ -392,16 +387,16 @@ export async function initBudgetApprovals(container, options = {}) {
   }
 
   function statusBadge(doc) {
-    const statuses = [doc.approver1Status, doc.approver2Status, doc.approver3Status];
+    const statuses = [doc.approver2Status, doc.approver3Status];
     if (statuses.some(s => s === 'Rejected')) {
       return '<span class="badge red">Rejected</span>';
     }
     const approvedCount = statuses.filter(s => s === 'Approved').length;
-    if (approvedCount === 3) {
-      return '<span class="badge green">Fully Approved (3/3)</span>';
+    if (approvedCount === 2) {
+      return '<span class="badge green">Fully Approved (2/2)</span>';
     }
     if (approvedCount > 0) {
-      return `<span class="badge blue">Approved (${approvedCount}/3)</span>`;
+      return `<span class="badge blue">Approved (${approvedCount}/2)</span>`;
     }
     return '<span class="badge amber">Pending Approval</span>';
   }
@@ -641,11 +636,11 @@ export async function initBudgetApprovals(container, options = {}) {
     d.taskDeliverables = getVal('#baTaskDeliverables');
     d.amount = getVal('#baAmount');
     d.justification = getVal('#baJustification');
-    d.approver1Name = getVal('#baApp1Name');
-    d.approver1Status = getVal('#baApp1Status') || d.approver1Status || 'Pending';
-    d.approver2Name = getVal('#baApp2Name');
+    d.approver1Name = '';
+    d.approver1Status = 'Pending';
+    d.approver2Name = getVal('#baApp2Name') || 'Aashit Shah';
     d.approver2Status = getVal('#baApp2Status') || d.approver2Status || 'Pending';
-    d.approver3Name = getVal('#baApp3Name');
+    d.approver3Name = getVal('#baApp3Name') || 'Urna Banerji';
     d.approver3Status = getVal('#baApp3Status') || d.approver3Status || 'Pending';
     d.clientServicingName = getVal('#baCsName');
     d.clientServicingRole = getVal('#baCsRole') || 'Client Servicing';
@@ -665,11 +660,7 @@ export async function initBudgetApprovals(container, options = {}) {
     const d = state.editingDoc;
     if (!d) return;
 
-    const approverOptions = Array.from(new Set([
-      'Urna Banerji',
-      ...(state.personnel || []).map(p => (p.name || '').trim()).filter(Boolean),
-      d.approver3Name ? d.approver3Name.trim() : ''
-    ].filter(Boolean)));
+    const approverOptions = ['Urna Banerji', 'Pramit Ghosh'];
 
     const renderStatusControl = (statusVal, statusId) => isAdminUser ? `
       <select id="${statusId}" class="input" style="font-size:11.5px;padding:4px 6px;">
@@ -798,11 +789,10 @@ export async function initBudgetApprovals(container, options = {}) {
               <textarea id="baJustification" class="input" rows="3" placeholder="Enter justification details..." style="font-size:12.5px;resize:vertical;">${escapeHtml(d.justification || '')}</textarea>
             </div>
 
-            <!-- 4 Sign-Off Boxes -->
-            <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;margin-bottom:16px;">
-              ${renderFixedApproverCard('Pramit Ghosh', d.approver1Status, 'baApp1Name', 'baApp1Status')}
+            <!-- 3 Sign-Off Boxes -->
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;margin-bottom:16px;">
               ${renderFixedApproverCard('Aashit Shah', d.approver2Status, 'baApp2Name', 'baApp2Status')}
-              ${renderDropdownApproverCard(d.approver3Name || 'Urna Banerji', d.approver3Status, 'baApp3Name', 'baApp3Status')}
+              ${renderDropdownApproverCard(approverOptions.includes(d.approver3Name) ? d.approver3Name : 'Urna Banerji', d.approver3Status, 'baApp3Name', 'baApp3Status')}
               <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:center;gap:6px;">
                 <input type="text" id="baCsName" class="input" placeholder="Client Servicing Name..." value="${escapeHtml(d.clientServicingName || '')}" style="font-size:12.5px;font-weight:700;text-align:center;" />
                 <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Client Servicing</div>
