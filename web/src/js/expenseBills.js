@@ -305,8 +305,7 @@ export async function initExpenseBills(container) {
     editingBill: null,
     search: '',
     clientFilter: 'all',
-    monthFilter: 'all',
-    sortBy: 'client_asc' // 'client_asc' | 'month_desc' | 'month_asc' | 'date_desc' | 'date_asc'
+    monthFilter: 'all'
   };
 
   async function loadBills() {
@@ -417,31 +416,11 @@ export async function initExpenseBills(container) {
         return hay.includes(q);
       })
       .sort((a, b) => {
-        const da = a.sheetDate || (a.createdAt ? new Date(a.createdAt).toISOString().slice(0, 10) : '');
-        const db = b.sheetDate || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '');
-        const ma = getMonthKey(a);
-        const mb = getMonthKey(b);
-        if (state.sortBy === 'month_desc') {
-          if (ma !== mb) return mb.localeCompare(ma);
-          if (da !== db) return db.localeCompare(da);
-          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
-        }
-        if (state.sortBy === 'month_asc') {
-          if (ma !== mb) return ma.localeCompare(mb);
-          if (da !== db) return da.localeCompare(db);
-          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
-        }
-        if (state.sortBy === 'date_desc') {
-          if (da !== db) return db.localeCompare(da);
-          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
-        }
-        if (state.sortBy === 'date_asc') {
-          if (da !== db) return da.localeCompare(db);
-          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
-        }
         const ca = (a.clientName || 'zzzz').trim().toLowerCase();
         const cb = (b.clientName || 'zzzz').trim().toLowerCase();
         if (ca !== cb) return ca.localeCompare(cb);
+        const da = a.sheetDate || (a.createdAt ? new Date(a.createdAt).toISOString().slice(0, 10) : '');
+        const db = b.sheetDate || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '');
         return db.localeCompare(da);
       });
 
@@ -465,13 +444,6 @@ export async function initExpenseBills(container) {
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <select id="ebSortBy" class="input" style="width:205px;font-size:12.5px;">
-              <option value="client_asc" ${state.sortBy === 'client_asc' ? 'selected' : ''}>Sort: Client-Wise (A–Z)</option>
-              <option value="month_desc" ${state.sortBy === 'month_desc' ? 'selected' : ''}>Sort: Month-Wise (Newest)</option>
-              <option value="month_asc" ${state.sortBy === 'month_asc' ? 'selected' : ''}>Sort: Month-Wise (Oldest)</option>
-              <option value="date_desc" ${state.sortBy === 'date_desc' ? 'selected' : ''}>Sort: Date (Newest First)</option>
-              <option value="date_asc" ${state.sortBy === 'date_asc' ? 'selected' : ''}>Sort: Date (Oldest First)</option>
-            </select>
             <select id="ebMonthFilter" class="input" style="width:170px;font-size:12.5px;">
               <option value="all" ${state.monthFilter === 'all' ? 'selected' : ''}>All Months</option>
               ${uniqueMonths.map(ym => `<option value="${escapeHtml(ym)}" ${state.monthFilter === ym ? 'selected' : ''}>${escapeHtml(formatMonthLabel(ym))}</option>`).join('')}
@@ -567,14 +539,6 @@ export async function initExpenseBills(container) {
         `}
       </div>
     `;
-
-    const sortByEl = container.querySelector('#ebSortBy');
-    if (sortByEl) {
-      sortByEl.onchange = (e) => {
-        state.sortBy = e.target.value;
-        render();
-      };
-    }
 
     const monthFilterEl = container.querySelector('#ebMonthFilter');
     if (monthFilterEl) {
