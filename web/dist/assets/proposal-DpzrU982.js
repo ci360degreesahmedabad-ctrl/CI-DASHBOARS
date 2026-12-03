@@ -1,4 +1,4 @@
-import"./api-E5FGZ_ku.js";import{exportPdfDoc as D,exportWordDocx as S,printProposalDocument as F,docModel as B,paperHTML as L}from"./proposals-Sf_mK-9_.js";import"./proposalLogo-CEzMQcIk.js";const e=document.getElementById("proposal-client-root"),R=new URLSearchParams(window.location.search),u=R.get("p");u?M(u):e&&(e.innerHTML=`
+import"./api-D6hmLVFE.js";import{exportPdfDoc as D,exportWordDocx as S,printProposalDocument as F,docModel as B,paperHTML as L}from"./proposals-D8ZJQlTJ.js";import"./proposalLogo-CEzMQcIk.js";const e=document.getElementById("proposal-client-root"),R=new URLSearchParams(window.location.search),u=R.get("p");u?M(u):e&&(e.innerHTML=`
       <div class="card" style="padding:48px;text-align:center;">
         <h3>Invalid Proposal Link</h3>
         <p class="muted">No proposal identifier provided. Please use the exact link sent to you by your CI360 contact.</p>

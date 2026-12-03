@@ -19,6 +19,7 @@ import {
   filterTabsForDashboard
 } from './api.js';
 import { initBudgetApprovals } from './budgetApprovals.js';
+import { initExpenseBills } from './expenseBills.js';
 
 let user = null;
 let currentTab = 'overview';
@@ -31,6 +32,7 @@ const ACCOUNTS_TABS = [
   { key: 'payments', label: 'Payments', icon: '💵' },
   { key: 'receivables', label: 'Pending & Receivables', icon: '⏳' },
   { key: 'billing', label: 'Billing Profiles', icon: '📑' },
+  { key: 'expensebills', label: 'Expenses vs Revenue', icon: '🧾' },
   { key: 'budgetapprovals', label: 'Budget Approval', icon: '📑' },
   { key: 'tally', label: 'TallyPrime Silver', icon: '🏛️' },
   { key: 'settings', label: 'Settings', icon: '⚙️' }
@@ -102,6 +104,7 @@ async function renderContent() {
     else if (currentTab === 'payments') await renderPaymentsTab(container);
     else if (currentTab === 'receivables') await renderReceivablesTab(container);
     else if (currentTab === 'billing') await renderBillingProfilesTab(container);
+    else if (currentTab === 'expensebills') await initExpenseBills(container);
     else if (currentTab === 'budgetapprovals') await initBudgetApprovals(container, { currentUser: user });
     else if (currentTab === 'tally') await renderTallyTab(container);
     else if (currentTab === 'settings') renderSettingsTab(container);

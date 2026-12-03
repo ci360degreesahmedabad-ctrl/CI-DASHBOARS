@@ -304,7 +304,8 @@ export async function initExpenseBills(container) {
     view: 'list', // 'list' | 'editor'
     editingBill: null,
     search: '',
-    clientFilter: 'all'
+    clientFilter: 'all',
+    sortBy: 'client_asc' // 'client_asc' | 'date_desc' | 'date_asc'
   };
 
   async function loadBills() {
@@ -395,11 +396,19 @@ export async function initExpenseBills(container) {
         return hay.includes(q);
       })
       .sort((a, b) => {
+        const da = a.sheetDate || (a.createdAt ? new Date(a.createdAt).toISOString().slice(0, 10) : '');
+        const db = b.sheetDate || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '');
+        if (state.sortBy === 'date_desc') {
+          if (da !== db) return db.localeCompare(da);
+          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
+        }
+        if (state.sortBy === 'date_asc') {
+          if (da !== db) return da.localeCompare(db);
+          return (a.clientName || 'zzzz').trim().toLowerCase().localeCompare((b.clientName || 'zzzz').trim().toLowerCase());
+        }
         const ca = (a.clientName || 'zzzz').trim().toLowerCase();
         const cb = (b.clientName || 'zzzz').trim().toLowerCase();
         if (ca !== cb) return ca.localeCompare(cb);
-        const da = a.sheetDate || '';
-        const db = b.sheetDate || '';
         return db.localeCompare(da);
       });
 
@@ -423,7 +432,12 @@ export async function initExpenseBills(container) {
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-            <select id="ebClientFilter" class="input" style="width:190px;font-size:12.5px;">
+            <select id="ebSortBy" class="input" style="width:185px;font-size:12.5px;">
+              <option value="client_asc" ${state.sortBy === 'client_asc' ? 'selected' : ''}>Sort: Client-Wise (A–Z)</option>
+              <option value="date_desc" ${state.sortBy === 'date_desc' ? 'selected' : ''}>Sort: Date (Newest First)</option>
+              <option value="date_asc" ${state.sortBy === 'date_asc' ? 'selected' : ''}>Sort: Date (Oldest First)</option>
+            </select>
+            <select id="ebClientFilter" class="input" style="width:180px;font-size:12.5px;">
               <option value="all" ${state.clientFilter === 'all' ? 'selected' : ''}>All Clients</option>
               ${uniqueClients.map(c => `<option value="${escapeHtml(c)}" ${state.clientFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
               ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
@@ -514,6 +528,14 @@ export async function initExpenseBills(container) {
         `}
       </div>
     `;
+
+    const sortByEl = container.querySelector('#ebSortBy');
+    if (sortByEl) {
+      sortByEl.onchange = (e) => {
+        state.sortBy = e.target.value;
+        render();
+      };
+    }
 
     const clientFilterEl = container.querySelector('#ebClientFilter');
     if (clientFilterEl) {
