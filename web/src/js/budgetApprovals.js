@@ -307,6 +307,7 @@ export async function initBudgetApprovals(container, options = {}) {
 
   const state = {
     docs: [],
+    personnel: [],
     loading: true,
     view: 'list',
     editingDoc: null,
@@ -317,8 +318,12 @@ export async function initBudgetApprovals(container, options = {}) {
     state.loading = true;
     render();
     try {
-      const data = await apiGet('/budget-approvals');
+      const [data, personnel] = await Promise.all([
+        apiGet('/budget-approvals'),
+        apiGet('/personnel').catch(() => [])
+      ]);
       state.docs = Array.isArray(data) ? data : [];
+      state.personnel = Array.isArray(personnel) ? personnel : [];
     } catch (err) {
       flashToast('Failed to load budget approvals: ' + err.message, true);
       state.docs = [];
@@ -595,22 +600,41 @@ export async function initBudgetApprovals(container, options = {}) {
     const d = state.editingDoc;
     if (!d) return;
 
-    const renderApproverCard = (idx, nameVal, statusVal, nameId, statusId) => `
-      <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;gap:6px;">
-        <input type="text" id="${nameId}" class="input" value="${escapeHtml(nameVal)}" style="font-size:12.5px;font-weight:700;text-align:center;" />
+    const approverOptions = Array.from(new Set([
+      'Urna Banerji',
+      ...(state.personnel || []).map(p => (p.name || '').trim()).filter(Boolean),
+      d.approver3Name ? d.approver3Name.trim() : ''
+    ].filter(Boolean)));
+
+    const renderStatusControl = (statusVal, statusId) => isAdminUser ? `
+      <select id="${statusId}" class="input" style="font-size:11.5px;padding:4px 6px;">
+        <option value="Pending" ${statusVal === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
+        <option value="Approved" ${statusVal === 'Approved' ? 'selected' : ''}>✓ Approved</option>
+        <option value="Rejected" ${statusVal === 'Rejected' ? 'selected' : ''}>✕ Rejected</option>
+      </select>
+    ` : `
+      <div style="text-align:center;font-size:11px;font-weight:700;color:${statusVal === 'Approved' ? '#10b981' : statusVal === 'Rejected' ? '#ef4444' : 'var(--text-3)'};">
+        ${statusVal === 'Approved' ? '✓ Approved' : statusVal === 'Rejected' ? '✕ Rejected' : '⏳ Pending'}
+      </div>
+      <input type="hidden" id="${statusId}" value="${escapeHtml(statusVal)}" />
+    `;
+
+    const renderFixedApproverCard = (fixedName, statusVal, nameId, statusId) => `
+      <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+        <div style="font-size:13px;font-weight:700;color:var(--text-1);text-align:center;padding:6px 4px 2px;">${escapeHtml(fixedName)}</div>
+        <input type="hidden" id="${nameId}" value="${escapeHtml(fixedName)}" />
         <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Approver</div>
-        ${isAdminUser ? `
-          <select id="${statusId}" class="input" style="font-size:11.5px;padding:4px 6px;">
-            <option value="Pending" ${statusVal === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
-            <option value="Approved" ${statusVal === 'Approved' ? 'selected' : ''}>✓ Approved</option>
-            <option value="Rejected" ${statusVal === 'Rejected' ? 'selected' : ''}>✕ Rejected</option>
-          </select>
-        ` : `
-          <div style="text-align:center;font-size:11px;font-weight:700;color:${statusVal === 'Approved' ? '#10b981' : statusVal === 'Rejected' ? '#ef4444' : 'var(--text-3)'};">
-            ${statusVal === 'Approved' ? '✓ Approved' : statusVal === 'Rejected' ? '✕ Rejected' : '⏳ Pending'}
-          </div>
-          <input type="hidden" id="${statusId}" value="${escapeHtml(statusVal)}" />
-        `}
+        ${renderStatusControl(statusVal, statusId)}
+      </div>
+    `;
+
+    const renderDropdownApproverCard = (selectedName, statusVal, nameId, statusId) => `
+      <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+        <select id="${nameId}" class="input" style="font-size:12.5px;font-weight:700;text-align:center;padding:5px 6px;">
+          ${approverOptions.map(opt => `<option value="${escapeHtml(opt)}" ${(selectedName || 'Urna Banerji') === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}
+        </select>
+        <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Approver</div>
+        ${renderStatusControl(statusVal, statusId)}
       </div>
     `;
 
@@ -711,12 +735,13 @@ export async function initBudgetApprovals(container, options = {}) {
 
             <!-- 4 Sign-Off Boxes -->
             <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;margin-bottom:16px;">
-              ${renderApproverCard(1, d.approver1Name, d.approver1Status, 'baApp1Name', 'baApp1Status')}
-              ${renderApproverCard(2, d.approver2Name, d.approver2Status, 'baApp2Name', 'baApp2Status')}
-              ${renderApproverCard(3, d.approver3Name, d.approver3Status, 'baApp3Name', 'baApp3Status')}
-              <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;gap:6px;">
-                <input type="text" id="baCsName" class="input" placeholder="Your Name..." value="${escapeHtml(d.clientServicingName || '')}" style="font-size:12.5px;font-weight:700;text-align:center;" />
-                <input type="text" id="baCsRole" class="input" value="${escapeHtml(d.clientServicingRole || 'Client Servicing')}" style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;padding:3px 6px;" />
+              ${renderFixedApproverCard('Pramit Ghosh', d.approver1Status, 'baApp1Name', 'baApp1Status')}
+              ${renderFixedApproverCard('Aashit Shah', d.approver2Status, 'baApp2Name', 'baApp2Status')}
+              ${renderDropdownApproverCard(d.approver3Name || 'Urna Banerji', d.approver3Status, 'baApp3Name', 'baApp3Status')}
+              <div style="border:1px solid var(--border-md);border-radius:6px;padding:10px 12px;background:var(--bg-elevated);display:flex;flex-direction:column;justify-content:center;gap:6px;">
+                <input type="text" id="baCsName" class="input" placeholder="Client Servicing Name..." value="${escapeHtml(d.clientServicingName || '')}" style="font-size:12.5px;font-weight:700;text-align:center;" />
+                <div style="font-size:11px;color:var(--text-3);text-align:center;font-weight:600;">Client Servicing</div>
+                <input type="hidden" id="baCsRole" value="Client Servicing" />
               </div>
             </div>
 
