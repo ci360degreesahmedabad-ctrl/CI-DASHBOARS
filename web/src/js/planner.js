@@ -142,6 +142,7 @@ function playTaskChime() {
 export function initDailyPlanner(container, options = {}) {
   const { userRole = 'employee', currentUser = null, onNavigate = null } = options;
   const isSuperadmin = userRole === 'superadmin' || userRole === 'admin';
+  const canAddPastTasks = String(userRole || currentUser?.role || '').toLowerCase() === 'superadmin';
 
   let settings = loadSettings();
   let state = {
@@ -308,8 +309,8 @@ export function initDailyPlanner(container, options = {}) {
             </div>
 
             <!-- Primary Add Task Button -->
-            <button type="button" class="ci360-btn-primary ${state.selectedDate < todayStr ? 'is-locked-past' : ''}" id="btnOpenAddTaskModal" title="${state.selectedDate < todayStr ? 'Cannot add tasks on previous dates (switch to today or later)' : 'Add Task'}">
-              ${state.selectedDate < todayStr ? `
+            <button type="button" class="ci360-btn-primary ${(!canAddPastTasks && state.selectedDate < todayStr) ? 'is-locked-past' : ''}" id="btnOpenAddTaskModal" title="${(!canAddPastTasks && state.selectedDate < todayStr) ? 'Cannot add tasks on previous dates (switch to today or later)' : 'Add Task'}">
+              ${(!canAddPastTasks && state.selectedDate < todayStr) ? `
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <span>Add Task (Past Date)</span>
               ` : `
@@ -613,7 +614,7 @@ export function initDailyPlanner(container, options = {}) {
               ${isPastDate ? 'Focus Archive' : "Today's Focus"}
             </h2>
             <span class="ci360-task-count-badge">${visibleTasks.length} ${visibleTasks.length === 1 ? 'task' : 'tasks'}</span>
-            ${!isPastDate ? `
+            ${(canAddPastTasks || !isPastDate) ? `
               <button type="button" class="ci360-btn-primary" id="btnFocusAddTask" style="padding:6px 14px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-md);margin-left:4px;cursor:pointer;box-shadow:0 2px 6px rgba(0,112,243,0.25);">
                 <span style="font-size:15px;line-height:1;font-weight:800;">+</span> Add Task
               </button>
@@ -655,8 +656,8 @@ export function initDailyPlanner(container, options = {}) {
           </div>
         </div>
 
-        <!-- Past Date Banner (Only for Previous Dates) -->
-        ${isPastDate ? `
+        <!-- Past Date Banner (Only for Previous Dates when restricted) -->
+        ${(isPastDate && !canAddPastTasks) ? `
           <div class="ci360-past-date-banner">
             <div class="past-banner-icon">🔒</div>
             <div class="past-banner-body">
@@ -732,7 +733,7 @@ export function initDailyPlanner(container, options = {}) {
         <div class="empty-icon-wrap">${isPastDate ? '📜' : '✨'}</div>
         <h3>No tasks found for ${formatShortDate(state.selectedDate)}</h3>
         <p>${isPastDate ? 'No scheduled tasks were recorded on this past date.' : 'Your schedule is clean and ready. Add your first priority task above or import your daily agenda.'}</p>
-        ${!isPastDate ? `
+        ${(canAddPastTasks || !isPastDate) ? `
           <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
             <button type="button" class="ci360-btn-primary" id="btnEmptyStateAddTask">
               + Add Task
@@ -1291,7 +1292,7 @@ export function initDailyPlanner(container, options = {}) {
     const btnAdd = document.getElementById('btnOpenAddTaskModal');
     if (btnAdd) {
       btnAdd.onclick = () => {
-        if (state.selectedDate < getTodayStr()) {
+        if (!canAddPastTasks && state.selectedDate < getTodayStr()) {
           flashToast('Cannot add tasks on previous dates. Please select Today or a future date to schedule a new task.', true);
           return;
         }
@@ -1424,7 +1425,7 @@ export function initDailyPlanner(container, options = {}) {
 
       const handleQuickAdd = async () => {
         const todayStr = getTodayStr();
-        if (state.selectedDate < todayStr) {
+        if (!canAddPastTasks && state.selectedDate < todayStr) {
           flashToast('Cannot add tasks on previous dates. You can only view, edit, or mark existing tasks complete.', true);
           return;
         }
@@ -1438,7 +1439,7 @@ export function initDailyPlanner(container, options = {}) {
 
         // Completion date: if no completion date is added, default to that day (state.selectedDate)
         const compDate = (quickDate?.value || '').trim() || state.selectedDate;
-        if (compDate < todayStr) {
+        if (!canAddPastTasks && compDate < todayStr) {
           flashToast('Cannot set completion date on a previous date.', true);
           return;
         }
@@ -1719,11 +1720,11 @@ export function initDailyPlanner(container, options = {}) {
           <div class="form-row">
             <div class="form-group flex-1">
               <label for="taskDate">Assigned Date</label>
-              <input type="date" id="taskDate" class="input" value="${initialAssignedDate}" ${isEdit ? '' : `min="${todayStr}"`}>
+              <input type="date" id="taskDate" class="input" value="${initialAssignedDate}" ${(isEdit || canAddPastTasks) ? '' : `min="${todayStr}"`}>
             </div>
             <div class="form-group flex-1">
               <label for="taskCompletionDate">Completion Date</label>
-              <input type="date" id="taskCompletionDate" class="input" value="${existingTask?.completionDateStr || (existingTask?.dueDate ? new Date(existingTask.dueDate).toISOString().slice(0, 10) : '')}" ${isEdit ? '' : `min="${todayStr}"`} placeholder="Defaults to that day">
+              <input type="date" id="taskCompletionDate" class="input" value="${existingTask?.completionDateStr || (existingTask?.dueDate ? new Date(existingTask.dueDate).toISOString().slice(0, 10) : '')}" ${(isEdit || canAddPastTasks) ? '' : `min="${todayStr}"`} placeholder="Defaults to that day">
               <small style="color:var(--text-3);font-size:11px;">If left blank, will default to that day (${initialAssignedDate})</small>
             </div>
           </div>
@@ -2118,7 +2119,7 @@ export function initDailyPlanner(container, options = {}) {
         return;
       }
 
-      if (!isEdit && (finalCompletionDate < todayStr || assignedDate < todayStr)) {
+      if (!isEdit && !canAddPastTasks && (finalCompletionDate < todayStr || assignedDate < todayStr)) {
         flashToast('Cannot add tasks on previous dates. New tasks can only be scheduled for today or future dates.', true);
         return;
       }
@@ -2384,7 +2385,7 @@ export function initDailyPlanner(container, options = {}) {
           <div class="form-row">
             <div class="form-group flex-1">
               <label for="importTargetDate" class="required">Target Date for Tasks</label>
-              <input type="date" id="importTargetDate" class="input" value="${state.selectedDate < getTodayStr() ? getTodayStr() : state.selectedDate}" min="${getTodayStr()}">
+              <input type="date" id="importTargetDate" class="input" value="${(!canAddPastTasks && state.selectedDate < getTodayStr()) ? getTodayStr() : state.selectedDate}" ${canAddPastTasks ? '' : `min="${getTodayStr()}"`}>
             </div>
 
             <div class="form-group flex-1">
@@ -2556,7 +2557,7 @@ export function initDailyPlanner(container, options = {}) {
       btnSubmit.textContent = 'Importing...';
 
       const targetDate = modalBg.querySelector('#importTargetDate').value;
-      if (targetDate < getTodayStr()) {
+      if (!canAddPastTasks && targetDate < getTodayStr()) {
         flashToast('Cannot import tasks for previous dates. Target date must be today or later.', true);
         btnSubmit.disabled = false;
         btnSubmit.textContent = `Import ${parsedTasks.length} ${parsedTasks.length === 1 ? 'Task' : 'Tasks'}`;

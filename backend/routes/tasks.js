@@ -14,6 +14,11 @@ const isAdminRole = (user) => {
   return r === 'superadmin' || r === 'admin';
 };
 
+const isSuperAdminRole = (user) => {
+  if (!user || !user.role) return false;
+  return String(user.role).toLowerCase() === 'superadmin';
+};
+
 // Helper to parse and populate co-owners
 async function parseCoOwners(rawList) {
   if (!Array.isArray(rawList)) return [];
@@ -271,8 +276,8 @@ router.post('/', async (req, res) => {
     const effectiveCompletionDate = new Date(effectiveCompletionDateStr + 'T00:00:00.000Z');
 
     const todayStr = new Date().toISOString().slice(0, 10);
-    // You cannot add tasks on previous dates - only today or future dates
-    if (effectiveCompletionDateStr < todayStr) {
+    // You cannot add tasks on previous dates - only today or future dates (except superadmin)
+    if (!isSuperAdminRole(req.user) && effectiveCompletionDateStr < todayStr) {
       return res.status(400).json({ error: 'Cannot add tasks on previous dates. You can only view, edit, or mark existing tasks complete.' });
     }
 
@@ -777,7 +782,7 @@ router.post('/bulk-import', async (req, res) => {
 
     const dStr = date ? date.trim() : new Date().toISOString().slice(0, 10);
     const todayStr = new Date().toISOString().slice(0, 10);
-    if (dStr < todayStr) {
+    if (!isSuperAdminRole(req.user) && dStr < todayStr) {
       return res.status(400).json({ error: 'Cannot import tasks to previous dates.' });
     }
     const dueDate = new Date(dStr + 'T00:00:00.000Z');
