@@ -326,8 +326,8 @@ router.post('/', async (req, res) => {
           attachments: Array.isArray(attachments) ? attachments : [],
           tags: Array.isArray(tags) ? tags : [],
           completedAt: isCompleted ? new Date() : null,
-          createdBy: req.user._id,
-          createdByName: req.user.name || 'User'
+          createdBy: uId,
+          createdByName: pers.name || 'User'
         });
         await t.save();
         createdTasks.push(t);
@@ -339,6 +339,7 @@ router.post('/', async (req, res) => {
     // Determine target personnel and target user safely
     let personnelId = req.user.personnelId || null;
     let targetUserId = req.user._id;
+    let assignedPersonName = '';
 
     const isReqMe = reqPersonnelId === 'me' || reqPersonnelId === 'myself' || reqPersonnelId === 'self';
     const isReqAll = reqPersonnelId === 'all';
@@ -355,14 +356,16 @@ router.post('/', async (req, res) => {
     } else if (mongoose.Types.ObjectId.isValid(reqPersonnelId)) {
       personnelId = reqPersonnelId;
       const User = mongoose.models.User || require('../models/User');
+      const p = await Personnel.findById(reqPersonnelId);
+      if (p && p.name) assignedPersonName = p.name.trim();
       let linkedUser = await User.findOne({ personnelId: reqPersonnelId });
-      if (!linkedUser) {
-        const p = await Personnel.findById(reqPersonnelId);
-        if (p) {
-          linkedUser = await User.findOne({ name: new RegExp('^' + p.name.trim() + '$', 'i') });
-        }
+      if (!linkedUser && p) {
+        linkedUser = await User.findOne({ name: new RegExp('^' + p.name.trim() + '$', 'i') });
       }
-      if (linkedUser) targetUserId = linkedUser._id;
+      if (linkedUser) {
+        targetUserId = linkedUser._id;
+        if (!assignedPersonName && linkedUser.name) assignedPersonName = linkedUser.name.trim();
+      }
     } else {
       targetUserId = req.user._id;
       personnelId = req.user.personnelId || null;
@@ -375,6 +378,8 @@ router.post('/', async (req, res) => {
     if (personnelId && !mongoose.Types.ObjectId.isValid(personnelId)) {
       personnelId = null;
     }
+
+    const useAssigneeAsCreator = isAdminRole(req.user) && Boolean(assignedPersonName);
 
     const task = new Task({
       userId: targetUserId,
@@ -401,8 +406,8 @@ router.post('/', async (req, res) => {
       attachments: Array.isArray(attachments) ? attachments : [],
       tags: Array.isArray(tags) ? tags : [],
       completedAt: isCompleted ? new Date() : null,
-      createdBy: req.user._id,
-      createdByName: req.user.name || 'User'
+      createdBy: useAssigneeAsCreator ? targetUserId : req.user._id,
+      createdByName: useAssigneeAsCreator ? assignedPersonName : (req.user.name || 'User')
     });
 
     await task.save();
@@ -756,6 +761,7 @@ router.post('/bulk-import', async (req, res) => {
 
     let targetPersonnelId = reqPersonnelId || req.user.personnelId || null;
     let targetUserId = req.user._id;
+    let targetAssigneeName = '';
 
     if (reqPersonnelId && reqPersonnelId !== 'all') {
       if (reqPersonnelId === 'me' || reqPersonnelId === 'myself' || reqPersonnelId === 'self') {
@@ -768,8 +774,13 @@ router.post('/bulk-import', async (req, res) => {
       } else if (mongoose.Types.ObjectId.isValid(reqPersonnelId)) {
         targetPersonnelId = reqPersonnelId;
         const User = mongoose.models.User || require('../models/User');
+        const p = await Personnel.findById(reqPersonnelId);
+        if (p && p.name) targetAssigneeName = p.name.trim();
         const linkedUser = await User.findOne({ personnelId: reqPersonnelId });
-        if (linkedUser) targetUserId = linkedUser._id;
+        if (linkedUser) {
+          targetUserId = linkedUser._id;
+          if (!targetAssigneeName && linkedUser.name) targetAssigneeName = linkedUser.name.trim();
+        }
       }
     } else if (!targetPersonnelId && req.user.name) {
       const p = await Personnel.findOne({ name: new RegExp('^' + req.user.name + '$', 'i') });
@@ -823,8 +834,8 @@ router.post('/bulk-import', async (req, res) => {
         startTime: item.startTime ? String(item.startTime).trim() : '',
         dueTime: item.dueTime ? String(item.dueTime).trim() : '',
         tags: Array.isArray(item.tags) ? item.tags : [],
-        createdBy: req.user._id,
-        createdByName: req.user.name || 'User'
+        createdBy: (isAdminRole(req.user) && targetAssigneeName) ? targetUserId : req.user._id,
+        createdByName: (isAdminRole(req.user) && targetAssigneeName) ? targetAssigneeName : (req.user.name || 'User')
       });
       await t.save();
       createdList.push(t);

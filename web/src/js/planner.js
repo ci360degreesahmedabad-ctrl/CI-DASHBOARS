@@ -747,6 +747,17 @@ export function initDailyPlanner(container, options = {}) {
     `;
   }
 
+  function resolveAddedByName(task, fallback = '') {
+    const assigneeName = (task.personnelId?.name || task.userId?.name || '').trim();
+    const creatorName = (task.createdByName || task.createdBy?.name || (task.createdBy?.email ? task.createdBy.email.split('@')[0] : '')).trim();
+    const creatorRole = String(task.createdBy?.role || '').toLowerCase();
+    const isAdminCreator = creatorRole === 'superadmin' || creatorRole === 'admin' || /^super\s*admin$/i.test(creatorName);
+    if (assigneeName && isAdminCreator) {
+      return assigneeName;
+    }
+    return creatorName || assigneeName || fallback;
+  }
+
   function renderTaskCard(task, todayStr) {
     const isCompleted = task.status === 'Completed';
     const isPastDue = isOverdue(task, todayStr);
@@ -755,7 +766,7 @@ export function initDailyPlanner(container, options = {}) {
     const isMultiDayInProgress = task.status === 'In Progress' && assignDateStr && compDateStr && assignDateStr !== compDateStr;
     const priClass = `pri-${(task.priority || 'medium').toLowerCase()}`;
     const statusClass = `status-${(task.status || 'pending').toLowerCase().replace(/\s+/g, '-')}`;
-    const addedByName = task.createdByName || task.createdBy?.name || (task.createdBy?.email ? task.createdBy.email.split('@')[0] : '') || (task.personnelId?.name || task.userId?.name || '');
+    const addedByName = resolveAddedByName(task);
 
     return `
       <div class="ci360-task-card ${isCompleted ? 'is-completed' : ''} ${isPastDue ? 'is-overdue' : ''}" data-id="${task._id}">
@@ -2762,7 +2773,7 @@ export function initDailyPlanner(container, options = {}) {
         ctx.fillText(pri, width - 138, itemY + 18);
 
         // Metadata Row: Who added the task, due date, category, time
-        const addedByName = t.createdByName || t.createdBy?.name || (t.createdBy?.email ? t.createdBy.email.split('@')[0] : '') || (t.personnelId?.name || t.userId?.name || 'Member');
+        const addedByName = resolveAddedByName(t, 'Member');
         const compDateStr = t.completionDateStr || t.dateStr || '';
 
         const metaParts = [];
