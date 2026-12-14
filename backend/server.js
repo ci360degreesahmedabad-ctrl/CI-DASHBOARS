@@ -1,4 +1,11 @@
 // server.js
+var dns = require("dns");
+try {
+  if (typeof dns.setDefaultResultOrder === "function") {
+    dns.setDefaultResultOrder("ipv4first");
+  }
+} catch {}
+var os = require("os");
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -10,6 +17,35 @@ var __commonJS = (cb, mod) => function __require() {
 var require_db = __commonJS({
   "config/db.js"(exports2, module2) {
     var mongoose = require("mongoose");
+    const PUBLIC_DNS_SERVERS = ["8.8.8.8", "1.1.1.1", "8.8.4.4", "1.0.0.1"];
+    const MONGO_CONNECT_OPTS = {
+      serverSelectionTimeoutMS: 1e4,
+      connectTimeoutMS: 1e4,
+      socketTimeoutMS: 45e3,
+      family: 4
+    };
+    let dbRetryTimer = null;
+    async function seedDefaultSuperadmin() {
+      try {
+        const User = require_User();
+        const bcrypt = require("bcryptjs");
+        const existingAdmin = await User.findOne({ role: "superadmin" });
+        if (!existingAdmin) {
+          console.log("No superadmin found. Seeding default superadmin account...");
+          const hash = await bcrypt.hash("ChangeMe123!", 10);
+          await User.create({
+            name: "Super Admin",
+            email: "admin@ci360.local",
+            passwordHash: hash,
+            role: "superadmin",
+            active: true
+          });
+          console.log("✅ Auto-seeded superadmin: admin@ci360.local / ChangeMe123!");
+        }
+      } catch (seedErr) {
+        console.warn("Auto-seed notice:", seedErr.message);
+      }
+    }
     async function connectDB2() {
       let uri = process.env.MONGO_URI || process.env.MONGODB_URI || process.env.DATABASE_URL || "mongodb://127.0.0.1:27017/ci360";
       uri = uri.trim();
@@ -18,35 +54,47 @@ var require_db = __commonJS({
       }
       try {
         console.log("Connecting to MongoDB...");
-        await mongoose.connect(uri, { serverSelectionTimeoutMS: 5e3 });
+        await mongoose.connect(uri, MONGO_CONNECT_OPTS);
         console.log("\u2705 MongoDB connected successfully:", mongoose.connection.host);
-        try {
-          const User = require_User();
-          const bcrypt = require("bcryptjs");
-          const existingAdmin = await User.findOne({ role: "superadmin" });
-          if (!existingAdmin) {
-            console.log("No superadmin found. Seeding default superadmin account...");
-            const hash = await bcrypt.hash("ChangeMe123!", 10);
-            await User.create({
-              name: "Super Admin",
-              email: "admin@ci360.local",
-              passwordHash: hash,
-              role: "superadmin",
-              active: true
-            });
-            console.log("✅ Auto-seeded superadmin: admin@ci360.local / ChangeMe123!");
-          }
-        } catch (seedErr) {
-          console.warn("Auto-seed notice:", seedErr.message);
+        if (dbRetryTimer) {
+          clearTimeout(dbRetryTimer);
+          dbRetryTimer = null;
         }
+        await seedDefaultSuperadmin();
       } catch (err) {
-        console.error("\u274C MongoDB Connection Error:", err.message);
+        const errMsg = String(err && err.message ? err.message : err);
+        const isSrvOrDnsErr = uri.startsWith("mongodb+srv://") || /querySrv|ENOTFOUND|ECONNREFUSED|ETIMEOUT|ESERVFAIL|EREFUSED|timed out/i.test(errMsg);
+        if (isSrvOrDnsErr) {
+          try {
+            console.warn("⚠️ Initial DNS/MongoDB connection failed (" + errMsg + "). Retrying with public DNS (8.8.8.8, 1.1.1.1)...");
+            dns.setServers(PUBLIC_DNS_SERVERS);
+            await mongoose.connect(uri, MONGO_CONNECT_OPTS);
+            console.log("\u2705 MongoDB connected via public DNS fallback:", mongoose.connection.host);
+            if (dbRetryTimer) {
+              clearTimeout(dbRetryTimer);
+              dbRetryTimer = null;
+            }
+            await seedDefaultSuperadmin();
+            return;
+          } catch (fallbackErr) {
+            console.error("\u274C MongoDB Connection Error (after DNS fallback):", fallbackErr.message);
+          }
+        } else {
+          console.error("\u274C MongoDB Connection Error:", errMsg);
+        }
         console.error("--------------------------------------------------");
         console.error("Please check your MONGO_URI in backend/.env file:");
         console.error("1. Verify your MongoDB username & password in MONGO_URI.");
         console.error("2. Make sure your IP address (0.0.0.0/0) is whitelisted in MongoDB Atlas Network Access.");
         console.error("3. If using local MongoDB, ensure the service is running on 127.0.0.1:27017.");
+        console.error("Retrying connection in 10 seconds...");
         console.error("--------------------------------------------------");
+        if (!dbRetryTimer) {
+          dbRetryTimer = setTimeout(() => {
+            dbRetryTimer = null;
+            connectDB2();
+          }, 1e4);
+        }
       }
     }
     module2.exports = connectDB2;
@@ -2351,7 +2399,15 @@ var express = require("express");
 var cors = require("cors");
 var connectDB = require_db();
 var app = express();
-app.use(cors());
+app.set("trust proxy", true);
+var corsOptions = {
+  origin: true,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"]
+};
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 
 // Direct binary streaming upload for heavy files (MP4 videos up to 1GB+) bypassing body parsers
 const uploadRouter = require("./routes/upload");
@@ -2464,8 +2520,19 @@ app.get("*", (req, res) => {
 });
 
 var PORT = process.env.PORT || 4e3;
-app.listen(PORT, () => {
-  console.log(`CI360 backend server running on http://localhost:${PORT}`);
+var HOST = process.env.HOST || "0.0.0.0";
+app.listen(PORT, HOST, () => {
+  console.log(`CI360 backend server running on http://${HOST}:${PORT} (http://localhost:${PORT})`);
+  try {
+    const nets = os.networkInterfaces();
+    for (const name of Object.keys(nets)) {
+      for (const net of nets[name] || []) {
+        if (net.family === "IPv4" && !net.internal) {
+          console.log(`  ↳ Network (${name}): http://${net.address}:${PORT}`);
+        }
+      }
+    }
+  } catch {}
   try {
     const { startNotificationCron } = require('./utils/cronNotifications');
     startNotificationCron();
