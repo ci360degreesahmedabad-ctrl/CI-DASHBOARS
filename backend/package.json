@@ -32,6 +32,10 @@
     "minimatch": "^11.0.8",
     "brace-expansion": "^5.0.12",
     "mongodb": "^7.9.1",
-    "mongoose": "^9.13.1"
+    "mongoose": "^9.13.1",
+    "semver": "^7.8.6",
+    "make-dir": {
+      "semver": "^6.3.2"
+    }
   }
 }
