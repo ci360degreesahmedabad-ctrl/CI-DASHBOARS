@@ -1694,6 +1694,109 @@ export function initDailyPlanner(container, options = {}) {
   }
 
   /**
+   * Reusable Emoji Picker for Daily Planner inputs (Task Title & Description)
+   */
+  function openPlannerEmojiPicker(targetBtn, targetInput) {
+    const existing = document.querySelector('.ci360-emoji-palette');
+    if (existing) {
+      const sameBtn = existing._ownerBtn === targetBtn;
+      existing.remove();
+      if (sameBtn) return;
+    }
+
+    const categories = [
+      {
+        name: 'Work & Tasks',
+        icon: '🚀',
+        emojis: ['✅','🔥','🚀','🎯','📌','💼','📊','📈','⚡','💡','⏰','📅','🏆','⭐','📝','📎','🔗','⚠️','❗','🔍','📣','🛠️','🎨','🎬']
+      },
+      {
+        name: 'Smileys',
+        icon: '😀',
+        emojis: ['😀','😃','😄','😁','😅','😂','😊','😇','🙂','😉','😍','🥰','😎','🤔','🥳','🤩','😴','🤯','🙏','👍','👎','👏','🙌','💪']
+      },
+      {
+        name: 'Team & Break',
+        icon: '☕',
+        emojis: ['🤝','👀','💬','🎉','🎊','💯','🌟','☕','🍕','🎂','❤️','💙','💚','💛','🧡','💜','✔️','❌','⏳','🔄','📍','🗂️','🧾','💰']
+      }
+    ];
+
+    let activeCatIdx = 0;
+    const palette = document.createElement('div');
+    palette.className = 'ci360-emoji-palette';
+    palette._ownerBtn = targetBtn;
+
+    function renderPalette() {
+      const cat = categories[activeCatIdx];
+      palette.innerHTML = `
+        <div class="ci360-emoji-tabs">
+          ${categories.map((c, i) => `
+            <button type="button" class="ci360-emoji-tab ${i === activeCatIdx ? 'active' : ''}" data-cat="${i}" title="${c.name}">${c.icon}</button>
+          `).join('')}
+        </div>
+        <div class="ci360-emoji-grid">
+          ${cat.emojis.map(em => `
+            <button type="button" class="ci360-emoji-cell" data-emoji="${em}">${em}</button>
+          `).join('')}
+        </div>
+      `;
+
+      palette.querySelectorAll('.ci360-emoji-tab').forEach(tab => {
+        tab.onclick = (e) => {
+          e.stopPropagation();
+          activeCatIdx = Number(tab.dataset.cat) || 0;
+          renderPalette();
+        };
+      });
+
+      palette.querySelectorAll('.ci360-emoji-cell').forEach(cell => {
+        cell.onclick = (e) => {
+          e.stopPropagation();
+          const chosen = cell.dataset.emoji;
+          if (targetInput && chosen) {
+            const val = targetInput.value || '';
+            const start = typeof targetInput.selectionStart === 'number' ? targetInput.selectionStart : val.length;
+            const end = typeof targetInput.selectionEnd === 'number' ? targetInput.selectionEnd : val.length;
+            targetInput.value = val.slice(0, start) + chosen + val.slice(end);
+            const nextPos = start + chosen.length;
+            targetInput.focus();
+            if (typeof targetInput.setSelectionRange === 'function') {
+              targetInput.setSelectionRange(nextPos, nextPos);
+            }
+          }
+          palette.remove();
+          document.removeEventListener('mousedown', onDocMouseDown);
+        };
+      });
+    }
+
+    renderPalette();
+    document.body.appendChild(palette);
+
+    const rect = targetBtn.getBoundingClientRect();
+    const palW = 264;
+    const palH = 215;
+    let left = rect.right - palW;
+    if (left < 10) left = 10;
+    if (left + palW > window.innerWidth - 10) left = window.innerWidth - palW - 10;
+    let top = rect.bottom + 6;
+    if (top + palH > window.innerHeight - 10) {
+      top = Math.max(10, rect.top - palH - 6);
+    }
+    palette.style.left = `${left}px`;
+    palette.style.top = `${top}px`;
+
+    function onDocMouseDown(e) {
+      if (!palette.contains(e.target) && e.target !== targetBtn && !targetBtn.contains(e.target)) {
+        palette.remove();
+        document.removeEventListener('mousedown', onDocMouseDown);
+      }
+    }
+    setTimeout(() => document.addEventListener('mousedown', onDocMouseDown), 0);
+  }
+
+  /**
    * ADD / EDIT TASK MODAL
    */
   function openAddEditTaskModal(existingTask = null, targetDate = null) {
@@ -1718,13 +1821,19 @@ export function initDailyPlanner(container, options = {}) {
           <!-- Title -->
           <div class="form-group">
             <label for="taskTitle" class="required">Task Title</label>
-            <input type="text" id="taskTitle" class="input" placeholder="e.g. Prepare client deck for review" value="${escapeHtml(existingTask?.title || '')}" required autofocus>
+            <div class="ci360-emoji-input-wrap">
+              <input type="text" id="taskTitle" class="input" placeholder="e.g. Prepare client deck for review" value="${escapeHtml(existingTask?.title || '')}" style="padding-right:40px;" required autofocus>
+              <button type="button" id="btnTaskTitleEmoji" class="ci360-emoji-btn" title="Add Emoji to Task Title">😀</button>
+            </div>
           </div>
 
           <!-- Description -->
           <div class="form-group">
             <label for="taskDesc">Description / Notes</label>
-            <textarea id="taskDesc" class="input" rows="3" placeholder="Key deliverables, context, or checklist details...">${escapeHtml(existingTask?.description || '')}</textarea>
+            <div class="ci360-emoji-input-wrap">
+              <textarea id="taskDesc" class="input" rows="3" placeholder="Key deliverables, context, or checklist details..." style="padding-right:40px;">${escapeHtml(existingTask?.description || '')}</textarea>
+              <button type="button" id="btnTaskDescEmoji" class="ci360-emoji-btn is-textarea" title="Add Emoji to Description">😀</button>
+            </div>
           </div>
 
           <!-- Date Row -->
@@ -1848,9 +1957,31 @@ export function initDailyPlanner(container, options = {}) {
     const cancelBtn = modalBg.querySelector('#btnCancelModal');
     const delTaskBtn = modalBg.querySelector('#btnModalDeleteTask');
 
-    const closeModal = () => modalBg.remove();
+    const closeModal = () => {
+      document.querySelectorAll('.ci360-emoji-palette').forEach(el => el.remove());
+      modalBg.remove();
+    };
     if (closeBtn) closeBtn.onclick = closeModal;
     if (cancelBtn) cancelBtn.onclick = closeModal;
+
+    const taskTitleEl = modalBg.querySelector('#taskTitle');
+    const taskDescEl = modalBg.querySelector('#taskDesc');
+    const titleEmojiBtn = modalBg.querySelector('#btnTaskTitleEmoji');
+    const descEmojiBtn = modalBg.querySelector('#btnTaskDescEmoji');
+    if (titleEmojiBtn && taskTitleEl) {
+      titleEmojiBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlannerEmojiPicker(titleEmojiBtn, taskTitleEl);
+      };
+    }
+    if (descEmojiBtn && taskDescEl) {
+      descEmojiBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlannerEmojiPicker(descEmojiBtn, taskDescEl);
+      };
+    }
     if (delTaskBtn && existingTask) {
       delTaskBtn.onclick = async () => {
         closeModal();
@@ -3150,9 +3281,31 @@ export function initDailyPlanner(container, options = {}) {
     const pdfBtn = modalBg.querySelector('#btnAdminRepPdf');
     const csvBtn = modalBg.querySelector('#btnAdminRepCsv');
 
-    const closeModal = () => modalBg.remove();
+    const closeModal = () => {
+      document.querySelectorAll('.ci360-emoji-palette').forEach(el => el.remove());
+      modalBg.remove();
+    };
     if (closeBtn) closeBtn.onclick = closeModal;
     if (cancelBtn) cancelBtn.onclick = closeModal;
+
+    const taskTitleEl = modalBg.querySelector('#taskTitle');
+    const taskDescEl = modalBg.querySelector('#taskDesc');
+    const titleEmojiBtn = modalBg.querySelector('#btnTaskTitleEmoji');
+    const descEmojiBtn = modalBg.querySelector('#btnTaskDescEmoji');
+    if (titleEmojiBtn && taskTitleEl) {
+      titleEmojiBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlannerEmojiPicker(titleEmojiBtn, taskTitleEl);
+      };
+    }
+    if (descEmojiBtn && taskDescEl) {
+      descEmojiBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openPlannerEmojiPicker(descEmojiBtn, taskDescEl);
+      };
+    }
 
     const getFilterValues = () => {
       const scope = modalBg.querySelector('#admRepScope')?.value || 'week';
@@ -5871,6 +6024,94 @@ function ensurePlannerStyles() {
         align-items: stretch !important;
         gap: 8px !important;
       }
+    }
+
+    /* Emoji Picker for Task Title & Description */
+    .ci360-emoji-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .ci360-emoji-input-wrap > .input {
+      width: 100%;
+    }
+    .ci360-emoji-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+      z-index: 2;
+    }
+    .ci360-emoji-btn.is-textarea {
+      top: 8px;
+      transform: none;
+    }
+    .ci360-emoji-btn:hover {
+      opacity: 1;
+      background: var(--bg-elevated, rgba(255,255,255,0.08));
+      border-color: var(--border-md, rgba(255,255,255,0.15));
+    }
+    .ci360-emoji-palette {
+      position: fixed;
+      width: 264px;
+      background: var(--bg-card, #111827);
+      border: 1px solid var(--border-md, rgba(255,255,255,0.14));
+      border-radius: 10px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      padding: 8px;
+      z-index: 1000000;
+    }
+    .ci360-emoji-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-sm, rgba(255,255,255,0.08));
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .ci360-emoji-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 4px;
+      font-size: 15px;
+      cursor: pointer;
+      opacity: 0.65;
+    }
+    .ci360-emoji-tab.active, .ci360-emoji-tab:hover {
+      opacity: 1;
+      background: var(--bg-elevated, rgba(255,255,255,0.1));
+    }
+    .ci360-emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      max-height: 155px;
+      overflow-y: auto;
+    }
+    .ci360-emoji-cell {
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      padding: 4px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: transform 0.1s, background 0.12s;
+    }
+    .ci360-emoji-cell:hover {
+      background: var(--bg-elevated, rgba(255,255,255,0.12));
+      transform: scale(1.12);
     }
   `;
   document.head.appendChild(style);
