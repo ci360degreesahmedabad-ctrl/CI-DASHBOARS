@@ -4291,4 +4291,268 @@ Object.assign(window, {
   saveUserModulePermissions
 });
 
+/* ── GLOBAL SEARCHABLE SELECT DROPDOWNS ──────────────────────── */
+(function initGlobalSearchableSelects() {
+  if (typeof window === 'undefined' || window.__ci360SearchableSelectInit) return;
+  window.__ci360SearchableSelectInit = true;
+
+  function ensureStyles() {
+    if (document.getElementById('ci360-searchable-select-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'ci360-searchable-select-styles';
+    style.textContent = `
+      .ci360-ss-popover {
+        position: fixed;
+        background: var(--bg-card, #111827);
+        border: 1px solid var(--border-md, rgba(255,255,255,0.16));
+        border-radius: 10px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+        z-index: 2147483000;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: inherit;
+      }
+      .ci360-ss-search-wrap {
+        padding: 8px;
+        border-bottom: 1px solid var(--border-sm, rgba(255,255,255,0.08));
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .ci360-ss-search-icon {
+        position: absolute;
+        left: 17px;
+        font-size: 12px;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      .ci360-ss-search-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 7px 10px 7px 28px;
+        border-radius: 7px;
+        border: 1px solid var(--border-md, rgba(255,255,255,0.16));
+        background: var(--bg-elevated, rgba(255,255,255,0.05));
+        color: var(--text-1, #f8fafc);
+        font-size: 12.5px;
+        outline: none;
+      }
+      .ci360-ss-search-input:focus {
+        border-color: var(--accent, #3b82f6);
+      }
+      .ci360-ss-list {
+        max-height: 240px;
+        overflow-y: auto;
+        padding: 4px;
+      }
+      .ci360-ss-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        border-radius: 6px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+        color: var(--text-1, #f8fafc);
+        cursor: pointer;
+      }
+      .ci360-ss-item:hover, .ci360-ss-item.is-highlighted {
+        background: rgba(59,130,246,0.16);
+      }
+      .ci360-ss-item.is-selected {
+        font-weight: 700;
+        color: var(--accent, #60a5fa);
+      }
+      .ci360-ss-item.is-disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .ci360-ss-empty {
+        padding: 14px 10px;
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-3, #94a3b8);
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  let activePopover = null;
+  let activeSelect = null;
+
+  function closePopover() {
+    if (activePopover) {
+      activePopover.remove();
+      activePopover = null;
+    }
+    activeSelect = null;
+  }
+
+  function isSearchableSelect(el) {
+    if (!el || el.tagName !== 'SELECT' || el.multiple || el.disabled) return false;
+    if (el.dataset.noSearch === 'true') return false;
+    return el.dataset.searchable === 'true' || el.options.length >= 5;
+  }
+
+  function openSearchablePopover(selectEl) {
+    if (activeSelect === selectEl && activePopover) {
+      closePopover();
+      return;
+    }
+    closePopover();
+    ensureStyles();
+
+    activeSelect = selectEl;
+    const pop = document.createElement('div');
+    pop.className = 'ci360-ss-popover';
+    pop.innerHTML = `
+      <div class="ci360-ss-search-wrap">
+        <span class="ci360-ss-search-icon">🔍</span>
+        <input type="text" class="ci360-ss-search-input" placeholder="Search..." autocomplete="off" />
+      </div>
+      <div class="ci360-ss-list"></div>
+    `;
+    document.body.appendChild(pop);
+    activePopover = pop;
+
+    const searchInput = pop.querySelector('.ci360-ss-search-input');
+    const listEl = pop.querySelector('.ci360-ss-list');
+    let highlightedIdx = -1;
+    let visibleOptions = [];
+
+    function positionPopover() {
+      const rect = selectEl.getBoundingClientRect();
+      const width = Math.min(Math.max(rect.width, 230), window.innerWidth - 16);
+      let left = rect.left;
+      if (left + width > window.innerWidth - 8) left = Math.max(8, window.innerWidth - width - 8);
+      const maxPopH = 300;
+      let top = rect.bottom + 4;
+      if (top + maxPopH > window.innerHeight - 8 && rect.top > maxPopH) {
+        top = Math.max(8, rect.top - Math.min(pop.offsetHeight || maxPopH, maxPopH) - 4);
+      }
+      pop.style.width = width + 'px';
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function selectOption(opt) {
+      if (!opt || opt.disabled) return;
+      const changed = selectEl.value !== opt.value;
+      selectEl.value = opt.value;
+      closePopover();
+      selectEl.focus();
+      if (changed) {
+        selectEl.dispatchEvent(new Event('input', { bubbles: true }));
+        selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function renderOptions() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const allOpts = Array.from(selectEl.options);
+      visibleOptions = q
+        ? allOpts.filter(o => (o.textContent || '').toLowerCase().includes(q))
+        : allOpts;
+
+      if (!visibleOptions.length) {
+        listEl.innerHTML = `<div class="ci360-ss-empty">No matching results</div>`;
+        highlightedIdx = -1;
+        return;
+      }
+
+      if (highlightedIdx >= visibleOptions.length) highlightedIdx = 0;
+
+      listEl.innerHTML = visibleOptions.map((o, idx) => {
+        const isSel = o.value === selectEl.value;
+        const isHi = idx === highlightedIdx;
+        return `
+          <button type="button" class="ci360-ss-item ${isSel ? 'is-selected' : ''} ${isHi ? 'is-highlighted' : ''} ${o.disabled ? 'is-disabled' : ''}" data-idx="${idx}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(o.textContent || '')}</span>
+            ${isSel ? '<span>✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.ci360-ss-item').forEach(btn => {
+        btn.onmousedown = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const idx = Number(btn.dataset.idx);
+          selectOption(visibleOptions[idx]);
+        };
+      });
+    }
+
+    renderOptions();
+    positionPopover();
+    setTimeout(() => {
+      if (searchInput) searchInput.focus();
+      positionPopover();
+    }, 0);
+
+    searchInput.oninput = () => {
+      highlightedIdx = 0;
+      renderOptions();
+    };
+
+    searchInput.onkeydown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePopover();
+        selectEl.focus();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (visibleOptions.length) {
+          highlightedIdx = (highlightedIdx + 1) % visibleOptions.length;
+          renderOptions();
+          const hi = listEl.querySelector('.is-highlighted');
+          if (hi) hi.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (visibleOptions.length) {
+          highlightedIdx = (highlightedIdx - 1 + visibleOptions.length) % visibleOptions.length;
+          renderOptions();
+          const hi = listEl.querySelector('.is-highlighted');
+          if (hi) hi.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const targetOpt = visibleOptions[highlightedIdx >= 0 ? highlightedIdx : 0];
+        if (targetOpt) selectOption(targetOpt);
+      }
+    };
+  }
+
+  document.addEventListener('mousedown', (e) => {
+    if (activePopover && activePopover.contains(e.target)) return;
+    const sel = e.target && e.target.closest ? e.target.closest('select') : null;
+    if (sel && isSearchableSelect(sel)) {
+      if (e.button === 0) {
+        e.preventDefault();
+        openSearchablePopover(sel);
+      }
+      return;
+    }
+    if (activePopover) closePopover();
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    const sel = document.activeElement;
+    if (sel && isSearchableSelect(sel) && (e.key === ' ' || e.key === 'ArrowDown' || e.key === 'Enter')) {
+      if (!activePopover) {
+        e.preventDefault();
+        openSearchablePopover(sel);
+      }
+    }
+  }, true);
+
+  window.addEventListener('resize', () => { if (activePopover) closePopover(); });
+})();
+
 

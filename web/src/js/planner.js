@@ -1962,7 +1962,7 @@ export function initDailyPlanner(container, options = {}) {
           ${isSuperadmin ? `
             <div class="form-group">
               <label for="taskAssignee">Primary Assignee / Owner</label>
-              <select id="taskAssignee" class="input">
+              <select id="taskAssignee" class="input" data-searchable="true">
                 <option value="me" ${!existingTask || (!existingTask?.personnelId && !existingTask?.assignAll) ? 'selected' : ''}>Myself (Admin)</option>
                 <option value="all" ${existingTask?.assignAll ? 'selected' : ''}>Assign to All Active Team Members</option>
                 ${state.personnelList.map(p => {
