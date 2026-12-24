@@ -2421,6 +2421,8 @@ var uploadsPath = path.join(__dirname, "uploads");
 if (!fs.existsSync(uploadsPath)) {
   fs.mkdirSync(uploadsPath, { recursive: true });
 }
+app.get("/uploads/:filename", uploadRouter.serveFileHandler);
+app.get("/api/uploads/:filename", uploadRouter.serveFileHandler);
 app.use("/uploads", express.static(uploadsPath, { acceptRanges: true, maxAge: "7d" }));
 app.use("/api/uploads", express.static(uploadsPath, { acceptRanges: true, maxAge: "7d" }));
 

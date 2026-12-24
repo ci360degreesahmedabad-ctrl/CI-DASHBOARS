@@ -2,14 +2,65 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 
 const router = express.Router();
 
-// Ensure uploads folder exists
-const uploadsDir = path.join(__dirname, '../uploads');
+// Ensure uploads folder exists (used as local cache; GridFS in MongoDB is the persistent store across redeploys)
+const uploadsDir = process.env.UPLOAD_DIR ? path.resolve(process.env.UPLOAD_DIR) : path.join(__dirname, '../uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+function getGridFSBucket() {
+  if (mongoose.connection && mongoose.connection.readyState === 1 && mongoose.connection.db) {
+    return new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: 'uploads' });
+  }
+  return null;
+}
+
+function saveFilePathToGridFS(filePath, filename, contentType, metadata = {}) {
+  return new Promise((resolve) => {
+    const bucket = getGridFSBucket();
+    if (!bucket) return resolve(false);
+    try {
+      const uploadStream = bucket.openUploadStream(filename, { contentType, metadata });
+      const readStream = fs.createReadStream(filePath);
+      readStream.on('error', (err) => {
+        console.warn('GridFS read error:', err.message);
+        resolve(false);
+      });
+      uploadStream.on('error', (err) => {
+        console.warn('GridFS upload error:', err.message);
+        resolve(false);
+      });
+      uploadStream.on('finish', () => resolve(true));
+      readStream.pipe(uploadStream);
+    } catch (err) {
+      console.warn('GridFS save error:', err.message);
+      resolve(false);
+    }
+  });
+}
+
+function saveBufferToGridFS(buffer, filename, contentType, metadata = {}) {
+  return new Promise((resolve) => {
+    const bucket = getGridFSBucket();
+    if (!bucket) return resolve(false);
+    try {
+      const uploadStream = bucket.openUploadStream(filename, { contentType, metadata });
+      uploadStream.on('error', (err) => {
+        console.warn('GridFS buffer upload error:', err.message);
+        resolve(false);
+      });
+      uploadStream.on('finish', () => resolve(true));
+      uploadStream.end(buffer);
+    } catch (err) {
+      console.warn('GridFS buffer save error:', err.message);
+      resolve(false);
+    }
+  });
 }
 
 // Comprehensive extension-to-mime and mime-to-extension dictionary supporting all file formats
@@ -129,12 +180,16 @@ async function streamUploadHandler(req, res) {
 
     req.pipe(writeStream);
 
-    writeStream.on('finish', () => {
+    writeStream.on('finish', async () => {
       const bytesReceived = writeStream.bytesWritten || 0;
+      await saveFilePathToGridFS(filePath, uniqueName, mimeType, {
+        originalName,
+        uploadedBy: user.name || 'User'
+      });
       const fileData = {
         name: originalName,
         filename: uniqueName,
-        url: `/uploads/${uniqueName}`,
+        url: `/api/upload/file/${uniqueName}`,
         size: bytesReceived,
         type: mimeType,
         uploadedBy: user.name || 'User',
@@ -213,10 +268,14 @@ router.post('/', async (req, res) => {
 
       if (buffer) {
         await fs.promises.writeFile(filePath, buffer);
+        await saveBufferToGridFS(buffer, uniqueName, f.type || 'application/octet-stream', {
+          originalName,
+          uploadedBy: user.name || 'User'
+        });
         uploaded.push({
           name: originalName,
           filename: uniqueName,
-          url: `/uploads/${uniqueName}`,
+          url: `/api/upload/file/${uniqueName}`,
           size: buffer.length || f.size || 0,
           type: f.type || 'application/octet-stream',
           uploadedBy: user.name || 'User',
@@ -246,53 +305,106 @@ router.post('/', async (req, res) => {
 });
 
 
-// Dedicated video/file streaming route with full HTTP 206 Partial Content & Range request support (for heavy 400MB - 1GB+ MP4 videos)
-router.get('/file/:filename', (req, res) => {
-  const filename = path.basename(req.params.filename);
-  const filePath = path.join(uploadsDir, filename);
-
-  if (!fs.existsSync(filePath)) {
-    return res.status(404).json({ error: 'File not found' });
-  }
-
-  const stat = fs.statSync(filePath);
-  const fileSize = stat.size;
-  const range = req.headers.range;
-
-  const ext = path.extname(filename).toLowerCase();
-  const contentType = EXT_MIME_MAP[ext] || 'application/octet-stream';
-
-  res.setHeader('Accept-Ranges', 'bytes');
-
-  if (range) {
-    const parts = range.replace(/bytes=/, "").split("-");
-    const start = parseInt(parts[0], 10);
-    const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
-
-    if (start >= fileSize) {
-      res.status(416).send('Requested range not satisfiable\n' + start + ' >= ' + fileSize);
-      return;
+// Persistent file serving handler: checks local disk first, then falls back to MongoDB GridFS
+async function serveFileHandler(req, res) {
+  try {
+    const filename = path.basename(req.params.filename || '');
+    if (!filename || filename === '.' || filename === '..') {
+      return res.status(400).json({ error: 'Invalid filename' });
     }
 
-    const chunksize = (end - start) + 1;
-    const fileStream = fs.createReadStream(filePath, { start, end });
-    res.writeHead(206, {
-      'Content-Range': `bytes ${start}-${end}/${fileSize}`,
-      'Accept-Ranges': 'bytes',
-      'Content-Length': chunksize,
-      'Content-Type': contentType,
-    });
-    fileStream.pipe(res);
-  } else {
+    const filePath = path.join(uploadsDir, filename);
+    const ext = path.extname(filename).toLowerCase();
+    const defaultMime = EXT_MIME_MAP[ext] || 'application/octet-stream';
+    const range = req.headers.range;
+
+    if (fs.existsSync(filePath)) {
+      const stat = fs.statSync(filePath);
+      const fileSize = stat.size;
+      res.setHeader('Accept-Ranges', 'bytes');
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+
+      if (range) {
+        const parts = range.replace(/bytes=/, "").split("-");
+        const start = parseInt(parts[0], 10);
+        const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+        if (start >= fileSize) {
+          return res.status(416).send('Requested range not satisfiable\n' + start + ' >= ' + fileSize);
+        }
+        const chunksize = (end - start) + 1;
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': chunksize,
+          'Content-Type': defaultMime
+        });
+        return fs.createReadStream(filePath, { start, end }).pipe(res);
+      }
+
+      res.writeHead(200, {
+        'Content-Length': fileSize,
+        'Content-Type': defaultMime,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=604800'
+      });
+      return fs.createReadStream(filePath).pipe(res);
+    }
+
+    // Fallback to MongoDB GridFS so files always load after code pushes / redeploys
+    const bucket = getGridFSBucket();
+    if (!bucket) {
+      return res.status(404).json({ error: 'File not found' });
+    }
+
+    const files = await bucket.find({ filename }).limit(1).toArray();
+    if (!files || files.length === 0) {
+      return res.status(404).json({ error: 'File not found' });
+    }
+
+    const gridFile = files[0];
+    const fileSize = gridFile.length;
+    const contentType = (gridFile.contentType && gridFile.contentType !== 'application/octet-stream')
+      ? gridFile.contentType
+      : defaultMime;
+
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+
+    if (range) {
+      const parts = range.replace(/bytes=/, "").split("-");
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+      if (start >= fileSize) {
+        return res.status(416).send('Requested range not satisfiable\n' + start + ' >= ' + fileSize);
+      }
+      const chunksize = (end - start) + 1;
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${fileSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': chunksize,
+        'Content-Type': contentType
+      });
+      return bucket.openDownloadStream(gridFile._id, { start, end: end + 1 }).pipe(res);
+    }
+
     res.writeHead(200, {
       'Content-Length': fileSize,
       'Content-Type': contentType,
       'Accept-Ranges': 'bytes',
+      'Cache-Control': 'public, max-age=604800'
     });
-    fs.createReadStream(filePath).pipe(res);
+    return bucket.openDownloadStream(gridFile._id).pipe(res);
+  } catch (err) {
+    console.error('File serve error:', err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Failed to serve file' });
+    }
   }
-});
+}
+
+router.get('/file/:filename', serveFileHandler);
 
 router.streamUploadHandler = streamUploadHandler;
+router.serveFileHandler = serveFileHandler;
 
 module.exports = router;

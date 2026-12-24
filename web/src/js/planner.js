@@ -1706,51 +1706,89 @@ export function initDailyPlanner(container, options = {}) {
 
     const categories = [
       {
-        name: 'Work & Tasks',
-        icon: '🚀',
-        emojis: ['✅','🔥','🚀','🎯','📌','💼','📊','📈','⚡','💡','⏰','📅','🏆','⭐','📝','📎','🔗','⚠️','❗','🔍','📣','🛠️','🎨','🎬']
-      },
-      {
-        name: 'Smileys',
+        name: 'Smileys & Emotions',
         icon: '😀',
-        emojis: ['😀','😃','😄','😁','😅','😂','😊','😇','🙂','😉','😍','🥰','😎','🤔','🥳','🤩','😴','🤯','🙏','👍','👎','👏','🙌','💪']
+        emojis: ['😀','😃','😄','😁','😆','😅','😂','🤣','🥲','🥹','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🥸','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🫣','🤭','🫢','🫡','🤫','🤥','😶','🫥','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','😵‍💫','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','🤑','🤠','😈','👿','👹','👺','🤡','💩','👻','💀','☠️','👽','👾','🤖','🎃']
       },
       {
-        name: 'Team & Break',
-        icon: '☕',
-        emojis: ['🤝','👀','💬','🎉','🎊','💯','🌟','☕','🍕','🎂','❤️','💙','💚','💛','🧡','💜','✔️','❌','⏳','🔄','📍','🗂️','🧾','💰']
+        name: 'Hands & People',
+        icon: '👋',
+        emojis: ['👋','🤚','🖐️','✋','🖖','🫱','🫲','🫳','🫴','👌','🤌','🤏','✌️','🤞','🫰','🤟','🤘','🤙','👈','👉','👆','🖕','👇','☝️','🫵','👍','👎','✊','👊','🤛','🤜','👏','🙌','🫶','👐','🤲','🤝','🙏','✍️','💅','🤳','💪','🦾','🦵','🦶','👂','🦻','👃','🧠','🫀','🫁','🦷','🦴','👀','👁️','👅','👄','🫦','👶','🧒','👦','👧','🧑','👨','👩','🧓','👴','👵','🙋','💁','🙅','🙆','🙇','🤦','🤷','👮','🕵️','💂','🥷','👷','🤴','👸','👳','👲','🧕','🤵','👰','🤰','🤱','👼','🎅','🤶','🦸','🦹','🧙','🧚','🧛','🧜','🧝','🧞','🧟']
+      },
+      {
+        name: 'Hearts & Expressions',
+        icon: '❤️',
+        emojis: ['❤️','🩷','🧡','💛','💚','💙','🩵','💜','🤎','🖤','🩶','🤍','💔','❤️‍🔥','❤️‍🩹','❣️','💕','💞','💓','💗','💖','💘','💝','💟','💋','💌','💯','💢','💥','💫','💦','💨','🕳️','💣','💬','👁️‍🗨️','🗨️','🗯️','💭','💤']
+      },
+      {
+        name: 'Animals & Nature',
+        icon: '🐶',
+        emojis: ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐻‍❄️','🐨','🐯','🦁','🐮','🐷','🐽','🐸','🐵','🙈','🙉','🙊','🐒','🐔','🐧','🐦','🐤','🐣','🐥','🦆','🦅','🦉','🦇','🐺','🐗','🐴','🦄','🐝','🪱','🐛','🦋','🐌','🐞','🐜','🪰','🪲','🪳','🦟','🦗','🕷️','🕸️','🐢','🐍','🦎','🦖','🦕','🐙','🦑','🦐','🦞','🦀','🐡','🐠','🐟','🐬','🐳','🐋','🦈','🦭','🐊','🐅','🐆','🦓','🦍','🦧','🐘','🦛','🦏','🐪','🐫','🦒','🦘','🦬','🐃','🐂','🐄','🐎','🐖','🐏','🐑','🦙','🐐','🦌','🐕','🐩','🦮','🐈','🪶','🐓','🦃','🦤','🦚','🦜','🦢','🦩','🕊️','🐇','🦝','🦨','🦡','🦫','🦦','🦥','🐁','🐀','🐿️','🦔','🐾','🌲','🌳','🌴','🌵','🌾','🌿','☘️','🍀','🍁','🍂','🍃','🌸','🌺','🌻','🌹','🥀','🌷','🌼','💐','🍄','🌍','🌎','🌏','🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘','🌙','🌚','🌛','🌜','☀️','🌞','⭐','🌟','🌠','☁️','⛅','⛈️','🌧️','🌩️','🌈','⚡','❄️','🔥','💧','🌊']
+      },
+      {
+        name: 'Food & Drink',
+        icon: '🍔',
+        emojis: ['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🍅','🍆','🥑','🥦','🥬','🥒','🌶️','🫑','🌽','🥕','🫒','🧄','🧅','🥔','🍠','🥐','🥯','🍞','🥖','🥨','🧀','🥚','🍳','🧈','🥞','🧇','🥓','🥩','🍗','🍖','🦴','🌭','🍔','🍟','🍕','🫓','🥪','🥙','🧆','🌮','🌯','🫔','🥗','🥘','🫕','🥫','🍝','🍜','🍲','🍛','🍣','🍱','🥟','🦪','🍤','🍙','🍚','🍘','🍥','🥠','🥮','🍢','🍡','🍧','🍨','🍦','🥧','🧁','🍰','🎂','🍮','🍭','🍬','🍫','🍿','🍩','🍪','🌰','🥜','🍯','🥛','🍼','🫖','☕','🍵','🧃','🥤','🧋','🍶','🍺','🍻','🥂','🍷','🥃','🍸','🍹','🧉','🍾','🧊']
+      },
+      {
+        name: 'Activities & Celebration',
+        icon: '🎉',
+        emojis: ['⚽','🏀','🏈','⚾','🥎','🎾','🏐','🏉','🥏','🎱','🪀','🏓','🏸','🏒','🏑','🥍','🏏','🪃','🥅','⛳','🪁','🏹','🎣','🤿','🥊','🥋','🎽','🛹','🛼','🛷','⛸️','🥌','🎿','⛷️','🏂','🪂','🏋️','🤼','🤸','⛹️','🤺','🏇','🧘','🏄','🏊','🤽','🚣','🧗','🚴','🏆','🥇','🥈','🥉','🏅','🎖️','🏵️','🎗️','🎫','🎟️','🎪','🤹','🎭','🩰','🎨','🎬','🎤','🎧','🎼','🎹','🥁','🪘','🎷','🎺','🎸','🪕','🎻','🎲','♟️','🎯','🎳','🎮','🎰','🧩','🎉','🎊','🎈','🎁','🎀','🪅','🪩']
+      },
+      {
+        name: 'Work & Objects',
+        icon: '🚀',
+        emojis: ['🚀','✈️','🚗','🚕','🚌','🏠','🏢','⌚','📱','💻','⌨️','🖥️','🖨️','🖱️','💾','📷','📹','🎥','📞','📺','🎙️','⏱️','⏰','🕰️','⌛','⏳','🔋','🔌','💡','🔦','🕯️','💸','💵','🪙','💰','💳','💎','⚖️','🧰','🔧','🔨','🛠️','⚙️','🧲','🔑','🗝️','🚪','🛍️','🛒','✉️','📧','📨','📩','📤','📥','📦','📮','✏️','✒️','🖋️','🖊️','🖌️','🖍️','📝','💼','📁','📂','🗂️','📅','📆','🗒️','🗓️','📇','📈','📉','📊','📋','📌','📍','📎','🖇️','📏','📐','✂️','🗃️','🗄️','🗑️','🔒','🔓','🔐']
+      },
+      {
+        name: 'Symbols & Flags',
+        icon: '✅',
+        emojis: ['✅','☑️','✔️','❌','❎','⚠️','❗','❕','❓','❔','‼️','⁉️','➕','➖','➗','✖️','♾️','💲','💱','™️','©️','®️','〰️','➰','➿','🔚','🔙','🔛','🔝','🔜','🔴','🟠','🟡','🟢','🔵','🟣','⚫','⚪','🟤','🔺','🔻','🔸','🔹','🔶','🔷','🔳','🔲','▪️','▫️','◼️','◻️','🟥','🟧','🟨','🟩','🟦','🟪','⬛','⬜','🟫','🔊','🔇','🔉','📢','📣','🔔','🔕','♠️','♣️','♥️','♦️','🃏','🕐','🕑','🕒','🕓','🕔','🕕','🕖','🕗','🕘','🕙','🕚','🕛','🏳️','🏴','🏁','🚩','🏳️‍🌈','🏳️‍⚧️','🇮🇳','🇺🇸','🇬🇧','🇦🇪','🇸🇬','🇨🇦','🇦🇺','🇩🇪','🇫🇷','🇯🇵']
       }
     ];
 
+    const EMOJI_KEYWORDS = {
+      '😢': 'cry sad tear', '😭': 'cry sobbing crying loud tears', '🥹': 'cry happy tear holding back',
+      '😿': 'cry cat sad', '😥': 'sad sweat relieved', '😰': 'anxious sweat', '😔': 'sad pensive',
+      '😞': 'disappointed sad', '💔': 'broken heart sad', '🖕': 'middle finger fuck rude hand',
+      '👍': 'thumbs up ok good yes', '👎': 'thumbs down bad no', '🙏': 'pray please thanks namaste',
+      '👏': 'clap applause', '🙌': 'hands celebrate', '💪': 'muscle strong gym',
+      '😂': 'laugh joy funny lol', '🤣': 'rofl laugh funny', '😀': 'smile happy grin',
+      '😍': 'love heart eyes', '🥰': 'love hearts', '😘': 'kiss love', '😎': 'cool sunglasses',
+      '😡': 'angry mad rage', '🤬': 'swear angry curse', '😠': 'angry', '🤯': 'mind blown',
+      '🥳': 'party celebrate birthday', '🔥': 'fire hot lit', '🚀': 'rocket launch fast',
+      '✅': 'check done yes complete', '❌': 'cross no wrong cancel', '⚠️': 'warning alert',
+      '❤️': 'heart love red', '💯': '100 hundred perfect', '🎉': 'party celebrate',
+      '☕': 'coffee tea break', '💼': 'work briefcase office', '📌': 'pin note',
+      '📝': 'note write memo', '📅': 'calendar date schedule', '⏰': 'alarm clock time',
+      '💰': 'money bag cash', '🇮🇳': 'india flag', '🇺🇸': 'usa flag'
+    };
+
     let activeCatIdx = 0;
+    let searchQuery = '';
     const palette = document.createElement('div');
     palette.className = 'ci360-emoji-palette';
     palette._ownerBtn = targetBtn;
 
-    function renderPalette() {
-      const cat = categories[activeCatIdx];
-      palette.innerHTML = `
-        <div class="ci360-emoji-tabs">
-          ${categories.map((c, i) => `
-            <button type="button" class="ci360-emoji-tab ${i === activeCatIdx ? 'active' : ''}" data-cat="${i}" title="${c.name}">${c.icon}</button>
-          `).join('')}
-        </div>
-        <div class="ci360-emoji-grid">
-          ${cat.emojis.map(em => `
-            <button type="button" class="ci360-emoji-cell" data-emoji="${em}">${em}</button>
-          `).join('')}
-        </div>
-      `;
-
-      palette.querySelectorAll('.ci360-emoji-tab').forEach(tab => {
-        tab.onclick = (e) => {
-          e.stopPropagation();
-          activeCatIdx = Number(tab.dataset.cat) || 0;
-          renderPalette();
-        };
+    function getFilteredEmojis() {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return categories[activeCatIdx].emojis;
+      const all = Array.from(new Set(categories.flatMap(c => c.emojis)));
+      return all.filter(em => {
+        const kw = EMOJI_KEYWORDS[em] || '';
+        const catMatch = categories.some(c => c.emojis.includes(em) && c.name.toLowerCase().includes(q));
+        return kw.includes(q) || catMatch || em === q;
       });
+    }
 
-      palette.querySelectorAll('.ci360-emoji-cell').forEach(cell => {
+    function renderGridOnly() {
+      const gridEl = palette.querySelector('.ci360-emoji-grid');
+      if (!gridEl) return;
+      const list = getFilteredEmojis();
+      gridEl.innerHTML = list.length
+        ? list.map(em => `<button type="button" class="ci360-emoji-cell" data-emoji="${em}">${em}</button>`).join('')
+        : `<div style="grid-column:1/-1;text-align:center;padding:16px;font-size:12px;color:var(--text-3);">No matching emoji</div>`;
+      gridEl.querySelectorAll('.ci360-emoji-cell').forEach(cell => {
         cell.onclick = (e) => {
           e.stopPropagation();
           const chosen = cell.dataset.emoji;
@@ -1771,12 +1809,52 @@ export function initDailyPlanner(container, options = {}) {
       });
     }
 
+    function renderPalette() {
+      palette.innerHTML = `
+        <div style="margin-bottom:6px;">
+          <input type="text" class="ci360-emoji-search input" placeholder="Search emoji (e.g. cry, middle, fire)..." value="${escapeHtml(searchQuery)}" style="width:100%;padding:5px 8px;font-size:12px;" />
+        </div>
+        <div class="ci360-emoji-tabs">
+          ${categories.map((c, i) => `
+            <button type="button" class="ci360-emoji-tab ${(!searchQuery && i === activeCatIdx) ? 'active' : ''}" data-cat="${i}" title="${c.name}">${c.icon}</button>
+          `).join('')}
+        </div>
+        <div class="ci360-emoji-grid"></div>
+      `;
+
+      const searchEl = palette.querySelector('.ci360-emoji-search');
+      if (searchEl) {
+        searchEl.oninput = (e) => {
+          searchQuery = e.target.value;
+          palette.querySelectorAll('.ci360-emoji-tab').forEach((t, idx) => {
+            t.classList.toggle('active', !searchQuery.trim() && idx === activeCatIdx);
+          });
+          renderGridOnly();
+        };
+      }
+
+      palette.querySelectorAll('.ci360-emoji-tab').forEach(tab => {
+        tab.onclick = (e) => {
+          e.stopPropagation();
+          searchQuery = '';
+          if (searchEl) searchEl.value = '';
+          activeCatIdx = Number(tab.dataset.cat) || 0;
+          palette.querySelectorAll('.ci360-emoji-tab').forEach((t, idx) => {
+            t.classList.toggle('active', idx === activeCatIdx);
+          });
+          renderGridOnly();
+        };
+      });
+
+      renderGridOnly();
+    }
+
     renderPalette();
     document.body.appendChild(palette);
 
     const rect = targetBtn.getBoundingClientRect();
-    const palW = 264;
-    const palH = 215;
+    const palW = 310;
+    const palH = 290;
     let left = rect.right - palW;
     if (left < 10) left = 10;
     if (left + palW > window.innerWidth - 10) left = window.innerWidth - palW - 10;
@@ -6063,7 +6141,7 @@ function ensurePlannerStyles() {
     }
     .ci360-emoji-palette {
       position: fixed;
-      width: 264px;
+      width: 310px;
       background: var(--bg-card, #111827);
       border: 1px solid var(--border-md, rgba(255,255,255,0.14));
       border-radius: 10px;
@@ -6073,17 +6151,19 @@ function ensurePlannerStyles() {
     }
     .ci360-emoji-tabs {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       border-bottom: 1px solid var(--border-sm, rgba(255,255,255,0.08));
       padding-bottom: 6px;
       margin-bottom: 6px;
+      overflow-x: auto;
     }
     .ci360-emoji-tab {
       flex: 1;
+      min-width: 28px;
       background: transparent;
       border: none;
       border-radius: 6px;
-      padding: 4px;
+      padding: 4px 2px;
       font-size: 15px;
       cursor: pointer;
       opacity: 0.65;
@@ -6094,9 +6174,9 @@ function ensurePlannerStyles() {
     }
     .ci360-emoji-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
-      max-height: 155px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      max-height: 205px;
       overflow-y: auto;
     }
     .ci360-emoji-cell {

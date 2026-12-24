@@ -3036,6 +3036,9 @@ export const formatFileSize = fmtFileSize;
 
 export function resolveFileUrl(url) {
   if (!url) return '';
+  if (url.startsWith('/uploads/')) {
+    url = '/api/upload/file/' + url.slice('/uploads/'.length);
+  }
   if (/^https?:\/\//i.test(url) || url.startsWith('data:') || url.startsWith('blob:')) return url;
   if (API_BASE && /^https?:\/\//i.test(API_BASE)) {
     try {
