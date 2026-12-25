@@ -1741,6 +1741,8 @@ export async function initTeamBonding(container, options = {}) {
     if (!matchId) return;
     activeMatchModalId = matchId;
     if (matchPollInterval) clearInterval(matchPollInterval);
+    if (window.__ci360MatchPollInterval) clearInterval(window.__ci360MatchPollInterval);
+    if (window.__ci360ScribbleTimerInterval) clearInterval(window.__ci360ScribbleTimerInterval);
 
     const modalRoot = container.querySelector('#bonding-modals-root');
     let match = null;
@@ -1814,7 +1816,9 @@ export async function initTeamBonding(container, options = {}) {
 
     function closeMatchModal() {
       if (matchPollInterval) clearInterval(matchPollInterval);
+      if (window.__ci360MatchPollInterval) { clearInterval(window.__ci360MatchPollInterval); window.__ci360MatchPollInterval = null; }
       if (scribbleTimerInterval) clearInterval(scribbleTimerInterval);
+      if (window.__ci360ScribbleTimerInterval) { clearInterval(window.__ci360ScribbleTimerInterval); window.__ci360ScribbleTimerInterval = null; }
       if (autoMoveTimeout) clearTimeout(autoMoveTimeout);
       if (window.__ci360ScribbleMouseUp) {
         window.removeEventListener('mouseup', window.__ci360ScribbleMouseUp);
@@ -1833,17 +1837,124 @@ export async function initTeamBonding(container, options = {}) {
       const players = gs.players || updated.players || [];
       const myId = (currentUser?._id || currentUser?.id || '').toString();
       const isDrawer = String(gs.drawerUserId || '') === myId;
+      const phase = gs.phase || 'choosing';
       const scores = gs.scores || {};
       const guessedIds = Array.isArray(gs.guessedUserIds) ? gs.guessedUserIds : [];
       const alreadyGuessed = guessedIds.includes(myId);
 
-      // 1. Incrementally draw only new strokes on canvas (zero flicker!)
-      const canvas = modalRoot.querySelector('#scribble-canvas');
-      if (canvas && typeof canvas._drawStrokes === 'function') {
-        canvas._drawStrokes(gs.strokes || [], null, true);
+      // 1. Update round & timer pills in place
+      const roundPill = modalRoot.querySelector('.scribble-round-pill');
+      if (roundPill) {
+        roundPill.textContent = `Turn ${gs.turnNumber || 1}/${gs.totalTurns || (players.length * (gs.rounds || 2))} · ${gs.rounds || 2}R`;
+      }
+      const timerEl = modalRoot.querySelector('#scribble-timer-display');
+      if (timerEl) {
+        const secsLeft = (phase === 'drawing' && gs.roundEndsAt)
+          ? Math.max(0, Math.ceil((gs.roundEndsAt - Date.now()) / 1000))
+          : 0;
+        timerEl.textContent = phase === 'drawing' ? `⏱️ ${secsLeft}s` : (phase === 'choosing' ? `🤔 Choosing (${gs.drawTime || 75}s)` : '🏁 Done');
+        timerEl.classList.toggle('is-urgent', phase === 'drawing' && secsLeft <= 10);
+        timerEl.classList.toggle('is-warn', phase === 'drawing' && secsLeft > 10 && secsLeft <= 20);
       }
 
-      // 2. Update word / hint pill
+      // 2. Update canvas strokes (or clear when new turn/clear)
+      const canvas = modalRoot.querySelector('#scribble-canvas');
+      if (canvas && typeof canvas._drawStrokes === 'function') {
+        const strokes = gs.strokes || [];
+        const forceReset = strokes.length === 0 || (canvas._lastTurnNumber !== undefined && canvas._lastTurnNumber !== gs.turnNumber);
+        canvas._lastTurnNumber = gs.turnNumber;
+        canvas._drawStrokes(strokes, null, !forceReset);
+      }
+
+      // 3. Update choosing overlay in place (no full screen refresh!)
+      const canvasBox = modalRoot.querySelector('.scribble-canvas-box');
+      if (canvasBox) {
+        let overlay = canvasBox.querySelector('.scribble-overlay');
+        if (phase === 'choosing' && updated.status === 'active') {
+          const desiredMode = isDrawer ? `drawer_${gs.turnNumber}` : `guesser_${gs.turnNumber}`;
+          if (!overlay || overlay.dataset.mode !== desiredMode) {
+            if (!overlay) {
+              overlay = document.createElement('div');
+              overlay.className = 'scribble-overlay';
+              canvasBox.appendChild(overlay);
+            }
+            overlay.dataset.mode = desiredMode;
+            overlay.innerHTML = isDrawer ? `
+              <div class="scribble-choice-card">
+                <h4>🎨 Pick a word to draw</h4>
+                <div class="scribble-choice-btns">
+                  ${(gs.wordChoices || []).map(w => `<button type="button" class="scribble-word-choice-btn" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="scribble-choice-card">
+                <h4>⏳ ${escapeHtml(gs.drawerName || 'Drawer')} is choosing a word...</h4>
+                <p style="margin:6px 0 0;font-size:12.5px;opacity:0.8;">Get ready to guess in the chat!</p>
+              </div>
+            `;
+            overlay.querySelectorAll('.scribble-word-choice-btn').forEach(btn => {
+              btn.onclick = async () => {
+                try {
+                  btn.disabled = true;
+                  const next = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'choose_word', word: btn.dataset.word });
+                  match = next;
+                  prevFingerprint = getMatchFingerprint(next);
+                  scribbleTimeoutTriggered = false;
+                  patchScribbleInPlace(next);
+                  if (typeof bindScribbleInteractive === 'function') bindScribbleInteractive();
+                } catch (err) {
+                  flashToast(err.message || 'Failed to choose word', 'error');
+                  btn.disabled = false;
+                }
+              };
+            });
+          }
+        } else if (overlay) {
+          overlay.remove();
+        }
+      }
+
+      // 4. Update tools bar vs status note in place when phase/drawer changes
+      const canvasCol = modalRoot.querySelector('.scribble-canvas-col');
+      if (canvasCol) {
+        const expectedFooterKey = (isDrawer && phase === 'drawing' && updated.status === 'active') ? `tools_${gs.turnNumber}` : `note_${gs.turnNumber}_${phase}`;
+        if (canvasCol.dataset.footerKey !== expectedFooterKey) {
+          canvasCol.dataset.footerKey = expectedFooterKey;
+          const oldTools = canvasCol.querySelector('.scribble-tools-bar');
+          const oldNote = canvasCol.querySelector('.scribble-status-note');
+          if (oldTools) oldTools.remove();
+          if (oldNote) oldNote.remove();
+          const colors = ['#111827', '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#92400e', '#ffffff'];
+          if (isDrawer && phase === 'drawing' && updated.status === 'active') {
+            const toolsDiv = document.createElement('div');
+            toolsDiv.className = 'scribble-tools-bar';
+            toolsDiv.innerHTML = `
+              <div class="scribble-color-row">
+                ${colors.map(col => `<button type="button" class="scribble-color-btn ${scribbleColor === col ? 'active' : ''}" data-color="${col}" style="background:${col};${col === '#ffffff' ? 'border:1px solid #94a3b8;' : ''}" title="${col === '#ffffff' ? 'Eraser' : col}"></button>`).join('')}
+              </div>
+              <div class="scribble-action-row">
+                <button type="button" class="scribble-tool-btn ${scribbleSize === 3 ? 'active' : ''}" data-size="3">S</button>
+                <button type="button" class="scribble-tool-btn ${scribbleSize === 6 ? 'active' : ''}" data-size="6">M</button>
+                <button type="button" class="scribble-tool-btn ${scribbleSize === 12 ? 'active' : ''}" data-size="12">L</button>
+                <button type="button" class="scribble-tool-btn" id="btn-scribble-hint" title="Reveal 1 letter hint to guessers">💡 Hint</button>
+                <button type="button" class="scribble-tool-btn" id="btn-scribble-undo">↩️ Undo</button>
+                <button type="button" class="scribble-tool-btn" id="btn-scribble-clear">🗑️ Clear</button>
+                <button type="button" class="scribble-tool-btn" id="btn-scribble-skip">⏭️ Skip</button>
+              </div>
+            `;
+            canvasCol.appendChild(toolsDiv);
+            if (typeof bindScribbleInteractive === 'function') bindScribbleInteractive();
+          } else {
+            const noteDiv = document.createElement('div');
+            noteDiv.className = 'scribble-status-note';
+            noteDiv.textContent = gs.lastActionText || 'Draw & guess live!';
+            canvasCol.appendChild(noteDiv);
+            if (typeof bindScribbleInteractive === 'function') bindScribbleInteractive();
+          }
+        }
+      }
+
+      // 5. Update word / hint pill
       const wordPill = modalRoot.querySelector('.scribble-word-pill');
       if (wordPill) {
         wordPill.innerHTML = isDrawer
@@ -1853,7 +1964,7 @@ export async function initTeamBonding(container, options = {}) {
             : (gs.maskedWord ? `<span style="letter-spacing:4px;font-weight:800;font-family:monospace;font-size:16px;">${escapeHtml(gs.maskedWord)}</span> <small style="opacity:0.75;">(${gs.wordLength || 0})</small>${gs.wordHint ? ` <span class="scribble-cat-tag">💡 ${escapeHtml(gs.wordHint)}</span>` : ''}` : 'Waiting for drawer...'));
       }
 
-      // 3. Update players scoreboard strip
+      // 6. Update players scoreboard strip & sidebar turn highlight
       const stripEl = modalRoot.querySelector('.scribble-players-strip');
       if (stripEl) {
         stripEl.innerHTML = players.map(p => {
@@ -1870,7 +1981,7 @@ export async function initTeamBonding(container, options = {}) {
         }).join('');
       }
 
-      // 4. Update live guesses feed
+      // 7. Update live guesses feed
       const chatFeed = modalRoot.querySelector('#scribble-chat-feed');
       if (chatFeed) {
         const guesses = gs.guesses || [];
@@ -1884,24 +1995,26 @@ export async function initTeamBonding(container, options = {}) {
         chatFeed.scrollTop = chatFeed.scrollHeight;
       }
 
-      // 5. Update guess input state if user just guessed correctly
+      // 8. Update guess input state smoothly without losing focus/text when guessing
       const guessInp = modalRoot.querySelector('#scribble-guess-input');
       const guessSend = modalRoot.querySelector('#scribble-guess-form button[type="submit"]');
-      if (guessInp && alreadyGuessed && !isDrawer) {
-        guessInp.disabled = true;
-        guessInp.placeholder = 'You guessed it! ✅';
-        if (guessSend) guessSend.disabled = true;
+      if (guessInp) {
+        const shouldDisable = isDrawer || alreadyGuessed || phase !== 'drawing' || updated.status !== 'active';
+        guessInp.disabled = shouldDisable;
+        guessInp.placeholder = isDrawer ? 'You are drawing...' : (alreadyGuessed ? 'You guessed it! ✅' : (phase !== 'drawing' ? 'Wait for word...' : 'Type your guess...'));
+        if (guessSend) guessSend.disabled = shouldDisable;
       }
 
-      // 6. Update status note if visible
+      // 9. Update status note if visible
       const noteEl = modalRoot.querySelector('.scribble-status-note');
       if (noteEl && gs.lastActionText) {
         noteEl.textContent = gs.lastActionText;
       }
     }
 
-    // Fast live polling (350ms for Scribble live drawing, 800ms for turn-based games)
-    const pollMs = match.gameType === 'scribble' ? 350 : 800;
+    // Fast live polling (400ms for Scribble live drawing, 800ms for turn-based games)
+    let bindScribbleInteractive = null;
+    const pollMs = match.gameType === 'scribble' ? 400 : 800;
     matchPollInterval = setInterval(async () => {
       if (!activeMatchModalId || activeMatchModalId !== matchId) {
         clearInterval(matchPollInterval);
@@ -1917,8 +2030,6 @@ export async function initTeamBonding(container, options = {}) {
         }
         const newFp = getMatchFingerprint(updated);
         if (newFp !== prevFingerprint) {
-          const prevPhase = match?.gameState?.phase;
-          const prevTurn = match?.gameState?.turnNumber;
           const prevStatus = match?.status;
           prevFingerprint = newFp;
           match = updated;
@@ -1927,28 +2038,8 @@ export async function initTeamBonding(container, options = {}) {
             closeMatchModal();
             return;
           }
-          const canPatchScribble = updated.gameType === 'scribble'
-            && !isArenaMinimized
-            && modalRoot.querySelector('#scribble-canvas')
-            && updated.status === 'active'
-            && prevStatus === 'active'
-            && updated.gameState?.phase === prevPhase
-            && updated.gameState?.turnNumber === prevTurn;
-          if (canPatchScribble) {
+          if (updated.gameType === 'scribble' && !isArenaMinimized && modalRoot.querySelector('#scribble-canvas') && updated.status === 'active' && prevStatus === 'active') {
             patchScribbleInPlace(updated);
-          } else if (updated.gameType === 'scribble' && !isArenaMinimized && updated.status === 'active' && prevStatus === 'active' && modalRoot.querySelector('.arena-board-wrap')) {
-            // Smoothly update only the Scribble board container between turns/phases without flashing the whole modal
-            const boardWrap = modalRoot.querySelector('.arena-board-wrap');
-            const myId2 = (currentUser?._id || currentUser?.id || '').toString();
-            const isP1_2 = myId2 && updated.player1?.userId?.toString() === myId2;
-            const me2 = isP1_2 ? updated.player1 : (updated.player2 || updated.player1);
-            const isMyTurn2 = myId2 && updated.currentTurnUserId && updated.currentTurnUserId.toString() === myId2;
-            if (boardWrap) {
-              boardWrap.innerHTML = renderScribbleBoardHtml(me2);
-              bindArenaEvents(isMyTurn2, isP1_2, me2);
-            } else {
-              renderArena();
-            }
           } else {
             renderArena();
           }
@@ -1957,6 +2048,7 @@ export async function initTeamBonding(container, options = {}) {
         // quiet polling error
       }
     }, pollMs);
+    window.__ci360MatchPollInterval = matchPollInterval;
 
     function renderArena() {
       if (!match) return;
@@ -3294,267 +3386,290 @@ export async function initTeamBonding(container, options = {}) {
 
       /* ── SCRIBBLE DRAW & GUESS EVENT BINDINGS ── */
       if (match.gameType === 'scribble') {
-        const state = match.gameState || {};
-        const myId = (currentUser?._id || currentUser?.id || '').toString();
-        const isDrawer = String(state.drawerUserId || '') === myId;
-        const phase = state.phase || 'choosing';
+        bindScribbleInteractive = () => {
+          const state = match.gameState || {};
+          const myId = (currentUser?._id || currentUser?.id || '').toString();
+          const isDrawer = String(state.drawerUserId || '') === myId;
+          const phase = state.phase || 'choosing';
 
-        // Word choices
-        modalRoot.querySelectorAll('.scribble-word-choice-btn').forEach(btn => {
-          btn.onclick = async () => {
-            try {
-              btn.disabled = true;
-              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'choose_word', word: btn.dataset.word });
-              match = updated;
-              prevFingerprint = getMatchFingerprint(updated);
-              scribbleTimeoutTriggered = false;
-              renderArena();
-            } catch (err) {
-              flashToast(err.message || 'Failed to choose word', 'error');
-              btn.disabled = false;
-            }
-          };
-        });
-
-        // Canvas rendering from strokes
-        const canvas = modalRoot.querySelector('#scribble-canvas');
-        if (canvas) {
-          const ctx = canvas.getContext('2d');
-          if (typeof canvas._lastDrawnCount !== 'number') canvas._lastDrawnCount = -1;
-
-          function renderStrokeObj(st) {
-            if (!st || !Array.isArray(st.points) || st.points.length === 0) return;
-            ctx.strokeStyle = st.color || '#111827';
-            ctx.lineWidth = Number(st.size) || 4;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            st.points.forEach((pt, idx) => {
-              const px = (Number(pt[0]) || 0) * canvas.width;
-              const py = (Number(pt[1]) || 0) * canvas.height;
-              if (idx === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            });
-            if (st.points.length === 1) {
-              const px = (Number(st.points[0][0]) || 0) * canvas.width;
-              const py = (Number(st.points[0][1]) || 0) * canvas.height;
-              ctx.lineTo(px + 0.1, py + 0.1);
-            }
-            ctx.stroke();
-          }
-
-          function drawAllStrokes(strokesList = state.strokes || [], extraStroke = null, incremental = false) {
-            if (incremental && !extraStroke && canvas._lastDrawnCount >= 0 && strokesList.length >= canvas._lastDrawnCount) {
-              for (let i = canvas._lastDrawnCount; i < strokesList.length; i++) {
-                renderStrokeObj(strokesList[i]);
-              }
-              canvas._lastDrawnCount = strokesList.length;
-              return;
-            }
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            for (const st of strokesList) {
-              renderStrokeObj(st);
-            }
-            if (extraStroke) renderStrokeObj(extraStroke);
-            canvas._lastDrawnCount = strokesList.length;
-          }
-          canvas._drawStrokes = (strokesList, extra = null, incremental = false) => drawAllStrokes(strokesList, extra, incremental);
-          drawAllStrokes(state.strokes || [], null, false);
-
-          if (isDrawer && phase === 'drawing' && match.status === 'active') {
-            let currentPoints = [];
-            let lastFlushAt = 0;
-
-            function getNormCoords(evt) {
-              const rect = canvas.getBoundingClientRect();
-              const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-              const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-              return [
-                Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)),
-                Math.min(1, Math.max(0, (clientY - rect.top) / rect.height))
-              ];
-            }
-
-            async function flushLiveSegment(isFinal = false) {
-              if (currentPoints.length === 0) return;
-              if (!isFinal && currentPoints.length < 2) return;
-              const pts = currentPoints.slice();
-              // Keep last point to connect seamlessly with next live segment
-              currentPoints = isFinal ? [] : [pts[pts.length - 1]];
-              lastFlushAt = Date.now();
-              const segStroke = { color: scribbleColor, size: scribbleSize, points: pts };
-              if (match.gameState) {
-                match.gameState.strokes = [...(match.gameState.strokes || []), segStroke];
-                match.gameState.version = (Number(match.gameState.version) || 1) + 1;
-                canvas._lastDrawnCount = match.gameState.strokes.length;
-              }
-              isScribbleSending = true;
+          modalRoot.querySelectorAll('.scribble-word-choice-btn').forEach(btn => {
+            btn.onclick = async () => {
               try {
-                const updated = await apiPost(`/bonding/matches/${matchId}/move`, {
-                  action: 'stroke',
-                  stroke: segStroke
-                });
+                btn.disabled = true;
+                const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'choose_word', word: btn.dataset.word });
                 match = updated;
                 prevFingerprint = getMatchFingerprint(updated);
+                scribbleTimeoutTriggered = false;
+                patchScribbleInPlace(updated);
+                bindScribbleInteractive();
               } catch (err) {
-                // quiet stroke sync error
-              } finally {
-                isScribbleSending = false;
+                flashToast(err.message || 'Failed to choose word', 'error');
+                btn.disabled = false;
               }
-            }
+            };
+          });
 
-            function startStroke(evt) {
-              evt.preventDefault();
-              isScribbleDrawing = true;
-              lastFlushAt = Date.now();
-              currentPoints = [getNormCoords(evt)];
-              renderStrokeObj({ color: scribbleColor, size: scribbleSize, points: currentPoints });
-            }
+          const canvas = modalRoot.querySelector('#scribble-canvas');
+          if (canvas) {
+            const ctx = canvas.getContext('2d');
+            if (typeof canvas._lastDrawnCount !== 'number') canvas._lastDrawnCount = -1;
 
-            function moveStroke(evt) {
-              if (!isScribbleDrawing) return;
-              evt.preventDefault();
-              const pt = getNormCoords(evt);
-              const prevPt = currentPoints[currentPoints.length - 1];
-              currentPoints.push(pt);
-              if (prevPt) {
-                renderStrokeObj({ color: scribbleColor, size: scribbleSize, points: [prevPt, pt] });
+            function renderStrokeObj(st) {
+              if (!st || !Array.isArray(st.points) || st.points.length === 0) return;
+              ctx.strokeStyle = st.color || '#111827';
+              ctx.lineWidth = Number(st.size) || 4;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.beginPath();
+              st.points.forEach((pt, idx) => {
+                const px = (Number(pt[0]) || 0) * canvas.width;
+                const py = (Number(pt[1]) || 0) * canvas.height;
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              });
+              if (st.points.length === 1) {
+                const px = (Number(st.points[0][0]) || 0) * canvas.width;
+                const py = (Number(st.points[0][1]) || 0) * canvas.height;
+                ctx.lineTo(px + 0.1, py + 0.1);
               }
-              // Stream live stroke segments every 180ms so the other computer sees it in real time
-              if (!isScribbleSending && Date.now() - lastFlushAt >= 180 && currentPoints.length >= 2) {
-                flushLiveSegment(false);
+              ctx.stroke();
+            }
+
+            function drawAllStrokes(strokesList = state.strokes || [], extraStroke = null, incremental = false) {
+              if (incremental && !extraStroke && canvas._lastDrawnCount >= 0 && strokesList.length >= canvas._lastDrawnCount) {
+                for (let i = canvas._lastDrawnCount; i < strokesList.length; i++) {
+                  renderStrokeObj(strokesList[i]);
+                }
+                canvas._lastDrawnCount = strokesList.length;
+                return;
               }
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              for (const st of strokesList) {
+                renderStrokeObj(st);
+              }
+              if (extraStroke) renderStrokeObj(extraStroke);
+              canvas._lastDrawnCount = strokesList.length;
+            }
+            canvas._drawStrokes = (strokesList, extra = null, incremental = false) => drawAllStrokes(strokesList, extra, incremental);
+            if (!canvas._initializedOnce) {
+              canvas._initializedOnce = true;
+              canvas._lastTurnNumber = state.turnNumber;
+              drawAllStrokes(state.strokes || [], null, false);
             }
 
-            async function endStroke() {
-              if (!isScribbleDrawing) return;
-              isScribbleDrawing = false;
-              await flushLiveSegment(true);
-            }
+            if (isDrawer && phase === 'drawing' && match.status === 'active') {
+              let currentPoints = [];
+              let lastFlushAt = 0;
 
-            if (window.__ci360ScribbleMouseUp) {
-              window.removeEventListener('mouseup', window.__ci360ScribbleMouseUp);
+              function getNormCoords(evt) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+                const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+                return [
+                  Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)),
+                  Math.min(1, Math.max(0, (clientY - rect.top) / rect.height))
+                ];
+              }
+
+              async function flushLiveSegment(isFinal = false) {
+                if (currentPoints.length === 0) return;
+                if (!isFinal && currentPoints.length < 2) return;
+                const pts = currentPoints.slice();
+                currentPoints = isFinal ? [] : [pts[pts.length - 1]];
+                lastFlushAt = Date.now();
+                const segStroke = { color: scribbleColor, size: scribbleSize, points: pts };
+                if (match.gameState) {
+                  match.gameState.strokes = [...(match.gameState.strokes || []), segStroke];
+                  match.gameState.version = (Number(match.gameState.version) || 1) + 1;
+                  canvas._lastDrawnCount = match.gameState.strokes.length;
+                }
+                isScribbleSending = true;
+                try {
+                  const updated = await apiPost(`/bonding/matches/${matchId}/move`, {
+                    action: 'stroke',
+                    stroke: segStroke
+                  });
+                  match = updated;
+                  prevFingerprint = getMatchFingerprint(updated);
+                } catch (err) {
+                  // quiet stroke sync error
+                } finally {
+                  isScribbleSending = false;
+                }
+              }
+
+              function startStroke(evt) {
+                evt.preventDefault();
+                isScribbleDrawing = true;
+                lastFlushAt = Date.now();
+                currentPoints = [getNormCoords(evt)];
+                renderStrokeObj({ color: scribbleColor, size: scribbleSize, points: currentPoints });
+              }
+
+              function moveStroke(evt) {
+                if (!isScribbleDrawing) return;
+                evt.preventDefault();
+                const pt = getNormCoords(evt);
+                const prevPt = currentPoints[currentPoints.length - 1];
+                currentPoints.push(pt);
+                if (prevPt) {
+                  renderStrokeObj({ color: scribbleColor, size: scribbleSize, points: [prevPt, pt] });
+                }
+                if (!isScribbleSending && Date.now() - lastFlushAt >= 180 && currentPoints.length >= 2) {
+                  flushLiveSegment(false);
+                }
+              }
+
+              async function endStroke() {
+                if (!isScribbleDrawing) return;
+                isScribbleDrawing = false;
+                await flushLiveSegment(true);
+              }
+
+              if (window.__ci360ScribbleMouseUp) {
+                window.removeEventListener('mouseup', window.__ci360ScribbleMouseUp);
+              }
+              window.__ci360ScribbleMouseUp = endStroke;
+              canvas.onmousedown = startStroke;
+              canvas.onmousemove = moveStroke;
+              window.addEventListener('mouseup', endStroke);
+              canvas.onmouseleave = () => { if (isScribbleDrawing) endStroke(); };
+              canvas.ontouchstart = startStroke;
+              canvas.ontouchmove = moveStroke;
+              canvas.ontouchend = endStroke;
+            } else {
+              canvas.onmousedown = null;
+              canvas.onmousemove = null;
+              canvas.onmouseleave = null;
+              canvas.ontouchstart = null;
+              canvas.ontouchmove = null;
+              canvas.ontouchend = null;
             }
-            window.__ci360ScribbleMouseUp = endStroke;
-            canvas.onmousedown = startStroke;
-            canvas.onmousemove = moveStroke;
-            window.addEventListener('mouseup', endStroke);
-            canvas.onmouseleave = () => { if (isScribbleDrawing) endStroke(); };
-            canvas.ontouchstart = startStroke;
-            canvas.ontouchmove = moveStroke;
-            canvas.ontouchend = endStroke;
           }
-        }
 
-        // Color & size tools
-        modalRoot.querySelectorAll('.scribble-color-btn').forEach(btn => {
-          btn.onclick = () => {
-            scribbleColor = btn.dataset.color || '#111827';
-            modalRoot.querySelectorAll('.scribble-color-btn').forEach(b => b.classList.toggle('active', b === btn));
-          };
-        });
-        modalRoot.querySelectorAll('.scribble-tool-btn[data-size]').forEach(btn => {
-          btn.onclick = () => {
-            scribbleSize = Number(btn.dataset.size) || 4;
-            modalRoot.querySelectorAll('.scribble-tool-btn[data-size]').forEach(b => b.classList.toggle('active', b === btn));
-          };
-        });
+          modalRoot.querySelectorAll('.scribble-color-btn').forEach(btn => {
+            btn.onclick = () => {
+              scribbleColor = btn.dataset.color || '#111827';
+              modalRoot.querySelectorAll('.scribble-color-btn').forEach(b => b.classList.toggle('active', b === btn));
+            };
+          });
+          modalRoot.querySelectorAll('.scribble-tool-btn[data-size]').forEach(btn => {
+            btn.onclick = () => {
+              scribbleSize = Number(btn.dataset.size) || 4;
+              modalRoot.querySelectorAll('.scribble-tool-btn[data-size]').forEach(b => b.classList.toggle('active', b === btn));
+            };
+          });
 
-        const btnHint = modalRoot.querySelector('#btn-scribble-hint');
-        if (btnHint) {
-          btnHint.onclick = async () => {
-            try {
-              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'hint' });
+          const btnHint = modalRoot.querySelector('#btn-scribble-hint');
+          if (btnHint) {
+            btnHint.onclick = async () => {
+              try {
+                const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'hint' });
+                match = updated;
+                prevFingerprint = getMatchFingerprint(updated);
+                patchScribbleInPlace(updated);
+              } catch (err) {
+                flashToast(err.message || 'Hint limit reached', 'info');
+              }
+            };
+          }
+          const btnUndo = modalRoot.querySelector('#btn-scribble-undo');
+          if (btnUndo) {
+            btnUndo.onclick = async () => {
+              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'undo' });
               match = updated;
               prevFingerprint = getMatchFingerprint(updated);
               patchScribbleInPlace(updated);
-            } catch (err) {
-              flashToast(err.message || 'Hint limit reached', 'info');
-            }
-          };
-        }
-        const btnUndo = modalRoot.querySelector('#btn-scribble-undo');
-        if (btnUndo) {
-          btnUndo.onclick = async () => {
-            const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'undo' });
-            match = updated;
-            prevFingerprint = getMatchFingerprint(updated);
-            patchScribbleInPlace(updated);
-          };
-        }
-        const btnClear = modalRoot.querySelector('#btn-scribble-clear');
-        if (btnClear) {
-          btnClear.onclick = async () => {
-            const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'clear' });
-            match = updated;
-            prevFingerprint = getMatchFingerprint(updated);
-            patchScribbleInPlace(updated);
-          };
-        }
-        const btnSkip = modalRoot.querySelector('#btn-scribble-skip');
-        if (btnSkip) {
-          btnSkip.onclick = async () => {
-            const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'skip_turn' });
-            match = updated;
-            prevFingerprint = getMatchFingerprint(updated);
-            renderArena();
-          };
-        }
-
-        // Guess chat submit & auto-scroll
-        const chatFeed = modalRoot.querySelector('#scribble-chat-feed');
-        if (chatFeed) chatFeed.scrollTop = chatFeed.scrollHeight;
-
-        const guessForm = modalRoot.querySelector('#scribble-guess-form');
-        const guessInput = modalRoot.querySelector('#scribble-guess-input');
-        if (guessForm && guessInput) {
-          guessForm.onsubmit = async (e) => {
-            e.preventDefault();
-            const txt = guessInput.value.trim();
-            if (!txt) return;
-            guessInput.value = '';
-            try {
-              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'guess', text: txt });
-              const sameTurn = updated.status === 'active'
-                && updated.gameState?.phase === match.gameState?.phase
-                && updated.gameState?.turnNumber === match.gameState?.turnNumber;
+            };
+          }
+          const btnClear = modalRoot.querySelector('#btn-scribble-clear');
+          if (btnClear) {
+            btnClear.onclick = async () => {
+              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'clear' });
               match = updated;
               prevFingerprint = getMatchFingerprint(updated);
-              if (sameTurn) patchScribbleInPlace(updated);
-              else renderArena();
-            } catch (err) {
-              flashToast(err.message || 'Guess failed', 'error');
-            }
-          };
-        }
+              patchScribbleInPlace(updated);
+            };
+          }
+          const btnSkip = modalRoot.querySelector('#btn-scribble-skip');
+          if (btnSkip) {
+            btnSkip.onclick = async () => {
+              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'skip_turn' });
+              match = updated;
+              prevFingerprint = getMatchFingerprint(updated);
+              if (updated.status === 'active') {
+                patchScribbleInPlace(updated);
+                bindScribbleInteractive();
+              } else {
+                renderArena();
+              }
+            };
+          }
 
-        // Countdown timer tick
-        if (scribbleTimerInterval) clearInterval(scribbleTimerInterval);
-        if (phase === 'drawing' && state.roundEndsAt && match.status === 'active') {
-          scribbleTimerInterval = setInterval(async () => {
-            const timerEl = modalRoot.querySelector('#scribble-timer-display');
-            const left = Math.max(0, Math.ceil((state.roundEndsAt - Date.now()) / 1000));
-            if (timerEl) {
-              timerEl.textContent = `⏱️ ${left}s`;
-              timerEl.classList.toggle('is-urgent', left <= 10);
-              timerEl.classList.toggle('is-warn', left > 10 && left <= 20);
-            }
-            if (left <= 0 && !scribbleTimeoutTriggered) {
-              scribbleTimeoutTriggered = true;
-              clearInterval(scribbleTimerInterval);
+          const chatFeed = modalRoot.querySelector('#scribble-chat-feed');
+          if (chatFeed) chatFeed.scrollTop = chatFeed.scrollHeight;
+
+          const guessForm = modalRoot.querySelector('#scribble-guess-form');
+          const guessInput = modalRoot.querySelector('#scribble-guess-input');
+          if (guessForm && guessInput) {
+            guessForm.onsubmit = async (e) => {
+              e.preventDefault();
+              const txt = guessInput.value.trim();
+              if (!txt) return;
+              guessInput.value = '';
               try {
-                const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'tick_timeout' });
+                const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'guess', text: txt });
                 match = updated;
                 prevFingerprint = getMatchFingerprint(updated);
-                scribbleTimeoutTriggered = false;
-                renderArena();
-              } catch (e) {
-                scribbleTimeoutTriggered = false;
+                if (updated.status === 'active') {
+                  patchScribbleInPlace(updated);
+                  bindScribbleInteractive();
+                } else {
+                  renderArena();
+                }
+              } catch (err) {
+                flashToast(err.message || 'Guess failed', 'error');
               }
-            }
-          }, 1000);
-        }
+            };
+          }
+
+          if (scribbleTimerInterval) clearInterval(scribbleTimerInterval);
+          if (window.__ci360ScribbleTimerInterval) clearInterval(window.__ci360ScribbleTimerInterval);
+          if (phase === 'drawing' && state.roundEndsAt && match.status === 'active') {
+            scribbleTimerInterval = setInterval(async () => {
+              const curState = match?.gameState || {};
+              if (curState.phase !== 'drawing' || !curState.roundEndsAt || match?.status !== 'active') return;
+              const timerEl = modalRoot.querySelector('#scribble-timer-display');
+              const left = Math.max(0, Math.ceil((curState.roundEndsAt - Date.now()) / 1000));
+              if (timerEl) {
+                timerEl.textContent = `⏱️ ${left}s`;
+                timerEl.classList.toggle('is-urgent', left <= 10);
+                timerEl.classList.toggle('is-warn', left > 10 && left <= 20);
+              }
+              if (left <= 0 && !scribbleTimeoutTriggered) {
+                scribbleTimeoutTriggered = true;
+                clearInterval(scribbleTimerInterval);
+                try {
+                  const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'tick_timeout' });
+                  match = updated;
+                  prevFingerprint = getMatchFingerprint(updated);
+                  scribbleTimeoutTriggered = false;
+                  if (updated.status === 'active') {
+                    patchScribbleInPlace(updated);
+                    bindScribbleInteractive();
+                  } else {
+                    renderArena();
+                  }
+                } catch (e) {
+                  scribbleTimeoutTriggered = false;
+                }
+              }
+            }, 1000);
+            window.__ci360ScribbleTimerInterval = scribbleTimerInterval;
+          }
+        };
+        bindScribbleInteractive();
       }
     }
 
