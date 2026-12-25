@@ -1559,7 +1559,8 @@ export async function initTeamBonding(container, options = {}) {
                 targetUserIds: selectedMultiTargetUserIds
               });
               modalRoot.innerHTML = '';
-              if (res && res.match) openMatchModal(res.match._id);
+              flashToast(`Scribble match started (${selectedPlayerCount} Players)! 🎨`, 'success');
+              if (res && res.match && res.match._id) openGameMatchModal(res.match._id);
               return;
             } catch (err) {
               flashToast(err.message || 'Failed to launch Scribble', 'error');
@@ -1769,6 +1770,7 @@ export async function initTeamBonding(container, options = {}) {
     prevFingerprint = getMatchFingerprint(match);
 
     let isScribbleDrawing = false;
+    let isScribbleSending = false;
     let scribbleColor = '#111827';
     let scribbleSize = 4;
     let scribbleTimerInterval = null;
@@ -1780,6 +1782,10 @@ export async function initTeamBonding(container, options = {}) {
       if (matchPollInterval) clearInterval(matchPollInterval);
       if (scribbleTimerInterval) clearInterval(scribbleTimerInterval);
       if (autoMoveTimeout) clearTimeout(autoMoveTimeout);
+      if (window.__ci360ScribbleMouseUp) {
+        window.removeEventListener('mouseup', window.__ci360ScribbleMouseUp);
+        window.__ci360ScribbleMouseUp = null;
+      }
       autoMoveInProgress = false;
 
       activeMatchModalId = null;
@@ -1867,7 +1873,7 @@ export async function initTeamBonding(container, options = {}) {
         return;
       }
       if (isDiceRolling && Date.now() - diceRollStartTime < 2500) return;
-      if (isScribbleDrawing) return;
+      if (isScribbleDrawing || isScribbleSending) return;
       try {
         const updated = await apiGet(`/bonding/matches/${matchId}`);
         if (!updated) return;
@@ -3323,19 +3329,30 @@ export async function initTeamBonding(container, options = {}) {
               const pts = currentPoints.slice();
               currentPoints = [];
               if (pts.length > 0) {
+                const newStroke = { color: scribbleColor, size: scribbleSize, points: pts };
+                if (match.gameState) {
+                  match.gameState.strokes = [...(match.gameState.strokes || []), newStroke];
+                }
+                isScribbleSending = true;
                 try {
                   const updated = await apiPost(`/bonding/matches/${matchId}/move`, {
                     action: 'stroke',
-                    stroke: { color: scribbleColor, size: scribbleSize, points: pts }
+                    stroke: newStroke
                   });
                   match = updated;
                   prevFingerprint = getMatchFingerprint(updated);
                 } catch (err) {
                   // quiet stroke sync error
+                } finally {
+                  isScribbleSending = false;
                 }
               }
             }
 
+            if (window.__ci360ScribbleMouseUp) {
+              window.removeEventListener('mouseup', window.__ci360ScribbleMouseUp);
+            }
+            window.__ci360ScribbleMouseUp = endStroke;
             canvas.onmousedown = startStroke;
             canvas.onmousemove = moveStroke;
             window.addEventListener('mouseup', endStroke);
