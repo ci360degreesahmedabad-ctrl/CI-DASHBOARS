@@ -579,7 +579,7 @@ export async function initTeamBonding(container, options = {}) {
         const cd = msg.challengeData;
         const gTitle = cd.gameTitle || 'Game Challenge';
         const gType = cd.gameType || 'dotsboxes';
-        const gIcon = gType === 'dotsboxes' ? '🎮' : (gType === 'ludo' ? '🎲' : (gType === 'chess' ? '♟️' : '❌'));
+        const gIcon = gType === 'dotsboxes' ? '🎮' : (gType === 'scribble' ? '🎨' : (gType === 'ludo' ? '🎲' : (gType === 'chess' ? '♟️' : '❌')));
         const inviteId = cd.gameState?.invitationId;
         const targetId = cd.targetUserId?.toString();
         const senderId = msg.sender?.userId?.toString();
@@ -1052,14 +1052,14 @@ export async function initTeamBonding(container, options = {}) {
                     <p class="game-card-desc">${escapeHtml(g.desc)}</p>
                     <div class="game-card-meta">
                       <span class="meta-pill">⏱️ ${g.duration}</span>
-                      ${(g.id === 'ludo' || g.id === 'dotsboxes')
-          ? `<span class="meta-pill">👥 Up to 4 Players</span><span class="meta-pill">${g.id === 'dotsboxes' ? '🎮 16 Boxes Grid' : '🎯 4 Pawns / Base'}</span>`
+                      ${(g.id === 'ludo' || g.id === 'dotsboxes' || g.id === 'scribble')
+          ? `<span class="meta-pill">👥 Up to 4 Players</span><span class="meta-pill">${g.id === 'dotsboxes' ? '🎮 16 Boxes Grid' : (g.id === 'scribble' ? '🎨 Draw & Guess' : '🎯 4 Pawns / Base')}</span>`
           : '<span class="meta-pill">👥 2 Players</span>'
         }
                     </div>
                   </div>
                   <button class="lounge-card-challenge-btn btn-challenge-game" data-game-id="${g.id}" data-game-title="${escapeHtml(g.name)}">
-                    ${g.id === 'dotsboxes' ? '⚔️ Play Dots & Boxes (2P–4P)' : (g.id === 'ludo' ? '⚔️ Play Ludo (2P–4P)' : '⚔️ Challenge Employee')}
+                    ${g.id === 'dotsboxes' ? '⚔️ Play Dots & Boxes (2P–4P)' : (g.id === 'scribble' ? '🎨 Play Scribble (2P–4P)' : (g.id === 'ludo' ? '⚔️ Play Ludo (2P–4P)' : '⚔️ Challenge Employee'))}
                   </button>
                 </div>
               `).join('')}
@@ -1155,7 +1155,7 @@ export async function initTeamBonding(container, options = {}) {
             return `
                         <div class="lounge-active-match-card ${myTurn ? 'turn-active' : ''}">
                           <div class="active-match-left">
-                            <span class="match-game-icon">${m.gameType === 'dotsboxes' ? '🎮' : (m.gameType === 'ludo' ? '🎲' : (m.gameType === 'chess' ? '♟️' : '❌'))}</span>
+                            <span class="match-game-icon">${m.gameType === 'dotsboxes' ? '🎮' : (m.gameType === 'scribble' ? '🎨' : (m.gameType === 'ludo' ? '🎲' : (m.gameType === 'chess' ? '♟️' : '❌')))}</span>
                             <div>
                               <div class="match-game-title">${escapeHtml(m.gameTitle)}</div>
                               <div class="match-opp-text">Opponent(s): <strong>${oppNames}</strong></div>
@@ -1368,7 +1368,7 @@ export async function initTeamBonding(container, options = {}) {
 
     function renderModalContent() {
       const targetUserObj = eligibleEmployees.find(e => e._id.toString() === selectedTargetUserId);
-      const isMulti = selectedGame === 'dotsboxes' || selectedGame === 'ludo';
+      const isMulti = selectedGame === 'dotsboxes' || selectedGame === 'ludo' || selectedGame === 'scribble';
       const neededOpponents = selectedPlayerCount - 1;
       const hasEnoughOpponents = selectedMultiTargetUserIds.length === neededOpponents;
 
@@ -1376,7 +1376,7 @@ export async function initTeamBonding(container, options = {}) {
         <div class="bonding-modal-backdrop">
           <div class="bonding-modal-card challenge-flow-modal">
             <div class="bonding-modal-header">
-              <h3>⚔️ ${selectedGame === 'dotsboxes' ? 'Play Dots & Boxes (2P, 3P, 4P)' : (selectedGame === 'ludo' ? 'Play Ludo (2P, 3P, 4P)' : 'Multiplayer Game Challenge')}</h3>
+              <h3>⚔️ ${selectedGame === 'dotsboxes' ? 'Play Dots & Boxes (2P, 3P, 4P)' : (selectedGame === 'scribble' ? 'Play Scribble Draw & Guess (2P, 3P, 4P)' : (selectedGame === 'ludo' ? 'Play Ludo (2P, 3P, 4P)' : 'Multiplayer Game Challenge'))}</h3>
               <button class="bonding-modal-close">&times;</button>
             </div>
 
@@ -1393,6 +1393,9 @@ export async function initTeamBonding(container, options = {}) {
                   </button>
                   <button class="game-pill-btn ${selectedGame === 'tictactoe' ? 'active' : ''}" data-game="tictactoe">
                     <span>❌</span> <span>Tic-Tac-Toe</span>
+                  </button>
+                  <button class="game-pill-btn ${selectedGame === 'scribble' ? 'active' : ''}" data-game="scribble">
+                    <span>🎨</span> <span>Scribble</span>
                   </button>
                 </div>
               </div>
@@ -1453,7 +1456,7 @@ export async function initTeamBonding(container, options = {}) {
               <div class="flow-confirmation-card">
                 <div class="confirm-head">Match Summary:</div>
                 <div class="confirm-body">
-                  <div><strong>Game:</strong> ${selectedGame === 'dotsboxes' ? `🎮 Dots & Boxes (${selectedPlayerCount} Players)` : (selectedGame === 'ludo' ? `🎲 Ludo (${selectedPlayerCount} Players · 4 Pawns)` : '❌ Tic-Tac-Toe Challenge')}</div>
+                  <div><strong>Game:</strong> ${selectedGame === 'dotsboxes' ? `🎮 Dots & Boxes (${selectedPlayerCount} Players)` : (selectedGame === 'scribble' ? `🎨 Scribble Draw & Guess (${selectedPlayerCount} Players)` : (selectedGame === 'ludo' ? `🎲 Ludo (${selectedPlayerCount} Players · 4 Pawns)` : '❌ Tic-Tac-Toe Challenge'))}</div>
                   ${isMulti ? `
                     <div><strong>Opponents:</strong> ${selectedMultiTargetUserIds.length > 0
             ? selectedMultiTargetUserIds.map(id => {
@@ -1472,7 +1475,7 @@ export async function initTeamBonding(container, options = {}) {
             <div class="bonding-modal-footer">
               <button class="bonding-btn-secondary" id="btn-cancel-challenge-flow">Cancel</button>
               <button class="bonding-btn-primary" id="btn-submit-challenge-flow" ${(isMulti ? !hasEnoughOpponents : !selectedTargetUserId) ? 'disabled' : ''}>
-                ${selectedGame === 'dotsboxes' ? `Start ${selectedPlayerCount}P Dots & Boxes 🎮` : (selectedGame === 'ludo' ? `Start ${selectedPlayerCount}P Ludo Match 🎲` : 'Send Challenge 🚀')}
+                ${selectedGame === 'dotsboxes' ? `Start ${selectedPlayerCount}P Dots & Boxes 🎮` : (selectedGame === 'scribble' ? `Start ${selectedPlayerCount}P Scribble 🎨` : (selectedGame === 'ludo' ? `Start ${selectedPlayerCount}P Ludo Match 🎲` : 'Send Challenge 🚀'))}
               </button>
             </div>
           </div>
@@ -1519,7 +1522,7 @@ export async function initTeamBonding(container, options = {}) {
       modalRoot.querySelectorAll('.eligible-emp-item').forEach(item => {
         item.onclick = () => {
           const uId = item.dataset.userId;
-          const isMulti = selectedGame === 'dotsboxes' || selectedGame === 'ludo';
+          const isMulti = selectedGame === 'dotsboxes' || selectedGame === 'ludo' || selectedGame === 'scribble';
           if (isMulti) {
             const maxOpponents = selectedPlayerCount - 1;
             if (selectedMultiTargetUserIds.includes(uId)) {
@@ -1542,6 +1545,29 @@ export async function initTeamBonding(container, options = {}) {
       const submitBtn = modalRoot.querySelector('#btn-submit-challenge-flow');
       if (submitBtn) {
         submitBtn.onclick = async () => {
+          if (selectedGame === 'scribble') {
+            const needed = selectedPlayerCount - 1;
+            if (selectedMultiTargetUserIds.length < needed) {
+              flashToast(`Please select ${needed} colleague(s) to play Scribble with`, 'warning');
+              return;
+            }
+            try {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Launching Scribble...';
+              const res = await apiPost('/bonding/matches/instant-scribble', {
+                playerCount: selectedPlayerCount,
+                targetUserIds: selectedMultiTargetUserIds
+              });
+              modalRoot.innerHTML = '';
+              if (res && res.match) openMatchModal(res.match._id);
+              return;
+            } catch (err) {
+              flashToast(err.message || 'Failed to launch Scribble', 'error');
+              submitBtn.disabled = false;
+              submitBtn.textContent = `Start ${selectedPlayerCount}P Scribble 🎨`;
+              return;
+            }
+          }
           if (selectedGame === 'dotsboxes') {
             const needed = selectedPlayerCount - 1;
             if (selectedMultiTargetUserIds.length < needed) {
@@ -1713,6 +1739,11 @@ export async function initTeamBonding(container, options = {}) {
         vLines: m.gameState?.vLines,
         boxes: m.gameState?.boxes,
         scores: m.gameState?.scores,
+        phase: m.gameState?.phase,
+        turnNumber: m.gameState?.turnNumber,
+        strokesCount: m.gameState?.strokes?.length,
+        guessesCount: m.gameState?.guesses?.length,
+        guessedCount: m.gameState?.guessedUserIds?.length,
         draw: m.drawOfferedBy?.toString(),
         rematchOfferedBy: m.rematchOfferedBy?.toString(),
         rematchDeclined: !!m.rematchDeclined
@@ -1735,8 +1766,15 @@ export async function initTeamBonding(container, options = {}) {
     if (!match) return;
     prevFingerprint = getMatchFingerprint(match);
 
+    let isScribbleDrawing = false;
+    let scribbleColor = '#111827';
+    let scribbleSize = 4;
+    let scribbleTimerInterval = null;
+    let scribbleTimeoutTriggered = false;
+
     function closeMatchModal() {
       if (matchPollInterval) clearInterval(matchPollInterval);
+      if (scribbleTimerInterval) clearInterval(scribbleTimerInterval);
       if (autoMoveTimeout) clearTimeout(autoMoveTimeout);
       autoMoveInProgress = false;
 
@@ -1753,6 +1791,7 @@ export async function initTeamBonding(container, options = {}) {
         return;
       }
       if (isDiceRolling && Date.now() - diceRollStartTime < 2500) return;
+      if (isScribbleDrawing) return;
       try {
         const updated = await apiGet(`/bonding/matches/${matchId}`);
         if (!updated) return;
@@ -1780,6 +1819,10 @@ export async function initTeamBonding(container, options = {}) {
       const opp = isP1 ? (match.player2 || match.player1) : match.player1;
       const isMyTurn = myId && match.currentTurnUserId && match.currentTurnUserId.toString() === myId.toString();
       const isEnded = match.status !== 'active';
+
+      const prevGuessEl = modalRoot.querySelector('#scribble-guess-input');
+      const savedGuessVal = prevGuessEl ? prevGuessEl.value : '';
+      const savedGuessFocus = prevGuessEl && document.activeElement === prevGuessEl;
 
       // Determine player list for the left sidebar
       let playersList = [];
@@ -1910,6 +1953,7 @@ export async function initTeamBonding(container, options = {}) {
               <!-- Main Playing Board -->
               <div class="arena-board-wrap">
                 ${match.gameType === 'dotsboxes' ? renderDotsBoxesBoardHtml(isP1, me, isMyTurn) : ''}
+                ${match.gameType === 'scribble' ? renderScribbleBoardHtml(me) : ''}
                 ${match.gameType === 'chess' ? renderChessBoardHtml(isP1) : ''}
                 ${match.gameType === 'tictactoe' ? renderTicTacToeBoardHtml() : ''}
                 ${match.gameType === 'ludo' ? renderLudoBoardHtml(isP1, me, isMyTurn) : ''}
@@ -1952,6 +1996,17 @@ export async function initTeamBonding(container, options = {}) {
       `;
 
       bindArenaEvents(isMyTurn, isP1, me);
+      if (match.gameType === 'scribble') {
+        const nextGuessEl = modalRoot.querySelector('#scribble-guess-input');
+        if (nextGuessEl && savedGuessVal) {
+          nextGuessEl.value = savedGuessVal;
+        }
+        if (nextGuessEl && savedGuessFocus) {
+          nextGuessEl.focus();
+          const len = nextGuessEl.value.length;
+          if (typeof nextGuessEl.setSelectionRange === 'function') nextGuessEl.setSelectionRange(len, len);
+        }
+      }
     }
 
     /* ── DOTS & BOXES BOARD HTML BUILDER (UP TO 4 PLAYERS) ── */
@@ -2560,6 +2615,117 @@ export async function initTeamBonding(container, options = {}) {
       `;
     }
 
+    function renderScribbleBoardHtml(me) {
+      const state = match.gameState || {};
+      const players = state.players || match.players || [];
+      const myId = (currentUser?._id || currentUser?.id || '').toString();
+      const isDrawer = String(state.drawerUserId || '') === myId;
+      const phase = state.phase || 'choosing';
+      const scores = state.scores || {};
+      const guessedIds = Array.isArray(state.guessedUserIds) ? state.guessedUserIds : [];
+      const alreadyGuessed = guessedIds.includes(myId);
+      const secsLeft = (phase === 'drawing' && state.roundEndsAt)
+        ? Math.max(0, Math.ceil((state.roundEndsAt - Date.now()) / 1000))
+        : 0;
+      const colors = ['#111827', '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#92400e', '#ffffff'];
+
+      const wordDisplay = isDrawer
+        ? (state.secretWord ? `Draw: <strong style="color:#60a5fa;letter-spacing:1px;">${escapeHtml(state.secretWord.toUpperCase())}</strong>` : 'Choose a word')
+        : (alreadyGuessed && state.secretWord
+          ? `Guessed: <strong style="color:#10b981;letter-spacing:1px;">${escapeHtml(state.secretWord.toUpperCase())}</strong>`
+          : (state.maskedWord ? `<span style="letter-spacing:3px;font-weight:800;font-family:monospace;">${escapeHtml(state.maskedWord)}</span> <small style="opacity:0.7;">(${state.wordLength || 0})</small>` : 'Waiting for drawer...'));
+
+      return `
+        <div class="scribble-arena-wrap">
+          <div class="scribble-top-bar">
+            <div class="scribble-round-pill">Turn ${state.turnNumber || 1}/${state.totalTurns || (players.length * 2)}</div>
+            <div class="scribble-word-pill">${wordDisplay}</div>
+            <div class="scribble-timer-pill" id="scribble-timer-display">${phase === 'drawing' ? `⏱️ ${secsLeft}s` : (phase === 'choosing' ? '🤔 Choosing...' : '🏁 Done')}</div>
+          </div>
+
+          <div class="scribble-players-strip">
+            ${players.map(p => {
+              const pid = String(p.userId || '');
+              const isPDrw = pid === String(state.drawerUserId || '');
+              const pGuessed = guessedIds.includes(pid);
+              const pScore = Number(scores[pid] || 0);
+              return `
+                <div class="scribble-player-chip ${isPDrw ? 'is-drawing' : ''} ${pGuessed ? 'is-guessed' : ''}">
+                  <span class="scribble-p-name">${isPDrw ? '✏️ ' : (pGuessed ? '✅ ' : '')}${escapeHtml(p.name)}</span>
+                  <span class="scribble-p-score">${pScore} pts</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="scribble-main-grid">
+            <div class="scribble-canvas-col">
+              <div class="scribble-canvas-box">
+                <canvas id="scribble-canvas" width="640" height="400"></canvas>
+                ${phase === 'choosing' && match.status === 'active' ? `
+                  <div class="scribble-overlay">
+                    ${isDrawer ? `
+                      <div class="scribble-choice-card">
+                        <h4>🎨 Pick a word to draw</h4>
+                        <div class="scribble-choice-btns">
+                          ${(state.wordChoices || []).map(w => `
+                            <button type="button" class="scribble-word-choice-btn" data-word="${escapeHtml(w)}">${escapeHtml(w)}</button>
+                          `).join('')}
+                        </div>
+                      </div>
+                    ` : `
+                      <div class="scribble-choice-card">
+                        <h4>⏳ ${escapeHtml(state.drawerName || 'Drawer')} is choosing a word...</h4>
+                        <p style="margin:6px 0 0;font-size:12.5px;opacity:0.8;">Get ready to guess in the chat!</p>
+                      </div>
+                    `}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${isDrawer && phase === 'drawing' && match.status === 'active' ? `
+                <div class="scribble-tools-bar">
+                  <div class="scribble-color-row">
+                    ${colors.map(col => `
+                      <button type="button" class="scribble-color-btn ${scribbleColor === col ? 'active' : ''}" data-color="${col}" style="background:${col};${col === '#ffffff' ? 'border:1px solid #94a3b8;' : ''}" title="${col === '#ffffff' ? 'Eraser' : col}"></button>
+                    `).join('')}
+                  </div>
+                  <div class="scribble-action-row">
+                    <button type="button" class="scribble-tool-btn ${scribbleSize === 3 ? 'active' : ''}" data-size="3">S</button>
+                    <button type="button" class="scribble-tool-btn ${scribbleSize === 6 ? 'active' : ''}" data-size="6">M</button>
+                    <button type="button" class="scribble-tool-btn ${scribbleSize === 12 ? 'active' : ''}" data-size="12">L</button>
+                    <button type="button" class="scribble-tool-btn" id="btn-scribble-undo">↩️ Undo</button>
+                    <button type="button" class="scribble-tool-btn" id="btn-scribble-clear">🗑️ Clear</button>
+                    <button type="button" class="scribble-tool-btn" id="btn-scribble-skip">⏭️ Skip</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="scribble-status-note">${escapeHtml(state.lastActionText || 'Draw & guess live!')}</div>
+              `}
+            </div>
+
+            <div class="scribble-chat-col">
+              <div class="scribble-chat-header">💬 Live Guesses</div>
+              <div class="scribble-chat-feed" id="scribble-chat-feed">
+                ${(state.guesses || []).length === 0
+                  ? `<div class="scribble-chat-empty">Type your guess below when drawing starts!</div>`
+                  : (state.guesses || []).map(g => `
+                    <div class="scribble-guess-msg ${g.isCorrect ? 'is-correct' : ''}">
+                      <strong>${escapeHtml(g.name)}:</strong> ${escapeHtml(g.text)}
+                    </div>
+                  `).join('')
+                }
+              </div>
+              <form id="scribble-guess-form" class="scribble-guess-form">
+                <input type="text" id="scribble-guess-input" class="bonding-input" placeholder="${isDrawer ? 'You are drawing...' : (alreadyGuessed ? 'You guessed it! ✅' : 'Type your guess...')}" ${isDrawer || alreadyGuessed || phase !== 'drawing' || match.status !== 'active' ? 'disabled' : ''} autocomplete="off" />
+                <button type="submit" class="bonding-btn-primary" ${isDrawer || alreadyGuessed || phase !== 'drawing' || match.status !== 'active' ? 'disabled' : ''} style="padding:8px 12px;">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function bindArenaEvents(isMyTurn, isP1, me) {
       const btnClose = modalRoot.querySelector('#btn-close-arena');
       if (btnClose) btnClose.onclick = closeMatchModal;
@@ -2946,6 +3112,205 @@ export async function initTeamBonding(container, options = {}) {
               }
             };
           });
+        }
+      }
+
+      /* ── SCRIBBLE DRAW & GUESS EVENT BINDINGS ── */
+      if (match.gameType === 'scribble') {
+        const state = match.gameState || {};
+        const myId = (currentUser?._id || currentUser?.id || '').toString();
+        const isDrawer = String(state.drawerUserId || '') === myId;
+        const phase = state.phase || 'choosing';
+
+        // Word choices
+        modalRoot.querySelectorAll('.scribble-word-choice-btn').forEach(btn => {
+          btn.onclick = async () => {
+            try {
+              btn.disabled = true;
+              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'choose_word', word: btn.dataset.word });
+              match = updated;
+              prevFingerprint = getMatchFingerprint(updated);
+              scribbleTimeoutTriggered = false;
+              renderArena();
+            } catch (err) {
+              flashToast(err.message || 'Failed to choose word', 'error');
+              btn.disabled = false;
+            }
+          };
+        });
+
+        // Canvas rendering from strokes
+        const canvas = modalRoot.querySelector('#scribble-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          function drawAllStrokes(extraStroke = null) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const all = [...(state.strokes || []), ...(extraStroke ? [extraStroke] : [])];
+            for (const st of all) {
+              if (!st || !Array.isArray(st.points) || st.points.length === 0) continue;
+              ctx.strokeStyle = st.color || '#111827';
+              ctx.lineWidth = Number(st.size) || 4;
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              ctx.beginPath();
+              st.points.forEach((pt, idx) => {
+                const px = (Number(pt[0]) || 0) * canvas.width;
+                const py = (Number(pt[1]) || 0) * canvas.height;
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              });
+              if (st.points.length === 1) {
+                const px = (Number(st.points[0][0]) || 0) * canvas.width;
+                const py = (Number(st.points[0][1]) || 0) * canvas.height;
+                ctx.lineTo(px + 0.1, py + 0.1);
+              }
+              ctx.stroke();
+            }
+          }
+          drawAllStrokes();
+
+          if (isDrawer && phase === 'drawing' && match.status === 'active') {
+            let currentPoints = [];
+            function getNormCoords(evt) {
+              const rect = canvas.getBoundingClientRect();
+              const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+              const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+              return [
+                Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)),
+                Math.min(1, Math.max(0, (clientY - rect.top) / rect.height))
+              ];
+            }
+
+            function startStroke(evt) {
+              evt.preventDefault();
+              isScribbleDrawing = true;
+              currentPoints = [getNormCoords(evt)];
+              drawAllStrokes({ color: scribbleColor, size: scribbleSize, points: currentPoints });
+            }
+
+            function moveStroke(evt) {
+              if (!isScribbleDrawing) return;
+              evt.preventDefault();
+              currentPoints.push(getNormCoords(evt));
+              drawAllStrokes({ color: scribbleColor, size: scribbleSize, points: currentPoints });
+            }
+
+            async function endStroke() {
+              if (!isScribbleDrawing) return;
+              isScribbleDrawing = false;
+              const pts = currentPoints.slice();
+              currentPoints = [];
+              if (pts.length > 0) {
+                try {
+                  const updated = await apiPost(`/bonding/matches/${matchId}/move`, {
+                    action: 'stroke',
+                    stroke: { color: scribbleColor, size: scribbleSize, points: pts }
+                  });
+                  match = updated;
+                  prevFingerprint = getMatchFingerprint(updated);
+                } catch (err) {
+                  // quiet stroke sync error
+                }
+              }
+            }
+
+            canvas.onmousedown = startStroke;
+            canvas.onmousemove = moveStroke;
+            window.addEventListener('mouseup', endStroke, { once: true });
+            canvas.onmouseleave = () => { if (isScribbleDrawing) endStroke(); };
+            canvas.ontouchstart = startStroke;
+            canvas.ontouchmove = moveStroke;
+            canvas.ontouchend = endStroke;
+          }
+        }
+
+        // Color & size tools
+        modalRoot.querySelectorAll('.scribble-color-btn').forEach(btn => {
+          btn.onclick = () => {
+            scribbleColor = btn.dataset.color || '#111827';
+            modalRoot.querySelectorAll('.scribble-color-btn').forEach(b => b.classList.toggle('active', b === btn));
+          };
+        });
+        modalRoot.querySelectorAll('.scribble-tool-btn[data-size]').forEach(btn => {
+          btn.onclick = () => {
+            scribbleSize = Number(btn.dataset.size) || 4;
+            modalRoot.querySelectorAll('.scribble-tool-btn[data-size]').forEach(b => b.classList.toggle('active', b === btn));
+          };
+        });
+
+        const btnUndo = modalRoot.querySelector('#btn-scribble-undo');
+        if (btnUndo) {
+          btnUndo.onclick = async () => {
+            const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'undo' });
+            match = updated;
+            prevFingerprint = getMatchFingerprint(updated);
+            renderArena();
+          };
+        }
+        const btnClear = modalRoot.querySelector('#btn-scribble-clear');
+        if (btnClear) {
+          btnClear.onclick = async () => {
+            const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'clear' });
+            match = updated;
+            prevFingerprint = getMatchFingerprint(updated);
+            renderArena();
+          };
+        }
+        const btnSkip = modalRoot.querySelector('#btn-scribble-skip');
+        if (btnSkip) {
+          btnSkip.onclick = async () => {
+            const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'skip_turn' });
+            match = updated;
+            prevFingerprint = getMatchFingerprint(updated);
+            renderArena();
+          };
+        }
+
+        // Guess chat submit & auto-scroll
+        const chatFeed = modalRoot.querySelector('#scribble-chat-feed');
+        if (chatFeed) chatFeed.scrollTop = chatFeed.scrollHeight;
+
+        const guessForm = modalRoot.querySelector('#scribble-guess-form');
+        const guessInput = modalRoot.querySelector('#scribble-guess-input');
+        if (guessForm && guessInput) {
+          guessForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const txt = guessInput.value.trim();
+            if (!txt) return;
+            guessInput.value = '';
+            try {
+              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'guess', text: txt });
+              match = updated;
+              prevFingerprint = getMatchFingerprint(updated);
+              renderArena();
+            } catch (err) {
+              flashToast(err.message || 'Guess failed', 'error');
+            }
+          };
+        }
+
+        // Countdown timer tick
+        if (scribbleTimerInterval) clearInterval(scribbleTimerInterval);
+        if (phase === 'drawing' && state.roundEndsAt && match.status === 'active') {
+          scribbleTimerInterval = setInterval(async () => {
+            const timerEl = modalRoot.querySelector('#scribble-timer-display');
+            const left = Math.max(0, Math.ceil((state.roundEndsAt - Date.now()) / 1000));
+            if (timerEl) timerEl.textContent = `⏱️ ${left}s`;
+            if (left <= 0 && !scribbleTimeoutTriggered) {
+              scribbleTimeoutTriggered = true;
+              clearInterval(scribbleTimerInterval);
+              try {
+                const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'tick_timeout' });
+                match = updated;
+                prevFingerprint = getMatchFingerprint(updated);
+                scribbleTimeoutTriggered = false;
+                renderArena();
+              } catch (e) {
+                scribbleTimeoutTriggered = false;
+              }
+            }
+          }, 1000);
         }
       }
     }
@@ -8040,6 +8405,46 @@ function injectBondingStyles() {
     .emoji-picker-btn:hover {
       background: rgba(255, 255, 255, 0.12);
       transform: scale(1.2);
+    }
+
+    /* Scribble Draw & Guess Arena */
+    .scribble-arena-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .scribble-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+    .scribble-round-pill, .scribble-timer-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(59,130,246,0.16); color: #93c5fd; }
+    .scribble-word-pill { font-size: 14px; font-weight: 600; color: #f8fafc; }
+    .scribble-players-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scribble-player-chip { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+    .scribble-player-chip.is-drawing { border-color: #3b82f6; background: rgba(59,130,246,0.15); }
+    .scribble-player-chip.is-guessed { border-color: #10b981; background: rgba(16,185,129,0.15); }
+    .scribble-p-score { font-weight: 800; color: #fbbf24; }
+    .scribble-main-grid { display: grid; grid-template-columns: 1fr 240px; gap: 12px; align-items: stretch; }
+    .scribble-canvas-col { display: flex; flex-direction: column; gap: 8px; }
+    .scribble-canvas-box { position: relative; background: #ffffff; border-radius: 10px; overflow: hidden; border: 2px solid rgba(255,255,255,0.18); }
+    #scribble-canvas { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: none; }
+    .scribble-overlay { position: absolute; inset: 0; background: rgba(15,23,42,0.86); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .scribble-choice-card { text-align: center; color: #f8fafc; max-width: 360px; }
+    .scribble-choice-card h4 { margin: 0 0 12px; font-size: 16px; }
+    .scribble-choice-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .scribble-word-choice-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid #3b82f6; background: rgba(59,130,246,0.2); color: #fff; font-weight: 700; cursor: pointer; font-size: 13.5px; }
+    .scribble-word-choice-btn:hover { background: #3b82f6; }
+    .scribble-tools-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: rgba(255,255,255,0.04); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); }
+    .scribble-color-row, .scribble-action-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .scribble-color-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .scribble-color-btn.active { border-color: #60a5fa; transform: scale(1.15); }
+    .scribble-tool-btn { padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #f8fafc; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .scribble-tool-btn.active { background: #3b82f6; border-color: #3b82f6; }
+    .scribble-status-note { font-size: 12px; color: var(--text-3); padding: 4px 2px; }
+    .scribble-chat-col { display: flex; flex-direction: column; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; max-height: 410px; }
+    .scribble-chat-header { padding: 8px 10px; font-size: 12.5px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .scribble-chat-feed { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; min-height: 160px; }
+    .scribble-chat-empty { color: var(--text-3); text-align: center; padding: 20px 8px; }
+    .scribble-guess-msg { padding: 4px 7px; border-radius: 6px; background: rgba(255,255,255,0.04); word-break: break-word; }
+    .scribble-guess-msg.is-correct { background: rgba(16,185,129,0.2); color: #6ee7b7; font-weight: 700; }
+    .scribble-guess-form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .scribble-guess-form .bonding-input { flex: 1; min-width: 0; font-size: 12.5px; padding: 7px 10px; }
+    @media (max-width: 780px) {
+      .scribble-main-grid { grid-template-columns: 1fr; }
+      .scribble-chat-col { max-height: 220px; }
     }
 
     `;

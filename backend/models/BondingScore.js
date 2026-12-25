@@ -21,7 +21,8 @@ const BondingScoreSchema = new mongoose.Schema({
     chess: { type: GameStatSchema, default: () => ({}) },
     tictactoe: { type: GameStatSchema, default: () => ({}) },
     ludo: { type: GameStatSchema, default: () => ({}) },
-    dotsboxes: { type: GameStatSchema, default: () => ({}) }
+    dotsboxes: { type: GameStatSchema, default: () => ({}) },
+    scribble: { type: GameStatSchema, default: () => ({}) }
   },
   badges: [{ type: String }],
   lastPlayedAt: { type: Date, default: Date.now }

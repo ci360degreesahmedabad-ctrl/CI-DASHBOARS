@@ -1042,6 +1042,14 @@ router.get('/games/overview', async (req, res) => {
         desc: 'Fast-paced 3×3 strategic duel. Match three in a row to win before your opponent blocks you.',
         duration: '1–3 mins',
         modes: ['Classic Turn-Based']
+      },
+      {
+        id: 'scribble',
+        name: 'Scribble Draw & Guess',
+        icon: '🎨',
+        desc: 'Draw the secret word on the canvas while up to 4 colleagues race to guess it live!',
+        duration: '3–6 mins',
+        modes: ['2 Players', '3 Players', '4 Players']
       }
     ];
 
@@ -1277,6 +1285,192 @@ router.post('/matches/instant-ludo', async (req, res) => {
   }
 });
 
+const SCRIBBLE_WORDS = [
+  'laptop', 'coffee', 'rocket', 'elephant', 'guitar', 'pizza', 'rainbow', 'bicycle',
+  'camera', 'unicorn', 'sunglasses', 'backpack', 'lighthouse', 'pineapple', 'helicopter',
+  'snowman', 'butterfly', 'diamond', 'microphone', 'skateboard', 'headphones', 'calendar',
+  'trophy', 'umbrella', 'airplane', 'basketball', 'crocodile', 'volcano', 'telescope',
+  'sandwich', 'penguin', 'cactus', 'treasure', 'waterfall', 'paintbrush', 'keyboard',
+  'fireworks', 'hamburger', 'octopus', 'parachute', 'dolphin', 'pyramid', 'astronaut',
+  'mushroom', 'compass', 'hourglass', 'giraffe', 'popcorn', 'submarine', 'flamingo',
+  'windmill', 'notebook', 'briefcase', 'strawberry', 'chocolate', 'kangaroo', 'chameleon',
+  'escalator', 'trampoline', 'boomerang', 'jellyfish', 'snowboard', 'sunflower', 'megaphone',
+  'typewriter', 'saxophone', 'blueberry', 'motorcycle', 'starfish', 'treehouse', 'pancakes',
+  'cheesecake', 'magnifying', 'rollercoaster', 'watermelon', 'spaceship'
+];
+
+function pickScribbleWords(count = 3, exclude = []) {
+  const exSet = new Set((exclude || []).map(w => String(w).toLowerCase()));
+  const pool = SCRIBBLE_WORDS.filter(w => !exSet.has(w.toLowerCase()));
+  const src = pool.length >= count ? pool : SCRIBBLE_WORDS;
+  const copy = [...src];
+  const picked = [];
+  while (picked.length < count && copy.length > 0) {
+    const idx = Math.floor(Math.random() * copy.length);
+    picked.push(copy.splice(idx, 1)[0]);
+  }
+  return picked;
+}
+
+function maskScribbleWord(word) {
+  if (!word) return '';
+  return String(word).split('').map(ch => (ch === ' ' ? '  ' : '_')).join(' ');
+}
+
+function buildInitialScribbleState(playersList) {
+  const numPlayers = playersList.length;
+  const scores = {};
+  playersList.forEach(p => { scores[p.userId.toString()] = 0; });
+  return {
+    playerCount: numPlayers,
+    players: playersList,
+    drawerIndex: 0,
+    drawerUserId: playersList[0].userId.toString(),
+    drawerName: playersList[0].name,
+    turnNumber: 1,
+    totalTurns: numPlayers * 2,
+    phase: 'choosing',
+    wordChoices: pickScribbleWords(3),
+    secretWord: '',
+    maskedWord: '',
+    wordLength: 0,
+    roundEndsAt: null,
+    strokes: [],
+    guessedUserIds: [],
+    guesses: [],
+    usedWords: [],
+    scores,
+    lastActionText: `Scribble (${numPlayers} Players)! ${playersList[0].name} is choosing a word to draw.`
+  };
+}
+
+function sanitizeScribbleMatchForUser(matchDoc, userId) {
+  const obj = matchDoc && typeof matchDoc.toObject === 'function' ? matchDoc.toObject() : JSON.parse(JSON.stringify(matchDoc));
+  if (!obj || obj.gameType !== 'scribble' || !obj.gameState) return obj;
+  const gs = obj.gameState;
+  const uid = String(userId || '');
+  const isDrawer = String(gs.drawerUserId || '') === uid;
+  const alreadyGuessed = Array.isArray(gs.guessedUserIds) && gs.guessedUserIds.includes(uid);
+  if (obj.status === 'active' && !isDrawer && !alreadyGuessed) {
+    gs.secretWord = '';
+    gs.wordChoices = [];
+  }
+  return obj;
+}
+
+// POST /api/bonding/matches/instant-scribble - Instant launch for 2P, 3P, or 4P Scribble
+router.post('/matches/instant-scribble', async (req, res) => {
+  try {
+    const { playerCount = 2, targetUserIds = [] } = req.body;
+    const numPlayers = Math.min(4, Math.max(2, Number(playerCount) || 2));
+    const now = new Date();
+    const activeColors = ['red', 'blue', 'green', 'amber'].slice(0, numPlayers);
+
+    const playersList = [{
+      userId: req.user._id,
+      name: req.user.name,
+      role: req.user.role,
+      color: 'red',
+      assignedRole: 'red'
+    }];
+
+    for (let i = 1; i < activeColors.length; i++) {
+      const col = activeColors[i];
+      const targetId = targetUserIds[i - 1];
+      let targetUser = null;
+      if (targetId) targetUser = await User.findById(targetId);
+      if (targetUser && targetUser.active) {
+        playersList.push({
+          userId: targetUser._id,
+          name: targetUser.name,
+          role: targetUser.role,
+          color: col,
+          assignedRole: col
+        });
+      }
+    }
+
+    if (playersList.length < 2) {
+      return res.status(400).json({ error: 'Please select at least 1 colleague to play Scribble with.' });
+    }
+
+    const initialGameState = buildInitialScribbleState(playersList);
+
+    const match = new GameMatch({
+      gameType: 'scribble',
+      gameTitle: `Scribble ${playersList.length}P Draw & Guess`,
+      player1: {
+        userId: playersList[0].userId,
+        name: playersList[0].name,
+        role: playersList[0].role,
+        assignedRole: 'red'
+      },
+      player2: {
+        userId: playersList[1].userId,
+        name: playersList[1].name,
+        role: playersList[1].role,
+        assignedRole: playersList[1].color
+      },
+      players: playersList,
+      playerCount: playersList.length,
+      status: 'active',
+      turn: 'red',
+      currentTurnUserId: req.user._id,
+      gameState: initialGameState,
+      matchSettings: {
+        timerMode: 'none',
+        lastMoveTime: now
+      }
+    });
+
+    await match.save();
+
+    for (let i = 1; i < playersList.length; i++) {
+      const opp = playersList[i];
+      if (!opp.userId || opp.userId.toString() === req.user._id.toString()) continue;
+      let directChan = await BondingChannel.findOne({
+        type: 'direct',
+        isArchived: { $ne: true },
+        $and: [
+          { 'members.userId': req.user._id },
+          { 'members.userId': opp.userId }
+        ]
+      });
+      if (!directChan) {
+        directChan = await BondingChannel.create({
+          name: `${req.user.name} & ${opp.name}`,
+          type: 'direct',
+          members: [
+            { userId: req.user._id, name: req.user.name, role: req.user.role },
+            { userId: opp.userId, name: opp.name, role: opp.role }
+          ],
+          createdBy: { userId: req.user._id, name: req.user.name }
+        });
+      }
+      await BondingMessage.create({
+        channelId: directChan._id,
+        sender: { userId: req.user._id, name: req.user.name, role: req.user.role },
+        text: `🎨 ${req.user.name} started a ${playersList.length}-Player Scribble match with you! Click "Join Match" to draw & guess.`,
+        type: 'game_challenge',
+        cardData: {
+          gameType: 'scribble',
+          gameTitle: `Scribble ${playersList.length}P Draw & Guess`,
+          challengeStatus: 'accepted',
+          gameState: {
+            matchId: match._id.toString(),
+            status: 'active'
+          }
+        }
+      });
+    }
+
+    res.status(201).json({ success: true, match: sanitizeScribbleMatchForUser(match, req.user._id) });
+  } catch (err) {
+    console.error('Instant Scribble error:', err);
+    res.status(500).json({ error: 'Failed to start Scribble: ' + err.message });
+  }
+});
+
 // POST /api/bonding/matches/instant-dotsboxes - Instant launch for 2P, 3P, or 4P Dots & Boxes
 router.post('/matches/instant-dotsboxes', async (req, res) => {
   try {
@@ -1447,8 +1641,8 @@ router.post('/invitations', async (req, res) => {
   try {
     const { gameType, targetUserId, matchSettings, channelId } = req.body;
 
-    if (!['dotsboxes', 'tictactoe', 'ludo', 'chess'].includes(gameType)) {
-      return res.status(400).json({ error: 'Invalid game type. Choose dotsboxes, tictactoe, or ludo.' });
+    if (!['dotsboxes', 'tictactoe', 'ludo', 'chess', 'scribble'].includes(gameType)) {
+      return res.status(400).json({ error: 'Invalid game type. Choose dotsboxes, scribble, tictactoe, or ludo.' });
     }
 
     if (!targetUserId) {
@@ -1484,6 +1678,7 @@ router.post('/invitations', async (req, res) => {
 
     const titleMap = {
       dotsboxes: 'Dots & Boxes',
+      scribble: 'Scribble Draw & Guess',
       tictactoe: 'Tic-Tac-Toe Challenge',
       ludo: 'Ludo Duel',
       chess: 'Chess Duel'
@@ -1880,7 +2075,7 @@ router.get('/matches/:id', async (req, res) => {
       return res.status(403).json({ error: 'You are not an authorized player in this match' });
     }
 
-    res.json(match);
+    res.json(match.gameType === 'scribble' ? sanitizeScribbleMatchForUser(match, req.user._id) : match);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -1904,7 +2099,7 @@ router.post('/matches/:id/move', async (req, res) => {
       return res.status(403).json({ error: 'You are not a player in this match' });
     }
 
-    if (match.currentTurnUserId.toString() !== req.user._id.toString()) {
+    if (match.gameType !== 'scribble' && match.currentTurnUserId.toString() !== req.user._id.toString()) {
       return res.status(400).json({ error: 'It is not your turn yet!' });
     }
 
@@ -2438,12 +2633,168 @@ router.post('/matches/:id/move', async (req, res) => {
       match.gameState = state;
     }
 
+    /* ── E. SCRIBBLE DRAW & GUESS (UP TO 4 PLAYERS) MOVE ── */
+    else if (match.gameType === 'scribble') {
+      const { action, word, stroke, text } = req.body;
+      const state = match.gameState || {};
+      const players = state.players || match.players || [];
+      const uid = req.user._id.toString();
+      const isDrawer = String(state.drawerUserId || '') === uid;
+
+      function advanceScribbleTurn(reasonText) {
+        const nextTurnNum = (state.turnNumber || 1) + 1;
+        const totalTurns = state.totalTurns || (players.length * 2);
+
+        if (nextTurnNum > totalTurns) {
+          let topScore = -1;
+          let winners = [];
+          players.forEach(p => {
+            const sc = Number((state.scores || {})[String(p.userId)] || 0);
+            if (sc > topScore) {
+              topScore = sc;
+              winners = [p];
+            } else if (sc === topScore) {
+              winners.push(p);
+            }
+          });
+          state.phase = 'completed';
+          state.roundEndsAt = null;
+          state.lastActionText = `${reasonText} Game Over!`;
+          if (winners.length === 1) {
+            match.status = 'completed';
+            match.winnerId = winners[0].userId;
+            match.winnerName = winners[0].name;
+            match.winnerRole = winners[0].color || 'red';
+            match.winningReason = `Won Scribble with ${topScore} pts! 🎨🏆`;
+          } else {
+            match.status = 'draw';
+            match.winningReason = `Tie game with ${topScore} pts each! 🤝`;
+          }
+          return true;
+        }
+
+        const nextDrawerIdx = ((state.drawerIndex || 0) + 1) % players.length;
+        const nextDrawer = players[nextDrawerIdx];
+        state.drawerIndex = nextDrawerIdx;
+        state.drawerUserId = String(nextDrawer.userId);
+        state.drawerName = nextDrawer.name;
+        state.turnNumber = nextTurnNum;
+        state.phase = 'choosing';
+        state.wordChoices = pickScribbleWords(3, state.usedWords || []);
+        state.secretWord = '';
+        state.maskedWord = '';
+        state.wordLength = 0;
+        state.roundEndsAt = null;
+        state.strokes = [];
+        state.guessedUserIds = [];
+        state.lastActionText = `${reasonText} Now ${nextDrawer.name} is choosing a word!`;
+        match.turn = nextDrawer.color || 'red';
+        match.currentTurnUserId = nextDrawer.userId;
+        return false;
+      }
+
+      if (action === 'choose_word') {
+        if (!isDrawer) return res.status(403).json({ error: 'Only the current drawer can choose the word.' });
+        if (state.phase !== 'choosing') return res.status(400).json({ error: 'Word already chosen for this turn.' });
+        const chosen = String(word || '').trim();
+        if (!chosen) return res.status(400).json({ error: 'Please select a word.' });
+        state.secretWord = chosen;
+        state.maskedWord = maskScribbleWord(chosen);
+        state.wordLength = chosen.length;
+        state.usedWords = [...(state.usedWords || []), chosen].slice(-40);
+        state.wordChoices = [];
+        state.phase = 'drawing';
+        state.roundEndsAt = Date.now() + 75000;
+        state.strokes = [];
+        state.guessedUserIds = [];
+        state.lastActionText = `${state.drawerName} is drawing! (${chosen.length} letters)`;
+      } else if (action === 'stroke') {
+        if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can draw on the canvas.' });
+        if (state.phase !== 'drawing') return res.status(400).json({ error: 'Choose a word before drawing.' });
+        if (stroke && Array.isArray(stroke.points) && stroke.points.length > 0) {
+          const cleanStroke = {
+            color: String(stroke.color || '#ffffff').slice(0, 20),
+            size: Math.min(24, Math.max(1, Number(stroke.size) || 4)),
+            points: stroke.points.slice(0, 400).map(pt => [
+              Math.round(Math.min(1, Math.max(0, Number(pt[0]) || 0)) * 1000) / 1000,
+              Math.round(Math.min(1, Math.max(0, Number(pt[1]) || 0)) * 1000) / 1000
+            ])
+          };
+          state.strokes = [...(state.strokes || []), cleanStroke].slice(-300);
+        }
+      } else if (action === 'clear') {
+        if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can clear the canvas.' });
+        state.strokes = [];
+      } else if (action === 'undo') {
+        if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can undo.' });
+        if (Array.isArray(state.strokes) && state.strokes.length > 0) {
+          state.strokes = state.strokes.slice(0, -1);
+        }
+      } else if (action === 'guess') {
+        if (isDrawer) return res.status(400).json({ error: 'The drawer cannot guess their own word.' });
+        if (state.phase !== 'drawing') return res.status(400).json({ error: 'Wait for the drawer to pick a word.' });
+        const guessText = String(text || '').trim().slice(0, 80);
+        if (!guessText) return res.status(400).json({ error: 'Enter a guess.' });
+
+        const alreadyGuessed = (state.guessedUserIds || []).includes(uid);
+        const isCorrect = !alreadyGuessed && guessText.toLowerCase() === String(state.secretWord || '').toLowerCase();
+
+        if (isCorrect) {
+          const secsLeft = state.roundEndsAt ? Math.max(0, Math.round((state.roundEndsAt - Date.now()) / 1000)) : 20;
+          const guessPoints = 100 + secsLeft * 2;
+          const drawerPoints = 50;
+          state.scores = state.scores || {};
+          state.scores[uid] = (Number(state.scores[uid]) || 0) + guessPoints;
+          state.scores[String(state.drawerUserId)] = (Number(state.scores[String(state.drawerUserId)]) || 0) + drawerPoints;
+          state.guessedUserIds = [...(state.guessedUserIds || []), uid];
+          state.guesses = [...(state.guesses || []), {
+            userId: uid,
+            name: req.user.name,
+            text: `guessed the word! (+${guessPoints} pts)`,
+            isCorrect: true,
+            time: new Date().toISOString()
+          }].slice(-40);
+
+          const nonDrawers = players.filter(p => String(p.userId) !== String(state.drawerUserId));
+          const allGuessed = nonDrawers.every(p => state.guessedUserIds.includes(String(p.userId)));
+          if (allGuessed) {
+            const revealed = state.secretWord;
+            const gameEnded = advanceScribbleTurn(`Everyone guessed "${revealed}"!`);
+            if (gameEnded) await awardGameMatchResult(match);
+          } else {
+            state.lastActionText = `${req.user.name} guessed the word! 🎉`;
+          }
+        } else {
+          state.guesses = [...(state.guesses || []), {
+            userId: uid,
+            name: req.user.name,
+            text: alreadyGuessed ? '(already guessed)' : guessText,
+            isCorrect: false,
+            time: new Date().toISOString()
+          }].slice(-40);
+        }
+      } else if (action === 'skip_turn') {
+        if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can skip their turn.' });
+        const revealed = state.secretWord ? `"${state.secretWord}"` : 'skipped';
+        const gameEnded = advanceScribbleTurn(`${state.drawerName} skipped (${revealed}).`);
+        if (gameEnded) await awardGameMatchResult(match);
+      } else if (action === 'tick_timeout') {
+        if (state.phase === 'drawing' && state.roundEndsAt && Date.now() >= state.roundEndsAt) {
+          const revealed = state.secretWord || '';
+          const gameEnded = advanceScribbleTurn(`Time's up! Word was "${revealed}".`);
+          if (gameEnded) await awardGameMatchResult(match);
+        }
+      }
+
+      match.gameState = state;
+    }
+
     match.drawOfferedBy = null;
     match.markModified('gameState');
     match.markModified('matchSettings');
     await match.save();
 
-    res.json(match);
+    res.json(match.gameType === 'scribble' ? sanitizeScribbleMatchForUser(match, req.user._id) : match);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -2621,6 +2972,13 @@ router.post('/matches/:id/action', async (req, res) => {
           claimedBoxesCount: 0,
           lastActionText: 'Rematch started! Red plays first.'
         };
+      } else if (match.gameType === 'scribble') {
+        initialTurn = 'red';
+        const scribblePlayers = match.players && match.players.length ? match.players : [
+          { userId: match.player1.userId, name: match.player1.name, role: match.player1.role, color: 'red', assignedRole: 'red' },
+          { userId: match.player2.userId, name: match.player2.name, role: match.player2.role, color: 'blue', assignedRole: 'blue' }
+        ];
+        initialGameState = buildInitialScribbleState(scribblePlayers);
       }
 
       match.turn = initialTurn;
