@@ -1285,19 +1285,67 @@ router.post('/matches/instant-ludo', async (req, res) => {
   }
 });
 
-const SCRIBBLE_WORDS = [
-  'laptop', 'coffee', 'rocket', 'elephant', 'guitar', 'pizza', 'rainbow', 'bicycle',
-  'camera', 'unicorn', 'sunglasses', 'backpack', 'lighthouse', 'pineapple', 'helicopter',
-  'snowman', 'butterfly', 'diamond', 'microphone', 'skateboard', 'headphones', 'calendar',
-  'trophy', 'umbrella', 'airplane', 'basketball', 'crocodile', 'volcano', 'telescope',
-  'sandwich', 'penguin', 'cactus', 'treasure', 'waterfall', 'paintbrush', 'keyboard',
-  'fireworks', 'hamburger', 'octopus', 'parachute', 'dolphin', 'pyramid', 'astronaut',
-  'mushroom', 'compass', 'hourglass', 'giraffe', 'popcorn', 'submarine', 'flamingo',
-  'windmill', 'notebook', 'briefcase', 'strawberry', 'chocolate', 'kangaroo', 'chameleon',
-  'escalator', 'trampoline', 'boomerang', 'jellyfish', 'snowboard', 'sunflower', 'megaphone',
-  'typewriter', 'saxophone', 'blueberry', 'motorcycle', 'starfish', 'treehouse', 'pancakes',
-  'cheesecake', 'magnifying', 'rollercoaster', 'watermelon', 'spaceship'
+const SCRIBBLE_WORD_BANK = [
+  { word: 'laptop', hint: 'Tech / Office' }, { word: 'coffee', hint: 'Drink' }, { word: 'rocket', hint: 'Space' },
+  { word: 'elephant', hint: 'Animal' }, { word: 'guitar', hint: 'Music' }, { word: 'pizza', hint: 'Food' },
+  { word: 'rainbow', hint: 'Nature' }, { word: 'bicycle', hint: 'Transport' }, { word: 'camera', hint: 'Gadget' },
+  { word: 'unicorn', hint: 'Fantasy' }, { word: 'sunglasses', hint: 'Accessory' }, { word: 'backpack', hint: 'Travel' },
+  { word: 'lighthouse', hint: 'Building' }, { word: 'pineapple', hint: 'Fruit' }, { word: 'helicopter', hint: 'Aircraft' },
+  { word: 'snowman', hint: 'Winter' }, { word: 'butterfly', hint: 'Insect' }, { word: 'diamond', hint: 'Gem' },
+  { word: 'microphone', hint: 'Music / Audio' }, { word: 'skateboard', hint: 'Sport' }, { word: 'headphones', hint: 'Tech / Audio' },
+  { word: 'calendar', hint: 'Office' }, { word: 'trophy', hint: 'Award' }, { word: 'umbrella', hint: 'Weather' },
+  { word: 'airplane', hint: 'Travel' }, { word: 'basketball', hint: 'Sport' }, { word: 'crocodile', hint: 'Animal' },
+  { word: 'volcano', hint: 'Nature' }, { word: 'telescope', hint: 'Science' }, { word: 'sandwich', hint: 'Food' },
+  { word: 'penguin', hint: 'Bird' }, { word: 'cactus', hint: 'Plant' }, { word: 'treasure', hint: 'Adventure' },
+  { word: 'waterfall', hint: 'Nature' }, { word: 'paintbrush', hint: 'Art' }, { word: 'keyboard', hint: 'Tech / Office' },
+  { word: 'fireworks', hint: 'Celebration' }, { word: 'hamburger', hint: 'Food' }, { word: 'octopus', hint: 'Sea Animal' },
+  { word: 'parachute', hint: 'Sky / Adventure' }, { word: 'dolphin', hint: 'Sea Animal' }, { word: 'pyramid', hint: 'Monument' },
+  { word: 'astronaut', hint: 'Space' }, { word: 'mushroom', hint: 'Plant / Food' }, { word: 'compass', hint: 'Navigation' },
+  { word: 'hourglass', hint: 'Time' }, { word: 'giraffe', hint: 'Animal' }, { word: 'popcorn', hint: 'Snack' },
+  { word: 'submarine', hint: 'Vehicle' }, { word: 'flamingo', hint: 'Bird' }, { word: 'windmill', hint: 'Building' },
+  { word: 'notebook', hint: 'Office' }, { word: 'briefcase', hint: 'Office' }, { word: 'strawberry', hint: 'Fruit' },
+  { word: 'chocolate', hint: 'Sweet' }, { word: 'kangaroo', hint: 'Animal' }, { word: 'chameleon', hint: 'Reptile' },
+  { word: 'escalator', hint: 'Building' }, { word: 'trampoline', hint: 'Fun / Sport' }, { word: 'boomerang', hint: 'Toy / Tool' },
+  { word: 'jellyfish', hint: 'Sea Animal' }, { word: 'snowboard', hint: 'Sport' }, { word: 'sunflower', hint: 'Flower' },
+  { word: 'megaphone', hint: 'Object' }, { word: 'typewriter', hint: 'Retro Tech' }, { word: 'saxophone', hint: 'Music' },
+  { word: 'blueberry', hint: 'Fruit' }, { word: 'motorcycle', hint: 'Vehicle' }, { word: 'starfish', hint: 'Sea Animal' },
+  { word: 'treehouse', hint: 'Building' }, { word: 'pancakes', hint: 'Breakfast Food' }, { word: 'cheesecake', hint: 'Dessert' },
+  { word: 'magnifying', hint: 'Tool' }, { word: 'rollercoaster', hint: 'Amusement' }, { word: 'watermelon', hint: 'Fruit' },
+  { word: 'spaceship', hint: 'Space' }
 ];
+const SCRIBBLE_WORDS = SCRIBBLE_WORD_BANK.map(x => x.word);
+
+function getScribbleCategoryHint(word) {
+  const found = SCRIBBLE_WORD_BANK.find(x => x.word.toLowerCase() === String(word || '').toLowerCase());
+  return found ? found.hint : 'General';
+}
+
+function getProgressiveRevealedIndices(word, roundEndsAt, manualIndices = []) {
+  const clean = String(word || '');
+  const letterPositions = [];
+  for (let i = 0; i < clean.length; i++) {
+    if (clean[i] !== ' ') letterPositions.push(i);
+  }
+  const revealed = new Set(Array.isArray(manualIndices) ? manualIndices : []);
+  if (roundEndsAt && letterPositions.length >= 3) {
+    const secsLeft = Math.max(0, Math.ceil((roundEndsAt - Date.now()) / 1000));
+    const autoCount = secsLeft <= 25 ? 2 : (secsLeft <= 50 ? 1 : 0);
+    if (autoCount >= 1) revealed.add(letterPositions[0]);
+    if (autoCount >= 2 && letterPositions.length >= 4) {
+      revealed.add(letterPositions[Math.floor(letterPositions.length / 2)]);
+    }
+  }
+  return Array.from(revealed);
+}
+
+function maskScribbleWord(word, revealedIndices = []) {
+  if (!word) return '';
+  const revSet = new Set(revealedIndices);
+  return String(word).split('').map((ch, idx) => {
+    if (ch === ' ') return '  ';
+    return revSet.has(idx) ? ch.toUpperCase() : '_';
+  }).join(' ');
+}
 
 function pickScribbleWords(count = 3, exclude = []) {
   const exSet = new Set((exclude || []).map(w => String(w).toLowerCase()));
@@ -1310,11 +1358,6 @@ function pickScribbleWords(count = 3, exclude = []) {
     picked.push(copy.splice(idx, 1)[0]);
   }
   return picked;
-}
-
-function maskScribbleWord(word) {
-  if (!word) return '';
-  return String(word).split('').map(ch => (ch === ' ' ? '  ' : '_')).join(' ');
 }
 
 function buildInitialScribbleState(playersList) {
@@ -1333,6 +1376,8 @@ function buildInitialScribbleState(playersList) {
     wordChoices: pickScribbleWords(3),
     secretWord: '',
     maskedWord: '',
+    wordHint: '',
+    hintIndices: [],
     wordLength: 0,
     roundEndsAt: null,
     strokes: [],
@@ -1351,6 +1396,12 @@ function sanitizeScribbleMatchForUser(matchDoc, userId) {
   const uid = String(userId || '');
   const isDrawer = String(gs.drawerUserId || '') === uid;
   const alreadyGuessed = Array.isArray(gs.guessedUserIds) && gs.guessedUserIds.includes(uid);
+  if (gs.phase === 'drawing' && gs.secretWord) {
+    const revIndices = getProgressiveRevealedIndices(gs.secretWord, gs.roundEndsAt, gs.hintIndices || []);
+    gs.maskedWord = maskScribbleWord(gs.secretWord, revIndices);
+    gs.wordHint = gs.wordHint || getScribbleCategoryHint(gs.secretWord);
+    gs.hintCount = revIndices.length;
+  }
   if (obj.status === 'active' && !isDrawer && !alreadyGuessed) {
     gs.secretWord = '';
     gs.wordChoices = [];
@@ -2688,6 +2739,8 @@ router.post('/matches/:id/move', async (req, res) => {
         state.wordChoices = pickScribbleWords(3, state.usedWords || []);
         state.secretWord = '';
         state.maskedWord = '';
+        state.wordHint = '';
+        state.hintIndices = [];
         state.wordLength = 0;
         state.roundEndsAt = null;
         state.strokes = [];
@@ -2704,7 +2757,9 @@ router.post('/matches/:id/move', async (req, res) => {
         const chosen = String(word || '').trim();
         if (!chosen) return res.status(400).json({ error: 'Please select a word.' });
         state.secretWord = chosen;
-        state.maskedWord = maskScribbleWord(chosen);
+        state.wordHint = getScribbleCategoryHint(chosen);
+        state.hintIndices = [];
+        state.maskedWord = maskScribbleWord(chosen, []);
         state.wordLength = chosen.length;
         state.usedWords = [...(state.usedWords || []), chosen].slice(-40);
         state.wordChoices = [];
@@ -2712,7 +2767,23 @@ router.post('/matches/:id/move', async (req, res) => {
         state.roundEndsAt = Date.now() + 75000;
         state.strokes = [];
         state.guessedUserIds = [];
-        state.lastActionText = `${state.drawerName} is drawing! (${chosen.length} letters)`;
+        state.lastActionText = `${state.drawerName} is drawing! (${chosen.length} letters · ${state.wordHint})`;
+      } else if (action === 'hint') {
+        if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can give a letter hint.' });
+        if (state.phase !== 'drawing' || !state.secretWord) return res.status(400).json({ error: 'No active word to hint.' });
+        const curRev = new Set(getProgressiveRevealedIndices(state.secretWord, state.roundEndsAt, state.hintIndices || []));
+        const candidates = [];
+        for (let i = 0; i < state.secretWord.length; i++) {
+          if (state.secretWord[i] !== ' ' && !curRev.has(i)) candidates.push(i);
+        }
+        const maxHints = Math.max(1, Math.floor(state.secretWord.length / 2));
+        if (candidates.length > 0 && curRev.size < maxHints) {
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          state.hintIndices = [...(state.hintIndices || []), pick];
+          const updatedRev = getProgressiveRevealedIndices(state.secretWord, state.roundEndsAt, state.hintIndices);
+          state.maskedWord = maskScribbleWord(state.secretWord, updatedRev);
+          state.lastActionText = `${state.drawerName} revealed a letter hint! 💡`;
+        }
       } else if (action === 'stroke') {
         if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can draw on the canvas.' });
         if (state.phase !== 'drawing') return res.status(400).json({ error: 'Choose a word before drawing.' });

@@ -1744,6 +1744,8 @@ export async function initTeamBonding(container, options = {}) {
         strokesCount: m.gameState?.strokes?.length,
         guessesCount: m.gameState?.guesses?.length,
         guessedCount: m.gameState?.guessedUserIds?.length,
+        hintCount: m.gameState?.hintCount,
+        maskedWord: m.gameState?.maskedWord,
         draw: m.drawOfferedBy?.toString(),
         rematchOfferedBy: m.rematchOfferedBy?.toString(),
         rematchDeclined: !!m.rematchDeclined
@@ -1771,6 +1773,8 @@ export async function initTeamBonding(container, options = {}) {
     let scribbleSize = 4;
     let scribbleTimerInterval = null;
     let scribbleTimeoutTriggered = false;
+    let isArenaFullscreen = true;
+    let isArenaMinimized = false;
 
     function closeMatchModal() {
       if (matchPollInterval) clearInterval(matchPollInterval);
@@ -1839,11 +1843,34 @@ export async function initTeamBonding(container, options = {}) {
         { emoji: '🦁', name: 'Mighty Lion' }
       ];
 
+      if (isArenaMinimized) {
+        modalRoot.innerHTML = `
+          <div class="arena-minimized-dock">
+            <button type="button" class="arena-restore-pill" id="btn-restore-arena" title="Click to restore game">
+              <span class="arena-min-pulse"></span>
+              <span>${match.gameType === 'scribble' ? '🎨' : (match.gameType === 'dotsboxes' ? '🎮' : (match.gameType === 'ludo' ? '🎲' : '❌'))}</span>
+              <strong>${escapeHtml(match.gameTitle)}</strong>
+              <span class="arena-min-sub">Click to Resume</span>
+            </button>
+            <button type="button" class="arena-min-close" id="btn-close-arena" title="Exit Match">&times;</button>
+          </div>
+        `;
+        const restoreBtn = modalRoot.querySelector('#btn-restore-arena');
+        if (restoreBtn) restoreBtn.onclick = () => { isArenaMinimized = false; renderArena(); };
+        const closeMinBtn = modalRoot.querySelector('#btn-close-arena');
+        if (closeMinBtn) closeMinBtn.onclick = closeMatchModal;
+        return;
+      }
+
       modalRoot.innerHTML = `
-        <div class="bonding-modal-backdrop">
-          <div class="bonding-modal-card game-arena-modal arena-split-layout">
-            <!-- Dedicated Top-Right Close Button -->
-            <button class="arena-close-btn" id="btn-close-arena" title="Exit Match">&times;</button>
+        <div class="bonding-modal-backdrop ${isArenaFullscreen ? 'is-fullscreen-backdrop' : ''}">
+          <div class="bonding-modal-card game-arena-modal arena-split-layout ${isArenaFullscreen ? 'is-fullscreen' : ''}">
+            <!-- Top-Right Window Controls: Minimize, Fullscreen Toggle, Close -->
+            <div class="arena-window-controls">
+              <button type="button" class="arena-win-btn" id="btn-minimize-arena" title="Minimize Game">—</button>
+              <button type="button" class="arena-win-btn" id="btn-toggle-fullscreen-arena" title="${isArenaFullscreen ? 'Windowed Mode' : 'Full Screen'}">${isArenaFullscreen ? '🗗' : '⛶'}</button>
+              <button type="button" class="arena-win-btn is-close" id="btn-close-arena" title="Exit Match">&times;</button>
+            </div>
 
             <!-- Left Sidebar Panel with Players & Controls -->
             <aside class="arena-sidebar-panel">
@@ -2630,10 +2657,10 @@ export async function initTeamBonding(container, options = {}) {
       const colors = ['#111827', '#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#92400e', '#ffffff'];
 
       const wordDisplay = isDrawer
-        ? (state.secretWord ? `Draw: <strong style="color:#60a5fa;letter-spacing:1px;">${escapeHtml(state.secretWord.toUpperCase())}</strong>` : 'Choose a word')
+        ? (state.secretWord ? `Draw: <strong style="color:#60a5fa;letter-spacing:1px;">${escapeHtml(state.secretWord.toUpperCase())}</strong>${state.wordHint ? ` <span class="scribble-cat-tag">💡 ${escapeHtml(state.wordHint)}</span>` : ''}` : 'Choose a word')
         : (alreadyGuessed && state.secretWord
           ? `Guessed: <strong style="color:#10b981;letter-spacing:1px;">${escapeHtml(state.secretWord.toUpperCase())}</strong>`
-          : (state.maskedWord ? `<span style="letter-spacing:3px;font-weight:800;font-family:monospace;">${escapeHtml(state.maskedWord)}</span> <small style="opacity:0.7;">(${state.wordLength || 0})</small>` : 'Waiting for drawer...'));
+          : (state.maskedWord ? `<span style="letter-spacing:4px;font-weight:800;font-family:monospace;font-size:16px;">${escapeHtml(state.maskedWord)}</span> <small style="opacity:0.75;">(${state.wordLength || 0})</small>${state.wordHint ? ` <span class="scribble-cat-tag">💡 ${escapeHtml(state.wordHint)}</span>` : ''}` : 'Waiting for drawer...'));
 
       return `
         <div class="scribble-arena-wrap">
@@ -2661,7 +2688,7 @@ export async function initTeamBonding(container, options = {}) {
           <div class="scribble-main-grid">
             <div class="scribble-canvas-col">
               <div class="scribble-canvas-box">
-                <canvas id="scribble-canvas" width="640" height="400"></canvas>
+                <canvas id="scribble-canvas" width="800" height="500"></canvas>
                 ${phase === 'choosing' && match.status === 'active' ? `
                   <div class="scribble-overlay">
                     ${isDrawer ? `
@@ -2694,6 +2721,7 @@ export async function initTeamBonding(container, options = {}) {
                     <button type="button" class="scribble-tool-btn ${scribbleSize === 3 ? 'active' : ''}" data-size="3">S</button>
                     <button type="button" class="scribble-tool-btn ${scribbleSize === 6 ? 'active' : ''}" data-size="6">M</button>
                     <button type="button" class="scribble-tool-btn ${scribbleSize === 12 ? 'active' : ''}" data-size="12">L</button>
+                    <button type="button" class="scribble-tool-btn" id="btn-scribble-hint" title="Reveal 1 letter hint to guessers">💡 Hint</button>
                     <button type="button" class="scribble-tool-btn" id="btn-scribble-undo">↩️ Undo</button>
                     <button type="button" class="scribble-tool-btn" id="btn-scribble-clear">🗑️ Clear</button>
                     <button type="button" class="scribble-tool-btn" id="btn-scribble-skip">⏭️ Skip</button>
@@ -2729,6 +2757,12 @@ export async function initTeamBonding(container, options = {}) {
     function bindArenaEvents(isMyTurn, isP1, me) {
       const btnClose = modalRoot.querySelector('#btn-close-arena');
       if (btnClose) btnClose.onclick = closeMatchModal;
+
+      const btnMin = modalRoot.querySelector('#btn-minimize-arena');
+      if (btnMin) btnMin.onclick = () => { isArenaMinimized = true; renderArena(); };
+
+      const btnFs = modalRoot.querySelector('#btn-toggle-fullscreen-arena');
+      if (btnFs) btnFs.onclick = () => { isArenaFullscreen = !isArenaFullscreen; renderArena(); };
 
       const btnSidebarLeave = modalRoot.querySelector('#btn-sidebar-leave');
       if (btnSidebarLeave) btnSidebarLeave.onclick = closeMatchModal;
@@ -3239,6 +3273,19 @@ export async function initTeamBonding(container, options = {}) {
           };
         });
 
+        const btnHint = modalRoot.querySelector('#btn-scribble-hint');
+        if (btnHint) {
+          btnHint.onclick = async () => {
+            try {
+              const updated = await apiPost(`/bonding/matches/${matchId}/move`, { action: 'hint' });
+              match = updated;
+              prevFingerprint = getMatchFingerprint(updated);
+              renderArena();
+            } catch (err) {
+              flashToast(err.message || 'Hint limit reached', 'info');
+            }
+          };
+        }
         const btnUndo = modalRoot.querySelector('#btn-scribble-undo');
         if (btnUndo) {
           btnUndo.onclick = async () => {
@@ -8407,9 +8454,124 @@ function injectBondingStyles() {
       transform: scale(1.2);
     }
 
+    /* Fullscreen & Minimizable Game Arena Controls */
+    .bonding-modal-backdrop.is-fullscreen-backdrop {
+      padding: 0 !important;
+      align-items: stretch !important;
+      justify-content: stretch !important;
+    }
+    .game-arena-modal.is-fullscreen {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+    }
+    .game-arena-modal.is-fullscreen .arena-main-stage,
+    .game-arena-modal.is-fullscreen .arena-board-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .arena-window-controls {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 30;
+    }
+    .arena-win-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(15,23,42,0.85);
+      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .arena-win-btn:hover {
+      background: rgba(59,130,246,0.28);
+      border-color: #60a5fa;
+    }
+    .arena-win-btn.is-close:hover {
+      background: rgba(239,68,68,0.28);
+      border-color: #f87171;
+    }
+    .arena-minimized-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      border: 1px solid rgba(59,130,246,0.45);
+      border-radius: 999px;
+      padding: 6px 8px 6px 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+    .arena-restore-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .arena-min-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .arena-min-sub {
+      font-size: 11px;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+    .arena-min-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .arena-min-close:hover { background: rgba(239,68,68,0.35); color: #fff; }
+    .scribble-cat-tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251,191,36,0.18);
+      color: #fcd34d;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
     /* Scribble Draw & Guess Arena */
-    .scribble-arena-wrap { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-    .scribble-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+    .scribble-arena-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; flex: 1; padding-top: 26px; }
+    .scribble-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.05); padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
     .scribble-round-pill, .scribble-timer-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(59,130,246,0.16); color: #93c5fd; }
     .scribble-word-pill { font-size: 14px; font-weight: 600; color: #f8fafc; }
     .scribble-players-strip { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -8417,10 +8579,10 @@ function injectBondingStyles() {
     .scribble-player-chip.is-drawing { border-color: #3b82f6; background: rgba(59,130,246,0.15); }
     .scribble-player-chip.is-guessed { border-color: #10b981; background: rgba(16,185,129,0.15); }
     .scribble-p-score { font-weight: 800; color: #fbbf24; }
-    .scribble-main-grid { display: grid; grid-template-columns: 1fr 240px; gap: 12px; align-items: stretch; }
-    .scribble-canvas-col { display: flex; flex-direction: column; gap: 8px; }
-    .scribble-canvas-box { position: relative; background: #ffffff; border-radius: 10px; overflow: hidden; border: 2px solid rgba(255,255,255,0.18); }
-    #scribble-canvas { width: 100%; height: auto; display: block; cursor: crosshair; touch-action: none; }
+    .scribble-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: stretch; flex: 1; min-height: 0; }
+    .scribble-canvas-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .scribble-canvas-box { position: relative; background: #ffffff; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,0.18); width: 100%; aspect-ratio: 16 / 10; max-height: calc(100vh - 250px); }
+    #scribble-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
     .scribble-overlay { position: absolute; inset: 0; background: rgba(15,23,42,0.86); display: flex; align-items: center; justify-content: center; padding: 16px; }
     .scribble-choice-card { text-align: center; color: #f8fafc; max-width: 360px; }
     .scribble-choice-card h4 { margin: 0 0 12px; font-size: 16px; }
