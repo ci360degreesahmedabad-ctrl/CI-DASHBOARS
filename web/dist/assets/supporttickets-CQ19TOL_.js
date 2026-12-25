@@ -1,4 +1,4 @@
-import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z as Sa,m as sa,j as $e,C as Oa,E as Ua,F as $a,G as pa,H as Ca}from"./api-Dmem12zc.js";const Aa={displayName:"Daily Planner",weekStartsOn:1,timezone:"Asia/Kolkata",defaultPriority:"Medium",density:"comfortable",soundEnabled:!0};function Ha(){try{const r=localStorage.getItem("ci360_planner_settings");if(r)return Object.assign({},Aa,JSON.parse(r))}catch{}return Object.assign({},Aa)}function Ga(r){try{localStorage.setItem("ci360_planner_settings",JSON.stringify(r))}catch{}}function it(){const r=new Date,a=r.getFullYear(),t=String(r.getMonth()+1).padStart(2,"0"),d=String(r.getDate()).padStart(2,"0");return`${a}-${t}-${d}`}function ia(r,a){const t=new Date(r+"T00:00:00");t.setDate(t.getDate()+a);const d=t.getFullYear(),k=String(t.getMonth()+1).padStart(2,"0"),f=String(t.getDate()).padStart(2,"0");return`${d}-${k}-${f}`}function Ot(r){return r?new Date(r+"T00:00:00").toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"—"}function Ke(r){return r?new Date(r+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"—"}function Wa(r){return r?new Date(r+"T00:00:00").toLocaleDateString("en-US",{weekday:"short"}):""}function Xt(r,a=1){const t=new Date(r+"T00:00:00"),d=t.getDay(),k=(d<a?7:0)+d-a,f=new Date(t);f.setDate(t.getDate()-k);const p=[];for(let D=0;D<7;D++){const l=new Date(f);l.setDate(f.getDate()+D);const J=l.getFullYear(),q=String(l.getMonth()+1).padStart(2,"0"),O=String(l.getDate()).padStart(2,"0");p.push(`${J}-${q}-${O}`)}return p}function Ka(){try{const r=window.AudioContext||window.webkitAudioContext;if(!r)return;const a=new r,t=a.currentTime,d=a.createOscillator(),k=a.createGain();d.type="sine",d.frequency.setValueAtTime(523.25,t),d.frequency.exponentialRampToValueAtTime(783.99,t+.15),k.gain.setValueAtTime(.2,t),k.gain.exponentialRampToValueAtTime(.001,t+.35),d.connect(k),k.connect(a.destination),d.start(t),d.stop(t+.35)}catch{}}function kn(r,a={}){const{userRole:t="employee",currentUser:d=null,onNavigate:k=null}=a,f=t==="superadmin"||t==="admin",p=String(t||d?.role||"").toLowerCase()==="superadmin";let D=Ha(),l={selectedDate:it(),viewMode:"daily",filterStatus:"all",searchQuery:"",groupByEmployee:f,collapsedEmployees:{},selectedCategory:"all",selectedPersonnelId:"all",reportPersonnelId:"all",tasks:[],personnelList:[],clientList:[],loading:!1};Va(),J();async function J(){l.loading=!0,q();try{const n=[Ve("/tasks"),Ve("/personnel").catch(()=>[]),Ve("/clients").catch(()=>[])],[h,w,S]=await Promise.all(n);l.tasks=Array.isArray(h)?h:[],w&&(l.personnelList=Array.isArray(w)?w:[]),S&&(l.clientList=Array.isArray(S)?S:[])}catch(n){$("Failed to load planner tasks: "+n.message,!0)}finally{l.loading=!1,oe()}}function q(){r.innerHTML=`
+import{c as Ve,k as $,e as g,A as Ba,B as ht,l as xt,x as Ra,p as Yt,y as Na,z as Sa,m as sa,j as Ae,C as Oa,E as Ua,F as $a,G as pa,H as Ca}from"./api-Dmem12zc.js";const Aa={displayName:"Daily Planner",weekStartsOn:1,timezone:"Asia/Kolkata",defaultPriority:"Medium",density:"comfortable",soundEnabled:!0};function Ha(){try{const r=localStorage.getItem("ci360_planner_settings");if(r)return Object.assign({},Aa,JSON.parse(r))}catch{}return Object.assign({},Aa)}function Ga(r){try{localStorage.setItem("ci360_planner_settings",JSON.stringify(r))}catch{}}function ot(){const r=new Date,a=r.getFullYear(),t=String(r.getMonth()+1).padStart(2,"0"),d=String(r.getDate()).padStart(2,"0");return`${a}-${t}-${d}`}function ia(r,a){const t=new Date(r+"T00:00:00");t.setDate(t.getDate()+a);const d=t.getFullYear(),k=String(t.getMonth()+1).padStart(2,"0"),f=String(t.getDate()).padStart(2,"0");return`${d}-${k}-${f}`}function Ht(r){return r?new Date(r+"T00:00:00").toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"}):"—"}function Ke(r){return r?new Date(r+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"—"}function Wa(r){return r?new Date(r+"T00:00:00").toLocaleDateString("en-US",{weekday:"short"}):""}function Xt(r,a=1){const t=new Date(r+"T00:00:00"),d=t.getDay(),k=(d<a?7:0)+d-a,f=new Date(t);f.setDate(t.getDate()-k);const p=[];for(let D=0;D<7;D++){const l=new Date(f);l.setDate(f.getDate()+D);const Q=l.getFullYear(),R=String(l.getMonth()+1).padStart(2,"0"),U=String(l.getDate()).padStart(2,"0");p.push(`${Q}-${R}-${U}`)}return p}function Ka(){try{const r=window.AudioContext||window.webkitAudioContext;if(!r)return;const a=new r,t=a.currentTime,d=a.createOscillator(),k=a.createGain();d.type="sine",d.frequency.setValueAtTime(523.25,t),d.frequency.exponentialRampToValueAtTime(783.99,t+.15),k.gain.setValueAtTime(.2,t),k.gain.exponentialRampToValueAtTime(.001,t+.35),d.connect(k),k.connect(a.destination),d.start(t),d.stop(t+.35)}catch{}}function wn(r,a={}){const{userRole:t="employee",currentUser:d=null,onNavigate:k=null}=a,f=t==="superadmin"||t==="admin",p=String(t||d?.role||"").toLowerCase()==="superadmin";let D=Ha(),l={selectedDate:ot(),viewMode:"daily",filterStatus:"all",searchQuery:"",groupByEmployee:f,collapsedEmployees:{},selectedCategory:"all",selectedPersonnelId:"all",reportPersonnelId:"all",tasks:[],personnelList:[],clientList:[],loading:!1};Va(),Q();async function Q(){l.loading=!0,R();try{const n=[Ve("/tasks"),Ve("/personnel").catch(()=>[]),Ve("/clients").catch(()=>[])],[h,w,S]=await Promise.all(n);l.tasks=Array.isArray(h)?h:[],w&&(l.personnelList=Array.isArray(w)?w:[]),S&&(l.clientList=Array.isArray(S)?S:[])}catch(n){$("Failed to load planner tasks: "+n.message,!0)}finally{l.loading=!1,oe()}}function R(){r.innerHTML=`
       <div class="ci360-planner-wrap">
         <div class="ci360-planner-skeleton" style="padding:24px;background:var(--bg-card);border-radius:var(--r-lg);border:1px solid var(--border-sm)">
           <div style="height:32px;width:240px;background:var(--border-xs);border-radius:6px;margin-bottom:12px;animation:pulse 1.5s infinite"></div>
@@ -12,7 +12,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           <div style="height:200px;background:var(--border-xs);border-radius:12px"></div>
         </div>
       </div>
-    `}function O(n){return l.tasks.filter(h=>{if(h.isDeleted===!0)return!1;if(f&&l.selectedPersonnelId!=="all"){const A=h.personnelId?._id||h.personnelId,L=String(A)===String(l.selectedPersonnelId),N=Array.isArray(h.coOwners)&&h.coOwners.some(y=>{const M=y.personnelId?._id||y.personnelId||y.userId?._id||y.userId;return String(M)===String(l.selectedPersonnelId)});if(!L&&!N)return!1}const w=h.completionDateStr||h.dateStr||(h.dueDate?new Date(h.dueDate).toISOString().slice(0,10):""),S=h.assignedDateStr||(h.assignedDate?new Date(h.assignedDate).toISOString().slice(0,10):"")||(h.createdAt?new Date(h.createdAt).toISOString().slice(0,10):"")||w;if(h.status==="In Progress"){const A=S&&w&&S<=w?S:w||S,L=S&&w&&S<=w?w:S||w;if(A&&L){if(n>=A&&n<=L)return!0}else{if(w&&w===n)return!0;if(S&&S===n)return!0}}return w&&w===n||h.status!=="Completed"&&S&&S===n?!0:!w&&!S?n===it():!1})}function Y(n,h){if(n.status==="Completed")return!1;const w=n.completionDateStr||n.dateStr||(n.dueDate?new Date(n.dueDate).toISOString().slice(0,10):"");return w?w<h:!1}function te(n,h){const w=n.length,S=n.filter(M=>M.status==="Completed").length,A=n.filter(M=>M.status==="In Progress").length,L=n.filter(M=>M.status==="Pending"||M.status==="Todo").length,N=n.filter(M=>Y(M,h)).length,y=w>0?Math.round(S/w*100):0;return{total:w,completed:S,inProgress:A,pending:L,overdue:N,percent:y}}function oe(){const n=it(),h=l.selectedDate===n,w=O(l.selectedDate),S=te(w,n);r.innerHTML=`
+    `}function U(n){return l.tasks.filter(h=>{if(h.isDeleted===!0)return!1;if(f&&l.selectedPersonnelId!=="all"){const A=h.personnelId?._id||h.personnelId,j=String(A)===String(l.selectedPersonnelId),O=Array.isArray(h.coOwners)&&h.coOwners.some(y=>{const q=y.personnelId?._id||y.personnelId||y.userId?._id||y.userId;return String(q)===String(l.selectedPersonnelId)});if(!j&&!O)return!1}const w=h.completionDateStr||h.dateStr||(h.dueDate?new Date(h.dueDate).toISOString().slice(0,10):""),S=h.assignedDateStr||(h.assignedDate?new Date(h.assignedDate).toISOString().slice(0,10):"")||(h.createdAt?new Date(h.createdAt).toISOString().slice(0,10):"")||w;if(h.status==="In Progress"){const A=S&&w&&S<=w?S:w||S,j=S&&w&&S<=w?w:S||w;if(A&&j){if(n>=A&&n<=j)return!0}else{if(w&&w===n)return!0;if(S&&S===n)return!0}}return w&&w===n||h.status!=="Completed"&&S&&S===n?!0:!w&&!S?n===ot():!1})}function J(n,h){if(n.status==="Completed")return!1;const w=n.completionDateStr||n.dateStr||(n.dueDate?new Date(n.dueDate).toISOString().slice(0,10):"");return w?w<h:!1}function ae(n,h){const w=n.length,S=n.filter(q=>q.status==="Completed").length,A=n.filter(q=>q.status==="In Progress").length,j=n.filter(q=>q.status==="Pending"||q.status==="Todo").length,O=n.filter(q=>J(q,h)).length,y=w>0?Math.round(S/w*100):0;return{total:w,completed:S,inProgress:A,pending:j,overdue:O,percent:y}}function oe(){const n=ot(),h=l.selectedDate===n,w=U(l.selectedDate),S=ae(w,n);r.innerHTML=`
       <div class="ci360-planner-wrap ${D.density==="compact"?"is-compact":""}">
         
         <!-- Planner Main Header (Hero Card) -->
@@ -28,7 +28,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
               </svg>
             </div>
             <div class="ci360-planner-title-group">
-              <h1 class="ci360-planner-heading">${u(D.displayName||"Daily Planner")}</h1>
+              <h1 class="ci360-planner-heading">${g(D.displayName||"Daily Planner")}</h1>
               <p class="ci360-planner-subheading">Plan your day. Track your progress.</p>
             </div>
           </div>
@@ -130,7 +130,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
             <div class="ci360-date-picker-badge" id="datePickerBadge">
               <span class="calendar-icon">📅</span>
-              <span class="date-text" id="displayDateLabel">${Ot(l.selectedDate)}</span>
+              <span class="date-text" id="displayDateLabel">${Ht(l.selectedDate)}</span>
               <input type="date" class="ci360-hidden-date-input" id="hiddenDateInput" value="${l.selectedDate}">
             </div>
 
@@ -151,7 +151,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
                 <option value="all" ${l.selectedPersonnelId==="all"?"selected":""}>All Team Members</option>
                 ${l.personnelList.map(A=>`
                   <option value="${A._id}" ${l.selectedPersonnelId===String(A._id)?"selected":""}>
-                    ${u(A.name)} (${u(A.department||A.role||"Team")})
+                    ${g(A.name)} (${g(A.department||A.role||"Team")})
                   </option>
                 `).join("")}
               </select>
@@ -234,11 +234,11 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
         <!-- View Content Area (Daily, Weekly, or Report) -->
         <main class="ci360-planner-content" id="plannerContentArea">
-          ${Me(w,S)}
+          ${qe(w,S)}
         </main>
 
       </div>
-    `,It(),Bt()}function Me(n,h){return l.viewMode==="weekly"?At():l.viewMode==="report"?Ye():ct(n,h)}function ct(n,h){const w=it(),S=l.selectedDate<w;let A=n;if(l.filterStatus==="pending"?A=A.filter(y=>y.status==="Pending"||y.status==="Todo"):l.filterStatus==="in_progress"?A=A.filter(y=>y.status==="In Progress"):l.filterStatus==="completed"?A=A.filter(y=>y.status==="Completed"):l.filterStatus==="overdue"?A=A.filter(y=>Y(y,w)):l.filterStatus==="recent"&&(A=[...n].sort((y,M)=>new Date(M.updatedAt||M.createdAt||0)-new Date(y.updatedAt||y.createdAt||0))),l.searchQuery){const y=l.searchQuery.toLowerCase().trim();A=A.filter(M=>{const B=(M.title||"").toLowerCase(),b=(M.description||"").toLowerCase(),j=(M.category||"").toLowerCase(),C=(M.clientName||"").toLowerCase(),o=(M.personnelId?.name||M.userId?.name||"").toLowerCase(),i=(M.createdByName||M.createdBy?.name||(M.createdBy?.email?M.createdBy.email.split("@")[0]:"")).toLowerCase(),e=Array.isArray(M.coOwners)?M.coOwners.map(g=>(g.name||"").toLowerCase()).join(" "):"",s=(M.clientId?.name||M.jobId?.clientId?.name||"").toLowerCase();return B.includes(y)||b.includes(y)||j.includes(y)||C.includes(y)||o.includes(y)||i.includes(y)||e.includes(y)||s.includes(y)})}l.filterStatus!=="recent"&&A.sort((y,M)=>{if(y.status==="Completed"&&M.status!=="Completed")return 1;if(y.status!=="Completed"&&M.status==="Completed")return-1;const B={Urgent:0,High:1,Medium:2,Low:3};return(B[y.priority]||2)-(B[M.priority]||2)});const L=new Map;A.forEach(y=>{let M="unassigned",B="Unassigned / Team",b="",j="";y.personnelId&&typeof y.personnelId=="object"&&y.personnelId._id?(M=String(y.personnelId._id),B=y.personnelId.name||"Team Member",j=y.personnelId.role||"Personnel",b=y.personnelId.department||""):y.userId&&typeof y.userId=="object"&&y.userId._id?(M=String(y.userId._id),B=y.userId.name||"User",j=y.userId.role||"Member"):(y.createdByName||y.createdBy&&y.createdBy.name)&&(B=y.createdByName||y.createdBy.name,M="creator_"+B.toLowerCase().replace(/[^a-z0-9]/g,"_"),j="Creator"),L.has(M)||L.set(M,{key:M,name:B,department:b,role:j,tasks:[]}),L.get(M).tasks.push(y)});const N=Array.from(L.values()).sort((y,M)=>y.key==="unassigned"?1:M.key==="unassigned"?-1:y.name.localeCompare(M.name));return`
+    `,Dt(),Ot()}function qe(n,h){return l.viewMode==="weekly"?It():l.viewMode==="report"?Ye():gt(n,h)}function gt(n,h){const w=ot(),S=l.selectedDate<w;let A=n;if(l.filterStatus==="pending"?A=A.filter(y=>y.status==="Pending"||y.status==="Todo"):l.filterStatus==="in_progress"?A=A.filter(y=>y.status==="In Progress"):l.filterStatus==="completed"?A=A.filter(y=>y.status==="Completed"):l.filterStatus==="overdue"?A=A.filter(y=>J(y,w)):l.filterStatus==="recent"&&(A=[...n].sort((y,q)=>new Date(q.updatedAt||q.createdAt||0)-new Date(y.updatedAt||y.createdAt||0))),l.searchQuery){const y=l.searchQuery.toLowerCase().trim();A=A.filter(q=>{const N=(q.title||"").toLowerCase(),u=(q.description||"").toLowerCase(),B=(q.category||"").toLowerCase(),C=(q.clientName||"").toLowerCase(),o=(q.personnelId?.name||q.userId?.name||"").toLowerCase(),i=(q.createdByName||q.createdBy?.name||(q.createdBy?.email?q.createdBy.email.split("@")[0]:"")).toLowerCase(),e=Array.isArray(q.coOwners)?q.coOwners.map(b=>(b.name||"").toLowerCase()).join(" "):"",s=(q.clientId?.name||q.jobId?.clientId?.name||"").toLowerCase();return N.includes(y)||u.includes(y)||B.includes(y)||C.includes(y)||o.includes(y)||i.includes(y)||e.includes(y)||s.includes(y)})}l.filterStatus!=="recent"&&A.sort((y,q)=>{if(y.status==="Completed"&&q.status!=="Completed")return 1;if(y.status!=="Completed"&&q.status==="Completed")return-1;const N={Urgent:0,High:1,Medium:2,Low:3};return(N[y.priority]||2)-(N[q.priority]||2)});const j=new Map;A.forEach(y=>{let q="unassigned",N="Unassigned / Team",u="",B="";y.personnelId&&typeof y.personnelId=="object"&&y.personnelId._id?(q=String(y.personnelId._id),N=y.personnelId.name||"Team Member",B=y.personnelId.role||"Personnel",u=y.personnelId.department||""):y.userId&&typeof y.userId=="object"&&y.userId._id?(q=String(y.userId._id),N=y.userId.name||"User",B=y.userId.role||"Member"):(y.createdByName||y.createdBy&&y.createdBy.name)&&(N=y.createdByName||y.createdBy.name,q="creator_"+N.toLowerCase().replace(/[^a-z0-9]/g,"_"),B="Creator"),j.has(q)||j.set(q,{key:q,name:N,department:u,role:B,tasks:[]}),j.get(q).tasks.push(y)});const O=Array.from(j.values()).sort((y,q)=>y.key==="unassigned"?1:q.key==="unassigned"?-1:y.name.localeCompare(q.name));return`
       <div class="ci360-today-focus-section">
         
         <!-- Section Header with Search & Filter Chips -->
@@ -275,7 +275,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
                 <button type="button" class="filter-pill ${l.groupByEmployee?"active":""}" id="btnToggleEmpGrouping" title="Group and collapse tasks by employee">
                   👥 ${l.groupByEmployee?"By Employee":"Flat List"}
                 </button>
-                ${l.groupByEmployee&&N.length>0?`
+                ${l.groupByEmployee&&O.length>0?`
                   <button type="button" class="filter-pill" id="btnExpandAllEmp" title="Expand all employee tasks">⊞ Expand</button>
                   <button type="button" class="filter-pill" id="btnCollapseAllEmp" title="Collapse all employee tasks">⊟ Collapse</button>
                 `:""}
@@ -285,7 +285,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             <!-- Search Bar with employee search support -->
             <div class="ci360-search-box">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="plannerTaskSearchInp" placeholder="Search tasks, client name, employee or co-owner..." value="${u(l.searchQuery)}">
+              <input type="text" id="plannerTaskSearchInp" placeholder="Search tasks, client name, employee or co-owner..." value="${g(l.searchQuery)}">
               ${l.searchQuery?'<button type="button" id="btnClearSearch" class="clear-search-btn">×</button>':""}
             </div>
           </div>
@@ -306,35 +306,35 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
         <!-- Task List or Empty State -->
         <div class="ci360-tasks-container">
-          ${A.length===0?vt(S):f&&l.groupByEmployee?`
+          ${A.length===0?kt(S):f&&l.groupByEmployee?`
               <div class="ci360-emp-groups-container">
-                ${N.map(y=>{const M=!!l.collapsedEmployees[y.key],B=y.tasks.filter(o=>o.status==="Completed").length,b=y.tasks.filter(o=>o.status==="In Progress").length,j=y.tasks.filter(o=>o.status==="Pending"||o.status==="Todo").length,C=y.tasks.length>0?Math.round(B/y.tasks.length*100):0;return`
-                    <div class="ci360-emp-group-card ${M?"is-collapsed":""}" data-emp-key="${y.key}">
+                ${O.map(y=>{const q=!!l.collapsedEmployees[y.key],N=y.tasks.filter(o=>o.status==="Completed").length,u=y.tasks.filter(o=>o.status==="In Progress").length,B=y.tasks.filter(o=>o.status==="Pending"||o.status==="Todo").length,C=y.tasks.length>0?Math.round(N/y.tasks.length*100):0;return`
+                    <div class="ci360-emp-group-card ${q?"is-collapsed":""}" data-emp-key="${y.key}">
                       <div class="ci360-emp-group-header" data-action="toggle-emp-group" data-emp-key="${y.key}" role="button" tabindex="0">
                         <div class="emp-group-left">
-                          <span class="emp-collapse-icon">${M?"▶":"▼"}</span>
-                          <div class="emp-avatar">${u((y.name||"U").charAt(0).toUpperCase())}</div>
+                          <span class="emp-collapse-icon">${q?"▶":"▼"}</span>
+                          <div class="emp-avatar">${g((y.name||"U").charAt(0).toUpperCase())}</div>
                           <div class="emp-info">
-                            <span class="emp-name">${u(y.name)}</span>
-                            ${y.department||y.role?`<span class="emp-subtitle">${u(y.department?y.department+" · "+y.role:y.role)}</span>`:""}
+                            <span class="emp-name">${g(y.name)}</span>
+                            ${y.department||y.role?`<span class="emp-subtitle">${g(y.department?y.department+" · "+y.role:y.role)}</span>`:""}
                           </div>
                         </div>
 
                         <div class="emp-group-right">
                           <span class="emp-stat-pill total">${y.tasks.length} ${y.tasks.length===1?"task":"tasks"}</span>
-                          <span class="emp-stat-pill done">${B} done</span>
-                          ${b>0?`<span class="emp-stat-pill in-prog">${b} in progress</span>`:""}
-                          ${j>0?`<span class="emp-stat-pill pending">${j} pending</span>`:""}
+                          <span class="emp-stat-pill done">${N} done</span>
+                          ${u>0?`<span class="emp-stat-pill in-prog">${u} in progress</span>`:""}
+                          ${B>0?`<span class="emp-stat-pill pending">${B} pending</span>`:""}
                           <div class="emp-mini-bar-wrap" title="${C}% completed">
                             <div class="emp-mini-bar-fill" style="width:${C}%;"></div>
                           </div>
                         </div>
                       </div>
 
-                      ${M?"":`
+                      ${q?"":`
                         <div class="ci360-emp-group-body">
                           <div class="ci360-task-list">
-                            ${y.tasks.map(o=>qt(o,w)).join("")}
+                            ${y.tasks.map(o=>Nt(o,w)).join("")}
                           </div>
                         </div>
                       `}
@@ -343,13 +343,13 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
               </div>
             `:`
               <div class="ci360-task-list">
-                ${A.map(y=>qt(y,w)).join("")}
+                ${A.map(y=>Nt(y,w)).join("")}
               </div>
             `}
         </div>
 
       </div>
-    `}function vt(n=!1){return`
+    `}function kt(n=!1){return`
       <div class="ci360-empty-focus-state">
         <div class="empty-icon-wrap">${n?"📜":"✨"}</div>
         <h3>No tasks found for ${Ke(l.selectedDate)}</h3>
@@ -365,7 +365,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
         `:""}
       </div>
-    `}function Ct(n,h=""){const w=(n.personnelId?.name||n.userId?.name||"").trim(),S=(n.createdByName||n.createdBy?.name||(n.createdBy?.email?n.createdBy.email.split("@")[0]:"")).trim(),A=String(n.createdBy?.role||"").toLowerCase(),L=A==="superadmin"||A==="admin"||/^super\s*admin$/i.test(S);return w&&L?w:S||w||h}function qt(n,h){const w=n.status==="Completed",S=Y(n,h),A=n.completionDateStr||n.dateStr||(n.dueDate?new Date(n.dueDate).toISOString().slice(0,10):h),L=n.assignedDateStr||(n.assignedDate?new Date(n.assignedDate).toISOString().slice(0,10):"")||(n.createdAt?new Date(n.createdAt).toISOString().slice(0,10):""),N=n.status==="In Progress"&&L&&A&&L!==A,y=`pri-${(n.priority||"medium").toLowerCase()}`,M=`status-${(n.status||"pending").toLowerCase().replace(/\s+/g,"-")}`,B=Ct(n);return`
+    `}function At(n,h=""){const w=(n.personnelId?.name||n.userId?.name||"").trim(),S=(n.createdByName||n.createdBy?.name||(n.createdBy?.email?n.createdBy.email.split("@")[0]:"")).trim(),A=String(n.createdBy?.role||"").toLowerCase(),j=A==="superadmin"||A==="admin"||/^super\s*admin$/i.test(S);return w&&j?w:S||w||h}function Nt(n,h){const w=n.status==="Completed",S=J(n,h),A=n.completionDateStr||n.dateStr||(n.dueDate?new Date(n.dueDate).toISOString().slice(0,10):h),j=n.assignedDateStr||(n.assignedDate?new Date(n.assignedDate).toISOString().slice(0,10):"")||(n.createdAt?new Date(n.createdAt).toISOString().slice(0,10):""),O=n.status==="In Progress"&&j&&A&&j!==A,y=`pri-${(n.priority||"medium").toLowerCase()}`,q=`status-${(n.status||"pending").toLowerCase().replace(/\s+/g,"-")}`,N=At(n);return`
       <div class="ci360-task-card ${w?"is-completed":""} ${S?"is-overdue":""}" data-id="${n._id}">
         
         <!-- Completion Checkbox -->
@@ -378,11 +378,11 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         <!-- Main Task Info -->
         <div class="ci360-task-body">
           <div class="ci360-task-title-row">
-            <span class="ci360-task-title">${u(n.title)}</span>
+            <span class="ci360-task-title">${g(n.title)}</span>
           </div>
 
           ${n.description?`
-            <div class="ci360-task-desc">${u(n.description)}</div>
+            <div class="ci360-task-desc">${g(n.description)}</div>
           `:""}
 
           <!-- Metadata Badges -->
@@ -390,18 +390,18 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             <!-- Priority Badge -->
             <span class="ci360-badge ${y}">
               <span class="badge-dot"></span>
-              ${u(n.priority||"Medium")}
+              ${g(n.priority||"Medium")}
             </span>
 
             <!-- Status Badge -->
-            <span class="ci360-badge ${M}">
-              ${u(n.status||"Pending")}
+            <span class="ci360-badge ${q}">
+              ${g(n.status||"Pending")}
             </span>
 
             <!-- Completion Date / Date Span Badge (Always Visible & Prominent) -->
-            ${N?`
-              <span class="ci360-badge completion-badge" style="background:rgba(59,130,246,0.15);color:#3b82f6;border-color:rgba(59,130,246,0.3);" title="In Progress from ${Ke(L)} to ${Ke(A)}">
-                📅 ${Ke(L)} ➔ Due: ${Ke(A)}
+            ${O?`
+              <span class="ci360-badge completion-badge" style="background:rgba(59,130,246,0.15);color:#3b82f6;border-color:rgba(59,130,246,0.3);" title="In Progress from ${Ke(j)} to ${Ke(A)}">
+                📅 ${Ke(j)} ➔ Due: ${Ke(A)}
               </span>
             `:`
               <span class="ci360-badge completion-badge" title="Target Completion Date: ${A}">
@@ -417,16 +417,16 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             `:""}
 
             <!-- Added By Badge (Shows Who Created the Task) -->
-            ${B?`
-              <span class="ci360-badge creator-badge" title="Created / Added by: ${u(B)}">
-                ✍️ Added by: ${u(B)}
+            ${N?`
+              <span class="ci360-badge creator-badge" title="Created / Added by: ${g(N)}">
+                ✍️ Added by: ${g(N)}
               </span>
             `:""}
 
             <!-- Category (Hide if empty or General) -->
             ${n.category&&n.category.trim()&&!["general","#general"].includes(n.category.trim().toLowerCase())?`
               <span class="ci360-badge category-badge">
-                #${u(n.category.replace(/^#/,""))}
+                #${g(n.category.replace(/^#/,""))}
               </span>
             `:""}
 
@@ -438,23 +438,23 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             `:""}
 
             <!-- Superadmin assigned employee name (if different from addedByName) -->
-            ${f&&(n.personnelId?.name||n.userId?.name)&&(n.personnelId?.name||n.userId?.name)!==B?`
+            ${f&&(n.personnelId?.name||n.userId?.name)&&(n.personnelId?.name||n.userId?.name)!==N?`
               <span class="ci360-badge personnel-badge" title="Assigned Employee">
-                👤 Assigned: ${u(n.personnelId?.name||n.userId?.name)}
+                👤 Assigned: ${g(n.personnelId?.name||n.userId?.name)}
               </span>
             `:""}
 
             <!-- Co-Owners Badge (Multiple People) -->
             ${Array.isArray(n.coOwners)&&n.coOwners.length>0?`
-              <span class="ci360-badge coowner-badge" style="background:rgba(0,112,243,0.12);color:var(--accent);border:1px solid rgba(0,112,243,0.25);" title="Co-Owners: ${n.coOwners.map(b=>b.name).filter(Boolean).join(", ")}">
-                👥 Co-Owners: ${u(n.coOwners.map(b=>b.name).filter(Boolean).join(", "))}
+              <span class="ci360-badge coowner-badge" style="background:rgba(0,112,243,0.12);color:var(--accent);border:1px solid rgba(0,112,243,0.25);" title="Co-Owners: ${n.coOwners.map(u=>u.name).filter(Boolean).join(", ")}">
+                👥 Co-Owners: ${g(n.coOwners.map(u=>u.name).filter(Boolean).join(", "))}
               </span>
             `:""}
 
             <!-- Client Badge -->
             ${n.clientName||n.clientId?.name||n.jobId?.clientId?.name?`
-              <span class="ci360-badge client-badge" style="background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.25);" title="Client: ${u(n.clientName||n.clientId?.name||n.jobId?.clientId?.name)}">
-                🏢 ${u(n.clientName||n.clientId?.name||n.jobId?.clientId?.name)}
+              <span class="ci360-badge client-badge" style="background:rgba(16,185,129,0.1);color:#10b981;border:1px solid rgba(16,185,129,0.25);" title="Client: ${g(n.clientName||n.clientId?.name||n.jobId?.clientId?.name)}">
+                🏢 ${g(n.clientName||n.clientId?.name||n.jobId?.clientId?.name)}
               </span>
             `:""}
 
@@ -467,15 +467,15 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
 
           <!-- Image Thumbnails Strip if any -->
-          ${Array.isArray(n.attachments)&&n.attachments.some(b=>b.type&&b.type.startsWith("image/")||b.name&&b.name.match(/\.(png|jpe?g|gif|webp|svg)$/i))?`
+          ${Array.isArray(n.attachments)&&n.attachments.some(u=>u.type&&u.type.startsWith("image/")||u.name&&u.name.match(/\.(png|jpe?g|gif|webp|svg)$/i))?`
             <div class="ci360-task-thumb-strip">
-              ${n.attachments.filter(b=>b.type&&b.type.startsWith("image/")||b.name&&b.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)).slice(0,6).map(b=>`
-                <div class="ci360-att-thumb-box btn-preview-task-att" data-url="${u(b.url)}" data-name="${u(b.name)}" title="${u(b.name)}">
-                  <img src="${u(b.url)}" alt="${u(b.name)}" loading="lazy" />
+              ${n.attachments.filter(u=>u.type&&u.type.startsWith("image/")||u.name&&u.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)).slice(0,6).map(u=>`
+                <div class="ci360-att-thumb-box btn-preview-task-att" data-url="${g(u.url)}" data-name="${g(u.name)}" title="${g(u.name)}">
+                  <img src="${g(u.url)}" alt="${g(u.name)}" loading="lazy" />
                 </div>
               `).join("")}
-              ${n.attachments.filter(b=>b.type&&b.type.startsWith("image/")||b.name&&b.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)).length>6?`
-                <span class="att-more-count">+${n.attachments.filter(b=>b.type&&b.type.startsWith("image/")||b.name&&b.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)).length-6} more</span>
+              ${n.attachments.filter(u=>u.type&&u.type.startsWith("image/")||u.name&&u.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)).length>6?`
+                <span class="att-more-count">+${n.attachments.filter(u=>u.type&&u.type.startsWith("image/")||u.name&&u.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)).length-6} more</span>
               `:""}
             </div>
           `:""}
@@ -492,7 +492,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         </div>
 
       </div>
-    `}function At(){const n=Xt(l.selectedDate,D.weekStartsOn),h=Ke(n[0]),w=Ke(n[6]),S=it(),A=n.flatMap(M=>O(M)),L=new Map;A.forEach(M=>{const B=M._id?String(M._id):JSON.stringify(M);L.set(B,M)});const N=Array.from(L.values()),y=te(N,S);return`
+    `}function It(){const n=Xt(l.selectedDate,D.weekStartsOn),h=Ke(n[0]),w=Ke(n[6]),S=ot(),A=n.flatMap(q=>U(q)),j=new Map;A.forEach(q=>{const N=q._id?String(q._id):JSON.stringify(q);j.set(N,q)});const O=Array.from(j.values()),y=ae(O,S);return`
       <div class="ci360-weekly-planner-section">
         
         <!-- Week Navigator Banner -->
@@ -511,17 +511,17 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
         <!-- 8-Card Modern Weekly Grid (7 Days + Week at a Glance) -->
         <div class="ci360-week-grid modern-grid">
-          ${n.map(M=>{const B=M===S,b=M===l.selectedDate,j=O(M),C=te(j,S),o=new Date(M+"T00:00:00"),i=o.toLocaleDateString("en-US",{weekday:"short"}),e=o.toLocaleDateString("en-US",{weekday:"long"}),s=o.toLocaleDateString("en-US",{month:"short"}),g=o.getDate();return`
-              <div class="ci360-weekly-day-card ${B?"is-today":""} ${b?"is-selected":""}" data-date="${M}">
+          ${n.map(q=>{const N=q===S,u=q===l.selectedDate,B=U(q),C=ae(B,S),o=new Date(q+"T00:00:00"),i=o.toLocaleDateString("en-US",{weekday:"short"}),e=o.toLocaleDateString("en-US",{weekday:"long"}),s=o.toLocaleDateString("en-US",{month:"short"}),b=o.getDate();return`
+              <div class="ci360-weekly-day-card ${N?"is-today":""} ${u?"is-selected":""}" data-date="${q}">
                 
                 <!-- Day Card Header -->
-                <div class="weekly-day-header ${B?"today-banner":""}">
+                <div class="weekly-day-header ${N?"today-banner":""}">
                   <div class="day-badge-box">
                     <span class="day-badge-name">${i}</span>
-                    <span class="day-badge-num">${g}</span>
+                    <span class="day-badge-num">${b}</span>
                   </div>
                   <div class="day-header-meta">
-                    <div class="day-full-name">${e}, ${s} ${g}</div>
+                    <div class="day-full-name">${e}, ${s} ${b}</div>
                     <div class="day-header-stats-row">
                       <span class="day-done-label">${C.completed}/${C.total} Done</span>
                       <div class="day-progress-track">
@@ -529,7 +529,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
                       </div>
                     </div>
                   </div>
-                  <button type="button" class="day-action-clipboard-btn" data-action="add-day" data-date="${M}" title="Add/Manage tasks for ${e}">
+                  <button type="button" class="day-action-clipboard-btn" data-action="add-day" data-date="${q}" title="Add/Manage tasks for ${e}">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                       <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
@@ -539,11 +539,11 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
                 <!-- Day Card Tasks List -->
                 <div class="weekly-day-tasks">
-                  ${j.length===0?`
+                  ${B.length===0?`
                     <div class="weekly-empty-state">
                       <span>No tasks scheduled</span>
                     </div>
-                  `:j.map(x=>{const c=x.status==="Completed",W=(x.priority||"medium").toLowerCase(),K=x.priority?x.priority.charAt(0).toUpperCase()+x.priority.slice(1).toLowerCase():"Medium";return`
+                  `:B.map(x=>{const c=x.status==="Completed",G=(x.priority||"medium").toLowerCase(),W=x.priority?x.priority.charAt(0).toUpperCase()+x.priority.slice(1).toLowerCase():"Medium";return`
                       <div class="weekly-task-item ${c?"done":""}" data-id="${x._id}">
                         <button type="button" class="weekly-check-btn ${c?"checked":""}" data-action="toggle" data-id="${x._id}" title="Mark ${c?"Incomplete":"Complete"}">
                           ${c?`
@@ -552,11 +552,11 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
                             </svg>
                           `:""}
                         </button>
-                        <span class="weekly-task-title ${c?"strike":""}" data-action="edit" data-id="${x._id}" title="${u(x.title)}">
-                          ${u(x.title)}
+                        <span class="weekly-task-title ${c?"strike":""}" data-action="edit" data-id="${x._id}" title="${g(x.title)}">
+                          ${g(x.title)}
                         </span>
-                        <span class="weekly-pri-badge pri-${W}">
-                          ${K}
+                        <span class="weekly-pri-badge pri-${G}">
+                          ${W}
                         </span>
                       </div>
                     `}).join("")}
@@ -616,7 +616,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         </div>
 
       </div>
-    `}function Ye(){const n=Xt(l.selectedDate,D.weekStartsOn),h=Ot(n[0]),w=Ot(n[6]),S=it(),A=l.reportPersonnelId||"all",L=l.personnelList.find(o=>String(o._id)===String(A)),N=L?L.name:"",y=l.tasks.filter(o=>{if(o.isDeleted===!0)return!1;const i=o.completionDateStr||o.dateStr||(o.dueDate?new Date(o.dueDate).toISOString().slice(0,10):""),e=o.assignedDateStr||(o.assignedDate?new Date(o.assignedDate).toISOString().slice(0,10):"")||i;if(!(o.status==="In Progress"&&e&&i?n.some(g=>g>=e&&g<=i):n.includes(i)||n.includes(e)))return!1;if(A!=="all"){const g=String(o.personnelId?._id||o.personnelId||""),x=Array.isArray(o.coOwners)&&o.coOwners.some(c=>String(c.personnelId?._id||c.personnelId||c.userId?._id||c.userId||"")===String(A));return g===String(A)||x}return!0}),M=y.length,B=y.filter(o=>o.status==="Completed").length,b=y.filter(o=>o.status==="In Progress").length,j=M>0?Math.round(B/M*100):0,C={Urgent:0,High:0,Medium:0,Low:0};return y.forEach(o=>{const i=o.priority||"Medium";C[i]!==void 0&&C[i]++}),`
+    `}function Ye(){const n=Xt(l.selectedDate,D.weekStartsOn),h=Ht(n[0]),w=Ht(n[6]),S=ot(),A=l.reportPersonnelId||"all",j=l.personnelList.find(o=>String(o._id)===String(A)),O=j?j.name:"",y=l.tasks.filter(o=>{if(o.isDeleted===!0)return!1;const i=o.completionDateStr||o.dateStr||(o.dueDate?new Date(o.dueDate).toISOString().slice(0,10):""),e=o.assignedDateStr||(o.assignedDate?new Date(o.assignedDate).toISOString().slice(0,10):"")||i;if(!(o.status==="In Progress"&&e&&i?n.some(b=>b>=e&&b<=i):n.includes(i)||n.includes(e)))return!1;if(A!=="all"){const b=String(o.personnelId?._id||o.personnelId||""),x=Array.isArray(o.coOwners)&&o.coOwners.some(c=>String(c.personnelId?._id||c.personnelId||c.userId?._id||c.userId||"")===String(A));return b===String(A)||x}return!0}),q=y.length,N=y.filter(o=>o.status==="Completed").length,u=y.filter(o=>o.status==="In Progress").length,B=q>0?Math.round(N/q*100):0,C={Urgent:0,High:0,Medium:0,Low:0};return y.forEach(o=>{const i=o.priority||"Medium";C[i]!==void 0&&C[i]++}),`
       <div class="ci360-report-section">
         
         <div class="ci360-report-banner" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
@@ -624,8 +624,8 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             <h2 style="font-size:22px;margin:0 0 4px">Weekly Productivity Report</h2>
             <div style="font-size:13px;color:var(--text-3);display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span>Week Period: ${h} – ${w}</span>
-              ${A!=="all"&&N?`
-                <span class="badge blue" style="font-size:11.5px;padding:2px 8px;font-weight:700;">👤 Employee: ${u(N)}</span>
+              ${A!=="all"&&O?`
+                <span class="badge blue" style="font-size:11.5px;padding:2px 8px;font-weight:700;">👤 Employee: ${g(O)}</span>
               `:`
                 <span class="badge gray" style="font-size:11.5px;padding:2px 8px;font-weight:600;">👥 All Team Members</span>
               `}
@@ -640,7 +640,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
                   <option value="all" ${A==="all"?"selected":""}>👥 All Team Members</option>
                   ${l.personnelList.map(o=>`
                     <option value="${o._id}" ${String(o._id)===String(A)?"selected":""}>
-                      👤 ${u(o.name)} (${u(o.department||o.role||"Member")})
+                      👤 ${g(o.name)} (${g(o.department||o.role||"Member")})
                     </option>
                   `).join("")}
                 </select>
@@ -660,19 +660,19 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         <div class="ci360-report-kpis">
           <div class="card kpi">
             <span class="label">Total Weekly Tasks</span>
-            <span class="value" style="font-size:28px">${M}</span>
+            <span class="value" style="font-size:28px">${q}</span>
           </div>
           <div class="card kpi">
             <span class="label">Completed Tasks</span>
-            <span class="value" style="font-size:28px;color:var(--green-500)">${B}</span>
+            <span class="value" style="font-size:28px;color:var(--green-500)">${N}</span>
           </div>
           <div class="card kpi">
             <span class="label">In Progress</span>
-            <span class="value" style="font-size:28px;color:var(--amber-500)">${b}</span>
+            <span class="value" style="font-size:28px;color:var(--amber-500)">${u}</span>
           </div>
           <div class="card kpi">
             <span class="label">Weekly Completion</span>
-            <span class="value" style="font-size:28px;color:var(--brand-600)">${j}%</span>
+            <span class="value" style="font-size:28px;color:var(--brand-600)">${B}%</span>
           </div>
         </div>
 
@@ -692,7 +692,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
                 </tr>
               </thead>
               <tbody>
-                ${n.map(o=>{const i=O(o),e=te(i,S);return`
+                ${n.map(o=>{const i=U(o),e=ae(i,S);return`
                     <tr>
                       <td><strong>${Wa(o)}</strong></td>
                       <td>${Ke(o)}</td>
@@ -738,18 +738,18 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         </div>
 
       </div>
-    `}function It(){const n=document.getElementById("btnViewDaily"),h=document.getElementById("btnViewWeekly"),w=document.getElementById("btnViewReport");n&&(n.onclick=()=>{l.viewMode="daily",oe()}),h&&(h.onclick=()=>{l.viewMode="weekly",oe()}),w&&(w.onclick=()=>{l.viewMode="report",oe()});const S=document.getElementById("btnPrevDay"),A=document.getElementById("btnNextDay"),L=document.getElementById("btnJumpToday"),N=document.getElementById("hiddenDateInput"),y=document.getElementById("datePickerBadge");S&&(S.onclick=()=>{l.selectedDate=ia(l.selectedDate,-1),oe()}),A&&(A.onclick=()=>{l.selectedDate=ia(l.selectedDate,1),oe()}),L&&(L.onclick=()=>{l.selectedDate=it(),oe()}),y&&N&&(y.onclick=()=>{try{typeof N.showPicker=="function"?N.showPicker():N.focus()}catch{N.focus()}},N.onchange=c=>{c.target.value&&(l.selectedDate=c.target.value,oe())});const M=document.getElementById("admTeamSelect");M&&(M.onchange=c=>{l.selectedPersonnelId=c.target.value,oe()});const B=document.getElementById("btnOpenAddTaskModal");B&&(B.onclick=()=>{if(!p&&l.selectedDate<it()){$("Cannot add tasks on previous dates. Please select Today or a future date to schedule a new task.",!0);return}Ge()});const b=document.getElementById("btnOpenRecentModal");b&&(b.onclick=()=>{Ce()});const j=document.getElementById("btnPlannerActionsMenu"),C=document.getElementById("plannerActionsDropdown");j&&C&&(j.onclick=c=>{c.stopPropagation(),C.classList.toggle("hidden")},document.addEventListener("click",c=>{!C.contains(c.target)&&c.target!==j&&C.classList.add("hidden")}));const o=document.getElementById("btnActionImport");o&&(o.onclick=()=>{C?.classList.add("hidden"),Dt()});const i=document.getElementById("btnActionExportPng");i&&(i.onclick=()=>{C?.classList.add("hidden"),ze()});const e=document.getElementById("btnActionExportPdf");e&&(e.onclick=()=>{C?.classList.add("hidden"),kt()});const s=document.getElementById("btnActionAdminReport");s&&(s.onclick=()=>{C?.classList.add("hidden"),_t()});const g=document.getElementById("btnActionBackup");g&&(g.onclick=()=>{C?.classList.add("hidden"),E()});const x=document.getElementById("btnActionSettings");x&&(x.onclick=()=>{C?.classList.add("hidden"),ne()})}function Bt(n){if(l.viewMode==="daily"){document.querySelectorAll(".filter-pill").forEach(e=>{e.onclick=()=>{l.filterStatus=e.dataset.f,oe()}});const h=document.getElementById("plannerTaskSearchInp");h&&(h.oninput=e=>{const s=e.target.value;l.searchQuery=s;const g=e.target.selectionStart;oe();const x=document.getElementById("plannerTaskSearchInp");if(x&&(x.focus(),g!==null))try{x.setSelectionRange(g,g)}catch{}});const w=document.getElementById("btnClearSearch");w&&(w.onclick=()=>{l.searchQuery="",oe()});const S=document.getElementById("btnFocusAddTask");S&&(S.onclick=()=>{Ge(null,l.selectedDate)});const A=document.getElementById("btnEmptyStateAddTask");A&&(A.onclick=()=>{Ge(null,l.selectedDate)});const L=document.getElementById("quickAddTitleInp"),N=document.getElementById("quickAddCompletionDate"),y=document.getElementById("quickAddPriority"),M=document.getElementById("quickAddCategory"),B=document.getElementById("btnQuickAddSubmit"),b=async()=>{const e=it();if(!p&&l.selectedDate<e){$("Cannot add tasks on previous dates. You can only view, edit, or mark existing tasks complete.",!0);return}const s=(L?.value||"").trim();if(!s){$("Please enter a task title",!0),L?.focus();return}const g=(N?.value||"").trim()||l.selectedDate;if(!p&&g<e){$("Cannot set completion date on a previous date.",!0);return}try{const x={title:s,assignedDate:l.selectedDate,assignedDateStr:l.selectedDate,dateStr:g,completionDate:g,completionDateStr:g,dueDate:g,priority:y?.value||D.defaultPriority,category:M?.value&&!["general","#general"].includes(M.value.toLowerCase())?M.value:"",status:"Pending"};if(f){const W=document.getElementById("quickAddAssignee")?.value;W==="all"?(x.assignAll=!0,x.personnelId="all"):W==="me"||!W?x.personnelId=null:W?x.personnelId=W:l.selectedPersonnelId!=="all"&&(x.personnelId=l.selectedPersonnelId)}const c=await $e("/tasks",x);l.tasks.unshift(c),$("Task added to today's focus! ✨"),L&&(L.value="",L.focus()),oe()}catch(x){$(x.message,!0)}};B&&(B.onclick=b),L&&(L.onkeydown=e=>{e.key==="Enter"&&b()}),document.querySelectorAll('[data-action="toggle-emp-group"]').forEach(e=>{e.onclick=()=>{const s=e.dataset.empKey;l.collapsedEmployees[s]=!l.collapsedEmployees[s],oe()}});const j=document.getElementById("btnToggleEmpGrouping");j&&(j.onclick=()=>{l.groupByEmployee=!l.groupByEmployee,oe()});const C=document.getElementById("btnExpandAllEmp");C&&(C.onclick=()=>{l.collapsedEmployees={},oe()});const o=document.getElementById("btnCollapseAllEmp");o&&(o.onclick=()=>{document.querySelectorAll(".ci360-emp-group-card").forEach(e=>{const s=e.dataset.empKey;s&&(l.collapsedEmployees[s]=!0)}),oe()});const i=document.getElementById("btnEmptyStateImport");i&&(i.onclick=()=>Dt())}if(l.viewMode==="weekly"){const h=document.getElementById("btnPrevWeek"),w=document.getElementById("btnNextWeek"),S=document.getElementById("btnThisWeek");h&&(h.onclick=()=>{l.selectedDate=ia(l.selectedDate,-7),oe()}),w&&(w.onclick=()=>{l.selectedDate=ia(l.selectedDate,7),oe()}),S&&(S.onclick=()=>{l.selectedDate=it(),oe()}),document.querySelectorAll(".day-col-header").forEach(A=>{A.onclick=()=>{l.selectedDate=A.dataset.date,l.viewMode="daily",oe()}}),document.querySelectorAll('[data-action="add-day"]').forEach(A=>{A.onclick=()=>{Ge(null,A.dataset.date)}})}if(l.viewMode==="report"){const h=document.getElementById("selectWeeklyReportEmployee");h&&(h.onchange=A=>{l.reportPersonnelId=A.target.value,oe()});const w=document.getElementById("btnDownloadWeeklyPdf");w&&(w.onclick=()=>kt({personnelId:l.reportPersonnelId||"all"}));const S=document.getElementById("btnOpenAdminReportModal");S&&(S.onclick=()=>_t())}r.querySelectorAll('[data-action="toggle"]').forEach(h=>{h.onclick=async w=>{w.stopPropagation();const S=h.dataset.id;await pt(S)}}),r.querySelectorAll('[data-action="edit"]').forEach(h=>{h.onclick=w=>{w.stopPropagation();const S=h.dataset.id,A=l.tasks.find(L=>L._id===S);A&&Ge(A)}}),r.querySelectorAll('[data-action="delete"]').forEach(h=>{h.onclick=async w=>{w.stopPropagation();const S=h.dataset.id;await Ft(S)}}),r.querySelectorAll(".btn-preview-task-att").forEach(h=>{h.onclick=w=>{w.stopPropagation();const S=h.dataset.url,A=h.dataset.name;S&&Ba({url:S,name:A})}}),r.querySelectorAll(".btn-view-task-atts").forEach(h=>{h.onclick=w=>{w.stopPropagation();const S=h.dataset.id,A=l.tasks.find(L=>L._id===S);A&&Ge(A)}})}async function pt(n){const h=l.tasks.find(S=>S._id===n);if(!h)return;const w=h.status!=="Completed";try{const S=await ft(`/tasks/${n}/toggle`,{}),A=l.tasks.findIndex(L=>L._id===n);A!==-1&&(l.tasks[A]=S),w?(D.soundEnabled&&Ka(),$("Task marked as completed! 🎉")):$("Task reopened as pending."),oe()}catch(S){$(S.message,!0)}}async function Ft(n){const h=l.tasks.find(w=>w._id===n);if(h&&confirm(`Are you sure you want to remove "${h.title}" from your planner?
-(It will be safely retained in the database archive.)`))try{await ht(`/tasks/${n}`),l.tasks=l.tasks.filter(w=>w._id!==n),$("Task removed from planner (safely stored in database archive)"),oe()}catch(w){$(w.message,!0)}}function He(n,h){const w=document.querySelector(".ci360-emoji-palette");if(w){const g=w._ownerBtn===n;if(w.remove(),g)return}const S=[{name:"Smileys & Emotions",icon:"😀",emojis:["😀","😃","😄","😁","😆","😅","😂","🤣","🥲","🥹","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😗","😙","😚","😋","😛","😝","😜","🤪","🤨","🧐","🤓","😎","🥸","🤩","🥳","😏","😒","😞","😔","😟","😕","🙁","☹️","😣","😖","😫","😩","🥺","😢","😭","😤","😠","😡","🤬","🤯","😳","🥵","🥶","😱","😨","😰","😥","😓","🤗","🤔","🫣","🤭","🫢","🫡","🤫","🤥","😶","🫥","😐","😑","😬","🙄","😯","😦","😧","😮","😲","🥱","😴","🤤","😪","😵","😵‍💫","🤐","🥴","🤢","🤮","🤧","😷","🤒","🤕","🤑","🤠","😈","👿","👹","👺","🤡","💩","👻","💀","☠️","👽","👾","🤖","🎃"]},{name:"Hands & People",icon:"👋",emojis:["👋","🤚","🖐️","✋","🖖","🫱","🫲","🫳","🫴","👌","🤌","🤏","✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","🖕","👇","☝️","🫵","👍","👎","✊","👊","🤛","🤜","👏","🙌","🫶","👐","🤲","🤝","🙏","✍️","💅","🤳","💪","🦾","🦵","🦶","👂","🦻","👃","🧠","🫀","🫁","🦷","🦴","👀","👁️","👅","👄","🫦","👶","🧒","👦","👧","🧑","👨","👩","🧓","👴","👵","🙋","💁","🙅","🙆","🙇","🤦","🤷","👮","🕵️","💂","🥷","👷","🤴","👸","👳","👲","🧕","🤵","👰","🤰","🤱","👼","🎅","🤶","🦸","🦹","🧙","🧚","🧛","🧜","🧝","🧞","🧟"]},{name:"Hearts & Expressions",icon:"❤️",emojis:["❤️","🩷","🧡","💛","💚","💙","🩵","💜","🤎","🖤","🩶","🤍","💔","❤️‍🔥","❤️‍🩹","❣️","💕","💞","💓","💗","💖","💘","💝","💟","💋","💌","💯","💢","💥","💫","💦","💨","🕳️","💣","💬","👁️‍🗨️","🗨️","🗯️","💭","💤"]},{name:"Animals & Nature",icon:"🐶",emojis:["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐻‍❄️","🐨","🐯","🦁","🐮","🐷","🐽","🐸","🐵","🙈","🙉","🙊","🐒","🐔","🐧","🐦","🐤","🐣","🐥","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🪱","🐛","🦋","🐌","🐞","🐜","🪰","🪲","🪳","🦟","🦗","🕷️","🕸️","🐢","🐍","🦎","🦖","🦕","🐙","🦑","🦐","🦞","🦀","🐡","🐠","🐟","🐬","🐳","🐋","🦈","🦭","🐊","🐅","🐆","🦓","🦍","🦧","🐘","🦛","🦏","🐪","🐫","🦒","🦘","🦬","🐃","🐂","🐄","🐎","🐖","🐏","🐑","🦙","🐐","🦌","🐕","🐩","🦮","🐈","🪶","🐓","🦃","🦤","🦚","🦜","🦢","🦩","🕊️","🐇","🦝","🦨","🦡","🦫","🦦","🦥","🐁","🐀","🐿️","🦔","🐾","🌲","🌳","🌴","🌵","🌾","🌿","☘️","🍀","🍁","🍂","🍃","🌸","🌺","🌻","🌹","🥀","🌷","🌼","💐","🍄","🌍","🌎","🌏","🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘","🌙","🌚","🌛","🌜","☀️","🌞","⭐","🌟","🌠","☁️","⛅","⛈️","🌧️","🌩️","🌈","⚡","❄️","🔥","💧","🌊"]},{name:"Food & Drink",icon:"🍔",emojis:["🍏","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🍆","🥑","🥦","🥬","🥒","🌶️","🫑","🌽","🥕","🫒","🧄","🧅","🥔","🍠","🥐","🥯","🍞","🥖","🥨","🧀","🥚","🍳","🧈","🥞","🧇","🥓","🥩","🍗","🍖","🦴","🌭","🍔","🍟","🍕","🫓","🥪","🥙","🧆","🌮","🌯","🫔","🥗","🥘","🫕","🥫","🍝","🍜","🍲","🍛","🍣","🍱","🥟","🦪","🍤","🍙","🍚","🍘","🍥","🥠","🥮","🍢","🍡","🍧","🍨","🍦","🥧","🧁","🍰","🎂","🍮","🍭","🍬","🍫","🍿","🍩","🍪","🌰","🥜","🍯","🥛","🍼","🫖","☕","🍵","🧃","🥤","🧋","🍶","🍺","🍻","🥂","🍷","🥃","🍸","🍹","🧉","🍾","🧊"]},{name:"Activities & Celebration",icon:"🎉",emojis:["⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🥏","🎱","🪀","🏓","🏸","🏒","🏑","🥍","🏏","🪃","🥅","⛳","🪁","🏹","🎣","🤿","🥊","🥋","🎽","🛹","🛼","🛷","⛸️","🥌","🎿","⛷️","🏂","🪂","🏋️","🤼","🤸","⛹️","🤺","🏇","🧘","🏄","🏊","🤽","🚣","🧗","🚴","🏆","🥇","🥈","🥉","🏅","🎖️","🏵️","🎗️","🎫","🎟️","🎪","🤹","🎭","🩰","🎨","🎬","🎤","🎧","🎼","🎹","🥁","🪘","🎷","🎺","🎸","🪕","🎻","🎲","♟️","🎯","🎳","🎮","🎰","🧩","🎉","🎊","🎈","🎁","🎀","🪅","🪩"]},{name:"Work & Objects",icon:"🚀",emojis:["🚀","✈️","🚗","🚕","🚌","🏠","🏢","⌚","📱","💻","⌨️","🖥️","🖨️","🖱️","💾","📷","📹","🎥","📞","📺","🎙️","⏱️","⏰","🕰️","⌛","⏳","🔋","🔌","💡","🔦","🕯️","💸","💵","🪙","💰","💳","💎","⚖️","🧰","🔧","🔨","🛠️","⚙️","🧲","🔑","🗝️","🚪","🛍️","🛒","✉️","📧","📨","📩","📤","📥","📦","📮","✏️","✒️","🖋️","🖊️","🖌️","🖍️","📝","💼","📁","📂","🗂️","📅","📆","🗒️","🗓️","📇","📈","📉","📊","📋","📌","📍","📎","🖇️","📏","📐","✂️","🗃️","🗄️","🗑️","🔒","🔓","🔐"]},{name:"Symbols & Flags",icon:"✅",emojis:["✅","☑️","✔️","❌","❎","⚠️","❗","❕","❓","❔","‼️","⁉️","➕","➖","➗","✖️","♾️","💲","💱","™️","©️","®️","〰️","➰","➿","🔚","🔙","🔛","🔝","🔜","🔴","🟠","🟡","🟢","🔵","🟣","⚫","⚪","🟤","🔺","🔻","🔸","🔹","🔶","🔷","🔳","🔲","▪️","▫️","◼️","◻️","🟥","🟧","🟨","🟩","🟦","🟪","⬛","⬜","🟫","🔊","🔇","🔉","📢","📣","🔔","🔕","♠️","♣️","♥️","♦️","🃏","🕐","🕑","🕒","🕓","🕔","🕕","🕖","🕗","🕘","🕙","🕚","🕛","🏳️","🏴","🏁","🚩","🏳️‍🌈","🏳️‍⚧️","🇮🇳","🇺🇸","🇬🇧","🇦🇪","🇸🇬","🇨🇦","🇦🇺","🇩🇪","🇫🇷","🇯🇵"]}],A={"😢":"cry sad tear","😭":"cry sobbing crying loud tears","🥹":"cry happy tear holding back","😿":"cry cat sad","😥":"sad sweat relieved","😰":"anxious sweat","😔":"sad pensive","😞":"disappointed sad","💔":"broken heart sad","🖕":"middle finger fuck rude hand","👍":"thumbs up ok good yes","👎":"thumbs down bad no","🙏":"pray please thanks namaste","👏":"clap applause","🙌":"hands celebrate","💪":"muscle strong gym","😂":"laugh joy funny lol","🤣":"rofl laugh funny","😀":"smile happy grin","😍":"love heart eyes","🥰":"love hearts","😘":"kiss love","😎":"cool sunglasses","😡":"angry mad rage","🤬":"swear angry curse","😠":"angry","🤯":"mind blown","🥳":"party celebrate birthday","🔥":"fire hot lit","🚀":"rocket launch fast","✅":"check done yes complete","❌":"cross no wrong cancel","⚠️":"warning alert","❤️":"heart love red","💯":"100 hundred perfect","🎉":"party celebrate","☕":"coffee tea break","💼":"work briefcase office","📌":"pin note","📝":"note write memo","📅":"calendar date schedule","⏰":"alarm clock time","💰":"money bag cash","🇮🇳":"india flag","🇺🇸":"usa flag"};let L=0,N="";const y=document.createElement("div");y.className="ci360-emoji-palette",y._ownerBtn=n;function M(){const g=N.trim().toLowerCase();return g?Array.from(new Set(S.flatMap(c=>c.emojis))).filter(c=>{const W=A[c]||"",K=S.some(z=>z.emojis.includes(c)&&z.name.toLowerCase().includes(g));return W.includes(g)||K||c===g}):S[L].emojis}function B(){const g=y.querySelector(".ci360-emoji-grid");if(!g)return;const x=M();g.innerHTML=x.length?x.map(c=>`<button type="button" class="ci360-emoji-cell" data-emoji="${c}">${c}</button>`).join(""):'<div style="grid-column:1/-1;text-align:center;padding:16px;font-size:12px;color:var(--text-3);">No matching emoji</div>',g.querySelectorAll(".ci360-emoji-cell").forEach(c=>{c.onclick=W=>{W.stopPropagation();const K=c.dataset.emoji;if(h&&K){const z=h.value||"",_=typeof h.selectionStart=="number"?h.selectionStart:z.length,re=typeof h.selectionEnd=="number"?h.selectionEnd:z.length;h.value=z.slice(0,_)+K+z.slice(re);const fe=_+K.length;h.focus(),typeof h.setSelectionRange=="function"&&h.setSelectionRange(fe,fe)}y.remove(),document.removeEventListener("mousedown",s)}})}function b(){y.innerHTML=`
+    `}function Dt(){const n=document.getElementById("btnViewDaily"),h=document.getElementById("btnViewWeekly"),w=document.getElementById("btnViewReport");n&&(n.onclick=()=>{l.viewMode="daily",oe()}),h&&(h.onclick=()=>{l.viewMode="weekly",oe()}),w&&(w.onclick=()=>{l.viewMode="report",oe()});const S=document.getElementById("btnPrevDay"),A=document.getElementById("btnNextDay"),j=document.getElementById("btnJumpToday"),O=document.getElementById("hiddenDateInput"),y=document.getElementById("datePickerBadge");S&&(S.onclick=()=>{l.selectedDate=ia(l.selectedDate,-1),oe()}),A&&(A.onclick=()=>{l.selectedDate=ia(l.selectedDate,1),oe()}),j&&(j.onclick=()=>{l.selectedDate=ot(),oe()}),y&&O&&(y.onclick=()=>{try{typeof O.showPicker=="function"?O.showPicker():O.focus()}catch{O.focus()}},O.onchange=c=>{c.target.value&&(l.selectedDate=c.target.value,oe())});const q=document.getElementById("admTeamSelect");q&&(q.onchange=c=>{l.selectedPersonnelId=c.target.value,oe()});const N=document.getElementById("btnOpenAddTaskModal");N&&(N.onclick=()=>{if(!p&&l.selectedDate<ot()){$("Cannot add tasks on previous dates. Please select Today or a future date to schedule a new task.",!0);return}We()});const u=document.getElementById("btnOpenRecentModal");u&&(u.onclick=()=>{Ie()});const B=document.getElementById("btnPlannerActionsMenu"),C=document.getElementById("plannerActionsDropdown");B&&C&&(B.onclick=c=>{c.stopPropagation(),C.classList.toggle("hidden")},document.addEventListener("click",c=>{!C.contains(c.target)&&c.target!==B&&C.classList.add("hidden")}));const o=document.getElementById("btnActionImport");o&&(o.onclick=()=>{C?.classList.add("hidden"),_t()});const i=document.getElementById("btnActionExportPng");i&&(i.onclick=()=>{C?.classList.add("hidden"),Le()});const e=document.getElementById("btnActionExportPdf");e&&(e.onclick=()=>{C?.classList.add("hidden"),St()});const s=document.getElementById("btnActionAdminReport");s&&(s.onclick=()=>{C?.classList.add("hidden"),Et()});const b=document.getElementById("btnActionBackup");b&&(b.onclick=()=>{C?.classList.add("hidden"),E()});const x=document.getElementById("btnActionSettings");x&&(x.onclick=()=>{C?.classList.add("hidden"),ie()})}function Ot(n){if(l.viewMode==="daily"){document.querySelectorAll(".filter-pill").forEach(e=>{e.onclick=()=>{l.filterStatus=e.dataset.f,oe()}});const h=document.getElementById("plannerTaskSearchInp");h&&(h.oninput=e=>{const s=e.target.value;l.searchQuery=s;const b=e.target.selectionStart;oe();const x=document.getElementById("plannerTaskSearchInp");if(x&&(x.focus(),b!==null))try{x.setSelectionRange(b,b)}catch{}});const w=document.getElementById("btnClearSearch");w&&(w.onclick=()=>{l.searchQuery="",oe()});const S=document.getElementById("btnFocusAddTask");S&&(S.onclick=()=>{We(null,l.selectedDate)});const A=document.getElementById("btnEmptyStateAddTask");A&&(A.onclick=()=>{We(null,l.selectedDate)});const j=document.getElementById("quickAddTitleInp"),O=document.getElementById("quickAddCompletionDate"),y=document.getElementById("quickAddPriority"),q=document.getElementById("quickAddCategory"),N=document.getElementById("btnQuickAddSubmit"),u=async()=>{const e=ot();if(!p&&l.selectedDate<e){$("Cannot add tasks on previous dates. You can only view, edit, or mark existing tasks complete.",!0);return}const s=(j?.value||"").trim();if(!s){$("Please enter a task title",!0),j?.focus();return}const b=(O?.value||"").trim()||l.selectedDate;if(!p&&b<e){$("Cannot set completion date on a previous date.",!0);return}try{const x={title:s,assignedDate:l.selectedDate,assignedDateStr:l.selectedDate,dateStr:b,completionDate:b,completionDateStr:b,dueDate:b,priority:y?.value||D.defaultPriority,category:q?.value&&!["general","#general"].includes(q.value.toLowerCase())?q.value:"",status:"Pending"};if(f){const G=document.getElementById("quickAddAssignee")?.value;G==="all"?(x.assignAll=!0,x.personnelId="all"):G==="me"||!G?x.personnelId=null:G?x.personnelId=G:l.selectedPersonnelId!=="all"&&(x.personnelId=l.selectedPersonnelId)}const c=await Ae("/tasks",x);l.tasks.unshift(c),$("Task added to today's focus! ✨"),j&&(j.value="",j.focus()),oe()}catch(x){$(x.message,!0)}};N&&(N.onclick=u),j&&(j.onkeydown=e=>{e.key==="Enter"&&u()}),document.querySelectorAll('[data-action="toggle-emp-group"]').forEach(e=>{e.onclick=()=>{const s=e.dataset.empKey;l.collapsedEmployees[s]=!l.collapsedEmployees[s],oe()}});const B=document.getElementById("btnToggleEmpGrouping");B&&(B.onclick=()=>{l.groupByEmployee=!l.groupByEmployee,oe()});const C=document.getElementById("btnExpandAllEmp");C&&(C.onclick=()=>{l.collapsedEmployees={},oe()});const o=document.getElementById("btnCollapseAllEmp");o&&(o.onclick=()=>{document.querySelectorAll(".ci360-emp-group-card").forEach(e=>{const s=e.dataset.empKey;s&&(l.collapsedEmployees[s]=!0)}),oe()});const i=document.getElementById("btnEmptyStateImport");i&&(i.onclick=()=>_t())}if(l.viewMode==="weekly"){const h=document.getElementById("btnPrevWeek"),w=document.getElementById("btnNextWeek"),S=document.getElementById("btnThisWeek");h&&(h.onclick=()=>{l.selectedDate=ia(l.selectedDate,-7),oe()}),w&&(w.onclick=()=>{l.selectedDate=ia(l.selectedDate,7),oe()}),S&&(S.onclick=()=>{l.selectedDate=ot(),oe()}),document.querySelectorAll(".day-col-header").forEach(A=>{A.onclick=()=>{l.selectedDate=A.dataset.date,l.viewMode="daily",oe()}}),document.querySelectorAll('[data-action="add-day"]').forEach(A=>{A.onclick=()=>{We(null,A.dataset.date)}})}if(l.viewMode==="report"){const h=document.getElementById("selectWeeklyReportEmployee");h&&(h.onchange=A=>{l.reportPersonnelId=A.target.value,oe()});const w=document.getElementById("btnDownloadWeeklyPdf");w&&(w.onclick=()=>St({personnelId:l.reportPersonnelId||"all"}));const S=document.getElementById("btnOpenAdminReportModal");S&&(S.onclick=()=>Et())}r.querySelectorAll('[data-action="toggle"]').forEach(h=>{h.onclick=async w=>{w.stopPropagation();const S=h.dataset.id;await bt(S)}}),r.querySelectorAll('[data-action="edit"]').forEach(h=>{h.onclick=w=>{w.stopPropagation();const S=h.dataset.id,A=l.tasks.find(j=>j._id===S);A&&We(A)}}),r.querySelectorAll('[data-action="delete"]').forEach(h=>{h.onclick=async w=>{w.stopPropagation();const S=h.dataset.id;await Pt(S)}}),r.querySelectorAll(".btn-preview-task-att").forEach(h=>{h.onclick=w=>{w.stopPropagation();const S=h.dataset.url,A=h.dataset.name;S&&Ba({url:S,name:A})}}),r.querySelectorAll(".btn-view-task-atts").forEach(h=>{h.onclick=w=>{w.stopPropagation();const S=h.dataset.id,A=l.tasks.find(j=>j._id===S);A&&We(A)}})}async function bt(n){const h=l.tasks.find(S=>S._id===n);if(!h)return;const w=h.status!=="Completed";try{const S=await ht(`/tasks/${n}/toggle`,{}),A=l.tasks.findIndex(j=>j._id===n);A!==-1&&(l.tasks[A]=S),w?(D.soundEnabled&&Ka(),$("Task marked as completed! 🎉")):$("Task reopened as pending."),oe()}catch(S){$(S.message,!0)}}async function Pt(n){const h=l.tasks.find(w=>w._id===n);if(h&&confirm(`Are you sure you want to remove "${h.title}" from your planner?
+(It will be safely retained in the database archive.)`))try{await xt(`/tasks/${n}`),l.tasks=l.tasks.filter(w=>w._id!==n),$("Task removed from planner (safely stored in database archive)"),oe()}catch(w){$(w.message,!0)}}function Ge(n,h){const w=document.querySelector(".ci360-emoji-palette");if(w){const b=w._ownerBtn===n;if(w.remove(),b)return}const S=[{name:"Smileys & Emotions",icon:"😀",emojis:["😀","😃","😄","😁","😆","😅","😂","🤣","🥲","🥹","😊","😇","🙂","🙃","😉","😌","😍","🥰","😘","😗","😙","😚","😋","😛","😝","😜","🤪","🤨","🧐","🤓","😎","🥸","🤩","🥳","😏","😒","😞","😔","😟","😕","🙁","☹️","😣","😖","😫","😩","🥺","😢","😭","😤","😠","😡","🤬","🤯","😳","🥵","🥶","😱","😨","😰","😥","😓","🤗","🤔","🫣","🤭","🫢","🫡","🤫","🤥","😶","🫥","😐","😑","😬","🙄","😯","😦","😧","😮","😲","🥱","😴","🤤","😪","😵","😵‍💫","🤐","🥴","🤢","🤮","🤧","😷","🤒","🤕","🤑","🤠","😈","👿","👹","👺","🤡","💩","👻","💀","☠️","👽","👾","🤖","🎃"]},{name:"Hands & People",icon:"👋",emojis:["👋","🤚","🖐️","✋","🖖","🫱","🫲","🫳","🫴","👌","🤌","🤏","✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","🖕","👇","☝️","🫵","👍","👎","✊","👊","🤛","🤜","👏","🙌","🫶","👐","🤲","🤝","🙏","✍️","💅","🤳","💪","🦾","🦵","🦶","👂","🦻","👃","🧠","🫀","🫁","🦷","🦴","👀","👁️","👅","👄","🫦","👶","🧒","👦","👧","🧑","👨","👩","🧓","👴","👵","🙋","💁","🙅","🙆","🙇","🤦","🤷","👮","🕵️","💂","🥷","👷","🤴","👸","👳","👲","🧕","🤵","👰","🤰","🤱","👼","🎅","🤶","🦸","🦹","🧙","🧚","🧛","🧜","🧝","🧞","🧟"]},{name:"Hearts & Expressions",icon:"❤️",emojis:["❤️","🩷","🧡","💛","💚","💙","🩵","💜","🤎","🖤","🩶","🤍","💔","❤️‍🔥","❤️‍🩹","❣️","💕","💞","💓","💗","💖","💘","💝","💟","💋","💌","💯","💢","💥","💫","💦","💨","🕳️","💣","💬","👁️‍🗨️","🗨️","🗯️","💭","💤"]},{name:"Animals & Nature",icon:"🐶",emojis:["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐻‍❄️","🐨","🐯","🦁","🐮","🐷","🐽","🐸","🐵","🙈","🙉","🙊","🐒","🐔","🐧","🐦","🐤","🐣","🐥","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🪱","🐛","🦋","🐌","🐞","🐜","🪰","🪲","🪳","🦟","🦗","🕷️","🕸️","🐢","🐍","🦎","🦖","🦕","🐙","🦑","🦐","🦞","🦀","🐡","🐠","🐟","🐬","🐳","🐋","🦈","🦭","🐊","🐅","🐆","🦓","🦍","🦧","🐘","🦛","🦏","🐪","🐫","🦒","🦘","🦬","🐃","🐂","🐄","🐎","🐖","🐏","🐑","🦙","🐐","🦌","🐕","🐩","🦮","🐈","🪶","🐓","🦃","🦤","🦚","🦜","🦢","🦩","🕊️","🐇","🦝","🦨","🦡","🦫","🦦","🦥","🐁","🐀","🐿️","🦔","🐾","🌲","🌳","🌴","🌵","🌾","🌿","☘️","🍀","🍁","🍂","🍃","🌸","🌺","🌻","🌹","🥀","🌷","🌼","💐","🍄","🌍","🌎","🌏","🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘","🌙","🌚","🌛","🌜","☀️","🌞","⭐","🌟","🌠","☁️","⛅","⛈️","🌧️","🌩️","🌈","⚡","❄️","🔥","💧","🌊"]},{name:"Food & Drink",icon:"🍔",emojis:["🍏","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🍆","🥑","🥦","🥬","🥒","🌶️","🫑","🌽","🥕","🫒","🧄","🧅","🥔","🍠","🥐","🥯","🍞","🥖","🥨","🧀","🥚","🍳","🧈","🥞","🧇","🥓","🥩","🍗","🍖","🦴","🌭","🍔","🍟","🍕","🫓","🥪","🥙","🧆","🌮","🌯","🫔","🥗","🥘","🫕","🥫","🍝","🍜","🍲","🍛","🍣","🍱","🥟","🦪","🍤","🍙","🍚","🍘","🍥","🥠","🥮","🍢","🍡","🍧","🍨","🍦","🥧","🧁","🍰","🎂","🍮","🍭","🍬","🍫","🍿","🍩","🍪","🌰","🥜","🍯","🥛","🍼","🫖","☕","🍵","🧃","🥤","🧋","🍶","🍺","🍻","🥂","🍷","🥃","🍸","🍹","🧉","🍾","🧊"]},{name:"Activities & Celebration",icon:"🎉",emojis:["⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🥏","🎱","🪀","🏓","🏸","🏒","🏑","🥍","🏏","🪃","🥅","⛳","🪁","🏹","🎣","🤿","🥊","🥋","🎽","🛹","🛼","🛷","⛸️","🥌","🎿","⛷️","🏂","🪂","🏋️","🤼","🤸","⛹️","🤺","🏇","🧘","🏄","🏊","🤽","🚣","🧗","🚴","🏆","🥇","🥈","🥉","🏅","🎖️","🏵️","🎗️","🎫","🎟️","🎪","🤹","🎭","🩰","🎨","🎬","🎤","🎧","🎼","🎹","🥁","🪘","🎷","🎺","🎸","🪕","🎻","🎲","♟️","🎯","🎳","🎮","🎰","🧩","🎉","🎊","🎈","🎁","🎀","🪅","🪩"]},{name:"Work & Objects",icon:"🚀",emojis:["🚀","✈️","🚗","🚕","🚌","🏠","🏢","⌚","📱","💻","⌨️","🖥️","🖨️","🖱️","💾","📷","📹","🎥","📞","📺","🎙️","⏱️","⏰","🕰️","⌛","⏳","🔋","🔌","💡","🔦","🕯️","💸","💵","🪙","💰","💳","💎","⚖️","🧰","🔧","🔨","🛠️","⚙️","🧲","🔑","🗝️","🚪","🛍️","🛒","✉️","📧","📨","📩","📤","📥","📦","📮","✏️","✒️","🖋️","🖊️","🖌️","🖍️","📝","💼","📁","📂","🗂️","📅","📆","🗒️","🗓️","📇","📈","📉","📊","📋","📌","📍","📎","🖇️","📏","📐","✂️","🗃️","🗄️","🗑️","🔒","🔓","🔐"]},{name:"Symbols & Flags",icon:"✅",emojis:["✅","☑️","✔️","❌","❎","⚠️","❗","❕","❓","❔","‼️","⁉️","➕","➖","➗","✖️","♾️","💲","💱","™️","©️","®️","〰️","➰","➿","🔚","🔙","🔛","🔝","🔜","🔴","🟠","🟡","🟢","🔵","🟣","⚫","⚪","🟤","🔺","🔻","🔸","🔹","🔶","🔷","🔳","🔲","▪️","▫️","◼️","◻️","🟥","🟧","🟨","🟩","🟦","🟪","⬛","⬜","🟫","🔊","🔇","🔉","📢","📣","🔔","🔕","♠️","♣️","♥️","♦️","🃏","🕐","🕑","🕒","🕓","🕔","🕕","🕖","🕗","🕘","🕙","🕚","🕛","🏳️","🏴","🏁","🚩","🏳️‍🌈","🏳️‍⚧️","🇮🇳","🇺🇸","🇬🇧","🇦🇪","🇸🇬","🇨🇦","🇦🇺","🇩🇪","🇫🇷","🇯🇵"]}],A={"😢":"cry sad tear","😭":"cry sobbing crying loud tears","🥹":"cry happy tear holding back","😿":"cry cat sad","😥":"sad sweat relieved","😰":"anxious sweat","😔":"sad pensive","😞":"disappointed sad","💔":"broken heart sad","🖕":"middle finger fuck rude hand","👍":"thumbs up ok good yes","👎":"thumbs down bad no","🙏":"pray please thanks namaste","👏":"clap applause","🙌":"hands celebrate","💪":"muscle strong gym","😂":"laugh joy funny lol","🤣":"rofl laugh funny","😀":"smile happy grin","😍":"love heart eyes","🥰":"love hearts","😘":"kiss love","😎":"cool sunglasses","😡":"angry mad rage","🤬":"swear angry curse","😠":"angry","🤯":"mind blown","🥳":"party celebrate birthday","🔥":"fire hot lit","🚀":"rocket launch fast","✅":"check done yes complete","❌":"cross no wrong cancel","⚠️":"warning alert","❤️":"heart love red","💯":"100 hundred perfect","🎉":"party celebrate","☕":"coffee tea break","💼":"work briefcase office","📌":"pin note","📝":"note write memo","📅":"calendar date schedule","⏰":"alarm clock time","💰":"money bag cash","🇮🇳":"india flag","🇺🇸":"usa flag"};let j=0,O="";const y=document.createElement("div");y.className="ci360-emoji-palette",y._ownerBtn=n;function q(){const b=O.trim().toLowerCase();return b?Array.from(new Set(S.flatMap(c=>c.emojis))).filter(c=>{const G=A[c]||"",W=S.some(M=>M.emojis.includes(c)&&M.name.toLowerCase().includes(b));return G.includes(b)||W||c===b}):S[j].emojis}function N(){const b=y.querySelector(".ci360-emoji-grid");if(!b)return;const x=q();b.innerHTML=x.length?x.map(c=>`<button type="button" class="ci360-emoji-cell" data-emoji="${c}">${c}</button>`).join(""):'<div style="grid-column:1/-1;text-align:center;padding:16px;font-size:12px;color:var(--text-3);">No matching emoji</div>',b.querySelectorAll(".ci360-emoji-cell").forEach(c=>{c.onclick=G=>{G.stopPropagation();const W=c.dataset.emoji;if(h&&W){const M=h.value||"",_=typeof h.selectionStart=="number"?h.selectionStart:M.length,re=typeof h.selectionEnd=="number"?h.selectionEnd:M.length;h.value=M.slice(0,_)+W+M.slice(re);const ye=_+W.length;h.focus(),typeof h.setSelectionRange=="function"&&h.setSelectionRange(ye,ye)}y.remove(),document.removeEventListener("mousedown",s)}})}function u(){y.innerHTML=`
         <div style="margin-bottom:6px;">
-          <input type="text" class="ci360-emoji-search input" placeholder="Search emoji (e.g. cry, middle, fire)..." value="${u(N)}" style="width:100%;padding:5px 8px;font-size:12px;" />
+          <input type="text" class="ci360-emoji-search input" placeholder="Search emoji (e.g. cry, middle, fire)..." value="${g(O)}" style="width:100%;padding:5px 8px;font-size:12px;" />
         </div>
         <div class="ci360-emoji-tabs">
           ${S.map((x,c)=>`
-            <button type="button" class="ci360-emoji-tab ${!N&&c===L?"active":""}" data-cat="${c}" title="${x.name}">${x.icon}</button>
+            <button type="button" class="ci360-emoji-tab ${!O&&c===j?"active":""}" data-cat="${c}" title="${x.name}">${x.icon}</button>
           `).join("")}
         </div>
         <div class="ci360-emoji-grid"></div>
-      `;const g=y.querySelector(".ci360-emoji-search");g&&(g.oninput=x=>{N=x.target.value,y.querySelectorAll(".ci360-emoji-tab").forEach((c,W)=>{c.classList.toggle("active",!N.trim()&&W===L)}),B()}),y.querySelectorAll(".ci360-emoji-tab").forEach(x=>{x.onclick=c=>{c.stopPropagation(),N="",g&&(g.value=""),L=Number(x.dataset.cat)||0,y.querySelectorAll(".ci360-emoji-tab").forEach((W,K)=>{W.classList.toggle("active",K===L)}),B()}}),B()}b(),document.body.appendChild(y);const j=n.getBoundingClientRect(),C=310,o=290;let i=j.right-C;i<10&&(i=10),i+C>window.innerWidth-10&&(i=window.innerWidth-C-10);let e=j.bottom+6;e+o>window.innerHeight-10&&(e=Math.max(10,j.top-o-6)),y.style.left=`${i}px`,y.style.top=`${e}px`;function s(g){!y.contains(g.target)&&g.target!==n&&!n.contains(g.target)&&(y.remove(),document.removeEventListener("mousedown",s))}setTimeout(()=>document.addEventListener("mousedown",s),0)}function Ge(n=null,h=null){const w=!!n,S=it(),A=n?n.assignedDateStr||(n.assignedDate?new Date(n.assignedDate).toISOString().slice(0,10):"")||n.dateStr||(n.createdAt?new Date(n.createdAt).toISOString().slice(0,10):l.selectedDate):h&&h>=S?h:l.selectedDate>=S?l.selectedDate:S;n?n.completionDateStr||n.dueDate&&new Date(n.dueDate).toISOString().slice(0,10):h&&h>=S||l.selectedDate>=S&&l.selectedDate;const L=`
+      `;const b=y.querySelector(".ci360-emoji-search");b&&(b.oninput=x=>{O=x.target.value,y.querySelectorAll(".ci360-emoji-tab").forEach((c,G)=>{c.classList.toggle("active",!O.trim()&&G===j)}),N()}),y.querySelectorAll(".ci360-emoji-tab").forEach(x=>{x.onclick=c=>{c.stopPropagation(),O="",b&&(b.value=""),j=Number(x.dataset.cat)||0,y.querySelectorAll(".ci360-emoji-tab").forEach((G,W)=>{G.classList.toggle("active",W===j)}),N()}}),N()}u(),document.body.appendChild(y);const B=n.getBoundingClientRect(),C=310,o=290;let i=B.right-C;i<10&&(i=10),i+C>window.innerWidth-10&&(i=window.innerWidth-C-10);let e=B.bottom+6;e+o>window.innerHeight-10&&(e=Math.max(10,B.top-o-6)),y.style.left=`${i}px`,y.style.top=`${e}px`;function s(b){!y.contains(b.target)&&b.target!==n&&!n.contains(b.target)&&(y.remove(),document.removeEventListener("mousedown",s))}setTimeout(()=>document.addEventListener("mousedown",s),0)}function We(n=null,h=null){const w=!!n,S=ot(),A=n?n.assignedDateStr||(n.assignedDate?new Date(n.assignedDate).toISOString().slice(0,10):"")||n.dateStr||(n.createdAt?new Date(n.createdAt).toISOString().slice(0,10):l.selectedDate):h&&h>=S?h:l.selectedDate>=S?l.selectedDate:S;n?n.completionDateStr||n.dueDate&&new Date(n.dueDate).toISOString().slice(0,10):h&&h>=S||l.selectedDate>=S&&l.selectedDate;const j=`
       <div class="ci360-planner-modal">
         <div class="ci360-modal-header">
           <h3>${w?"Edit Task":"Add New Task"}</h3>
@@ -761,7 +761,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           <div class="form-group">
             <label for="taskTitle" class="required">Task Title</label>
             <div class="ci360-emoji-input-wrap">
-              <input type="text" id="taskTitle" class="input" placeholder="e.g. Prepare client deck for review" value="${u(n?.title||"")}" style="padding-right:40px;" required autofocus>
+              <input type="text" id="taskTitle" class="input" placeholder="e.g. Prepare client deck for review" value="${g(n?.title||"")}" style="padding-right:40px;" required autofocus>
               <button type="button" id="btnTaskTitleEmoji" class="ci360-emoji-btn" title="Add Emoji to Task Title">😀</button>
             </div>
           </div>
@@ -770,7 +770,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           <div class="form-group">
             <label for="taskDesc">Description / Notes</label>
             <div class="ci360-emoji-input-wrap">
-              <textarea id="taskDesc" class="input" rows="3" placeholder="Key deliverables, context, or checklist details..." style="padding-right:40px;">${u(n?.description||"")}</textarea>
+              <textarea id="taskDesc" class="input" rows="3" placeholder="Key deliverables, context, or checklist details..." style="padding-right:40px;">${g(n?.description||"")}</textarea>
               <button type="button" id="btnTaskDescEmoji" class="ci360-emoji-btn is-textarea" title="Add Emoji to Description">😀</button>
             </div>
           </div>
@@ -811,9 +811,9 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
             <div class="form-group flex-1">
               <label for="taskClientName">Client Name</label>
-              <input type="text" id="taskClientName" class="input" list="clientOptions" placeholder="Enter or select client name..." value="${u(n?.clientName||(n?.category&&n.category!=="General"?n.category:""))}">
+              <input type="text" id="taskClientName" class="input" list="clientOptions" placeholder="Enter or select client name..." value="${g(n?.clientName||(n?.category&&n.category!=="General"?n.category:""))}">
               <datalist id="clientOptions">
-                ${(l.clientList||[]).map(F=>`<option value="${u(F.name)}">`).join("")}
+                ${(l.clientList||[]).map(T=>`<option value="${g(T.name)}">`).join("")}
                 <option value="Internal CI">
               </datalist>
             </div>
@@ -826,7 +826,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
               <select id="taskAssignee" class="input" data-searchable="true">
                 <option value="me" ${!n||!n?.personnelId&&!n?.assignAll?"selected":""}>Myself (Admin)</option>
                 <option value="all" ${n?.assignAll?"selected":""}>Assign to All Active Team Members</option>
-                ${l.personnelList.map(F=>{const Z=n?.personnelId?._id===F._id||n?.personnelId===F._id;return`<option value="${F._id}" ${Z?"selected":""}>👤 ${u(F.name)} (${u(F.department||F.role||"Member")})</option>`}).join("")}
+                ${l.personnelList.map(T=>{const te=n?.personnelId?._id===T._id||n?.personnelId===T._id;return`<option value="${T._id}" ${te?"selected":""}>👤 ${g(T.name)} (${g(T.department||T.role||"Member")})</option>`}).join("")}
               </select>
             </div>
           `:""}
@@ -851,8 +851,8 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             <!-- Optional legacy selector fallback -->
             <select id="taskCoOwnerSelect" class="input" style="display:none;margin-top:6px;">
               <option value="">+ Add Co-Owner / Collaborator...</option>
-              ${l.personnelList.map(F=>`
-                <option value="${F._id}">+ 👤 ${u(F.name)} (${u(F.department||F.role||"Member")})</option>
+              ${l.personnelList.map(T=>`
+                <option value="${T._id}">+ 👤 ${g(T.name)} (${g(T.department||T.role||"Member")})</option>
               `).join("")}
             </select>
           </div>
@@ -881,32 +881,32 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
         </form>
       </div>
-    `,N=Vt(L),y=N.querySelector("#taskForm"),M=N.querySelector("#btnModalClose"),B=N.querySelector("#btnCancelModal"),b=N.querySelector("#btnModalDeleteTask"),j=()=>{document.querySelectorAll(".ci360-emoji-palette").forEach(F=>F.remove()),N.remove()};M&&(M.onclick=j),B&&(B.onclick=j);const C=N.querySelector("#taskTitle"),o=N.querySelector("#taskDesc"),i=N.querySelector("#btnTaskTitleEmoji"),e=N.querySelector("#btnTaskDescEmoji");i&&C&&(i.onclick=F=>{F.preventDefault(),F.stopPropagation(),He(i,C)}),e&&o&&(e.onclick=F=>{F.preventDefault(),F.stopPropagation(),He(e,o)}),b&&n&&(b.onclick=async()=>{j(),await Ft(n._id)});let s=[];n&&Array.isArray(n.coOwners)&&(s=n.coOwners.map(F=>({personnelId:F.personnelId?._id||F.personnelId||null,userId:F.userId?._id||F.userId||null,name:F.name||F.personnelId?.name||"",role:F.role||F.personnelId?.role||"",department:F.department||F.personnelId?.department||""})).filter(F=>F.personnelId||F.name));const g=N.querySelector("#coOwnersSelectedContainer"),x=N.querySelector("#taskCoOwnerSelect"),c=N.querySelector("#taskCoOwnerSearchInput"),W=N.querySelector("#taskCoOwnerClearBtn"),K=N.querySelector("#taskCoOwnerDropdownResults"),z=N.querySelector("#coOwnersCountBadge"),_=()=>{z&&(s.length>0?(z.textContent=String(s.length),z.style.display="inline-block"):z.style.display="none")},re=F=>{if(!F||!F._id)return;s.some(Ae=>String(Ae.personnelId)===String(F._id))||(s.push({personnelId:F._id,name:F.name,role:F.role||"",department:F.department||""}),fe()),c&&(c.value="",W&&(W.style.display="none"),he(""),c.focus())},fe=()=>{if(g){if(_(),s.length===0){g.innerHTML='<span style="font-size:11.5px;color:var(--text-4);font-style:italic;">No co-owners added yet</span>';return}g.innerHTML=s.map((F,Z)=>`
+    `,O=Yt(j),y=O.querySelector("#taskForm"),q=O.querySelector("#btnModalClose"),N=O.querySelector("#btnCancelModal"),u=O.querySelector("#btnModalDeleteTask"),B=()=>{document.querySelectorAll(".ci360-emoji-palette").forEach(T=>T.remove()),O.remove()};q&&(q.onclick=B),N&&(N.onclick=B);const C=O.querySelector("#taskTitle"),o=O.querySelector("#taskDesc"),i=O.querySelector("#btnTaskTitleEmoji"),e=O.querySelector("#btnTaskDescEmoji");i&&C&&(i.onclick=T=>{T.preventDefault(),T.stopPropagation(),Ge(i,C)}),e&&o&&(e.onclick=T=>{T.preventDefault(),T.stopPropagation(),Ge(e,o)}),u&&n&&(u.onclick=async()=>{B(),await Pt(n._id)});let s=[];n&&Array.isArray(n.coOwners)&&(s=n.coOwners.map(T=>({personnelId:T.personnelId?._id||T.personnelId||null,userId:T.userId?._id||T.userId||null,name:T.name||T.personnelId?.name||"",role:T.role||T.personnelId?.role||"",department:T.department||T.personnelId?.department||""})).filter(T=>T.personnelId||T.name));const b=O.querySelector("#coOwnersSelectedContainer"),x=O.querySelector("#taskCoOwnerSelect"),c=O.querySelector("#taskCoOwnerSearchInput"),G=O.querySelector("#taskCoOwnerClearBtn"),W=O.querySelector("#taskCoOwnerDropdownResults"),M=O.querySelector("#coOwnersCountBadge"),_=()=>{M&&(s.length>0?(M.textContent=String(s.length),M.style.display="inline-block"):M.style.display="none")},re=T=>{if(!T||!T._id)return;s.some(De=>String(De.personnelId)===String(T._id))||(s.push({personnelId:T._id,name:T.name,role:T.role||"",department:T.department||""}),ye()),c&&(c.value="",G&&(G.style.display="none"),ke(""),c.focus())},ye=()=>{if(b){if(_(),s.length===0){b.innerHTML='<span style="font-size:11.5px;color:var(--text-4);font-style:italic;">No co-owners added yet</span>';return}b.innerHTML=s.map((T,te)=>`
         <span class="co-owner-chip" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,112,243,0.12);color:var(--accent);border:1px solid rgba(0,112,243,0.25);border-radius:16px;padding:3px 10px;font-size:12px;font-weight:600;">
-          👤 ${u(F.name)}
-          <button type="button" class="btn-remove-co" data-idx="${Z}" style="background:transparent;border:none;color:var(--accent);cursor:pointer;font-size:14px;line-height:1;padding:0;margin-left:2px;font-weight:bold;" title="Remove co-owner">×</button>
+          👤 ${g(T.name)}
+          <button type="button" class="btn-remove-co" data-idx="${te}" style="background:transparent;border:none;color:var(--accent);cursor:pointer;font-size:14px;line-height:1;padding:0;margin-left:2px;font-weight:bold;" title="Remove co-owner">×</button>
         </span>
-      `).join(""),g.querySelectorAll(".btn-remove-co").forEach(F=>{F.onclick=()=>{const Z=parseInt(F.dataset.idx,10);s.splice(Z,1),fe(),K&&K.style.display!=="none"&&he(c?c.value:"")}})}},he=(F="")=>{if(!K)return;const Z=(F||"").toLowerCase().trim(),Ae=Array.isArray(l.personnelList)?l.personnelList:[],ke=Ae.filter(ie=>{if(!Z)return!0;const Le=(ie.name||"").toLowerCase(),tt=(ie.department||"").toLowerCase(),Je=(ie.role||"").toLowerCase(),at=(ie.email||"").toLowerCase();return Le.includes(Z)||tt.includes(Z)||Je.includes(Z)||at.includes(Z)});if(ke.length===0){K.innerHTML=`
+      `).join(""),b.querySelectorAll(".btn-remove-co").forEach(T=>{T.onclick=()=>{const te=parseInt(T.dataset.idx,10);s.splice(te,1),ye(),W&&W.style.display!=="none"&&ke(c?c.value:"")}})}},ke=(T="")=>{if(!W)return;const te=(T||"").toLowerCase().trim(),De=Array.isArray(l.personnelList)?l.personnelList:[],$e=De.filter(Se=>{if(!te)return!0;const de=(Se.name||"").toLowerCase(),tt=(Se.department||"").toLowerCase(),Je=(Se.role||"").toLowerCase(),at=(Se.email||"").toLowerCase();return de.includes(te)||tt.includes(te)||Je.includes(te)||at.includes(te)});if($e.length===0){W.innerHTML=`
           <div style="padding:14px 16px;font-size:12px;color:var(--text-3);text-align:center;">
-            🔍 No team members found matching "<strong>${u(Z)}</strong>"
+            🔍 No team members found matching "<strong>${g(te)}</strong>"
           </div>
-        `,K.style.display="block";return}K.innerHTML=ke.map(ie=>{const Le=s.some(Je=>String(Je.personnelId)===String(ie._id)),tt=(ie.name||"U").charAt(0).toUpperCase();return`
-          <div class="co-owner-result-item ${Le?"already-added":""}" data-id="${ie._id}">
+        `,W.style.display="block";return}W.innerHTML=$e.map(Se=>{const de=s.some(Je=>String(Je.personnelId)===String(Se._id)),tt=(Se.name||"U").charAt(0).toUpperCase();return`
+          <div class="co-owner-result-item ${de?"already-added":""}" data-id="${Se._id}">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
               <span style="width:26px;height:26px;border-radius:50%;background:rgba(0,112,243,0.12);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;">
                 ${tt}
               </span>
               <div style="min-width:0;flex:1;">
                 <div style="font-weight:600;font-size:12.5px;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                  ${u(ie.name)}
+                  ${g(Se.name)}
                 </div>
                 <div style="font-size:11px;color:var(--text-3);">
-                  ${u(ie.department||ie.role||"Member")}
+                  ${g(Se.department||Se.role||"Member")}
                 </div>
               </div>
             </div>
             <div style="flex-shrink:0;">
-              ${Le?`
+              ${de?`
                 <span style="font-size:11.5px;color:#10b981;font-weight:700;display:inline-flex;align-items:center;gap:3px;">
                   ✓ Added
                 </span>
@@ -917,7 +917,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
               `}
             </div>
           </div>
-        `}).join(""),K.querySelectorAll(".co-owner-result-item:not(.already-added)").forEach(ie=>{ie.onclick=Le=>{Le.stopPropagation();const tt=ie.dataset.id,Je=Ae.find(at=>String(at._id)===String(tt));Je&&re(Je)}}),K.style.display="block"};fe(),c&&(c.onfocus=()=>{he(c.value)},c.oninput=F=>{const Z=F.target.value;W&&(W.style.display=Z?"block":"none"),he(Z)},c.onkeydown=F=>{if(F.key==="Escape")K&&(K.style.display="none");else if(F.key==="Enter"){F.preventDefault();const Z=Array.isArray(l.personnelList)?l.personnelList:[],Ae=(c.value||"").toLowerCase().trim(),ke=Z.find(ie=>s.some(tt=>String(tt.personnelId)===String(ie._id))?!1:Ae?(ie.name||"").toLowerCase().includes(Ae)||(ie.department||"").toLowerCase().includes(Ae):!0);ke&&re(ke)}}),W&&(W.onclick=F=>{F.stopPropagation(),c&&(c.value="",c.focus()),W.style.display="none",he("")});const ae=F=>{const Z=N.querySelector(".co-owner-search-box-wrap");Z&&!Z.contains(F.target)&&K&&(K.style.display="none")};N.addEventListener("click",ae),x&&(x.onchange=()=>{const F=x.value;if(!F)return;const Z=l.personnelList.find(Ae=>String(Ae._id)===String(F));Z&&re(Z),x.value=""}),Na("task-attachments-uploader",{existing:Array.isArray(n?.attachments)?n.attachments:[]});const le=async F=>{const Z=F.clipboardData?.items;if(!Z||!Z.length)return;const Ae=[];for(let ke=0;ke<Z.length;ke++)if(Z[ke].type&&Z[ke].type.startsWith("image/")){const ie=Z[ke].getAsFile();if(ie){const Le=ie.type.split("/")[1]||"png",Je=new Date().toISOString().replace(/[:.]/g,"-").slice(0,19),at=new File([ie],`screenshot-${Je}.${Le}`,{type:ie.type});Ae.push(at)}}if(Ae.length>0){F.preventDefault(),$(`Pasting ${Ae.length} screenshot(s)... 📸`);for(const ke of Ae)try{const ie=await Oa(ke);if(ie){const Le=Sa("task-attachments-uploader");Ua("task-attachments-uploader",[...Le,ie]),$("Screenshot attached successfully! 📸")}}catch(ie){$("Failed to paste screenshot: "+(ie.message||"Error"),!0)}}};N.addEventListener("paste",le),y.onsubmit=async F=>{F.preventDefault();const Z=N.querySelector("#taskTitle").value.trim(),Ae=N.querySelector("#taskDesc").value.trim(),ke=N.querySelector("#taskDate").value||A,Le=N.querySelector("#taskCompletionDate")?.value?.trim()||ke||l.selectedDate,tt=N.querySelector("#taskPriority").value,Je=N.querySelector("#taskStatus").value,at=(N.querySelector("#taskClientName")?.value||N.querySelector("#taskCategory")?.value||"").trim(),Pt=at||"",Et=Sa("task-attachments-uploader");if(!Z){$("Task title is required",!0);return}if(!w&&!p&&(Le<S||ke<S)){$("Cannot add tasks on previous dates. New tasks can only be scheduled for today or future dates.",!0);return}const Q={title:Z,description:Ae,assignedDate:ke,assignedDateStr:ke,dateStr:Le,completionDate:Le,completionDateStr:Le,dueDate:Le,startTime:"",dueTime:"",priority:tt,status:Je,category:Pt,clientName:at,attachments:Et,coOwners:s};if(f){const Ee=N.querySelector("#taskAssignee")?.value;Ee==="all"?(Q.assignAll=!0,Q.personnelId="all"):!Ee||Ee==="me"||Ee==="myself"||Ee==="self"?Q.personnelId=null:Ee&&(Q.personnelId=Ee)}else Q.personnelId=null;const pe=N.querySelector("#btnSaveTask");pe.disabled=!0,pe.textContent="Saving...";try{if(w){const Ee=await sa(`/tasks/${n._id}`,Q),xe=l.tasks.findIndex(Fe=>Fe._id===n._id);xe!==-1&&(l.tasks[xe]=Ee),$("Task updated successfully! ✍️")}else{const Ee=await $e("/tasks",Q);Array.isArray(Ee.tasks)?Ee.tasks.forEach(xe=>l.tasks.unshift(xe)):l.tasks.unshift(Ee),$("Task created successfully! ✨")}j(),oe()}catch(Ee){$(Ee.message,!0),pe.disabled=!1,pe.textContent=w?"Save Changes":"Create Task"}}}async function Ce(){let n=[],h="all",w="";const A=Vt(`
+        `}).join(""),W.querySelectorAll(".co-owner-result-item:not(.already-added)").forEach(Se=>{Se.onclick=de=>{de.stopPropagation();const tt=Se.dataset.id,Je=De.find(at=>String(at._id)===String(tt));Je&&re(Je)}}),W.style.display="block"};ye(),c&&(c.onfocus=()=>{ke(c.value)},c.oninput=T=>{const te=T.target.value;G&&(G.style.display=te?"block":"none"),ke(te)},c.onkeydown=T=>{if(T.key==="Escape")W&&(W.style.display="none");else if(T.key==="Enter"){T.preventDefault();const te=Array.isArray(l.personnelList)?l.personnelList:[],De=(c.value||"").toLowerCase().trim(),$e=te.find(Se=>s.some(tt=>String(tt.personnelId)===String(Se._id))?!1:De?(Se.name||"").toLowerCase().includes(De)||(Se.department||"").toLowerCase().includes(De):!0);$e&&re($e)}}),G&&(G.onclick=T=>{T.stopPropagation(),c&&(c.value="",c.focus()),G.style.display="none",ke("")});const ne=T=>{const te=O.querySelector(".co-owner-search-box-wrap");te&&!te.contains(T.target)&&W&&(W.style.display="none")};O.addEventListener("click",ne),x&&(x.onchange=()=>{const T=x.value;if(!T)return;const te=l.personnelList.find(De=>String(De._id)===String(T));te&&re(te),x.value=""}),Na("task-attachments-uploader",{existing:Array.isArray(n?.attachments)?n.attachments:[]});const le=async T=>{const te=T.clipboardData?.items;if(!te||!te.length)return;const De=[];for(let $e=0;$e<te.length;$e++)if(te[$e].type&&te[$e].type.startsWith("image/")){const Se=te[$e].getAsFile();if(Se){const de=Se.type.split("/")[1]||"png",Je=new Date().toISOString().replace(/[:.]/g,"-").slice(0,19),at=new File([Se],`screenshot-${Je}.${de}`,{type:Se.type});De.push(at)}}if(De.length>0){T.preventDefault(),$(`Pasting ${De.length} screenshot(s)... 📸`);for(const $e of De)try{const Se=await Oa($e);if(Se){const de=Sa("task-attachments-uploader");Ua("task-attachments-uploader",[...de,Se]),$("Screenshot attached successfully! 📸")}}catch(Se){$("Failed to paste screenshot: "+(Se.message||"Error"),!0)}}};O.addEventListener("paste",le),y.onsubmit=async T=>{T.preventDefault();const te=O.querySelector("#taskTitle").value.trim(),De=O.querySelector("#taskDesc").value.trim(),$e=O.querySelector("#taskDate").value||A,de=O.querySelector("#taskCompletionDate")?.value?.trim()||$e||l.selectedDate,tt=O.querySelector("#taskPriority").value,Je=O.querySelector("#taskStatus").value,at=(O.querySelector("#taskClientName")?.value||O.querySelector("#taskCategory")?.value||"").trim(),zt=at||"",Tt=Sa("task-attachments-uploader");if(!te){$("Task title is required",!0);return}if(!w&&!p&&(de<S||$e<S)){$("Cannot add tasks on previous dates. New tasks can only be scheduled for today or future dates.",!0);return}const ut={title:te,description:De,assignedDate:$e,assignedDateStr:$e,dateStr:de,completionDate:de,completionDateStr:de,dueDate:de,startTime:"",dueTime:"",priority:tt,status:Je,category:zt,clientName:at,attachments:Tt,coOwners:s};if(f){const Y=O.querySelector("#taskAssignee")?.value;Y==="all"?(ut.assignAll=!0,ut.personnelId="all"):!Y||Y==="me"||Y==="myself"||Y==="self"?ut.personnelId=null:Y&&(ut.personnelId=Y)}else ut.personnelId=null;const X=O.querySelector("#btnSaveTask");X.disabled=!0,X.textContent="Saving...";try{if(w){const Y=await sa(`/tasks/${n._id}`,ut),Oe=l.tasks.findIndex(xe=>xe._id===n._id);Oe!==-1&&(l.tasks[Oe]=Y),$("Task updated successfully! ✍️")}else{const Y=await Ae("/tasks",ut);Array.isArray(Y.tasks)?Y.tasks.forEach(Oe=>l.tasks.unshift(Oe)):l.tasks.unshift(Y),$("Task created successfully! ✨")}B(),oe()}catch(Y){$(Y.message,!0),X.disabled=!1,X.textContent=w?"Save Changes":"Create Task"}}}async function Ie(){let n=[],h="all",w="";const A=Yt(`
       <div class="ci360-planner-modal recent-tasks-modal" style="max-width:860px;width:95vw;">
         <div class="ci360-modal-header" style="border-bottom:1px solid var(--border-sm);padding-bottom:12px;">
           <div>
@@ -955,45 +955,45 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
         </div>
       </div>
-    `),L=A.querySelector("#btnRecentModalClose");L&&(L.onclick=()=>A.remove());const N=A.querySelector("#recentTasksListContainer"),y=A.querySelector("#recentTaskSearch");try{const B=await Ve("/tasks/recent");n=Array.isArray(B)?B:l.tasks||[]}catch(B){console.warn("Fallback to local state tasks for recent:",B),n=[...l.tasks||[]].sort((b,j)=>new Date(j.updatedAt||j.createdAt||0)-new Date(b.updatedAt||b.createdAt||0))}const M=()=>{if(!N)return;let B=[...n];if(h==="completed"?(B=B.filter(b=>b.status==="Completed"||b.completedAt),B.sort((b,j)=>new Date(j.completedAt||j.updatedAt||0)-new Date(b.completedAt||b.updatedAt||0))):h==="changed"?(B=B.filter(b=>b.rescheduledFrom||b.dateChangeCount&&b.dateChangeCount>0||b.updatedAt&&b.createdAt&&new Date(b.updatedAt).getTime()-new Date(b.createdAt).getTime()>1e4),B.sort((b,j)=>new Date(j.updatedAt||0)-new Date(b.updatedAt||0))):h==="added"&&B.sort((b,j)=>new Date(j.createdAt||0)-new Date(b.createdAt||0)),w){const b=w.toLowerCase();B=B.filter(j=>j.title&&j.title.toLowerCase().includes(b)||j.description&&j.description.toLowerCase().includes(b)||j.clientName&&j.clientName.toLowerCase().includes(b)||j.personnelId?.name&&j.personnelId.name.toLowerCase().includes(b)||j.createdBy?.name&&j.createdBy.name.toLowerCase().includes(b))}if(!B.length){N.innerHTML=`
+    `),j=A.querySelector("#btnRecentModalClose");j&&(j.onclick=()=>A.remove());const O=A.querySelector("#recentTasksListContainer"),y=A.querySelector("#recentTaskSearch");try{const N=await Ve("/tasks/recent");n=Array.isArray(N)?N:l.tasks||[]}catch(N){console.warn("Fallback to local state tasks for recent:",N),n=[...l.tasks||[]].sort((u,B)=>new Date(B.updatedAt||B.createdAt||0)-new Date(u.updatedAt||u.createdAt||0))}const q=()=>{if(!O)return;let N=[...n];if(h==="completed"?(N=N.filter(u=>u.status==="Completed"||u.completedAt),N.sort((u,B)=>new Date(B.completedAt||B.updatedAt||0)-new Date(u.completedAt||u.updatedAt||0))):h==="changed"?(N=N.filter(u=>u.rescheduledFrom||u.dateChangeCount&&u.dateChangeCount>0||u.updatedAt&&u.createdAt&&new Date(u.updatedAt).getTime()-new Date(u.createdAt).getTime()>1e4),N.sort((u,B)=>new Date(B.updatedAt||0)-new Date(u.updatedAt||0))):h==="added"&&N.sort((u,B)=>new Date(B.createdAt||0)-new Date(u.createdAt||0)),w){const u=w.toLowerCase();N=N.filter(B=>B.title&&B.title.toLowerCase().includes(u)||B.description&&B.description.toLowerCase().includes(u)||B.clientName&&B.clientName.toLowerCase().includes(u)||B.personnelId?.name&&B.personnelId.name.toLowerCase().includes(u)||B.createdBy?.name&&B.createdBy.name.toLowerCase().includes(u))}if(!N.length){O.innerHTML=`
           <div style="text-align:center;padding:48px 20px;color:var(--text-4);">
             <div style="font-size:32px;margin-bottom:8px;">🔍</div>
             <div style="font-size:14px;font-weight:600;color:var(--text-2);">No matching recent tasks found</div>
             <div style="font-size:12px;margin-top:4px;">Try selecting another filter or adjusting your search term.</div>
           </div>
-        `;return}N.innerHTML=B.map(b=>{const j=b.status==="Completed",C=Ke(b.assignedDateStr||b.assignedDate||(b.createdAt?new Date(b.createdAt).toISOString().slice(0,10):"")),o=Ke(b.completionDateStr||b.completionDate||b.dueDate||""),i=b.updatedAt?new Date(b.updatedAt).toLocaleString("en-IN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";b.createdAt&&new Date(b.createdAt).toLocaleString("en-IN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});const e=b.createdBy?.name||(typeof b.createdBy=="string"?b.createdBy:""),s=b.personnelId?.name||b.userId?.name||"",g=Array.isArray(b.attachments)&&b.attachments.length>0;return`
+        `;return}O.innerHTML=N.map(u=>{const B=u.status==="Completed",C=Ke(u.assignedDateStr||u.assignedDate||(u.createdAt?new Date(u.createdAt).toISOString().slice(0,10):"")),o=Ke(u.completionDateStr||u.completionDate||u.dueDate||""),i=u.updatedAt?new Date(u.updatedAt).toLocaleString("en-IN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";u.createdAt&&new Date(u.createdAt).toLocaleString("en-IN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});const e=u.createdBy?.name||(typeof u.createdBy=="string"?u.createdBy:""),s=u.personnelId?.name||u.userId?.name||"",b=Array.isArray(u.attachments)&&u.attachments.length>0;return`
           <div class="recent-task-row">
             <div style="display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1;">
-              <span class="status-dot" style="width:10px;height:10px;border-radius:50%;margin-top:6px;flex-shrink:0;background:${j?"#10b981":b.status==="In Progress"?"#3b82f6":"#f59e0b"};box-shadow:0 0 6px ${j?"rgba(16,185,129,0.5)":b.status==="In Progress"?"rgba(59,130,246,0.5)":"rgba(245,158,11,0.5)"};"></span>
+              <span class="status-dot" style="width:10px;height:10px;border-radius:50%;margin-top:6px;flex-shrink:0;background:${B?"#10b981":u.status==="In Progress"?"#3b82f6":"#f59e0b"};box-shadow:0 0 6px ${B?"rgba(16,185,129,0.5)":u.status==="In Progress"?"rgba(59,130,246,0.5)":"rgba(245,158,11,0.5)"};"></span>
               <div style="min-width:0;flex:1;">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-                  <span style="font-size:13.5px;font-weight:700;color:var(--text-1);${j?"text-decoration:line-through;color:var(--text-3);":""}">${u(b.title)}</span>
-                  <span class="ci360-badge priority-${(b.priority||"medium").toLowerCase()}" style="font-size:10px;padding:2px 6px;">${u(b.priority||"Medium")}</span>
-                  <span class="ci360-badge" style="font-size:10px;padding:2px 6px;background:${j?"rgba(16,185,129,0.1)":"rgba(59,130,246,0.1)"};color:${j?"#10b981":"#3b82f6"};">${j?"Completed":u(b.status)||"Pending"}</span>
-                  ${b.clientName?`<span class="ci360-badge" style="background:rgba(16,185,129,0.1);color:#10b981;font-size:10px;padding:2px 6px;">🏢 ${u(b.clientName)}</span>`:""}
-                  ${g?`<span class="ci360-badge" style="background:rgba(59,130,246,0.12);color:#2563eb;font-size:10px;padding:2px 6px;">📎 ${b.attachments.length} file(s)</span>`:""}
+                  <span style="font-size:13.5px;font-weight:700;color:var(--text-1);${B?"text-decoration:line-through;color:var(--text-3);":""}">${g(u.title)}</span>
+                  <span class="ci360-badge priority-${(u.priority||"medium").toLowerCase()}" style="font-size:10px;padding:2px 6px;">${g(u.priority||"Medium")}</span>
+                  <span class="ci360-badge" style="font-size:10px;padding:2px 6px;background:${B?"rgba(16,185,129,0.1)":"rgba(59,130,246,0.1)"};color:${B?"#10b981":"#3b82f6"};">${B?"Completed":g(u.status)||"Pending"}</span>
+                  ${u.clientName?`<span class="ci360-badge" style="background:rgba(16,185,129,0.1);color:#10b981;font-size:10px;padding:2px 6px;">🏢 ${g(u.clientName)}</span>`:""}
+                  ${b?`<span class="ci360-badge" style="background:rgba(59,130,246,0.12);color:#2563eb;font-size:10px;padding:2px 6px;">📎 ${u.attachments.length} file(s)</span>`:""}
                 </div>
 
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text-3);">
-                  ${b.rescheduledFrom?`
-                    <span style="color:#d97706;font-weight:600;">🔄 Rescheduled: ${Ke(b.rescheduledFrom)} ➔ ${o}</span>
+                  ${u.rescheduledFrom?`
+                    <span style="color:#d97706;font-weight:600;">🔄 Rescheduled: ${Ke(u.rescheduledFrom)} ➔ ${o}</span>
                   `:`
                     <span>📅 Due: ${o||C}</span>
                   `}
-                  ${e?`<span>✍️ By: <strong>${u(e)}</strong></span>`:""}
-                  ${s?`<span>👤 Assigned: <strong>${u(s)}</strong></span>`:""}
+                  ${e?`<span>✍️ By: <strong>${g(e)}</strong></span>`:""}
+                  ${s?`<span>👤 Assigned: <strong>${g(s)}</strong></span>`:""}
                   ${i?`<span style="color:var(--text-4);">🕒 Updated ${i}</span>`:""}
                 </div>
               </div>
             </div>
 
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-              <button type="button" class="btn secondary small btn-open-recent-task" data-id="${b._id}" style="padding:5px 12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">
+              <button type="button" class="btn secondary small btn-open-recent-task" data-id="${u._id}" style="padding:5px 12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;">
                 <span>✏️ Edit</span>
               </button>
             </div>
           </div>
-        `}).join(""),N.querySelectorAll(".btn-open-recent-task").forEach(b=>{b.onclick=()=>{const j=b.dataset.id,C=n.find(o=>String(o._id)===String(j))||l.tasks.find(o=>String(o._id)===String(j));C&&(A.remove(),Ge(C))}})};M(),A.querySelectorAll(".recent-tab-btn").forEach(B=>{B.onclick=()=>{A.querySelectorAll(".recent-tab-btn").forEach(b=>b.classList.remove("active")),B.classList.add("active"),h=B.dataset.tab,M()}}),y&&(y.oninput=B=>{w=B.target.value.trim(),M()})}function Dt(){let n=[];const h=`
+        `}).join(""),O.querySelectorAll(".btn-open-recent-task").forEach(u=>{u.onclick=()=>{const B=u.dataset.id,C=n.find(o=>String(o._id)===String(B))||l.tasks.find(o=>String(o._id)===String(B));C&&(A.remove(),We(C))}})};q(),A.querySelectorAll(".recent-tab-btn").forEach(N=>{N.onclick=()=>{A.querySelectorAll(".recent-tab-btn").forEach(u=>u.classList.remove("active")),N.classList.add("active"),h=N.dataset.tab,q()}}),y&&(y.oninput=N=>{w=N.target.value.trim(),q()})}function _t(){let n=[];const h=`
       <div class="ci360-planner-modal import-modal" style="max-width:680px">
         <div class="ci360-modal-header">
           <div>
@@ -1008,7 +1008,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           <div class="form-row">
             <div class="form-group flex-1">
               <label for="importTargetDate" class="required">Target Date for Tasks</label>
-              <input type="date" id="importTargetDate" class="input" value="${!p&&l.selectedDate<it()?it():l.selectedDate}" ${p?"":`min="${it()}"`}>
+              <input type="date" id="importTargetDate" class="input" value="${!p&&l.selectedDate<ot()?ot():l.selectedDate}" ${p?"":`min="${ot()}"`}>
             </div>
 
             <div class="form-group flex-1">
@@ -1065,18 +1065,18 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
         </div>
       </div>
-    `,w=Vt(h),S=()=>w.remove();w.querySelector("#btnImportClose").onclick=S,w.querySelector("#btnCancelImport").onclick=S;const A=w.querySelector("#importTextarea"),L=w.querySelector("#importFileInput"),N=w.querySelector("#importDropzone"),y=w.querySelector("#previewListArea"),M=w.querySelector("#previewCountLabel"),B=w.querySelector("#btnConfirmImport"),b=w.querySelector("#importFileInfo");function j(o){if(!o)return[];const i=o.split(/\r?\n/),e=[];for(let s of i)s=s.trim(),s&&(s=s.replace(/^-\s*\[\s*[xX ]?\s*\]\s*/,""),s=s.replace(/^[-*•]\s+/,""),s=s.replace(/^\d+[\.\)]\s+/,""),s=s.trim(),s&&e.push(s));return e}function C(){const o=A.value,i=j(o),e=w.querySelector("#importTargetDate").value,s=O(e),g=new Set(s.map(x=>(x.title||"").trim().toLowerCase()));n=[];for(const x of i){const c=g.has(x.toLowerCase());n.push({title:x,isDuplicate:c})}if(M.textContent=`Preview (${n.length} ${n.length===1?"task":"tasks"} found)`,B.disabled=n.length===0,B.textContent=`Import ${n.length} ${n.length===1?"Task":"Tasks"}`,n.length===0){y.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-4);font-size:12px">No tasks found. Paste text above to preview.</div>';return}y.innerHTML=n.map((x,c)=>`
+    `,w=Yt(h),S=()=>w.remove();w.querySelector("#btnImportClose").onclick=S,w.querySelector("#btnCancelImport").onclick=S;const A=w.querySelector("#importTextarea"),j=w.querySelector("#importFileInput"),O=w.querySelector("#importDropzone"),y=w.querySelector("#previewListArea"),q=w.querySelector("#previewCountLabel"),N=w.querySelector("#btnConfirmImport"),u=w.querySelector("#importFileInfo");function B(o){if(!o)return[];const i=o.split(/\r?\n/),e=[];for(let s of i)s=s.trim(),s&&(s=s.replace(/^-\s*\[\s*[xX ]?\s*\]\s*/,""),s=s.replace(/^[-*•]\s+/,""),s=s.replace(/^\d+[\.\)]\s+/,""),s=s.trim(),s&&e.push(s));return e}function C(){const o=A.value,i=B(o),e=w.querySelector("#importTargetDate").value,s=U(e),b=new Set(s.map(x=>(x.title||"").trim().toLowerCase()));n=[];for(const x of i){const c=b.has(x.toLowerCase());n.push({title:x,isDuplicate:c})}if(q.textContent=`Preview (${n.length} ${n.length===1?"task":"tasks"} found)`,N.disabled=n.length===0,N.textContent=`Import ${n.length} ${n.length===1?"Task":"Tasks"}`,n.length===0){y.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-4);font-size:12px">No tasks found. Paste text above to preview.</div>';return}y.innerHTML=n.map((x,c)=>`
         <div class="preview-item ${x.isDuplicate?"is-duplicate":""}">
           <span class="preview-index">${c+1}.</span>
-          <span class="preview-title">${u(x.title)}</span>
+          <span class="preview-title">${g(x.title)}</span>
           ${x.isDuplicate?'<span class="badge overdue-badge" style="font-size:10px">Already on this date</span>':""}
         </div>
-      `).join("")}A.oninput=C,N.onclick=()=>L.click(),L.onchange=o=>{const i=o.target.files[0];if(!i)return;b.textContent=`File selected: ${i.name} (${Math.round(i.size/1024)} KB)`;const e=new FileReader;e.onload=s=>{A.value=s.target.result,C()},e.readAsText(i)},N.ondragover=o=>{o.preventDefault(),N.classList.add("dragover")},N.ondragleave=()=>N.classList.remove("dragover"),N.ondrop=o=>{o.preventDefault(),N.classList.remove("dragover");const i=o.dataTransfer.files[0];if(i&&(i.type==="text/plain"||i.name.endsWith(".txt"))){b.textContent=`File dropped: ${i.name}`;const e=new FileReader;e.onload=s=>{A.value=s.target.result,C()},e.readAsText(i)}else $("Please drop a valid .txt plain-text file",!0)},B.onclick=async()=>{if(n.length===0)return;B.disabled=!0,B.textContent="Importing...";const o=w.querySelector("#importTargetDate").value;if(!p&&o<it()){$("Cannot import tasks for previous dates. Target date must be today or later.",!0),B.disabled=!1,B.textContent=`Import ${n.length} ${n.length===1?"Task":"Tasks"}`;return}const i=w.querySelector("#importPriority").value,e=w.querySelector("#importCategory").value.trim()||"General",s={date:o,tasks:n.map(g=>({title:g.title,priority:i,category:e,status:"Pending"}))};f&&l.selectedPersonnelId!=="all"&&(s.personnelId=l.selectedPersonnelId);try{const g=await $e("/tasks/bulk-import",s);Array.isArray(g.tasks)&&g.tasks.forEach(x=>l.tasks.unshift(x)),$(`Imported ${g.importedCount} tasks successfully! (${g.skippedCount} skipped duplicates)`),S(),l.selectedDate=o,oe()}catch(g){$(g.message,!0),B.disabled=!1,B.textContent="Retry Import"}}}async function ze(){const n=O(l.selectedDate),h=te(n,it()),w=Ot(l.selectedDate),S=2,A=800,L=160,N=90,y=74,M=70,B=Math.max(120,n.length*y),b=L+N+B+M,j=document.createElement("canvas");j.width=A*S,j.height=b*S;const C=j.getContext("2d");C.scale(S,S);const o=document.documentElement.getAttribute("data-theme")==="dark",i=o?"#020713":"#F0F6FF",e=o?"#081226":"#FFFFFF",s=o?"rgba(56, 189, 248, 0.16)":"#E2E8F0",g=o?"#F8FAFC":"#0F172A",x=o?"#8EA4C8":"#475569",c="#0070F3",W="#10B981",K="#F59E0B";C.fillStyle=i,C.fillRect(0,0,A,b),C.fillStyle=e,yt(C,24,20,A-48,L-30,16),C.fill(),C.strokeStyle=s,C.lineWidth=1,C.stroke(),C.fillStyle=c,C.font="bold 12px Inter, sans-serif",C.fillText("CI360 INTELLIGENCE SUITE · DAILY PLANNER",44,52),C.fillStyle=g,C.font='bold 22px "Plus Jakarta Sans", Inter, sans-serif',C.fillText(w,44,86),C.fillStyle=x,C.font="13px Inter, sans-serif",C.fillText(`Planned focus list · ${h.completed} of ${h.total} tasks completed (${h.percent}%)`,44,114);const z=L+6;C.fillStyle=e,yt(C,24,z,A-48,N-16,12),C.fill(),C.stroke();const _=[{label:"TOTAL TASKS",val:String(h.total),color:g},{label:"COMPLETED",val:String(h.completed),color:W},{label:"IN PROGRESS",val:String(h.inProgress),color:K},{label:"PENDING",val:String(h.pending),color:x},{label:"PROGRESS",val:`${h.percent}%`,color:c}],re=(A-48)/_.length;_.forEach((ae,le)=>{const F=24+le*re+20;C.fillStyle=ae.color,C.font="bold 20px Inter, sans-serif",C.fillText(ae.val,F,z+36),C.fillStyle=x,C.font="10px Inter, sans-serif",C.fillText(ae.label,F,z+54)});const fe=z+N;C.fillStyle=e,yt(C,24,fe,A-48,B+10,16),C.fill(),C.stroke(),n.length===0?(C.fillStyle=x,C.font="14px Inter, sans-serif",C.textAlign="center",C.fillText("No scheduled tasks recorded for this date.",A/2,fe+60),C.textAlign="left"):n.forEach((ae,le)=>{const F=fe+16+le*y,Z=ae.status==="Completed";C.beginPath(),C.arc(48,F+14,10,0,Math.PI*2),Z?(C.fillStyle=W,C.fill(),C.strokeStyle="#FFFFFF",C.lineWidth=2,C.beginPath(),C.moveTo(44,F+14),C.lineTo(47,F+17),C.lineTo(52,F+11),C.stroke()):(C.strokeStyle=s,C.lineWidth=2,C.stroke()),C.fillStyle=Z?x:g,C.font=`${Z?"normal":"500"} 14px Inter, sans-serif`;const Ae=ae.title.length>55?ae.title.slice(0,52)+"...":ae.title;if(C.fillText(Ae,70,F+18),Z){const Et=C.measureText(Ae);C.strokeStyle=x,C.lineWidth=1.2,C.beginPath(),C.moveTo(70,F+14),C.lineTo(70+Et.width,F+14),C.stroke()}const ke=ae.priority||"Medium";let ie="#E2E8F0",Le="#334155";ke==="Urgent"?(ie="#FEE2E2",Le="#DC2626"):ke==="High"?(ie="#FEF3C7",Le="#D97706"):ke==="Low"&&(ie="#ECFDF5",Le="#059669"),C.fillStyle=ie,yt(C,A-150,F+4,60,20,10),C.fill(),C.fillStyle=Le,C.font="bold 10px Inter, sans-serif",C.fillText(ke,A-138,F+18);const tt=Ct(ae,"Member"),Je=ae.completionDateStr||ae.dateStr||"",at=[];tt&&at.push(`✍️ Added by: ${tt}`),Je&&at.push(`📅 Due: ${Ke(Je)}`),ae.dueTime&&at.push(`🕒 ${ae.dueTime}`),ae.category&&ae.category!=="General"&&at.push(`#${ae.category}`);const Pt=at.join("   ·   ");C.fillStyle=x,C.font="11px Inter, sans-serif",C.fillText(Pt,70,F+36),le<n.length-1&&(C.strokeStyle=s,C.lineWidth=.6,C.beginPath(),C.moveTo(40,F+54),C.lineTo(A-40,F+54),C.stroke())});const he=b-35;C.fillStyle=x,C.font="11px Inter, sans-serif",C.fillText(`Generated by CI360 Productivity Suite · Dayfolio Native Module · ${new Date().toLocaleDateString()}`,44,he);try{const ae=j.toDataURL("image/png"),le=document.createElement("a");le.href=ae,le.download=`ci360-daily-planner-${l.selectedDate}.png`,document.body.appendChild(le),le.click(),le.remove(),$("Daily Planner image exported! 🖼️")}catch(ae){$("Failed to export image: "+ae.message,!0)}}function yt(n,h,w,S,A,L){n.beginPath(),n.moveTo(h+L,w),n.lineTo(h+S-L,w),n.quadraticCurveTo(h+S,w,h+S,w+L),n.lineTo(h+S,w+A-L),n.quadraticCurveTo(h+S,w+A,h+S-L,w+A),n.lineTo(h+L,w+A),n.quadraticCurveTo(h,w+A,h,w+A-L),n.lineTo(h,w+L),n.quadraticCurveTo(h,w,h+L,w),n.closePath()}function kt(n={}){const h=Xt(l.selectedDate,D.weekStartsOn),w=Ot(h[0]),S=Ot(h[6]),A=it();let L=l.tasks.filter(e=>{if(e.isDeleted===!0)return!1;const s=e.completionDateStr||e.dateStr||(e.dueDate?new Date(e.dueDate).toISOString().slice(0,10):""),g=e.assignedDateStr||(e.assignedDate?new Date(e.assignedDate).toISOString().slice(0,10):"")||s;return n.scope==="today"?s===A||g===A:n.scope==="all"?!0:e.status==="In Progress"&&g&&s?h.some(x=>x>=g&&x<=s):h.includes(s)||h.includes(g)});n.personnelId&&n.personnelId!=="all"&&(L=L.filter(e=>{const s=String(e.personnelId?._id||e.personnelId||""),g=Array.isArray(e.coOwners)&&e.coOwners.some(x=>String(x.personnelId?._id||x.personnelId||x.userId?._id||x.userId||"")===String(n.personnelId));return s===String(n.personnelId)||g})),n.status&&n.status!=="all"&&(L=L.filter(e=>e.status===n.status));const N=L.length,y=L.filter(e=>e.status==="Completed").length,M=L.filter(e=>e.status==="In Progress").length,B=N>0?Math.round(y/N*100):0,b=window.open("","_blank");if(!b){$("Pop-up blocked. Please allow pop-ups to print the PDF report.",!0);return}const j=n.title||(n.isAdminReport?"CI360 Admin Detailed Executive Report":"Weekly Productivity Report"),C=n.scope==="today"?`Date: ${Ot(A)}`:n.scope==="all"?"All Active & Historical Tasks":`${w} – ${S}`;let o="";if(n.personnelId&&n.personnelId!=="all"){const e=l.personnelList.find(s=>String(s._id)===String(n.personnelId));e&&(o=`👤 Employee: ${e.name} (${e.department||e.role||"Member"})`)}const i=`
+      `).join("")}A.oninput=C,O.onclick=()=>j.click(),j.onchange=o=>{const i=o.target.files[0];if(!i)return;u.textContent=`File selected: ${i.name} (${Math.round(i.size/1024)} KB)`;const e=new FileReader;e.onload=s=>{A.value=s.target.result,C()},e.readAsText(i)},O.ondragover=o=>{o.preventDefault(),O.classList.add("dragover")},O.ondragleave=()=>O.classList.remove("dragover"),O.ondrop=o=>{o.preventDefault(),O.classList.remove("dragover");const i=o.dataTransfer.files[0];if(i&&(i.type==="text/plain"||i.name.endsWith(".txt"))){u.textContent=`File dropped: ${i.name}`;const e=new FileReader;e.onload=s=>{A.value=s.target.result,C()},e.readAsText(i)}else $("Please drop a valid .txt plain-text file",!0)},N.onclick=async()=>{if(n.length===0)return;N.disabled=!0,N.textContent="Importing...";const o=w.querySelector("#importTargetDate").value;if(!p&&o<ot()){$("Cannot import tasks for previous dates. Target date must be today or later.",!0),N.disabled=!1,N.textContent=`Import ${n.length} ${n.length===1?"Task":"Tasks"}`;return}const i=w.querySelector("#importPriority").value,e=w.querySelector("#importCategory").value.trim()||"General",s={date:o,tasks:n.map(b=>({title:b.title,priority:i,category:e,status:"Pending"}))};f&&l.selectedPersonnelId!=="all"&&(s.personnelId=l.selectedPersonnelId);try{const b=await Ae("/tasks/bulk-import",s);Array.isArray(b.tasks)&&b.tasks.forEach(x=>l.tasks.unshift(x)),$(`Imported ${b.importedCount} tasks successfully! (${b.skippedCount} skipped duplicates)`),S(),l.selectedDate=o,oe()}catch(b){$(b.message,!0),N.disabled=!1,N.textContent="Retry Import"}}}async function Le(){const n=U(l.selectedDate),h=ae(n,ot()),w=Ht(l.selectedDate),S=2,A=800,j=160,O=90,y=74,q=70,N=Math.max(120,n.length*y),u=j+O+N+q,B=document.createElement("canvas");B.width=A*S,B.height=u*S;const C=B.getContext("2d");C.scale(S,S);const o=document.documentElement.getAttribute("data-theme")==="dark",i=o?"#020713":"#F0F6FF",e=o?"#081226":"#FFFFFF",s=o?"rgba(56, 189, 248, 0.16)":"#E2E8F0",b=o?"#F8FAFC":"#0F172A",x=o?"#8EA4C8":"#475569",c="#0070F3",G="#10B981",W="#F59E0B";C.fillStyle=i,C.fillRect(0,0,A,u),C.fillStyle=e,wt(C,24,20,A-48,j-30,16),C.fill(),C.strokeStyle=s,C.lineWidth=1,C.stroke(),C.fillStyle=c,C.font="bold 12px Inter, sans-serif",C.fillText("CI360 INTELLIGENCE SUITE · DAILY PLANNER",44,52),C.fillStyle=b,C.font='bold 22px "Plus Jakarta Sans", Inter, sans-serif',C.fillText(w,44,86),C.fillStyle=x,C.font="13px Inter, sans-serif",C.fillText(`Planned focus list · ${h.completed} of ${h.total} tasks completed (${h.percent}%)`,44,114);const M=j+6;C.fillStyle=e,wt(C,24,M,A-48,O-16,12),C.fill(),C.stroke();const _=[{label:"TOTAL TASKS",val:String(h.total),color:b},{label:"COMPLETED",val:String(h.completed),color:G},{label:"IN PROGRESS",val:String(h.inProgress),color:W},{label:"PENDING",val:String(h.pending),color:x},{label:"PROGRESS",val:`${h.percent}%`,color:c}],re=(A-48)/_.length;_.forEach((ne,le)=>{const T=24+le*re+20;C.fillStyle=ne.color,C.font="bold 20px Inter, sans-serif",C.fillText(ne.val,T,M+36),C.fillStyle=x,C.font="10px Inter, sans-serif",C.fillText(ne.label,T,M+54)});const ye=M+O;C.fillStyle=e,wt(C,24,ye,A-48,N+10,16),C.fill(),C.stroke(),n.length===0?(C.fillStyle=x,C.font="14px Inter, sans-serif",C.textAlign="center",C.fillText("No scheduled tasks recorded for this date.",A/2,ye+60),C.textAlign="left"):n.forEach((ne,le)=>{const T=ye+16+le*y,te=ne.status==="Completed";C.beginPath(),C.arc(48,T+14,10,0,Math.PI*2),te?(C.fillStyle=G,C.fill(),C.strokeStyle="#FFFFFF",C.lineWidth=2,C.beginPath(),C.moveTo(44,T+14),C.lineTo(47,T+17),C.lineTo(52,T+11),C.stroke()):(C.strokeStyle=s,C.lineWidth=2,C.stroke()),C.fillStyle=te?x:b,C.font=`${te?"normal":"500"} 14px Inter, sans-serif`;const De=ne.title.length>55?ne.title.slice(0,52)+"...":ne.title;if(C.fillText(De,70,T+18),te){const Tt=C.measureText(De);C.strokeStyle=x,C.lineWidth=1.2,C.beginPath(),C.moveTo(70,T+14),C.lineTo(70+Tt.width,T+14),C.stroke()}const $e=ne.priority||"Medium";let Se="#E2E8F0",de="#334155";$e==="Urgent"?(Se="#FEE2E2",de="#DC2626"):$e==="High"?(Se="#FEF3C7",de="#D97706"):$e==="Low"&&(Se="#ECFDF5",de="#059669"),C.fillStyle=Se,wt(C,A-150,T+4,60,20,10),C.fill(),C.fillStyle=de,C.font="bold 10px Inter, sans-serif",C.fillText($e,A-138,T+18);const tt=At(ne,"Member"),Je=ne.completionDateStr||ne.dateStr||"",at=[];tt&&at.push(`✍️ Added by: ${tt}`),Je&&at.push(`📅 Due: ${Ke(Je)}`),ne.dueTime&&at.push(`🕒 ${ne.dueTime}`),ne.category&&ne.category!=="General"&&at.push(`#${ne.category}`);const zt=at.join("   ·   ");C.fillStyle=x,C.font="11px Inter, sans-serif",C.fillText(zt,70,T+36),le<n.length-1&&(C.strokeStyle=s,C.lineWidth=.6,C.beginPath(),C.moveTo(40,T+54),C.lineTo(A-40,T+54),C.stroke())});const ke=u-35;C.fillStyle=x,C.font="11px Inter, sans-serif",C.fillText(`Generated by CI360 Productivity Suite · Dayfolio Native Module · ${new Date().toLocaleDateString()}`,44,ke);try{const ne=B.toDataURL("image/png"),le=document.createElement("a");le.href=ne,le.download=`ci360-daily-planner-${l.selectedDate}.png`,document.body.appendChild(le),le.click(),le.remove(),$("Daily Planner image exported! 🖼️")}catch(ne){$("Failed to export image: "+ne.message,!0)}}function wt(n,h,w,S,A,j){n.beginPath(),n.moveTo(h+j,w),n.lineTo(h+S-j,w),n.quadraticCurveTo(h+S,w,h+S,w+j),n.lineTo(h+S,w+A-j),n.quadraticCurveTo(h+S,w+A,h+S-j,w+A),n.lineTo(h+j,w+A),n.quadraticCurveTo(h,w+A,h,w+A-j),n.lineTo(h,w+j),n.quadraticCurveTo(h,w,h+j,w),n.closePath()}function St(n={}){const h=Xt(l.selectedDate,D.weekStartsOn),w=Ht(h[0]),S=Ht(h[6]),A=ot();let j=l.tasks.filter(e=>{if(e.isDeleted===!0)return!1;const s=e.completionDateStr||e.dateStr||(e.dueDate?new Date(e.dueDate).toISOString().slice(0,10):""),b=e.assignedDateStr||(e.assignedDate?new Date(e.assignedDate).toISOString().slice(0,10):"")||s;return n.scope==="today"?s===A||b===A:n.scope==="all"?!0:e.status==="In Progress"&&b&&s?h.some(x=>x>=b&&x<=s):h.includes(s)||h.includes(b)});n.personnelId&&n.personnelId!=="all"&&(j=j.filter(e=>{const s=String(e.personnelId?._id||e.personnelId||""),b=Array.isArray(e.coOwners)&&e.coOwners.some(x=>String(x.personnelId?._id||x.personnelId||x.userId?._id||x.userId||"")===String(n.personnelId));return s===String(n.personnelId)||b})),n.status&&n.status!=="all"&&(j=j.filter(e=>e.status===n.status));const O=j.length,y=j.filter(e=>e.status==="Completed").length,q=j.filter(e=>e.status==="In Progress").length,N=O>0?Math.round(y/O*100):0,u=window.open("","_blank");if(!u){$("Pop-up blocked. Please allow pop-ups to print the PDF report.",!0);return}const B=n.title||(n.isAdminReport?"CI360 Admin Detailed Executive Report":"Weekly Productivity Report"),C=n.scope==="today"?`Date: ${Ht(A)}`:n.scope==="all"?"All Active & Historical Tasks":`${w} – ${S}`;let o="";if(n.personnelId&&n.personnelId!=="all"){const e=l.personnelList.find(s=>String(s._id)===String(n.personnelId));e&&(o=`👤 Employee: ${e.name} (${e.department||e.role||"Member"})`)}const i=`
       <!DOCTYPE html>
       <html>
       <head>
         <meta charset="utf-8">
-        <title>${u(j)} — ${C}</title>
+        <title>${g(B)} — ${C}</title>
         <style>
           @page { size: A4 landscape; margin: 10mm; }
           * { box-sizing: border-box; }
@@ -1124,11 +1124,11 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         <div class="header">
           <div>
             <div class="brand">CI360 Intelligence Productivity Suite · Official Report</div>
-            <h1>${u(j)}</h1>
+            <h1>${g(B)}</h1>
             <div class="period">
               ${C}
-              ${o?`<span class="filter-tag" style="background:#dbeafe;color:#1e40af;font-weight:700;">${u(o)}</span>`:""}
-              ${n.filterSummary?`<span class="filter-tag">${u(n.filterSummary)}</span>`:""}
+              ${o?`<span class="filter-tag" style="background:#dbeafe;color:#1e40af;font-weight:700;">${g(o)}</span>`:""}
+              ${n.filterSummary?`<span class="filter-tag">${g(n.filterSummary)}</span>`:""}
             </div>
           </div>
           <div style="text-align:right" class="no-print">
@@ -1139,7 +1139,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         <div class="kpis">
           <div class="kpi">
             <div class="kpi-label">Total Tasks</div>
-            <div class="kpi-num">${N}</div>
+            <div class="kpi-num">${O}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Completed</div>
@@ -1147,11 +1147,11 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
           <div class="kpi">
             <div class="kpi-label">In Progress</div>
-            <div class="kpi-num" style="color:#f59e0b">${M}</div>
+            <div class="kpi-num" style="color:#f59e0b">${q}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Completion Rate</div>
-            <div class="kpi-num" style="color:#0070F3">${B}%</div>
+            <div class="kpi-num" style="color:#0070F3">${N}%</div>
           </div>
         </div>
 
@@ -1168,20 +1168,20 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             </tr>
           </thead>
           <tbody>
-            ${L.length===0?`
+            ${j.length===0?`
               <tr><td colspan="7" style="text-align:center;padding:30px;color:#94a3b8;font-weight:600">No scheduled tasks match the selected criteria.</td></tr>
-            `:L.map(e=>{const s=e.completionDateStr||e.dateStr||(e.dueDate?new Date(e.dueDate).toISOString().slice(0,10):"—"),g=e.assignedDateStr||(e.assignedDate?new Date(e.assignedDate).toISOString().slice(0,10):""),x=e.status==="In Progress"&&g&&s&&g!==s?`${Ke(g)} ➔ ${Ke(s)}`:Ke(s),c=e.jobId?.preferredPersonName||e.jobId?.assignments&&e.jobId.assignments[0]?.personId?.name||e.personnelId?.name||e.userId?.name||e.createdByName||"—",W=e.clientId?.name||e.jobId?.clientId?.name||e.clientId?.company||""||"—",K=e.description?u(e.description):'<span style="color:#cbd5e1">—</span>',z=Array.isArray(e.coOwners)&&e.coOwners.length>0?e.coOwners.map(he=>he.name).filter(Boolean).join(", "):"",_=(e.priority||"medium").toLowerCase(),re=_==="urgent"?"badge-urgent":_==="high"?"badge-high":_==="low"?"badge-low":"badge-med",fe=(e.status||"pending").toLowerCase().replace(/\s+/g,"-");return`
+            `:j.map(e=>{const s=e.completionDateStr||e.dateStr||(e.dueDate?new Date(e.dueDate).toISOString().slice(0,10):"—"),b=e.assignedDateStr||(e.assignedDate?new Date(e.assignedDate).toISOString().slice(0,10):""),x=e.status==="In Progress"&&b&&s&&b!==s?`${Ke(b)} ➔ ${Ke(s)}`:Ke(s),c=e.jobId?.preferredPersonName||e.jobId?.assignments&&e.jobId.assignments[0]?.personId?.name||e.personnelId?.name||e.userId?.name||e.createdByName||"—",G=e.clientId?.name||e.jobId?.clientId?.name||e.clientId?.company||""||"—",W=e.description?g(e.description):'<span style="color:#cbd5e1">—</span>',M=Array.isArray(e.coOwners)&&e.coOwners.length>0?e.coOwners.map(ke=>ke.name).filter(Boolean).join(", "):"",_=(e.priority||"medium").toLowerCase(),re=_==="urgent"?"badge-urgent":_==="high"?"badge-high":_==="low"?"badge-low":"badge-med",ye=(e.status||"pending").toLowerCase().replace(/\s+/g,"-");return`
                 <tr>
                   <td><strong>${x}</strong></td>
-                  <td><span class="client-tag">${u(W)}</span></td>
+                  <td><span class="client-tag">${g(G)}</span></td>
                   <td>
-                    <span class="owner-tag">${u(c)}</span>
-                    ${z?`<span class="co-owner-sub">👥 Co: ${u(z)}</span>`:""}
+                    <span class="owner-tag">${g(c)}</span>
+                    ${M?`<span class="co-owner-sub">👥 Co: ${g(M)}</span>`:""}
                   </td>
-                  <td><strong>${u(e.title)}</strong></td>
-                  <td><div class="desc-text">${K}</div></td>
-                  <td><span class="badge ${re}">${u(e.priority||"Medium")}</span></td>
-                  <td><span class="status-tag status-${fe}">${u(e.status||"Pending")}</span></td>
+                  <td><strong>${g(e.title)}</strong></td>
+                  <td><div class="desc-text">${W}</div></td>
+                  <td><span class="badge ${re}">${g(e.priority||"Medium")}</span></td>
+                  <td><span class="status-tag status-${ye}">${g(e.status||"Pending")}</span></td>
                 </tr>
               `}).join("")}
           </tbody>
@@ -1199,7 +1199,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         <\/script>
       </body>
       </html>
-    `;b.document.write(i),b.document.close(),$("Report generated for printing & PDF download! 📄")}function _t(){const n=it(),h=Xt(l.selectedDate,D.weekStartsOn),w=Ke(h[0]),S=Ke(h[6]),A=`
+    `;u.document.write(i),u.document.close(),$("Report generated for printing & PDF download! 📄")}function Et(){const n=ot(),h=Xt(l.selectedDate,D.weekStartsOn),w=Ke(h[0]),S=Ke(h[6]),A=`
       <div class="ci360-planner-modal" style="max-width:540px;">
         <div class="ci360-modal-header">
           <h3>📊 Download Specific Admin Report</h3>
@@ -1227,7 +1227,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
             <select id="admRepPersonnel" class="input">
               <option value="all" ${!l.reportPersonnelId||l.reportPersonnelId==="all"?"selected":""}>👥 All Team Members</option>
               ${l.personnelList.map(s=>`
-                <option value="${s._id}" ${String(s._id)===String(l.reportPersonnelId)?"selected":""}>👤 ${u(s.name)} (${u(s.department||s.role||"Member")})</option>
+                <option value="${s._id}" ${String(s._id)===String(l.reportPersonnelId)?"selected":""}>👤 ${g(s.name)} (${g(s.department||s.role||"Member")})</option>
               `).join("")}
             </select>
           </div>
@@ -1266,8 +1266,8 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
         </div>
       </div>
-    `,L=Vt(A),N=L.querySelector("#btnAdminRepClose"),y=L.querySelector("#btnAdminRepCancel"),M=L.querySelector("#btnAdminRepPdf"),B=L.querySelector("#btnAdminRepCsv"),b=()=>{document.querySelectorAll(".ci360-emoji-palette").forEach(s=>s.remove()),L.remove()};N&&(N.onclick=b),y&&(y.onclick=b);const j=L.querySelector("#taskTitle"),C=L.querySelector("#taskDesc"),o=L.querySelector("#btnTaskTitleEmoji"),i=L.querySelector("#btnTaskDescEmoji");o&&j&&(o.onclick=s=>{s.preventDefault(),s.stopPropagation(),He(o,j)}),i&&C&&(i.onclick=s=>{s.preventDefault(),s.stopPropagation(),He(i,C)});const e=()=>{const s=L.querySelector("#admRepScope")?.value||"week",g=L.querySelector("#admRepPersonnel")?.value||"all",x=L.querySelector("#admRepStatus")?.value||"all";let c="";if(g!=="all"){const W=l.personnelList.find(K=>String(K._id)===String(g));W&&(c+=`Person: ${W.name} · `)}return x!=="all"&&(c+=`Status: ${x}`),{scope:s,personnelId:g,status:x,filterSummary:c.replace(/\s*·\s*$/,"")}};M&&(M.onclick=()=>{const s=e();b(),kt({...s,isAdminReport:!0,title:"CI360 Admin Detailed Executive Task Report"})}),B&&(B.onclick=()=>{const s=e();b(),v(s)})}function v(n={}){const h=Xt(l.selectedDate,D.weekStartsOn),w=it();let S=l.tasks.filter(b=>{if(b.isDeleted===!0)return!1;const j=b.completionDateStr||b.dateStr||(b.dueDate?new Date(b.dueDate).toISOString().slice(0,10):""),C=b.assignedDateStr||(b.assignedDate?new Date(b.assignedDate).toISOString().slice(0,10):"")||j;return n.scope==="today"?j===w||C===w:n.scope==="all"?!0:b.status==="In Progress"&&C&&j?h.some(o=>o>=C&&o<=j):h.includes(j)||h.includes(C)});n.personnelId&&n.personnelId!=="all"&&(S=S.filter(b=>{const j=String(b.personnelId?._id||b.personnelId||""),C=Array.isArray(b.coOwners)&&b.coOwners.some(o=>String(o.personnelId?._id||o.personnelId||"")===String(n.personnelId));return j===String(n.personnelId)||C})),n.status&&n.status!=="all"&&(S=S.filter(b=>b.status===n.status));const A=["Date","Client Name","Job Owner","Primary Assignee","Co-Owners","Task Title","Description","Priority","Category","Status","Created By"],L=S.map(b=>{const j=b.completionDateStr||b.dateStr||(b.dueDate?new Date(b.dueDate).toISOString().slice(0,10):""),C=b.jobId?.preferredPersonName||b.jobId?.assignments&&b.jobId.assignments[0]?.personId?.name||b.personnelId?.name||b.userId?.name||b.createdByName||"",o=b.clientId?.name||b.jobId?.clientId?.name||b.clientId?.company||"",i=b.personnelId?.name||b.userId?.name||"",e=Array.isArray(b.coOwners)?b.coOwners.map(_=>_.name).filter(Boolean).join("; "):"",s=b.title||"",g=b.description||"",x=b.priority||"Medium",c=b.category||"General",W=b.status||"Pending",K=b.createdByName||b.createdBy?.name||"",z=_=>`"${String(_||"").replace(/"/g,'""').replace(/\r?\n/g," ")}"`;return[z(j),z(o),z(C),z(i),z(e),z(s),z(g),z(x),z(c),z(W),z(K)].join(",")}),N="\uFEFF"+[A.join(","),...L].join(`\r
-`),y=new Blob([N],{type:"text/csv;charset=utf-8;"}),M=URL.createObjectURL(y),B=document.createElement("a");B.href=M,B.download=`ci360-admin-report-${w}.csv`,document.body.appendChild(B),B.click(),document.body.removeChild(B),URL.revokeObjectURL(M),$("Admin CSV report downloaded! 📊")}function E(){const h=Vt(`
+    `,j=Yt(A),O=j.querySelector("#btnAdminRepClose"),y=j.querySelector("#btnAdminRepCancel"),q=j.querySelector("#btnAdminRepPdf"),N=j.querySelector("#btnAdminRepCsv"),u=()=>{document.querySelectorAll(".ci360-emoji-palette").forEach(s=>s.remove()),j.remove()};O&&(O.onclick=u),y&&(y.onclick=u);const B=j.querySelector("#taskTitle"),C=j.querySelector("#taskDesc"),o=j.querySelector("#btnTaskTitleEmoji"),i=j.querySelector("#btnTaskDescEmoji");o&&B&&(o.onclick=s=>{s.preventDefault(),s.stopPropagation(),Ge(o,B)}),i&&C&&(i.onclick=s=>{s.preventDefault(),s.stopPropagation(),Ge(i,C)});const e=()=>{const s=j.querySelector("#admRepScope")?.value||"week",b=j.querySelector("#admRepPersonnel")?.value||"all",x=j.querySelector("#admRepStatus")?.value||"all";let c="";if(b!=="all"){const G=l.personnelList.find(W=>String(W._id)===String(b));G&&(c+=`Person: ${G.name} · `)}return x!=="all"&&(c+=`Status: ${x}`),{scope:s,personnelId:b,status:x,filterSummary:c.replace(/\s*·\s*$/,"")}};q&&(q.onclick=()=>{const s=e();u(),St({...s,isAdminReport:!0,title:"CI360 Admin Detailed Executive Task Report"})}),N&&(N.onclick=()=>{const s=e();u(),v(s)})}function v(n={}){const h=Xt(l.selectedDate,D.weekStartsOn),w=ot();let S=l.tasks.filter(u=>{if(u.isDeleted===!0)return!1;const B=u.completionDateStr||u.dateStr||(u.dueDate?new Date(u.dueDate).toISOString().slice(0,10):""),C=u.assignedDateStr||(u.assignedDate?new Date(u.assignedDate).toISOString().slice(0,10):"")||B;return n.scope==="today"?B===w||C===w:n.scope==="all"?!0:u.status==="In Progress"&&C&&B?h.some(o=>o>=C&&o<=B):h.includes(B)||h.includes(C)});n.personnelId&&n.personnelId!=="all"&&(S=S.filter(u=>{const B=String(u.personnelId?._id||u.personnelId||""),C=Array.isArray(u.coOwners)&&u.coOwners.some(o=>String(o.personnelId?._id||o.personnelId||"")===String(n.personnelId));return B===String(n.personnelId)||C})),n.status&&n.status!=="all"&&(S=S.filter(u=>u.status===n.status));const A=["Date","Client Name","Job Owner","Primary Assignee","Co-Owners","Task Title","Description","Priority","Category","Status","Created By"],j=S.map(u=>{const B=u.completionDateStr||u.dateStr||(u.dueDate?new Date(u.dueDate).toISOString().slice(0,10):""),C=u.jobId?.preferredPersonName||u.jobId?.assignments&&u.jobId.assignments[0]?.personId?.name||u.personnelId?.name||u.userId?.name||u.createdByName||"",o=u.clientId?.name||u.jobId?.clientId?.name||u.clientId?.company||"",i=u.personnelId?.name||u.userId?.name||"",e=Array.isArray(u.coOwners)?u.coOwners.map(_=>_.name).filter(Boolean).join("; "):"",s=u.title||"",b=u.description||"",x=u.priority||"Medium",c=u.category||"General",G=u.status||"Pending",W=u.createdByName||u.createdBy?.name||"",M=_=>`"${String(_||"").replace(/"/g,'""').replace(/\r?\n/g," ")}"`;return[M(B),M(o),M(C),M(i),M(e),M(s),M(b),M(x),M(c),M(G),M(W)].join(",")}),O="\uFEFF"+[A.join(","),...j].join(`\r
+`),y=new Blob([O],{type:"text/csv;charset=utf-8;"}),q=URL.createObjectURL(y),N=document.createElement("a");N.href=q,N.download=`ci360-admin-report-${w}.csv`,document.body.appendChild(N),N.click(),document.body.removeChild(N),URL.revokeObjectURL(q),$("Admin CSV report downloaded! 📊")}function E(){const h=Yt(`
       <div class="ci360-planner-modal" style="max-width:560px">
         <div class="ci360-modal-header">
           <h3>Backup & Restore Planner</h3>
@@ -1319,7 +1319,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
         </div>
       </div>
-    `),w=()=>h.remove();h.querySelector("#btnBackupClose").onclick=w;const S=h.querySelector("#btnDownloadBackupJson");S.onclick=async()=>{S.disabled=!0,S.textContent="Generating backup...";try{const B=await Ve("/tasks/backup"),b=new Blob([JSON.stringify(B,null,2)],{type:"application/json"}),j=URL.createObjectURL(b),C=document.createElement("a");C.href=j,C.download=`ci360-planner-backup-${it()}.json`,document.body.appendChild(C),C.click(),C.remove(),$("Planner backup downloaded successfully! 💾")}catch(B){$("Backup export failed: "+B.message,!0)}finally{S.disabled=!1,S.textContent="Download JSON Backup"}};const A=h.querySelector("#restoreFileInput"),L=h.querySelector("#restorePreviewArea"),N=h.querySelector("#restoreCountText"),y=h.querySelector("#btnExecuteRestore");let M=null;A.onchange=B=>{const b=B.target.files[0];if(!b)return;const j=new FileReader;j.onload=C=>{try{const o=JSON.parse(C.target.result),i=Array.isArray(o.tasks)?o.tasks:Array.isArray(o)?o:null;if(!i||i.length===0){$("Invalid backup file: No tasks found",!0);return}M=i,L.style.display="block",N.textContent=`Valid backup: ${i.length} tasks ready to restore.`,y.disabled=!1}catch(o){$("Error parsing JSON backup file: "+o.message,!0),L.style.display="none",y.disabled=!0}},j.readAsText(b)},y.onclick=async()=>{if(!M||M.length===0)return;y.disabled=!0,y.textContent="Restoring...";const B=h.querySelector('input[name="restoreMode"]:checked')?.value||"merge";try{const b=await $e("/tasks/restore",{tasks:M,mode:B});$(`Restored ${b.restoredCount} tasks! (${b.skippedCount} skipped) ✨`),w(),await J()}catch(b){$("Restore failed: "+b.message,!0),y.disabled=!1,y.textContent="Retry Restore"}}}function ne(){const n=`
+    `),w=()=>h.remove();h.querySelector("#btnBackupClose").onclick=w;const S=h.querySelector("#btnDownloadBackupJson");S.onclick=async()=>{S.disabled=!0,S.textContent="Generating backup...";try{const N=await Ve("/tasks/backup"),u=new Blob([JSON.stringify(N,null,2)],{type:"application/json"}),B=URL.createObjectURL(u),C=document.createElement("a");C.href=B,C.download=`ci360-planner-backup-${ot()}.json`,document.body.appendChild(C),C.click(),C.remove(),$("Planner backup downloaded successfully! 💾")}catch(N){$("Backup export failed: "+N.message,!0)}finally{S.disabled=!1,S.textContent="Download JSON Backup"}};const A=h.querySelector("#restoreFileInput"),j=h.querySelector("#restorePreviewArea"),O=h.querySelector("#restoreCountText"),y=h.querySelector("#btnExecuteRestore");let q=null;A.onchange=N=>{const u=N.target.files[0];if(!u)return;const B=new FileReader;B.onload=C=>{try{const o=JSON.parse(C.target.result),i=Array.isArray(o.tasks)?o.tasks:Array.isArray(o)?o:null;if(!i||i.length===0){$("Invalid backup file: No tasks found",!0);return}q=i,j.style.display="block",O.textContent=`Valid backup: ${i.length} tasks ready to restore.`,y.disabled=!1}catch(o){$("Error parsing JSON backup file: "+o.message,!0),j.style.display="none",y.disabled=!0}},B.readAsText(u)},y.onclick=async()=>{if(!q||q.length===0)return;y.disabled=!0,y.textContent="Restoring...";const N=h.querySelector('input[name="restoreMode"]:checked')?.value||"merge";try{const u=await Ae("/tasks/restore",{tasks:q,mode:N});$(`Restored ${u.restoredCount} tasks! (${u.skippedCount} skipped) ✨`),w(),await Q()}catch(u){$("Restore failed: "+u.message,!0),y.disabled=!1,y.textContent="Retry Restore"}}}function ie(){const n=`
       <div class="ci360-planner-modal" style="max-width:520px">
         <div class="ci360-modal-header">
           <h3>Planner Preferences</h3>
@@ -1329,7 +1329,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
         <form id="settingsForm" class="ci360-modal-form">
           <div class="form-group">
             <label for="setDisplayName">Planner Display Title</label>
-            <input type="text" id="setDisplayName" class="input" value="${u(D.displayName||"Daily Planner")}">
+            <input type="text" id="setDisplayName" class="input" value="${g(D.displayName||"Daily Planner")}">
           </div>
 
           <div class="form-row">
@@ -1343,7 +1343,7 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
 
             <div class="form-group flex-1">
               <label for="setTimezone">Timezone</label>
-              <input type="text" id="setTimezone" class="input" value="${u(D.timezone||"Asia/Kolkata")}" readonly>
+              <input type="text" id="setTimezone" class="input" value="${g(D.timezone||"Asia/Kolkata")}" readonly>
             </div>
           </div>
 
@@ -1397,9 +1397,9 @@ import{c as Ve,k as $,e as u,A as Ba,B as ft,l as ht,x as Ra,p as Vt,y as Na,z a
           </div>
         </form>
       </div>
-    `,h=Vt(n),w=()=>h.remove();h.querySelector("#btnSettingsClose").onclick=w,h.querySelector("#btnCancelSettings").onclick=w;const S=h.querySelector("#btnPlannerTestNotif");S&&(S.onclick=async()=>{if("Notification"in window&&Notification.permission!=="granted"&&!await requestNotificationPermission()){Notification.permission==="denied"?alert(`Notifications are blocked by your browser.
+    `,h=Yt(n),w=()=>h.remove();h.querySelector("#btnSettingsClose").onclick=w,h.querySelector("#btnCancelSettings").onclick=w;const S=h.querySelector("#btnPlannerTestNotif");S&&(S.onclick=async()=>{if("Notification"in window&&Notification.permission!=="granted"&&!await requestNotificationPermission()){Notification.permission==="denied"?alert(`Notifications are blocked by your browser.
 
-In Brave or Chrome, click the lock or shield icon on the left of the address bar, set Notifications to "Allow", and reload.`):$("Please grant notification permission in your browser.",!0);return}localStorage.setItem("ci360_notif_enabled","true");const A=h.querySelector("#setNotifEnabled");A&&(A.checked=!0);const L=h.querySelector("#plannerNotifStatusLabel");L&&(L.textContent="🟢 Active on this laptop"),await triggerSystemNotification({title:"CI360 Planner Alert 🔔",message:"Laptop & browser notifications are active and ready!",id:"ci360-planner-test-"+Date.now()}),$("Test notification sent to your laptop/browser! 🔔")}),h.querySelector("#settingsForm").onsubmit=A=>{A.preventDefault(),D.displayName=h.querySelector("#setDisplayName").value.trim()||"Daily Planner",D.weekStartsOn=Number(h.querySelector("#setWeekStart").value),D.defaultPriority=h.querySelector("#setDefaultPriority").value,D.density=h.querySelector("#setDensity").value,D.soundEnabled=h.querySelector("#setSound").checked;const L=h.querySelector("#setNotifEnabled")?.checked;localStorage.setItem("ci360_notif_enabled",L?"true":"false"),L&&"Notification"in window&&Notification.permission==="default"&&requestNotificationPermission(),Ga(D),$("Planner preferences saved! ⚙️"),w(),oe()}}}function Va(){if(document.getElementById("ci360-planner-styles"))return;const r=document.createElement("style");r.id="ci360-planner-styles",r.textContent=`
+In Brave or Chrome, click the lock or shield icon on the left of the address bar, set Notifications to "Allow", and reload.`):$("Please grant notification permission in your browser.",!0);return}localStorage.setItem("ci360_notif_enabled","true");const A=h.querySelector("#setNotifEnabled");A&&(A.checked=!0);const j=h.querySelector("#plannerNotifStatusLabel");j&&(j.textContent="🟢 Active on this laptop"),await triggerSystemNotification({title:"CI360 Planner Alert 🔔",message:"Laptop & browser notifications are active and ready!",id:"ci360-planner-test-"+Date.now()}),$("Test notification sent to your laptop/browser! 🔔")}),h.querySelector("#settingsForm").onsubmit=A=>{A.preventDefault(),D.displayName=h.querySelector("#setDisplayName").value.trim()||"Daily Planner",D.weekStartsOn=Number(h.querySelector("#setWeekStart").value),D.defaultPriority=h.querySelector("#setDefaultPriority").value,D.density=h.querySelector("#setDensity").value,D.soundEnabled=h.querySelector("#setSound").checked;const j=h.querySelector("#setNotifEnabled")?.checked;localStorage.setItem("ci360_notif_enabled",j?"true":"false"),j&&"Notification"in window&&Notification.permission==="default"&&requestNotificationPermission(),Ga(D),$("Planner preferences saved! ⚙️"),w(),oe()}}}function Va(){if(document.getElementById("ci360-planner-styles"))return;const r=document.createElement("style");r.id="ci360-planner-styles",r.textContent=`
     /* CI360 Dayfolio Planner Module Styles */
     .ci360-planner-wrap,
     .ci360-planner-wrap * {
@@ -3797,14 +3797,14 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
       background: var(--bg-elevated, rgba(255,255,255,0.12));
       transform: scale(1.12);
     }
-  `,document.head.appendChild(r)}function Ya(r){return r!==null?{comment:r,variations:[]}:{variations:[]}}function Ja(r,a,t,d,k){const f={move:r,variations:k};return a&&(f.suffix=a),t&&(f.nag=t),d!==null&&(f.comment=d),f}function Qa(...r){const[a,...t]=r;let d=a;for(const k of t)k!==null&&(d.variations=[k,...k.variations],k.variations=[],d=k);return a}function Xa(r,a){if(a.marker&&a.marker.comment){let t=a.root;for(;;){const d=t.variations[0];if(!d){t.comment=a.marker.comment;break}t=d}}return{headers:r,root:a.root,result:(a.marker&&a.marker.result)??void 0}}function Za(r,a){function t(){this.constructor=r}t.prototype=a.prototype,r.prototype=new t}function Yt(r,a,t,d){var k=Error.call(this,r);return Object.setPrototypeOf&&Object.setPrototypeOf(k,Yt.prototype),k.expected=a,k.found=t,k.location=d,k.name="SyntaxError",k}Za(Yt,Error);function ga(r,a,t){return t=t||" ",r.length>a?r:(a-=r.length,t+=t.repeat(a),r+t.slice(0,a))}Yt.prototype.format=function(r){var a="Error: "+this.message;if(this.location){var t=null,d;for(d=0;d<r.length;d++)if(r[d].source===this.location.source){t=r[d].text.split(/\r\n|\n|\r/g);break}var k=this.location.start,f=this.location.source&&typeof this.location.source.offset=="function"?this.location.source.offset(k):k,p=this.location.source+":"+f.line+":"+f.column;if(t){var D=this.location.end,l=ga("",f.line.toString().length," "),J=t[k.line-1],q=k.line===D.line?D.column:J.length+1,O=q-k.column||1;a+=`
+  `,document.head.appendChild(r)}function Ya(r){return r!==null?{comment:r,variations:[]}:{variations:[]}}function Ja(r,a,t,d,k){const f={move:r,variations:k};return a&&(f.suffix=a),t&&(f.nag=t),d!==null&&(f.comment=d),f}function Qa(...r){const[a,...t]=r;let d=a;for(const k of t)k!==null&&(d.variations=[k,...k.variations],k.variations=[],d=k);return a}function Xa(r,a){if(a.marker&&a.marker.comment){let t=a.root;for(;;){const d=t.variations[0];if(!d){t.comment=a.marker.comment;break}t=d}}return{headers:r,root:a.root,result:(a.marker&&a.marker.result)??void 0}}function Za(r,a){function t(){this.constructor=r}t.prototype=a.prototype,r.prototype=new t}function Jt(r,a,t,d){var k=Error.call(this,r);return Object.setPrototypeOf&&Object.setPrototypeOf(k,Jt.prototype),k.expected=a,k.found=t,k.location=d,k.name="SyntaxError",k}Za(Jt,Error);function ga(r,a,t){return t=t||" ",r.length>a?r:(a-=r.length,t+=t.repeat(a),r+t.slice(0,a))}Jt.prototype.format=function(r){var a="Error: "+this.message;if(this.location){var t=null,d;for(d=0;d<r.length;d++)if(r[d].source===this.location.source){t=r[d].text.split(/\r\n|\n|\r/g);break}var k=this.location.start,f=this.location.source&&typeof this.location.source.offset=="function"?this.location.source.offset(k):k,p=this.location.source+":"+f.line+":"+f.column;if(t){var D=this.location.end,l=ga("",f.line.toString().length," "),Q=t[k.line-1],R=k.line===D.line?D.column:Q.length+1,U=R-k.column||1;a+=`
  --> `+p+`
 `+l+` |
-`+f.line+" | "+J+`
-`+l+" | "+ga("",k.column-1," ")+ga("",O,"^")}else a+=`
- at `+p}return a};Yt.buildMessage=function(r,a){var t={literal:function(J){return'"'+k(J.text)+'"'},class:function(J){var q=J.parts.map(function(O){return Array.isArray(O)?f(O[0])+"-"+f(O[1]):f(O)});return"["+(J.inverted?"^":"")+q.join("")+"]"},any:function(){return"any character"},end:function(){return"end of input"},other:function(J){return J.description}};function d(J){return J.charCodeAt(0).toString(16).toUpperCase()}function k(J){return J.replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\0/g,"\\0").replace(/\t/g,"\\t").replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/[\x00-\x0F]/g,function(q){return"\\x0"+d(q)}).replace(/[\x10-\x1F\x7F-\x9F]/g,function(q){return"\\x"+d(q)})}function f(J){return J.replace(/\\/g,"\\\\").replace(/\]/g,"\\]").replace(/\^/g,"\\^").replace(/-/g,"\\-").replace(/\0/g,"\\0").replace(/\t/g,"\\t").replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/[\x00-\x0F]/g,function(q){return"\\x0"+d(q)}).replace(/[\x10-\x1F\x7F-\x9F]/g,function(q){return"\\x"+d(q)})}function p(J){return t[J.type](J)}function D(J){var q=J.map(p),O,Y;if(q.sort(),q.length>0){for(O=1,Y=1;O<q.length;O++)q[O-1]!==q[O]&&(q[Y]=q[O],Y++);q.length=Y}switch(q.length){case 1:return q[0];case 2:return q[0]+" or "+q[1];default:return q.slice(0,-1).join(", ")+", or "+q[q.length-1]}}function l(J){return J?'"'+k(J)+'"':"end of input"}return"Expected "+D(r)+" but "+l(a)+" found."};function en(r,a){a=a!==void 0?a:{};var t={},d=a.grammarSource,k={pgn:Be},f=Be,p="[",D='"',l="]",J=".",q="O-O-O",O="O-O",Y="0-0-0",te="0-0",oe="$",Me="{",ct="}",vt=";",Ct="(",qt=")",At="1-0",Ye="0-1",It="1/2-1/2",Bt="*",pt=/^[a-zA-Z]/,Ft=/^[^"]/,He=/^[0-9]/,Ge=/^[.]/,Ce=/^[a-zA-Z1-8\-=]/,Dt=/^[+#]/,ze=/^[!?]/,yt=/^[^}]/,kt=/^[^\r\n]/,_t=/^[ \t\r\n]/,v=Se("tag pair"),E=De("[",!1),ne=De('"',!1),n=De("]",!1),h=Se("tag name"),w=_e([["a","z"],["A","Z"]],!1,!1),S=Se("tag value"),A=_e(['"'],!0,!1),L=Se("move number"),N=_e([["0","9"]],!1,!1),y=De(".",!1),M=_e(["."],!1,!1),B=Se("standard algebraic notation"),b=De("O-O-O",!1),j=De("O-O",!1),C=De("0-0-0",!1),o=De("0-0",!1),i=_e([["a","z"],["A","Z"],["1","8"],"-","="],!1,!1),e=_e(["+","#"],!1,!1),s=Se("suffix annotation"),g=_e(["!","?"],!1,!1),x=Se("NAG"),c=De("$",!1),W=Se("brace comment"),K=De("{",!1),z=_e(["}"],!0,!1),_=De("}",!1),re=Se("rest of line comment"),fe=De(";",!1),he=_e(["\r",`
-`],!0,!1),ae=Se("variation"),le=De("(",!1),F=De(")",!1),Z=Se("game termination marker"),Ae=De("1-0",!1),ke=De("0-1",!1),ie=De("1/2-1/2",!1),Le=De("*",!1),tt=Se("whitespace"),Je=_e([" ","	","\r",`
-`],!1,!1),at=function(I,P){return Xa(I,P)},Pt=function(I){return Object.fromEntries(I)},Et=function(I,P){return[I,P]},Q=function(I,P){return{root:I,marker:P}},pe=function(I,P){return Qa(Ya(I),...P.flat())},Ee=function(I,P,T,ce,se){return Ja(I,P,T,ce,se)},xe=function(I){return I},Fe=function(I){return I.replace(/[\r\n]+/g," ")},we=function(I){return I.trim()},U=function(I){return I},V=function(I,P){return{result:I,comment:P}},m=a.peg$currPos|0,Ie=[{line:1,column:1}],me=m,de=a.peg$maxFailExpected||[],R=a.peg$silentFails|0,Ne;if(a.startRule){if(!(a.startRule in k))throw new Error(`Can't start parsing from rule "`+a.startRule+'".');f=k[a.startRule]}function De(I,P){return{type:"literal",text:I,ignoreCase:P}}function _e(I,P,T){return{type:"class",parts:I,inverted:P,ignoreCase:T}}function X(){return{type:"end"}}function Se(I){return{type:"other",description:I}}function qe(I){var P=Ie[I],T;if(P)return P;if(I>=Ie.length)T=Ie.length-1;else for(T=I;!Ie[--T];);for(P=Ie[T],P={line:P.line,column:P.column};T<I;)r.charCodeAt(T)===10?(P.line++,P.column=1):P.column++,T++;return Ie[I]=P,P}function Qe(I,P,T){var ce=qe(I),se=qe(P),Pe={source:d,start:{offset:I,line:ce.line,column:ce.column},end:{offset:P,line:se.line,column:se.column}};return Pe}function G(I){m<me||(m>me&&(me=m,de=[]),de.push(I))}function Te(I,P,T){return new Yt(Yt.buildMessage(I,P),I,P,T)}function Be(){var I,P,T;return I=m,P=Ze(),T=We(),I=at(P,T),I}function Ze(){var I,P,T;for(I=m,P=[],T=nt();T!==t;)P.push(T),T=nt();return T=bt(),I=Pt(P),I}function nt(){var I,P,T,ce,se,Pe,$t;return R++,I=m,bt(),r.charCodeAt(m)===91?(P=p,m++):(P=t,R===0&&G(E)),P!==t?(bt(),T=Oe(),T!==t?(bt(),r.charCodeAt(m)===34?(ce=D,m++):(ce=t,R===0&&G(ne)),ce!==t?(se=et(),r.charCodeAt(m)===34?(Pe=D,m++):(Pe=t,R===0&&G(ne)),Pe!==t?(bt(),r.charCodeAt(m)===93?($t=l,m++):($t=t,R===0&&G(n)),$t!==t?I=Et(T,se):(m=I,I=t)):(m=I,I=t)):(m=I,I=t)):(m=I,I=t)):(m=I,I=t),R--,I===t&&R===0&&G(v),I}function Oe(){var I,P,T;if(R++,I=m,P=[],T=r.charAt(m),pt.test(T)?m++:(T=t,R===0&&G(w)),T!==t)for(;T!==t;)P.push(T),T=r.charAt(m),pt.test(T)?m++:(T=t,R===0&&G(w));else P=t;return P!==t?I=r.substring(I,m):I=P,R--,I===t&&(P=t,R===0&&G(h)),I}function et(){var I,P,T;for(R++,I=m,P=[],T=r.charAt(m),Ft.test(T)?m++:(T=t,R===0&&G(A));T!==t;)P.push(T),T=r.charAt(m),Ft.test(T)?m++:(T=t,R===0&&G(A));return I=r.substring(I,m),R--,P=t,R===0&&G(S),I}function We(){var I,P,T;return I=m,P=ee(),bt(),T=Wt(),T===t&&(T=null),bt(),I=Q(P,T),I}function ee(){var I,P,T,ce;for(I=m,P=rt(),P===t&&(P=null),T=[],ce=be();ce!==t;)T.push(ce),ce=be();return I=pe(P,T),I}function be(){var I,P,T,ce,se,Pe,$t,Jt;if(I=m,bt(),ve(),bt(),P=gt(),P!==t){for(T=Re(),T===t&&(T=null),ce=[],se=Ue();se!==t;)ce.push(se),se=Ue();for(se=bt(),Pe=rt(),Pe===t&&(Pe=null),$t=[],Jt=Rt();Jt!==t;)$t.push(Jt),Jt=Rt();I=Ee(P,T,ce,Pe,$t)}else m=I,I=t;return I}function ve(){var I,P,T,ce,se,Pe;for(R++,I=m,P=[],T=r.charAt(m),He.test(T)?m++:(T=t,R===0&&G(N));T!==t;)P.push(T),T=r.charAt(m),He.test(T)?m++:(T=t,R===0&&G(N));if(r.charCodeAt(m)===46?(T=J,m++):(T=t,R===0&&G(y)),T!==t){for(ce=bt(),se=[],Pe=r.charAt(m),Ge.test(Pe)?m++:(Pe=t,R===0&&G(M));Pe!==t;)se.push(Pe),Pe=r.charAt(m),Ge.test(Pe)?m++:(Pe=t,R===0&&G(M));P=[P,T,ce,se],I=P}else m=I,I=t;return R--,I===t&&(P=t,R===0&&G(L)),I}function gt(){var I,P,T,ce,se,Pe;if(R++,I=m,P=m,r.substr(m,5)===q?(T=q,m+=5):(T=t,R===0&&G(b)),T===t&&(r.substr(m,3)===O?(T=O,m+=3):(T=t,R===0&&G(j)),T===t&&(r.substr(m,5)===Y?(T=Y,m+=5):(T=t,R===0&&G(C)),T===t&&(r.substr(m,3)===te?(T=te,m+=3):(T=t,R===0&&G(o)),T===t))))if(T=m,ce=r.charAt(m),pt.test(ce)?m++:(ce=t,R===0&&G(w)),ce!==t){if(se=[],Pe=r.charAt(m),Ce.test(Pe)?m++:(Pe=t,R===0&&G(i)),Pe!==t)for(;Pe!==t;)se.push(Pe),Pe=r.charAt(m),Ce.test(Pe)?m++:(Pe=t,R===0&&G(i));else se=t;se!==t?(ce=[ce,se],T=ce):(m=T,T=t)}else m=T,T=t;return T!==t?(ce=r.charAt(m),Dt.test(ce)?m++:(ce=t,R===0&&G(e)),ce===t&&(ce=null),T=[T,ce],P=T):(m=P,P=t),P!==t?I=r.substring(I,m):I=P,R--,I===t&&(P=t,R===0&&G(B)),I}function Re(){var I,P,T;for(R++,I=m,P=[],T=r.charAt(m),ze.test(T)?m++:(T=t,R===0&&G(g));T!==t;)P.push(T),P.length>=2?T=t:(T=r.charAt(m),ze.test(T)?m++:(T=t,R===0&&G(g)));return P.length<1?(m=I,I=t):I=P,R--,I===t&&(P=t,R===0&&G(s)),I}function Ue(){var I,P,T,ce,se;if(R++,I=m,bt(),r.charCodeAt(m)===36?(P=oe,m++):(P=t,R===0&&G(c)),P!==t){if(T=m,ce=[],se=r.charAt(m),He.test(se)?m++:(se=t,R===0&&G(N)),se!==t)for(;se!==t;)ce.push(se),se=r.charAt(m),He.test(se)?m++:(se=t,R===0&&G(N));else ce=t;ce!==t?T=r.substring(T,m):T=ce,T!==t?I=xe(T):(m=I,I=t)}else m=I,I=t;return R--,I===t&&R===0&&G(x),I}function rt(){var I;return I=Xe(),I===t&&(I=lt()),I}function Xe(){var I,P,T,ce,se;if(R++,I=m,r.charCodeAt(m)===123?(P=Me,m++):(P=t,R===0&&G(K)),P!==t){for(T=m,ce=[],se=r.charAt(m),yt.test(se)?m++:(se=t,R===0&&G(z));se!==t;)ce.push(se),se=r.charAt(m),yt.test(se)?m++:(se=t,R===0&&G(z));T=r.substring(T,m),r.charCodeAt(m)===125?(ce=ct,m++):(ce=t,R===0&&G(_)),ce!==t?I=Fe(T):(m=I,I=t)}else m=I,I=t;return R--,I===t&&(P=t,R===0&&G(W)),I}function lt(){var I,P,T,ce,se;if(R++,I=m,r.charCodeAt(m)===59?(P=vt,m++):(P=t,R===0&&G(fe)),P!==t){for(T=m,ce=[],se=r.charAt(m),kt.test(se)?m++:(se=t,R===0&&G(he));se!==t;)ce.push(se),se=r.charAt(m),kt.test(se)?m++:(se=t,R===0&&G(he));T=r.substring(T,m),I=we(T)}else m=I,I=t;return R--,I===t&&(P=t,R===0&&G(re)),I}function Rt(){var I,P,T,ce;return R++,I=m,bt(),r.charCodeAt(m)===40?(P=Ct,m++):(P=t,R===0&&G(le)),P!==t?(T=ee(),T!==t?(bt(),r.charCodeAt(m)===41?(ce=qt,m++):(ce=t,R===0&&G(F)),ce!==t?I=U(T):(m=I,I=t)):(m=I,I=t)):(m=I,I=t),R--,I===t&&R===0&&G(ae),I}function Wt(){var I,P,T;return R++,I=m,r.substr(m,3)===At?(P=At,m+=3):(P=t,R===0&&G(Ae)),P===t&&(r.substr(m,3)===Ye?(P=Ye,m+=3):(P=t,R===0&&G(ke)),P===t&&(r.substr(m,7)===It?(P=It,m+=7):(P=t,R===0&&G(ie)),P===t&&(r.charCodeAt(m)===42?(P=Bt,m++):(P=t,R===0&&G(Le))))),P!==t?(bt(),T=rt(),T===t&&(T=null),I=V(P,T)):(m=I,I=t),R--,I===t&&(P=t,R===0&&G(Z)),I}function bt(){var I,P;for(R++,I=[],P=r.charAt(m),_t.test(P)?m++:(P=t,R===0&&G(Je));P!==t;)I.push(P),P=r.charAt(m),_t.test(P)?m++:(P=t,R===0&&G(Je));return R--,P=t,R===0&&G(tt),I}if(Ne=f(),a.peg$library)return{peg$result:Ne,peg$currPos:m,peg$FAILED:t,peg$maxFailExpected:de,peg$maxFailPos:me};if(Ne!==t&&m===r.length)return Ne;throw Ne!==t&&m<r.length&&G(X()),Te(de,me<r.length?r.charAt(me):null,me<r.length?Qe(me,me+1):Qe(me,me))}/**
+`+f.line+" | "+Q+`
+`+l+" | "+ga("",k.column-1," ")+ga("",U,"^")}else a+=`
+ at `+p}return a};Jt.buildMessage=function(r,a){var t={literal:function(Q){return'"'+k(Q.text)+'"'},class:function(Q){var R=Q.parts.map(function(U){return Array.isArray(U)?f(U[0])+"-"+f(U[1]):f(U)});return"["+(Q.inverted?"^":"")+R.join("")+"]"},any:function(){return"any character"},end:function(){return"end of input"},other:function(Q){return Q.description}};function d(Q){return Q.charCodeAt(0).toString(16).toUpperCase()}function k(Q){return Q.replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/\0/g,"\\0").replace(/\t/g,"\\t").replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/[\x00-\x0F]/g,function(R){return"\\x0"+d(R)}).replace(/[\x10-\x1F\x7F-\x9F]/g,function(R){return"\\x"+d(R)})}function f(Q){return Q.replace(/\\/g,"\\\\").replace(/\]/g,"\\]").replace(/\^/g,"\\^").replace(/-/g,"\\-").replace(/\0/g,"\\0").replace(/\t/g,"\\t").replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/[\x00-\x0F]/g,function(R){return"\\x0"+d(R)}).replace(/[\x10-\x1F\x7F-\x9F]/g,function(R){return"\\x"+d(R)})}function p(Q){return t[Q.type](Q)}function D(Q){var R=Q.map(p),U,J;if(R.sort(),R.length>0){for(U=1,J=1;U<R.length;U++)R[U-1]!==R[U]&&(R[J]=R[U],J++);R.length=J}switch(R.length){case 1:return R[0];case 2:return R[0]+" or "+R[1];default:return R.slice(0,-1).join(", ")+", or "+R[R.length-1]}}function l(Q){return Q?'"'+k(Q)+'"':"end of input"}return"Expected "+D(r)+" but "+l(a)+" found."};function en(r,a){a=a!==void 0?a:{};var t={},d=a.grammarSource,k={pgn:Te},f=Te,p="[",D='"',l="]",Q=".",R="O-O-O",U="O-O",J="0-0-0",ae="0-0",oe="$",qe="{",gt="}",kt=";",At="(",Nt=")",It="1-0",Ye="0-1",Dt="1/2-1/2",Ot="*",bt=/^[a-zA-Z]/,Pt=/^[^"]/,Ge=/^[0-9]/,We=/^[.]/,Ie=/^[a-zA-Z1-8\-=]/,_t=/^[+#]/,Le=/^[!?]/,wt=/^[^}]/,St=/^[^\r\n]/,Et=/^[ \t\r\n]/,v=K("tag pair"),E=Ce("[",!1),ie=Ce('"',!1),n=Ce("]",!1),h=K("tag name"),w=ze([["a","z"],["A","Z"]],!1,!1),S=K("tag value"),A=ze(['"'],!0,!1),j=K("move number"),O=ze([["0","9"]],!1,!1),y=Ce(".",!1),q=ze(["."],!1,!1),N=K("standard algebraic notation"),u=Ce("O-O-O",!1),B=Ce("O-O",!1),C=Ce("0-0-0",!1),o=Ce("0-0",!1),i=ze([["a","z"],["A","Z"],["1","8"],"-","="],!1,!1),e=ze(["+","#"],!1,!1),s=K("suffix annotation"),b=ze(["!","?"],!1,!1),x=K("NAG"),c=Ce("$",!1),G=K("brace comment"),W=Ce("{",!1),M=ze(["}"],!0,!1),_=Ce("}",!1),re=K("rest of line comment"),ye=Ce(";",!1),ke=ze(["\r",`
+`],!0,!1),ne=K("variation"),le=Ce("(",!1),T=Ce(")",!1),te=K("game termination marker"),De=Ce("1-0",!1),$e=Ce("0-1",!1),Se=Ce("1/2-1/2",!1),de=Ce("*",!1),tt=K("whitespace"),Je=ze([" ","	","\r",`
+`],!1,!1),at=function(I,z){return Xa(I,z)},zt=function(I){return Object.fromEntries(I)},Tt=function(I,z){return[I,z]},ut=function(I,z){return{root:I,marker:z}},X=function(I,z){return Qa(Ya(I),...z.flat())},Y=function(I,z,P,se,pe){return Ja(I,z,P,se,pe)},Oe=function(I){return I},xe=function(I){return I.replace(/[\r\n]+/g," ")},_e=function(I){return I.trim()},F=function(I){return I},V=function(I,z){return{result:I,comment:z}},m=a.peg$currPos|0,me=[{line:1,column:1}],fe=m,Re=a.peg$maxFailExpected||[],L=a.peg$silentFails|0,be;if(a.startRule){if(!(a.startRule in k))throw new Error(`Can't start parsing from rule "`+a.startRule+'".');f=k[a.startRule]}function Ce(I,z){return{type:"literal",text:I,ignoreCase:z}}function ze(I,z,P){return{type:"class",parts:I,inverted:z,ignoreCase:P}}function Fe(){return{type:"end"}}function K(I){return{type:"other",description:I}}function Pe(I){var z=me[I],P;if(z)return z;if(I>=me.length)P=me.length-1;else for(P=I;!me[--P];);for(z=me[P],z={line:z.line,column:z.column};P<I;)r.charCodeAt(P)===10?(z.line++,z.column=1):z.column++,P++;return me[I]=z,z}function Me(I,z,P){var se=Pe(I),pe=Pe(z),Ee={source:d,start:{offset:I,line:se.line,column:se.column},end:{offset:z,line:pe.line,column:pe.column}};return Ee}function Z(I){m<fe||(m>fe&&(fe=m,Re=[]),Re.push(I))}function ce(I,z,P){return new Jt(Jt.buildMessage(I,z),I,z,P)}function Te(){var I,z,P;return I=m,z=Ne(),P=et(),I=at(z,P),I}function Ne(){var I,z,P;for(I=m,z=[],P=Xe();P!==t;)z.push(P),P=Xe();return P=it(),I=zt(z),I}function Xe(){var I,z,P,se,pe,Ee,vt;return L++,I=m,it(),r.charCodeAt(m)===91?(z=p,m++):(z=t,L===0&&Z(E)),z!==t?(it(),P=st(),P!==t?(it(),r.charCodeAt(m)===34?(se=D,m++):(se=t,L===0&&Z(ie)),se!==t?(pe=Ue(),r.charCodeAt(m)===34?(Ee=D,m++):(Ee=t,L===0&&Z(ie)),Ee!==t?(it(),r.charCodeAt(m)===93?(vt=l,m++):(vt=t,L===0&&Z(n)),vt!==t?I=Tt(P,pe):(m=I,I=t)):(m=I,I=t)):(m=I,I=t)):(m=I,I=t)):(m=I,I=t),L--,I===t&&L===0&&Z(v),I}function st(){var I,z,P;if(L++,I=m,z=[],P=r.charAt(m),bt.test(P)?m++:(P=t,L===0&&Z(w)),P!==t)for(;P!==t;)z.push(P),P=r.charAt(m),bt.test(P)?m++:(P=t,L===0&&Z(w));else z=t;return z!==t?I=r.substring(I,m):I=z,L--,I===t&&(z=t,L===0&&Z(h)),I}function Ue(){var I,z,P;for(L++,I=m,z=[],P=r.charAt(m),Pt.test(P)?m++:(P=t,L===0&&Z(A));P!==t;)z.push(P),P=r.charAt(m),Pt.test(P)?m++:(P=t,L===0&&Z(A));return I=r.substring(I,m),L--,z=t,L===0&&Z(S),I}function et(){var I,z,P;return I=m,z=He(),it(),P=Lt(),P===t&&(P=null),it(),I=ut(z,P),I}function He(){var I,z,P,se;for(I=m,z=je(),z===t&&(z=null),P=[],se=ee();se!==t;)P.push(se),se=ee();return I=X(z,P),I}function ee(){var I,z,P,se,pe,Ee,vt,Mt;if(I=m,it(),he(),it(),z=ue(),z!==t){for(P=nt(),P===t&&(P=null),se=[],pe=Ze();pe!==t;)se.push(pe),pe=Ze();for(pe=it(),Ee=je(),Ee===t&&(Ee=null),vt=[],Mt=lt();Mt!==t;)vt.push(Mt),Mt=lt();I=Y(z,P,se,Ee,vt)}else m=I,I=t;return I}function he(){var I,z,P,se,pe,Ee;for(L++,I=m,z=[],P=r.charAt(m),Ge.test(P)?m++:(P=t,L===0&&Z(O));P!==t;)z.push(P),P=r.charAt(m),Ge.test(P)?m++:(P=t,L===0&&Z(O));if(r.charCodeAt(m)===46?(P=Q,m++):(P=t,L===0&&Z(y)),P!==t){for(se=it(),pe=[],Ee=r.charAt(m),We.test(Ee)?m++:(Ee=t,L===0&&Z(q));Ee!==t;)pe.push(Ee),Ee=r.charAt(m),We.test(Ee)?m++:(Ee=t,L===0&&Z(q));z=[z,P,se,pe],I=z}else m=I,I=t;return L--,I===t&&(z=t,L===0&&Z(j)),I}function ue(){var I,z,P,se,pe,Ee;if(L++,I=m,z=m,r.substr(m,5)===R?(P=R,m+=5):(P=t,L===0&&Z(u)),P===t&&(r.substr(m,3)===U?(P=U,m+=3):(P=t,L===0&&Z(B)),P===t&&(r.substr(m,5)===J?(P=J,m+=5):(P=t,L===0&&Z(C)),P===t&&(r.substr(m,3)===ae?(P=ae,m+=3):(P=t,L===0&&Z(o)),P===t))))if(P=m,se=r.charAt(m),bt.test(se)?m++:(se=t,L===0&&Z(w)),se!==t){if(pe=[],Ee=r.charAt(m),Ie.test(Ee)?m++:(Ee=t,L===0&&Z(i)),Ee!==t)for(;Ee!==t;)pe.push(Ee),Ee=r.charAt(m),Ie.test(Ee)?m++:(Ee=t,L===0&&Z(i));else pe=t;pe!==t?(se=[se,pe],P=se):(m=P,P=t)}else m=P,P=t;return P!==t?(se=r.charAt(m),_t.test(se)?m++:(se=t,L===0&&Z(e)),se===t&&(se=null),P=[P,se],z=P):(m=z,z=t),z!==t?I=r.substring(I,m):I=z,L--,I===t&&(z=t,L===0&&Z(N)),I}function nt(){var I,z,P;for(L++,I=m,z=[],P=r.charAt(m),Le.test(P)?m++:(P=t,L===0&&Z(b));P!==t;)z.push(P),z.length>=2?P=t:(P=r.charAt(m),Le.test(P)?m++:(P=t,L===0&&Z(b)));return z.length<1?(m=I,I=t):I=z,L--,I===t&&(z=t,L===0&&Z(s)),I}function Ze(){var I,z,P,se,pe;if(L++,I=m,it(),r.charCodeAt(m)===36?(z=oe,m++):(z=t,L===0&&Z(c)),z!==t){if(P=m,se=[],pe=r.charAt(m),Ge.test(pe)?m++:(pe=t,L===0&&Z(O)),pe!==t)for(;pe!==t;)se.push(pe),pe=r.charAt(m),Ge.test(pe)?m++:(pe=t,L===0&&Z(O));else se=t;se!==t?P=r.substring(P,m):P=se,P!==t?I=Oe(P):(m=I,I=t)}else m=I,I=t;return L--,I===t&&L===0&&Z(x),I}function je(){var I;return I=ct(),I===t&&(I=Qe()),I}function ct(){var I,z,P,se,pe;if(L++,I=m,r.charCodeAt(m)===123?(z=qe,m++):(z=t,L===0&&Z(W)),z!==t){for(P=m,se=[],pe=r.charAt(m),wt.test(pe)?m++:(pe=t,L===0&&Z(M));pe!==t;)se.push(pe),pe=r.charAt(m),wt.test(pe)?m++:(pe=t,L===0&&Z(M));P=r.substring(P,m),r.charCodeAt(m)===125?(se=gt,m++):(se=t,L===0&&Z(_)),se!==t?I=xe(P):(m=I,I=t)}else m=I,I=t;return L--,I===t&&(z=t,L===0&&Z(G)),I}function Qe(){var I,z,P,se,pe;if(L++,I=m,r.charCodeAt(m)===59?(z=kt,m++):(z=t,L===0&&Z(ye)),z!==t){for(P=m,se=[],pe=r.charAt(m),St.test(pe)?m++:(pe=t,L===0&&Z(ke));pe!==t;)se.push(pe),pe=r.charAt(m),St.test(pe)?m++:(pe=t,L===0&&Z(ke));P=r.substring(P,m),I=_e(P)}else m=I,I=t;return L--,I===t&&(z=t,L===0&&Z(re)),I}function lt(){var I,z,P,se;return L++,I=m,it(),r.charCodeAt(m)===40?(z=At,m++):(z=t,L===0&&Z(le)),z!==t?(P=He(),P!==t?(it(),r.charCodeAt(m)===41?(se=Nt,m++):(se=t,L===0&&Z(T)),se!==t?I=F(P):(m=I,I=t)):(m=I,I=t)):(m=I,I=t),L--,I===t&&L===0&&Z(ne),I}function Lt(){var I,z,P;return L++,I=m,r.substr(m,3)===It?(z=It,m+=3):(z=t,L===0&&Z(De)),z===t&&(r.substr(m,3)===Ye?(z=Ye,m+=3):(z=t,L===0&&Z($e)),z===t&&(r.substr(m,7)===Dt?(z=Dt,m+=7):(z=t,L===0&&Z(Se)),z===t&&(r.charCodeAt(m)===42?(z=Ot,m++):(z=t,L===0&&Z(de))))),z!==t?(it(),P=je(),P===t&&(P=null),I=V(z,P)):(m=I,I=t),L--,I===t&&(z=t,L===0&&Z(te)),I}function it(){var I,z;for(L++,I=[],z=r.charAt(m),Et.test(z)?m++:(z=t,L===0&&Z(Je));z!==t;)I.push(z),z=r.charAt(m),Et.test(z)?m++:(z=t,L===0&&Z(Je));return L--,z=t,L===0&&Z(tt),I}if(be=f(),a.peg$library)return{peg$result:be,peg$currPos:m,peg$FAILED:t,peg$maxFailExpected:Re,peg$maxFailPos:fe};if(be!==t&&m===r.length)return be;throw be!==t&&m<r.length&&Z(Fe()),ce(Re,fe<r.length?r.charAt(fe):null,fe<r.length?Me(fe,fe+1):Me(fe,fe))}/**
  * @license
  * Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
  * All rights reserved.
@@ -3829,14 +3829,14 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
  * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
- */const la=0xffffffffffffffffn;function ba(r,a){return(r<<a|r>>64n-a)&0xffffffffffffffffn}function Ia(r,a){return r*a&la}function tn(r){return function(){let a=BigInt(r&la),t=BigInt(r>>64n&la);const d=Ia(ba(Ia(a,5n),7n),9n);return t^=a,a=(ba(a,24n)^t^t<<16n)&la,t=ba(t,37n),r=t<<64n|a,d}}const ca=tn(0xa187eb39cdcaed8f31c4b365b102e01en),an=Array.from({length:2},()=>Array.from({length:6},()=>Array.from({length:128},()=>ca()))),nn=Array.from({length:8},()=>ca()),on=Array.from({length:16},()=>ca()),ua=ca(),mt="w",St="b",ot="p",ya="n",da="b",ta="r",jt="q",st="k",ma="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";class oa{color;from;to;piece;captured;promotion;flags;san;lan;before;after;constructor(a,t){const{color:d,piece:k,from:f,to:p,flags:D,captured:l,promotion:J}=t,q=dt(f),O=dt(p);this.color=d,this.piece=k,this.from=q,this.to=O,this.san=a._moveToSan(t,a._moves({legal:!0})),this.lan=q+O,this.before=a.fen(),a._makeMove(t),this.after=a.fen(),a._undoMove(),this.flags="";for(const Y in ye)ye[Y]&D&&(this.flags+=Ut[Y]);l&&(this.captured=l),J&&(this.promotion=J,this.lan+=J)}isCapture(){return this.flags.indexOf(Ut.CAPTURE)>-1}isPromotion(){return this.flags.indexOf(Ut.PROMOTION)>-1}isEnPassant(){return this.flags.indexOf(Ut.EP_CAPTURE)>-1}isKingsideCastle(){return this.flags.indexOf(Ut.KSIDE_CASTLE)>-1}isQueensideCastle(){return this.flags.indexOf(Ut.QSIDE_CASTLE)>-1}isBigPawn(){return this.flags.indexOf(Ut.BIG_PAWN)>-1}}const ut=-1,Ut={NORMAL:"n",CAPTURE:"c",BIG_PAWN:"b",EP_CAPTURE:"e",PROMOTION:"p",KSIDE_CASTLE:"k",QSIDE_CASTLE:"q",NULL_MOVE:"-"},ye={NORMAL:1,CAPTURE:2,BIG_PAWN:4,EP_CAPTURE:8,PROMOTION:16,KSIDE_CASTLE:32,QSIDE_CASTLE:64,NULL_MOVE:128},ka={Event:"?",Site:"?",Date:"????.??.??",Round:"?",White:"?",Black:"?",Result:"*"},rn={WhiteTitle:null,BlackTitle:null,WhiteElo:null,BlackElo:null,WhiteUSCF:null,BlackUSCF:null,WhiteNA:null,BlackNA:null,WhiteType:null,BlackType:null,EventDate:null,EventSponsor:null,Section:null,Stage:null,Board:null,Opening:null,Variation:null,SubVariation:null,ECO:null,NIC:null,Time:null,UTCTime:null,UTCDate:null,TimeControl:null,SetUp:null,FEN:null,Termination:null,Annotator:null,Mode:null,PlyCount:null},sn={...ka,...rn},ue={a8:0,b8:1,c8:2,d8:3,e8:4,f8:5,g8:6,h8:7,a7:16,b7:17,c7:18,d7:19,e7:20,f7:21,g7:22,h7:23,a6:32,b6:33,c6:34,d6:35,e6:36,f6:37,g6:38,h6:39,a5:48,b5:49,c5:50,d5:51,e5:52,f5:53,g5:54,h5:55,a4:64,b4:65,c4:66,d4:67,e4:68,f4:69,g4:70,h4:71,a3:80,b3:81,c3:82,d3:83,e3:84,f3:85,g3:86,h3:87,a2:96,b2:97,c2:98,d2:99,e2:100,f2:101,g2:102,h2:103,a1:112,b1:113,c1:114,d1:115,e1:116,f1:117,g1:118,h1:119},fa={b:[16,32,17,15],w:[-16,-32,-17,-15]},Da={n:[-18,-33,-31,-14,18,33,31,14],b:[-17,-15,17,15],r:[-16,1,16,-1],q:[-17,-16,-15,1,17,16,15,-1],k:[-17,-16,-15,1,17,16,15,-1]},ln=[20,0,0,0,0,0,0,24,0,0,0,0,0,0,20,0,0,20,0,0,0,0,0,24,0,0,0,0,0,20,0,0,0,0,20,0,0,0,0,24,0,0,0,0,20,0,0,0,0,0,0,20,0,0,0,24,0,0,0,20,0,0,0,0,0,0,0,0,20,0,0,24,0,0,20,0,0,0,0,0,0,0,0,0,0,20,2,24,2,20,0,0,0,0,0,0,0,0,0,0,0,2,53,56,53,2,0,0,0,0,0,0,24,24,24,24,24,24,56,0,56,24,24,24,24,24,24,0,0,0,0,0,0,2,53,56,53,2,0,0,0,0,0,0,0,0,0,0,0,20,2,24,2,20,0,0,0,0,0,0,0,0,0,0,20,0,0,24,0,0,20,0,0,0,0,0,0,0,0,20,0,0,0,24,0,0,0,20,0,0,0,0,0,0,20,0,0,0,0,24,0,0,0,0,20,0,0,0,0,20,0,0,0,0,0,24,0,0,0,0,0,20,0,0,20,0,0,0,0,0,0,24,0,0,0,0,0,0,20],dn=[17,0,0,0,0,0,0,16,0,0,0,0,0,0,15,0,0,17,0,0,0,0,0,16,0,0,0,0,0,15,0,0,0,0,17,0,0,0,0,16,0,0,0,0,15,0,0,0,0,0,0,17,0,0,0,16,0,0,0,15,0,0,0,0,0,0,0,0,17,0,0,16,0,0,15,0,0,0,0,0,0,0,0,0,0,17,0,16,0,15,0,0,0,0,0,0,0,0,0,0,0,0,17,16,15,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,-15,-16,-17,0,0,0,0,0,0,0,0,0,0,0,0,-15,0,-16,0,-17,0,0,0,0,0,0,0,0,0,0,-15,0,0,-16,0,0,-17,0,0,0,0,0,0,0,0,-15,0,0,0,-16,0,0,0,-17,0,0,0,0,0,0,-15,0,0,0,0,-16,0,0,0,0,-17,0,0,0,0,-15,0,0,0,0,0,-16,0,0,0,0,0,-17,0,0,-15,0,0,0,0,0,0,-16,0,0,0,0,0,0,-17],cn={p:1,n:2,b:4,r:8,q:16,k:32},pn="pnbrqkPNBRQK",_a=[ya,da,ta,jt],gn=7,bn=6,un=1,mn=0,ra={[st]:ye.KSIDE_CASTLE,[jt]:ye.QSIDE_CASTLE},Lt={w:[{square:ue.a1,flag:ye.QSIDE_CASTLE},{square:ue.h1,flag:ye.KSIDE_CASTLE}],b:[{square:ue.a8,flag:ye.QSIDE_CASTLE},{square:ue.h8,flag:ye.KSIDE_CASTLE}]},fn={b:un,w:bn},ha="--";function Gt(r){return r>>4}function aa(r){return r&15}function Pa(r){return"0123456789".indexOf(r)!==-1}function dt(r){const a=aa(r),t=Gt(r);return"abcdefgh".substring(a,a+1)+"87654321".substring(t,t+1)}function Zt(r){return r===mt?St:mt}function hn(r){const a=r.split(/\s+/);if(a.length!==6)return{ok:!1,error:"Invalid FEN: must contain six space-delimited fields"};const t=parseInt(a[5],10);if(isNaN(t)||t<=0)return{ok:!1,error:"Invalid FEN: move number must be a positive integer"};const d=parseInt(a[4],10);if(isNaN(d)||d<0)return{ok:!1,error:"Invalid FEN: half move counter number must be a non-negative integer"};if(!/^(-|[abcdefgh][36])$/.test(a[3]))return{ok:!1,error:"Invalid FEN: en-passant square is invalid"};if(/[^kKqQ-]/.test(a[2]))return{ok:!1,error:"Invalid FEN: castling availability is invalid"};if(!/^(w|b)$/.test(a[1]))return{ok:!1,error:"Invalid FEN: side-to-move is invalid"};const k=a[0].split("/");if(k.length!==8)return{ok:!1,error:"Invalid FEN: piece data does not contain 8 '/'-delimited rows"};for(let p=0;p<k.length;p++){let D=0,l=!1;for(let J=0;J<k[p].length;J++)if(Pa(k[p][J])){if(l)return{ok:!1,error:"Invalid FEN: piece data is invalid (consecutive number)"};D+=parseInt(k[p][J],10),l=!0}else{if(!/^[prnbqkPRNBQK]$/.test(k[p][J]))return{ok:!1,error:"Invalid FEN: piece data is invalid (invalid piece)"};D+=1,l=!1}if(D!==8)return{ok:!1,error:"Invalid FEN: piece data is invalid (too many squares in rank)"}}if(a[3][1]=="3"&&a[1]=="w"||a[3][1]=="6"&&a[1]=="b")return{ok:!1,error:"Invalid FEN: illegal en-passant square"};const f=[{color:"white",regex:/K/g},{color:"black",regex:/k/g}];for(const{color:p,regex:D}of f){if(!D.test(a[0]))return{ok:!1,error:`Invalid FEN: missing ${p} king`};if((a[0].match(D)||[]).length>1)return{ok:!1,error:`Invalid FEN: too many ${p} kings`}}return Array.from(k[0]+k[7]).some(p=>p.toUpperCase()==="P")?{ok:!1,error:"Invalid FEN: some pawns are on the edge rows"}:{ok:!0}}function xn(r,a){const t=r.from,d=r.to,k=r.piece;let f=0,p=0,D=0;for(let l=0,J=a.length;l<J;l++){const q=a[l].from,O=a[l].to,Y=a[l].piece;k===Y&&t!==q&&d===O&&(f++,Gt(t)===Gt(q)&&p++,aa(t)===aa(q)&&D++)}return f>0?p>0&&D>0?dt(t):D>0?dt(t).charAt(1):dt(t).charAt(0):""}function Mt(r,a,t,d,k,f=void 0,p=ye.NORMAL){const D=Gt(d);if(k===ot&&(D===gn||D===mn))for(let l=0;l<_a.length;l++){const J=_a[l];r.push({color:a,from:t,to:d,piece:k,captured:f,promotion:J,flags:p|ye.PROMOTION})}else r.push({color:a,from:t,to:d,piece:k,captured:f,flags:p})}function Ea(r){let a=r.charAt(0);return a>="a"&&a<="h"?r.match(/[a-h]\d.*[a-h]\d/)?void 0:ot:(a=a.toLowerCase(),a==="o"?st:a)}function xa(r){return r.replace(/=/,"").replace(/[+#]?[?!]*$/,"")}class Ta{_board=new Array(128);_turn=mt;_header={};_kings={w:ut,b:ut};_epSquare=-1;_halfMoves=0;_moveNumber=0;_history=[];_comments={};_castling={w:0,b:0};_hash=0n;_positionCount=new Map;constructor(a=ma,{skipValidation:t=!1}={}){this.load(a,{skipValidation:t})}clear({preserveHeaders:a=!1}={}){this._board=new Array(128),this._kings={w:ut,b:ut},this._turn=mt,this._castling={w:0,b:0},this._epSquare=ut,this._halfMoves=0,this._moveNumber=1,this._history=[],this._comments={},this._header=a?this._header:{...sn},this._hash=this._computeHash(),this._positionCount=new Map,this._header.SetUp=null,this._header.FEN=null}load(a,{skipValidation:t=!1,preserveHeaders:d=!1}={}){let k=a.split(/\s+/);if(k.length>=2&&k.length<6){const D=["-","-","0","1"];a=k.concat(D.slice(-(6-k.length))).join(" ")}if(k=a.split(/\s+/),!t){const{ok:D,error:l}=hn(a);if(!D)throw new Error(l)}const f=k[0];let p=0;this.clear({preserveHeaders:d});for(let D=0;D<f.length;D++){const l=f.charAt(D);if(l==="/")p+=8;else if(Pa(l))p+=parseInt(l,10);else{const J=l<"a"?mt:St;this._put({type:l.toLowerCase(),color:J},dt(p)),p++}}this._turn=k[1],k[2].indexOf("K")>-1&&(this._castling.w|=ye.KSIDE_CASTLE),k[2].indexOf("Q")>-1&&(this._castling.w|=ye.QSIDE_CASTLE),k[2].indexOf("k")>-1&&(this._castling.b|=ye.KSIDE_CASTLE),k[2].indexOf("q")>-1&&(this._castling.b|=ye.QSIDE_CASTLE),this._epSquare=k[3]==="-"?ut:ue[k[3]],this._halfMoves=parseInt(k[4],10),this._moveNumber=parseInt(k[5],10),this._hash=this._computeHash(),this._updateSetup(a),this._incPositionCount()}fen({forceEnpassantSquare:a=!1}={}){let t=0,d="";for(let p=ue.a8;p<=ue.h1;p++){if(this._board[p]){t>0&&(d+=t,t=0);const{color:D,type:l}=this._board[p];d+=D===mt?l.toUpperCase():l.toLowerCase()}else t++;p+1&136&&(t>0&&(d+=t),p!==ue.h1&&(d+="/"),t=0,p+=8)}let k="";this._castling[mt]&ye.KSIDE_CASTLE&&(k+="K"),this._castling[mt]&ye.QSIDE_CASTLE&&(k+="Q"),this._castling[St]&ye.KSIDE_CASTLE&&(k+="k"),this._castling[St]&ye.QSIDE_CASTLE&&(k+="q"),k=k||"-";let f="-";if(this._epSquare!==ut)if(a)f=dt(this._epSquare);else{const p=this._epSquare+(this._turn===mt?16:-16),D=[p+1,p-1];for(const l of D){if(l&136)continue;const J=this._turn;if(this._board[l]?.color===J&&this._board[l]?.type===ot){this._makeMove({color:J,from:l,to:this._epSquare,piece:ot,captured:ot,flags:ye.EP_CAPTURE});const q=!this._isKingAttacked(J);if(this._undoMove(),q){f=dt(this._epSquare);break}}}}return[d,this._turn,k,f,this._halfMoves,this._moveNumber].join(" ")}_pieceKey(a){if(!this._board[a])return 0n;const{color:t,type:d}=this._board[a],k={w:0,b:1}[t],f={p:0,n:1,b:2,r:3,q:4,k:5}[d];return an[k][f][a]}_epKey(){return this._epSquare===ut?0n:nn[this._epSquare&7]}_castlingKey(){const a=this._castling.w>>5|this._castling.b>>3;return on[a]}_computeHash(){let a=0n;for(let t=ue.a8;t<=ue.h1;t++){if(t&136){t+=7;continue}this._board[t]&&(a^=this._pieceKey(t))}return a^=this._epKey(),a^=this._castlingKey(),this._turn==="b"&&(a^=ua),a}_updateSetup(a){this._history.length>0||(a!==ma?(this._header.SetUp="1",this._header.FEN=a):(this._header.SetUp=null,this._header.FEN=null))}reset(){this.load(ma)}get(a){return this._board[ue[a]]}findPiece(a){const t=[];for(let d=ue.a8;d<=ue.h1;d++){if(d&136){d+=7;continue}!this._board[d]||this._board[d]?.color!==a.color||this._board[d].color===a.color&&this._board[d].type===a.type&&t.push(dt(d))}return t}put({type:a,color:t},d){return this._put({type:a,color:t},d)?(this._updateCastlingRights(),this._updateEnPassantSquare(),this._updateSetup(this.fen()),!0):!1}_set(a,t){this._hash^=this._pieceKey(a),this._board[a]=t,this._hash^=this._pieceKey(a)}_put({type:a,color:t},d){if(pn.indexOf(a.toLowerCase())===-1||!(d in ue))return!1;const k=ue[d];if(a==st&&!(this._kings[t]==ut||this._kings[t]==k))return!1;const f=this._board[k];return f&&f.type===st&&(this._kings[f.color]=ut),this._set(k,{type:a,color:t}),a===st&&(this._kings[t]=k),!0}_clear(a){this._hash^=this._pieceKey(a),delete this._board[a]}remove(a){const t=this.get(a);return this._clear(ue[a]),t&&t.type===st&&(this._kings[t.color]=ut),this._updateCastlingRights(),this._updateEnPassantSquare(),this._updateSetup(this.fen()),t}_updateCastlingRights(){this._hash^=this._castlingKey();const a=this._board[ue.e1]?.type===st&&this._board[ue.e1]?.color===mt,t=this._board[ue.e8]?.type===st&&this._board[ue.e8]?.color===St;(!a||this._board[ue.a1]?.type!==ta||this._board[ue.a1]?.color!==mt)&&(this._castling.w&=-65),(!a||this._board[ue.h1]?.type!==ta||this._board[ue.h1]?.color!==mt)&&(this._castling.w&=-33),(!t||this._board[ue.a8]?.type!==ta||this._board[ue.a8]?.color!==St)&&(this._castling.b&=-65),(!t||this._board[ue.h8]?.type!==ta||this._board[ue.h8]?.color!==St)&&(this._castling.b&=-33),this._hash^=this._castlingKey()}_updateEnPassantSquare(){if(this._epSquare===ut)return;const a=this._epSquare+(this._turn===mt?-16:16),t=this._epSquare+(this._turn===mt?16:-16),d=[t+1,t-1];if(this._board[a]!==null||this._board[this._epSquare]!==null||this._board[t]?.color!==Zt(this._turn)||this._board[t]?.type!==ot){this._hash^=this._epKey(),this._epSquare=ut;return}const k=f=>!(f&136)&&this._board[f]?.color===this._turn&&this._board[f]?.type===ot;d.some(k)||(this._hash^=this._epKey(),this._epSquare=ut)}_attacked(a,t,d){const k=[];for(let f=ue.a8;f<=ue.h1;f++){if(f&136){f+=7;continue}if(this._board[f]===void 0||this._board[f].color!==a)continue;const p=this._board[f],D=f-t;if(D===0)continue;const l=D+119;if(ln[l]&cn[p.type]){if(p.type===ot){if(D>0&&p.color===mt||D<=0&&p.color===St)if(d)k.push(dt(f));else return!0;continue}if(p.type==="n"||p.type==="k")if(d){k.push(dt(f));continue}else return!0;const J=dn[l];let q=f+J,O=!1;for(;q!==t;){if(this._board[q]!=null){O=!0;break}q+=J}if(!O)if(d){k.push(dt(f));continue}else return!0}}return d?k:!1}attackers(a,t){return t?this._attacked(t,ue[a],!0):this._attacked(this._turn,ue[a],!0)}_isKingAttacked(a){const t=this._kings[a];return t===-1?!1:this._attacked(Zt(a),t)}hash(){return this._hash.toString(16)}isAttacked(a,t){return this._attacked(t,ue[a])}isCheck(){return this._isKingAttacked(this._turn)}inCheck(){return this.isCheck()}isCheckmate(){return this.isCheck()&&this._moves().length===0}isStalemate(){return!this.isCheck()&&this._moves().length===0}isInsufficientMaterial(){const a={b:0,n:0,r:0,q:0,k:0,p:0},t=[];let d=0,k=0;for(let f=ue.a8;f<=ue.h1;f++){if(k=(k+1)%2,f&136){f+=7;continue}const p=this._board[f];p&&(a[p.type]=p.type in a?a[p.type]+1:1,p.type===da&&t.push(k),d++)}if(d===2)return!0;if(d===3&&(a[da]===1||a[ya]===1))return!0;if(d===a[da]+2){let f=0;const p=t.length;for(let D=0;D<p;D++)f+=t[D];if(f===0||f===p)return!0}return!1}isThreefoldRepetition(){return this._getPositionCount(this._hash)>=3}isDrawByFiftyMoves(){return this._halfMoves>=100}isDraw(){return this.isDrawByFiftyMoves()||this.isStalemate()||this.isInsufficientMaterial()||this.isThreefoldRepetition()}isGameOver(){return this.isCheckmate()||this.isDraw()}moves({verbose:a=!1,square:t=void 0,piece:d=void 0}={}){const k=this._moves({square:t,piece:d});return a?k.map(f=>new oa(this,f)):k.map(f=>this._moveToSan(f,k))}_moves({legal:a=!0,piece:t=void 0,square:d=void 0}={}){const k=d?d.toLowerCase():void 0,f=t?.toLowerCase(),p=[],D=this._turn,l=Zt(D);let J=ue.a8,q=ue.h1,O=!1;if(k)if(k in ue)J=q=ue[k],O=!0;else return[];for(let te=J;te<=q;te++){if(te&136){te+=7;continue}if(!this._board[te]||this._board[te].color===l)continue;const{type:oe}=this._board[te];let Me;if(oe===ot){if(f&&f!==oe)continue;Me=te+fa[D][0],this._board[Me]||(Mt(p,D,te,Me,ot),Me=te+fa[D][1],fn[D]===Gt(te)&&!this._board[Me]&&Mt(p,D,te,Me,ot,void 0,ye.BIG_PAWN));for(let ct=2;ct<4;ct++)Me=te+fa[D][ct],!(Me&136)&&(this._board[Me]?.color===l?Mt(p,D,te,Me,ot,this._board[Me].type,ye.CAPTURE):Me===this._epSquare&&Mt(p,D,te,Me,ot,ot,ye.EP_CAPTURE))}else{if(f&&f!==oe)continue;for(let ct=0,vt=Da[oe].length;ct<vt;ct++){const Ct=Da[oe][ct];for(Me=te;Me+=Ct,!(Me&136);){if(!this._board[Me])Mt(p,D,te,Me,oe);else{if(this._board[Me].color===D)break;Mt(p,D,te,Me,oe,this._board[Me].type,ye.CAPTURE);break}if(oe===ya||oe===st)break}}}}if((f===void 0||f===st)&&(!O||q===this._kings[D])){if(this._castling[D]&ye.KSIDE_CASTLE){const te=this._kings[D],oe=te+2;!this._board[te+1]&&!this._board[oe]&&!this._attacked(l,this._kings[D])&&!this._attacked(l,te+1)&&!this._attacked(l,oe)&&Mt(p,D,this._kings[D],oe,st,void 0,ye.KSIDE_CASTLE)}if(this._castling[D]&ye.QSIDE_CASTLE){const te=this._kings[D],oe=te-2;!this._board[te-1]&&!this._board[te-2]&&!this._board[te-3]&&!this._attacked(l,this._kings[D])&&!this._attacked(l,te-1)&&!this._attacked(l,oe)&&Mt(p,D,this._kings[D],oe,st,void 0,ye.QSIDE_CASTLE)}}if(!a||this._kings[D]===-1)return p;const Y=[];for(let te=0,oe=p.length;te<oe;te++)this._makeMove(p[te]),this._isKingAttacked(D)||Y.push(p[te]),this._undoMove();return Y}move(a,{strict:t=!1}={}){let d=null;if(typeof a=="string")d=this._moveFromSan(a,t);else if(a===null)d=this._moveFromSan(ha,t);else if(typeof a=="object"){const f=this._moves();for(let p=0,D=f.length;p<D;p++)if(a.from===dt(f[p].from)&&a.to===dt(f[p].to)&&(!("promotion"in f[p])||a.promotion===f[p].promotion)){d=f[p];break}}if(!d)throw typeof a=="string"?new Error(`Invalid move: ${a}`):new Error(`Invalid move: ${JSON.stringify(a)}`);if(this.isCheck()&&d.flags&ye.NULL_MOVE)throw new Error("Null move not allowed when in check");const k=new oa(this,d);return this._makeMove(d),this._incPositionCount(),k}_push(a){this._history.push({move:a,kings:{b:this._kings.b,w:this._kings.w},turn:this._turn,castling:{b:this._castling.b,w:this._castling.w},epSquare:this._epSquare,halfMoves:this._halfMoves,moveNumber:this._moveNumber})}_movePiece(a,t){this._hash^=this._pieceKey(a),this._board[t]=this._board[a],delete this._board[a],this._hash^=this._pieceKey(t)}_makeMove(a){const t=this._turn,d=Zt(t);if(this._push(a),a.flags&ye.NULL_MOVE){t===St&&this._moveNumber++,this._halfMoves++,this._turn=d,this._epSquare=ut;return}if(this._hash^=this._epKey(),this._hash^=this._castlingKey(),a.captured&&(this._hash^=this._pieceKey(a.to)),this._movePiece(a.from,a.to),a.flags&ye.EP_CAPTURE&&(this._turn===St?this._clear(a.to-16):this._clear(a.to+16)),a.promotion&&(this._clear(a.to),this._set(a.to,{type:a.promotion,color:t})),this._board[a.to].type===st){if(this._kings[t]=a.to,a.flags&ye.KSIDE_CASTLE){const k=a.to-1,f=a.to+1;this._movePiece(f,k)}else if(a.flags&ye.QSIDE_CASTLE){const k=a.to+1,f=a.to-2;this._movePiece(f,k)}this._castling[t]=0}if(this._castling[t]){for(let k=0,f=Lt[t].length;k<f;k++)if(a.from===Lt[t][k].square&&this._castling[t]&Lt[t][k].flag){this._castling[t]^=Lt[t][k].flag;break}}if(this._castling[d]){for(let k=0,f=Lt[d].length;k<f;k++)if(a.to===Lt[d][k].square&&this._castling[d]&Lt[d][k].flag){this._castling[d]^=Lt[d][k].flag;break}}if(this._hash^=this._castlingKey(),a.flags&ye.BIG_PAWN){let k;t===St?k=a.to-16:k=a.to+16,!(a.to-1&136)&&this._board[a.to-1]?.type===ot&&this._board[a.to-1]?.color===d||!(a.to+1&136)&&this._board[a.to+1]?.type===ot&&this._board[a.to+1]?.color===d?(this._epSquare=k,this._hash^=this._epKey()):this._epSquare=ut}else this._epSquare=ut;a.piece===ot?this._halfMoves=0:a.flags&(ye.CAPTURE|ye.EP_CAPTURE)?this._halfMoves=0:this._halfMoves++,t===St&&this._moveNumber++,this._turn=d,this._hash^=ua}undo(){const a=this._hash,t=this._undoMove();if(t){const d=new oa(this,t);return this._decPositionCount(a),d}return null}_undoMove(){const a=this._history.pop();if(a===void 0)return null;this._hash^=this._epKey(),this._hash^=this._castlingKey();const t=a.move;this._kings=a.kings,this._turn=a.turn,this._castling=a.castling,this._epSquare=a.epSquare,this._halfMoves=a.halfMoves,this._moveNumber=a.moveNumber,this._hash^=this._epKey(),this._hash^=this._castlingKey(),this._hash^=ua;const d=this._turn,k=Zt(d);if(t.flags&ye.NULL_MOVE)return t;if(this._movePiece(t.to,t.from),t.piece&&(this._clear(t.from),this._set(t.from,{type:t.piece,color:d})),t.captured)if(t.flags&ye.EP_CAPTURE){let f;d===St?f=t.to-16:f=t.to+16,this._set(f,{type:ot,color:k})}else this._set(t.to,{type:t.captured,color:k});if(t.flags&(ye.KSIDE_CASTLE|ye.QSIDE_CASTLE)){let f,p;t.flags&ye.KSIDE_CASTLE?(f=t.to+1,p=t.to-1):(f=t.to-2,p=t.to+1),this._movePiece(p,f)}return t}pgn({newline:a=`
-`,maxWidth:t=0}={}){const d=[];let k=!1;for(const Y in this._header)this._header[Y]&&d.push(`[${Y} "${this._header[Y]}"]`+a),k=!0;k&&this._history.length&&d.push(a);const f=Y=>{const te=this._comments[this.fen()];if(typeof te<"u"){const oe=Y.length>0?" ":"";Y=`${Y}${oe}{${te}}`}return Y},p=[];for(;this._history.length>0;)p.push(this._undoMove());const D=[];let l="";for(p.length===0&&D.push(f(""));p.length>0;){l=f(l);const Y=p.pop();if(!Y)break;if(!this._history.length&&Y.color==="b"){const te=`${this._moveNumber}. ...`;l=l?`${l} ${te}`:te}else Y.color==="w"&&(l.length&&D.push(l),l=this._moveNumber+".");l=l+" "+this._moveToSan(Y,this._moves({legal:!0})),this._makeMove(Y)}if(l.length&&D.push(f(l)),D.push(this._header.Result||"*"),t===0)return d.join("")+D.join(" ");const J=function(){return d.length>0&&d[d.length-1]===" "?(d.pop(),!0):!1},q=function(Y,te){for(const oe of te.split(" "))if(oe){if(Y+oe.length>t){for(;J();)Y--;d.push(a),Y=0}d.push(oe),Y+=oe.length,d.push(" "),Y++}return J()&&Y--,Y};let O=0;for(let Y=0;Y<D.length;Y++){if(O+D[Y].length>t&&D[Y].includes("{")){O=q(O,D[Y]);continue}O+D[Y].length>t&&Y!==0?(d[d.length-1]===" "&&d.pop(),d.push(a),O=0):Y!==0&&(d.push(" "),O++),d.push(D[Y]),O+=D[Y].length}return d.join("")}header(...a){for(let t=0;t<a.length;t+=2)typeof a[t]=="string"&&typeof a[t+1]=="string"&&(this._header[a[t]]=a[t+1]);return this._header}setHeader(a,t){return this._header[a]=t??ka[a]??null,this.getHeaders()}removeHeader(a){return a in this._header?(this._header[a]=ka[a]||null,!0):!1}getHeaders(){const a={};for(const[t,d]of Object.entries(this._header))d!==null&&(a[t]=d);return a}loadPgn(a,{strict:t=!1,newlineChar:d=`\r?
+ */const la=0xffffffffffffffffn;function ba(r,a){return(r<<a|r>>64n-a)&0xffffffffffffffffn}function Ia(r,a){return r*a&la}function tn(r){return function(){let a=BigInt(r&la),t=BigInt(r>>64n&la);const d=Ia(ba(Ia(a,5n),7n),9n);return t^=a,a=(ba(a,24n)^t^t<<16n)&la,t=ba(t,37n),r=t<<64n|a,d}}const ca=tn(0xa187eb39cdcaed8f31c4b365b102e01en),an=Array.from({length:2},()=>Array.from({length:6},()=>Array.from({length:128},()=>ca()))),nn=Array.from({length:8},()=>ca()),on=Array.from({length:16},()=>ca()),ua=ca(),ft="w",Ct="b",rt="p",ya="n",da="b",ta="r",Rt="q",dt="k",ma="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";class oa{color;from;to;piece;captured;promotion;flags;san;lan;before;after;constructor(a,t){const{color:d,piece:k,from:f,to:p,flags:D,captured:l,promotion:Q}=t,R=pt(f),U=pt(p);this.color=d,this.piece=k,this.from=R,this.to=U,this.san=a._moveToSan(t,a._moves({legal:!0})),this.lan=R+U,this.before=a.fen(),a._makeMove(t),this.after=a.fen(),a._undoMove(),this.flags="";for(const J in we)we[J]&D&&(this.flags+=Gt[J]);l&&(this.captured=l),Q&&(this.promotion=Q,this.lan+=Q)}isCapture(){return this.flags.indexOf(Gt.CAPTURE)>-1}isPromotion(){return this.flags.indexOf(Gt.PROMOTION)>-1}isEnPassant(){return this.flags.indexOf(Gt.EP_CAPTURE)>-1}isKingsideCastle(){return this.flags.indexOf(Gt.KSIDE_CASTLE)>-1}isQueensideCastle(){return this.flags.indexOf(Gt.QSIDE_CASTLE)>-1}isBigPawn(){return this.flags.indexOf(Gt.BIG_PAWN)>-1}}const mt=-1,Gt={NORMAL:"n",CAPTURE:"c",BIG_PAWN:"b",EP_CAPTURE:"e",PROMOTION:"p",KSIDE_CASTLE:"k",QSIDE_CASTLE:"q",NULL_MOVE:"-"},we={NORMAL:1,CAPTURE:2,BIG_PAWN:4,EP_CAPTURE:8,PROMOTION:16,KSIDE_CASTLE:32,QSIDE_CASTLE:64,NULL_MOVE:128},ka={Event:"?",Site:"?",Date:"????.??.??",Round:"?",White:"?",Black:"?",Result:"*"},rn={WhiteTitle:null,BlackTitle:null,WhiteElo:null,BlackElo:null,WhiteUSCF:null,BlackUSCF:null,WhiteNA:null,BlackNA:null,WhiteType:null,BlackType:null,EventDate:null,EventSponsor:null,Section:null,Stage:null,Board:null,Opening:null,Variation:null,SubVariation:null,ECO:null,NIC:null,Time:null,UTCTime:null,UTCDate:null,TimeControl:null,SetUp:null,FEN:null,Termination:null,Annotator:null,Mode:null,PlyCount:null},sn={...ka,...rn},ve={a8:0,b8:1,c8:2,d8:3,e8:4,f8:5,g8:6,h8:7,a7:16,b7:17,c7:18,d7:19,e7:20,f7:21,g7:22,h7:23,a6:32,b6:33,c6:34,d6:35,e6:36,f6:37,g6:38,h6:39,a5:48,b5:49,c5:50,d5:51,e5:52,f5:53,g5:54,h5:55,a4:64,b4:65,c4:66,d4:67,e4:68,f4:69,g4:70,h4:71,a3:80,b3:81,c3:82,d3:83,e3:84,f3:85,g3:86,h3:87,a2:96,b2:97,c2:98,d2:99,e2:100,f2:101,g2:102,h2:103,a1:112,b1:113,c1:114,d1:115,e1:116,f1:117,g1:118,h1:119},fa={b:[16,32,17,15],w:[-16,-32,-17,-15]},Da={n:[-18,-33,-31,-14,18,33,31,14],b:[-17,-15,17,15],r:[-16,1,16,-1],q:[-17,-16,-15,1,17,16,15,-1],k:[-17,-16,-15,1,17,16,15,-1]},ln=[20,0,0,0,0,0,0,24,0,0,0,0,0,0,20,0,0,20,0,0,0,0,0,24,0,0,0,0,0,20,0,0,0,0,20,0,0,0,0,24,0,0,0,0,20,0,0,0,0,0,0,20,0,0,0,24,0,0,0,20,0,0,0,0,0,0,0,0,20,0,0,24,0,0,20,0,0,0,0,0,0,0,0,0,0,20,2,24,2,20,0,0,0,0,0,0,0,0,0,0,0,2,53,56,53,2,0,0,0,0,0,0,24,24,24,24,24,24,56,0,56,24,24,24,24,24,24,0,0,0,0,0,0,2,53,56,53,2,0,0,0,0,0,0,0,0,0,0,0,20,2,24,2,20,0,0,0,0,0,0,0,0,0,0,20,0,0,24,0,0,20,0,0,0,0,0,0,0,0,20,0,0,0,24,0,0,0,20,0,0,0,0,0,0,20,0,0,0,0,24,0,0,0,0,20,0,0,0,0,20,0,0,0,0,0,24,0,0,0,0,0,20,0,0,20,0,0,0,0,0,0,24,0,0,0,0,0,0,20],dn=[17,0,0,0,0,0,0,16,0,0,0,0,0,0,15,0,0,17,0,0,0,0,0,16,0,0,0,0,0,15,0,0,0,0,17,0,0,0,0,16,0,0,0,0,15,0,0,0,0,0,0,17,0,0,0,16,0,0,0,15,0,0,0,0,0,0,0,0,17,0,0,16,0,0,15,0,0,0,0,0,0,0,0,0,0,17,0,16,0,15,0,0,0,0,0,0,0,0,0,0,0,0,17,16,15,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,-15,-16,-17,0,0,0,0,0,0,0,0,0,0,0,0,-15,0,-16,0,-17,0,0,0,0,0,0,0,0,0,0,-15,0,0,-16,0,0,-17,0,0,0,0,0,0,0,0,-15,0,0,0,-16,0,0,0,-17,0,0,0,0,0,0,-15,0,0,0,0,-16,0,0,0,0,-17,0,0,0,0,-15,0,0,0,0,0,-16,0,0,0,0,0,-17,0,0,-15,0,0,0,0,0,0,-16,0,0,0,0,0,0,-17],cn={p:1,n:2,b:4,r:8,q:16,k:32},pn="pnbrqkPNBRQK",_a=[ya,da,ta,Rt],gn=7,bn=6,un=1,mn=0,ra={[dt]:we.KSIDE_CASTLE,[Rt]:we.QSIDE_CASTLE},qt={w:[{square:ve.a1,flag:we.QSIDE_CASTLE},{square:ve.h1,flag:we.KSIDE_CASTLE}],b:[{square:ve.a8,flag:we.QSIDE_CASTLE},{square:ve.h8,flag:we.KSIDE_CASTLE}]},fn={b:un,w:bn},ha="--";function Kt(r){return r>>4}function aa(r){return r&15}function Pa(r){return"0123456789".indexOf(r)!==-1}function pt(r){const a=aa(r),t=Kt(r);return"abcdefgh".substring(a,a+1)+"87654321".substring(t,t+1)}function Zt(r){return r===ft?Ct:ft}function hn(r){const a=r.split(/\s+/);if(a.length!==6)return{ok:!1,error:"Invalid FEN: must contain six space-delimited fields"};const t=parseInt(a[5],10);if(isNaN(t)||t<=0)return{ok:!1,error:"Invalid FEN: move number must be a positive integer"};const d=parseInt(a[4],10);if(isNaN(d)||d<0)return{ok:!1,error:"Invalid FEN: half move counter number must be a non-negative integer"};if(!/^(-|[abcdefgh][36])$/.test(a[3]))return{ok:!1,error:"Invalid FEN: en-passant square is invalid"};if(/[^kKqQ-]/.test(a[2]))return{ok:!1,error:"Invalid FEN: castling availability is invalid"};if(!/^(w|b)$/.test(a[1]))return{ok:!1,error:"Invalid FEN: side-to-move is invalid"};const k=a[0].split("/");if(k.length!==8)return{ok:!1,error:"Invalid FEN: piece data does not contain 8 '/'-delimited rows"};for(let p=0;p<k.length;p++){let D=0,l=!1;for(let Q=0;Q<k[p].length;Q++)if(Pa(k[p][Q])){if(l)return{ok:!1,error:"Invalid FEN: piece data is invalid (consecutive number)"};D+=parseInt(k[p][Q],10),l=!0}else{if(!/^[prnbqkPRNBQK]$/.test(k[p][Q]))return{ok:!1,error:"Invalid FEN: piece data is invalid (invalid piece)"};D+=1,l=!1}if(D!==8)return{ok:!1,error:"Invalid FEN: piece data is invalid (too many squares in rank)"}}if(a[3][1]=="3"&&a[1]=="w"||a[3][1]=="6"&&a[1]=="b")return{ok:!1,error:"Invalid FEN: illegal en-passant square"};const f=[{color:"white",regex:/K/g},{color:"black",regex:/k/g}];for(const{color:p,regex:D}of f){if(!D.test(a[0]))return{ok:!1,error:`Invalid FEN: missing ${p} king`};if((a[0].match(D)||[]).length>1)return{ok:!1,error:`Invalid FEN: too many ${p} kings`}}return Array.from(k[0]+k[7]).some(p=>p.toUpperCase()==="P")?{ok:!1,error:"Invalid FEN: some pawns are on the edge rows"}:{ok:!0}}function xn(r,a){const t=r.from,d=r.to,k=r.piece;let f=0,p=0,D=0;for(let l=0,Q=a.length;l<Q;l++){const R=a[l].from,U=a[l].to,J=a[l].piece;k===J&&t!==R&&d===U&&(f++,Kt(t)===Kt(R)&&p++,aa(t)===aa(R)&&D++)}return f>0?p>0&&D>0?pt(t):D>0?pt(t).charAt(1):pt(t).charAt(0):""}function Bt(r,a,t,d,k,f=void 0,p=we.NORMAL){const D=Kt(d);if(k===rt&&(D===gn||D===mn))for(let l=0;l<_a.length;l++){const Q=_a[l];r.push({color:a,from:t,to:d,piece:k,captured:f,promotion:Q,flags:p|we.PROMOTION})}else r.push({color:a,from:t,to:d,piece:k,captured:f,flags:p})}function Ea(r){let a=r.charAt(0);return a>="a"&&a<="h"?r.match(/[a-h]\d.*[a-h]\d/)?void 0:rt:(a=a.toLowerCase(),a==="o"?dt:a)}function xa(r){return r.replace(/=/,"").replace(/[+#]?[?!]*$/,"")}class Ta{_board=new Array(128);_turn=ft;_header={};_kings={w:mt,b:mt};_epSquare=-1;_halfMoves=0;_moveNumber=0;_history=[];_comments={};_castling={w:0,b:0};_hash=0n;_positionCount=new Map;constructor(a=ma,{skipValidation:t=!1}={}){this.load(a,{skipValidation:t})}clear({preserveHeaders:a=!1}={}){this._board=new Array(128),this._kings={w:mt,b:mt},this._turn=ft,this._castling={w:0,b:0},this._epSquare=mt,this._halfMoves=0,this._moveNumber=1,this._history=[],this._comments={},this._header=a?this._header:{...sn},this._hash=this._computeHash(),this._positionCount=new Map,this._header.SetUp=null,this._header.FEN=null}load(a,{skipValidation:t=!1,preserveHeaders:d=!1}={}){let k=a.split(/\s+/);if(k.length>=2&&k.length<6){const D=["-","-","0","1"];a=k.concat(D.slice(-(6-k.length))).join(" ")}if(k=a.split(/\s+/),!t){const{ok:D,error:l}=hn(a);if(!D)throw new Error(l)}const f=k[0];let p=0;this.clear({preserveHeaders:d});for(let D=0;D<f.length;D++){const l=f.charAt(D);if(l==="/")p+=8;else if(Pa(l))p+=parseInt(l,10);else{const Q=l<"a"?ft:Ct;this._put({type:l.toLowerCase(),color:Q},pt(p)),p++}}this._turn=k[1],k[2].indexOf("K")>-1&&(this._castling.w|=we.KSIDE_CASTLE),k[2].indexOf("Q")>-1&&(this._castling.w|=we.QSIDE_CASTLE),k[2].indexOf("k")>-1&&(this._castling.b|=we.KSIDE_CASTLE),k[2].indexOf("q")>-1&&(this._castling.b|=we.QSIDE_CASTLE),this._epSquare=k[3]==="-"?mt:ve[k[3]],this._halfMoves=parseInt(k[4],10),this._moveNumber=parseInt(k[5],10),this._hash=this._computeHash(),this._updateSetup(a),this._incPositionCount()}fen({forceEnpassantSquare:a=!1}={}){let t=0,d="";for(let p=ve.a8;p<=ve.h1;p++){if(this._board[p]){t>0&&(d+=t,t=0);const{color:D,type:l}=this._board[p];d+=D===ft?l.toUpperCase():l.toLowerCase()}else t++;p+1&136&&(t>0&&(d+=t),p!==ve.h1&&(d+="/"),t=0,p+=8)}let k="";this._castling[ft]&we.KSIDE_CASTLE&&(k+="K"),this._castling[ft]&we.QSIDE_CASTLE&&(k+="Q"),this._castling[Ct]&we.KSIDE_CASTLE&&(k+="k"),this._castling[Ct]&we.QSIDE_CASTLE&&(k+="q"),k=k||"-";let f="-";if(this._epSquare!==mt)if(a)f=pt(this._epSquare);else{const p=this._epSquare+(this._turn===ft?16:-16),D=[p+1,p-1];for(const l of D){if(l&136)continue;const Q=this._turn;if(this._board[l]?.color===Q&&this._board[l]?.type===rt){this._makeMove({color:Q,from:l,to:this._epSquare,piece:rt,captured:rt,flags:we.EP_CAPTURE});const R=!this._isKingAttacked(Q);if(this._undoMove(),R){f=pt(this._epSquare);break}}}}return[d,this._turn,k,f,this._halfMoves,this._moveNumber].join(" ")}_pieceKey(a){if(!this._board[a])return 0n;const{color:t,type:d}=this._board[a],k={w:0,b:1}[t],f={p:0,n:1,b:2,r:3,q:4,k:5}[d];return an[k][f][a]}_epKey(){return this._epSquare===mt?0n:nn[this._epSquare&7]}_castlingKey(){const a=this._castling.w>>5|this._castling.b>>3;return on[a]}_computeHash(){let a=0n;for(let t=ve.a8;t<=ve.h1;t++){if(t&136){t+=7;continue}this._board[t]&&(a^=this._pieceKey(t))}return a^=this._epKey(),a^=this._castlingKey(),this._turn==="b"&&(a^=ua),a}_updateSetup(a){this._history.length>0||(a!==ma?(this._header.SetUp="1",this._header.FEN=a):(this._header.SetUp=null,this._header.FEN=null))}reset(){this.load(ma)}get(a){return this._board[ve[a]]}findPiece(a){const t=[];for(let d=ve.a8;d<=ve.h1;d++){if(d&136){d+=7;continue}!this._board[d]||this._board[d]?.color!==a.color||this._board[d].color===a.color&&this._board[d].type===a.type&&t.push(pt(d))}return t}put({type:a,color:t},d){return this._put({type:a,color:t},d)?(this._updateCastlingRights(),this._updateEnPassantSquare(),this._updateSetup(this.fen()),!0):!1}_set(a,t){this._hash^=this._pieceKey(a),this._board[a]=t,this._hash^=this._pieceKey(a)}_put({type:a,color:t},d){if(pn.indexOf(a.toLowerCase())===-1||!(d in ve))return!1;const k=ve[d];if(a==dt&&!(this._kings[t]==mt||this._kings[t]==k))return!1;const f=this._board[k];return f&&f.type===dt&&(this._kings[f.color]=mt),this._set(k,{type:a,color:t}),a===dt&&(this._kings[t]=k),!0}_clear(a){this._hash^=this._pieceKey(a),delete this._board[a]}remove(a){const t=this.get(a);return this._clear(ve[a]),t&&t.type===dt&&(this._kings[t.color]=mt),this._updateCastlingRights(),this._updateEnPassantSquare(),this._updateSetup(this.fen()),t}_updateCastlingRights(){this._hash^=this._castlingKey();const a=this._board[ve.e1]?.type===dt&&this._board[ve.e1]?.color===ft,t=this._board[ve.e8]?.type===dt&&this._board[ve.e8]?.color===Ct;(!a||this._board[ve.a1]?.type!==ta||this._board[ve.a1]?.color!==ft)&&(this._castling.w&=-65),(!a||this._board[ve.h1]?.type!==ta||this._board[ve.h1]?.color!==ft)&&(this._castling.w&=-33),(!t||this._board[ve.a8]?.type!==ta||this._board[ve.a8]?.color!==Ct)&&(this._castling.b&=-65),(!t||this._board[ve.h8]?.type!==ta||this._board[ve.h8]?.color!==Ct)&&(this._castling.b&=-33),this._hash^=this._castlingKey()}_updateEnPassantSquare(){if(this._epSquare===mt)return;const a=this._epSquare+(this._turn===ft?-16:16),t=this._epSquare+(this._turn===ft?16:-16),d=[t+1,t-1];if(this._board[a]!==null||this._board[this._epSquare]!==null||this._board[t]?.color!==Zt(this._turn)||this._board[t]?.type!==rt){this._hash^=this._epKey(),this._epSquare=mt;return}const k=f=>!(f&136)&&this._board[f]?.color===this._turn&&this._board[f]?.type===rt;d.some(k)||(this._hash^=this._epKey(),this._epSquare=mt)}_attacked(a,t,d){const k=[];for(let f=ve.a8;f<=ve.h1;f++){if(f&136){f+=7;continue}if(this._board[f]===void 0||this._board[f].color!==a)continue;const p=this._board[f],D=f-t;if(D===0)continue;const l=D+119;if(ln[l]&cn[p.type]){if(p.type===rt){if(D>0&&p.color===ft||D<=0&&p.color===Ct)if(d)k.push(pt(f));else return!0;continue}if(p.type==="n"||p.type==="k")if(d){k.push(pt(f));continue}else return!0;const Q=dn[l];let R=f+Q,U=!1;for(;R!==t;){if(this._board[R]!=null){U=!0;break}R+=Q}if(!U)if(d){k.push(pt(f));continue}else return!0}}return d?k:!1}attackers(a,t){return t?this._attacked(t,ve[a],!0):this._attacked(this._turn,ve[a],!0)}_isKingAttacked(a){const t=this._kings[a];return t===-1?!1:this._attacked(Zt(a),t)}hash(){return this._hash.toString(16)}isAttacked(a,t){return this._attacked(t,ve[a])}isCheck(){return this._isKingAttacked(this._turn)}inCheck(){return this.isCheck()}isCheckmate(){return this.isCheck()&&this._moves().length===0}isStalemate(){return!this.isCheck()&&this._moves().length===0}isInsufficientMaterial(){const a={b:0,n:0,r:0,q:0,k:0,p:0},t=[];let d=0,k=0;for(let f=ve.a8;f<=ve.h1;f++){if(k=(k+1)%2,f&136){f+=7;continue}const p=this._board[f];p&&(a[p.type]=p.type in a?a[p.type]+1:1,p.type===da&&t.push(k),d++)}if(d===2)return!0;if(d===3&&(a[da]===1||a[ya]===1))return!0;if(d===a[da]+2){let f=0;const p=t.length;for(let D=0;D<p;D++)f+=t[D];if(f===0||f===p)return!0}return!1}isThreefoldRepetition(){return this._getPositionCount(this._hash)>=3}isDrawByFiftyMoves(){return this._halfMoves>=100}isDraw(){return this.isDrawByFiftyMoves()||this.isStalemate()||this.isInsufficientMaterial()||this.isThreefoldRepetition()}isGameOver(){return this.isCheckmate()||this.isDraw()}moves({verbose:a=!1,square:t=void 0,piece:d=void 0}={}){const k=this._moves({square:t,piece:d});return a?k.map(f=>new oa(this,f)):k.map(f=>this._moveToSan(f,k))}_moves({legal:a=!0,piece:t=void 0,square:d=void 0}={}){const k=d?d.toLowerCase():void 0,f=t?.toLowerCase(),p=[],D=this._turn,l=Zt(D);let Q=ve.a8,R=ve.h1,U=!1;if(k)if(k in ve)Q=R=ve[k],U=!0;else return[];for(let ae=Q;ae<=R;ae++){if(ae&136){ae+=7;continue}if(!this._board[ae]||this._board[ae].color===l)continue;const{type:oe}=this._board[ae];let qe;if(oe===rt){if(f&&f!==oe)continue;qe=ae+fa[D][0],this._board[qe]||(Bt(p,D,ae,qe,rt),qe=ae+fa[D][1],fn[D]===Kt(ae)&&!this._board[qe]&&Bt(p,D,ae,qe,rt,void 0,we.BIG_PAWN));for(let gt=2;gt<4;gt++)qe=ae+fa[D][gt],!(qe&136)&&(this._board[qe]?.color===l?Bt(p,D,ae,qe,rt,this._board[qe].type,we.CAPTURE):qe===this._epSquare&&Bt(p,D,ae,qe,rt,rt,we.EP_CAPTURE))}else{if(f&&f!==oe)continue;for(let gt=0,kt=Da[oe].length;gt<kt;gt++){const At=Da[oe][gt];for(qe=ae;qe+=At,!(qe&136);){if(!this._board[qe])Bt(p,D,ae,qe,oe);else{if(this._board[qe].color===D)break;Bt(p,D,ae,qe,oe,this._board[qe].type,we.CAPTURE);break}if(oe===ya||oe===dt)break}}}}if((f===void 0||f===dt)&&(!U||R===this._kings[D])){if(this._castling[D]&we.KSIDE_CASTLE){const ae=this._kings[D],oe=ae+2;!this._board[ae+1]&&!this._board[oe]&&!this._attacked(l,this._kings[D])&&!this._attacked(l,ae+1)&&!this._attacked(l,oe)&&Bt(p,D,this._kings[D],oe,dt,void 0,we.KSIDE_CASTLE)}if(this._castling[D]&we.QSIDE_CASTLE){const ae=this._kings[D],oe=ae-2;!this._board[ae-1]&&!this._board[ae-2]&&!this._board[ae-3]&&!this._attacked(l,this._kings[D])&&!this._attacked(l,ae-1)&&!this._attacked(l,oe)&&Bt(p,D,this._kings[D],oe,dt,void 0,we.QSIDE_CASTLE)}}if(!a||this._kings[D]===-1)return p;const J=[];for(let ae=0,oe=p.length;ae<oe;ae++)this._makeMove(p[ae]),this._isKingAttacked(D)||J.push(p[ae]),this._undoMove();return J}move(a,{strict:t=!1}={}){let d=null;if(typeof a=="string")d=this._moveFromSan(a,t);else if(a===null)d=this._moveFromSan(ha,t);else if(typeof a=="object"){const f=this._moves();for(let p=0,D=f.length;p<D;p++)if(a.from===pt(f[p].from)&&a.to===pt(f[p].to)&&(!("promotion"in f[p])||a.promotion===f[p].promotion)){d=f[p];break}}if(!d)throw typeof a=="string"?new Error(`Invalid move: ${a}`):new Error(`Invalid move: ${JSON.stringify(a)}`);if(this.isCheck()&&d.flags&we.NULL_MOVE)throw new Error("Null move not allowed when in check");const k=new oa(this,d);return this._makeMove(d),this._incPositionCount(),k}_push(a){this._history.push({move:a,kings:{b:this._kings.b,w:this._kings.w},turn:this._turn,castling:{b:this._castling.b,w:this._castling.w},epSquare:this._epSquare,halfMoves:this._halfMoves,moveNumber:this._moveNumber})}_movePiece(a,t){this._hash^=this._pieceKey(a),this._board[t]=this._board[a],delete this._board[a],this._hash^=this._pieceKey(t)}_makeMove(a){const t=this._turn,d=Zt(t);if(this._push(a),a.flags&we.NULL_MOVE){t===Ct&&this._moveNumber++,this._halfMoves++,this._turn=d,this._epSquare=mt;return}if(this._hash^=this._epKey(),this._hash^=this._castlingKey(),a.captured&&(this._hash^=this._pieceKey(a.to)),this._movePiece(a.from,a.to),a.flags&we.EP_CAPTURE&&(this._turn===Ct?this._clear(a.to-16):this._clear(a.to+16)),a.promotion&&(this._clear(a.to),this._set(a.to,{type:a.promotion,color:t})),this._board[a.to].type===dt){if(this._kings[t]=a.to,a.flags&we.KSIDE_CASTLE){const k=a.to-1,f=a.to+1;this._movePiece(f,k)}else if(a.flags&we.QSIDE_CASTLE){const k=a.to+1,f=a.to-2;this._movePiece(f,k)}this._castling[t]=0}if(this._castling[t]){for(let k=0,f=qt[t].length;k<f;k++)if(a.from===qt[t][k].square&&this._castling[t]&qt[t][k].flag){this._castling[t]^=qt[t][k].flag;break}}if(this._castling[d]){for(let k=0,f=qt[d].length;k<f;k++)if(a.to===qt[d][k].square&&this._castling[d]&qt[d][k].flag){this._castling[d]^=qt[d][k].flag;break}}if(this._hash^=this._castlingKey(),a.flags&we.BIG_PAWN){let k;t===Ct?k=a.to-16:k=a.to+16,!(a.to-1&136)&&this._board[a.to-1]?.type===rt&&this._board[a.to-1]?.color===d||!(a.to+1&136)&&this._board[a.to+1]?.type===rt&&this._board[a.to+1]?.color===d?(this._epSquare=k,this._hash^=this._epKey()):this._epSquare=mt}else this._epSquare=mt;a.piece===rt?this._halfMoves=0:a.flags&(we.CAPTURE|we.EP_CAPTURE)?this._halfMoves=0:this._halfMoves++,t===Ct&&this._moveNumber++,this._turn=d,this._hash^=ua}undo(){const a=this._hash,t=this._undoMove();if(t){const d=new oa(this,t);return this._decPositionCount(a),d}return null}_undoMove(){const a=this._history.pop();if(a===void 0)return null;this._hash^=this._epKey(),this._hash^=this._castlingKey();const t=a.move;this._kings=a.kings,this._turn=a.turn,this._castling=a.castling,this._epSquare=a.epSquare,this._halfMoves=a.halfMoves,this._moveNumber=a.moveNumber,this._hash^=this._epKey(),this._hash^=this._castlingKey(),this._hash^=ua;const d=this._turn,k=Zt(d);if(t.flags&we.NULL_MOVE)return t;if(this._movePiece(t.to,t.from),t.piece&&(this._clear(t.from),this._set(t.from,{type:t.piece,color:d})),t.captured)if(t.flags&we.EP_CAPTURE){let f;d===Ct?f=t.to-16:f=t.to+16,this._set(f,{type:rt,color:k})}else this._set(t.to,{type:t.captured,color:k});if(t.flags&(we.KSIDE_CASTLE|we.QSIDE_CASTLE)){let f,p;t.flags&we.KSIDE_CASTLE?(f=t.to+1,p=t.to-1):(f=t.to-2,p=t.to+1),this._movePiece(p,f)}return t}pgn({newline:a=`
+`,maxWidth:t=0}={}){const d=[];let k=!1;for(const J in this._header)this._header[J]&&d.push(`[${J} "${this._header[J]}"]`+a),k=!0;k&&this._history.length&&d.push(a);const f=J=>{const ae=this._comments[this.fen()];if(typeof ae<"u"){const oe=J.length>0?" ":"";J=`${J}${oe}{${ae}}`}return J},p=[];for(;this._history.length>0;)p.push(this._undoMove());const D=[];let l="";for(p.length===0&&D.push(f(""));p.length>0;){l=f(l);const J=p.pop();if(!J)break;if(!this._history.length&&J.color==="b"){const ae=`${this._moveNumber}. ...`;l=l?`${l} ${ae}`:ae}else J.color==="w"&&(l.length&&D.push(l),l=this._moveNumber+".");l=l+" "+this._moveToSan(J,this._moves({legal:!0})),this._makeMove(J)}if(l.length&&D.push(f(l)),D.push(this._header.Result||"*"),t===0)return d.join("")+D.join(" ");const Q=function(){return d.length>0&&d[d.length-1]===" "?(d.pop(),!0):!1},R=function(J,ae){for(const oe of ae.split(" "))if(oe){if(J+oe.length>t){for(;Q();)J--;d.push(a),J=0}d.push(oe),J+=oe.length,d.push(" "),J++}return Q()&&J--,J};let U=0;for(let J=0;J<D.length;J++){if(U+D[J].length>t&&D[J].includes("{")){U=R(U,D[J]);continue}U+D[J].length>t&&J!==0?(d[d.length-1]===" "&&d.pop(),d.push(a),U=0):J!==0&&(d.push(" "),U++),d.push(D[J]),U+=D[J].length}return d.join("")}header(...a){for(let t=0;t<a.length;t+=2)typeof a[t]=="string"&&typeof a[t+1]=="string"&&(this._header[a[t]]=a[t+1]);return this._header}setHeader(a,t){return this._header[a]=t??ka[a]??null,this.getHeaders()}removeHeader(a){return a in this._header?(this._header[a]=ka[a]||null,!0):!1}getHeaders(){const a={};for(const[t,d]of Object.entries(this._header))d!==null&&(a[t]=d);return a}loadPgn(a,{strict:t=!1,newlineChar:d=`\r?
 `}={}){d!==`\r?
 `&&(a=a.replace(new RegExp(d,"g"),`
-`));const k=en(a);this.reset();const f=k.headers;let p="";for(const J in f)J.toLowerCase()==="fen"&&(p=f[J]),this.header(J,f[J]);if(!t)p&&this.load(p,{preserveHeaders:!0});else if(f.SetUp==="1"){if(!("FEN"in f))throw new Error("Invalid PGN: FEN tag must be supplied with SetUp tag");this.load(f.FEN,{preserveHeaders:!0})}let D=k.root;for(;D;){if(D.move){const J=this._moveFromSan(D.move,t);if(J==null)throw new Error(`Invalid move in PGN: ${D.move}`);this._makeMove(J),this._incPositionCount()}D.comment!==void 0&&(this._comments[this.fen()]=D.comment),D=D.variations[0]}const l=k.result;l&&Object.keys(this._header).length&&this._header.Result!==l&&this.setHeader("Result",l)}_moveToSan(a,t){let d="";if(a.flags&ye.KSIDE_CASTLE)d="O-O";else if(a.flags&ye.QSIDE_CASTLE)d="O-O-O";else{if(a.flags&ye.NULL_MOVE)return ha;if(a.piece!==ot){const k=xn(a,t);d+=a.piece.toUpperCase()+k}a.flags&(ye.CAPTURE|ye.EP_CAPTURE)&&(a.piece===ot&&(d+=dt(a.from)[0]),d+="x"),d+=dt(a.to),a.promotion&&(d+="="+a.promotion.toUpperCase())}return this._makeMove(a),this.isCheck()&&(this.isCheckmate()?d+="#":d+="+"),this._undoMove(),d}_moveFromSan(a,t=!1){let d=xa(a);if(t||(d==="0-0"?d="O-O":d==="0-0-0"&&(d="O-O-O")),d==ha)return{color:this._turn,from:0,to:0,piece:"k",flags:ye.NULL_MOVE};let k=Ea(d),f=this._moves({legal:!0,piece:k});for(let Y=0,te=f.length;Y<te;Y++)if(d===xa(this._moveToSan(f[Y],f)))return f[Y];if(t)return null;let p,D,l,J,q,O=!1;if(D=d.match(/([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/),D?(p=D[1],l=D[2],J=D[3],q=D[4],l.length==1&&(O=!0)):(D=d.match(/([pnbrqkPNBRQK])?([a-h]?[1-8]?)x?-?([a-h][1-8])([qrbnQRBN])?/),D&&(p=D[1],l=D[2],J=D[3],q=D[4],l.length==1&&(O=!0))),k=Ea(d),f=this._moves({legal:!0,piece:p||k}),!J)return null;for(let Y=0,te=f.length;Y<te;Y++)if(l){if((!p||p.toLowerCase()==f[Y].piece)&&ue[l]==f[Y].from&&ue[J]==f[Y].to&&(!q||q.toLowerCase()==f[Y].promotion))return f[Y];if(O){const oe=dt(f[Y].from);if((!p||p.toLowerCase()==f[Y].piece)&&ue[J]==f[Y].to&&(l==oe[0]||l==oe[1])&&(!q||q.toLowerCase()==f[Y].promotion))return f[Y]}}else if(d===xa(this._moveToSan(f[Y],f)).replace("x",""))return f[Y];return null}ascii(){let a=`   +------------------------+
-`;for(let t=ue.a8;t<=ue.h1;t++){if(aa(t)===0&&(a+=" "+"87654321"[Gt(t)]+" |"),this._board[t]){const d=this._board[t].type,f=this._board[t].color===mt?d.toUpperCase():d.toLowerCase();a+=" "+f+" "}else a+=" . ";t+1&136&&(a+=`|
+`));const k=en(a);this.reset();const f=k.headers;let p="";for(const Q in f)Q.toLowerCase()==="fen"&&(p=f[Q]),this.header(Q,f[Q]);if(!t)p&&this.load(p,{preserveHeaders:!0});else if(f.SetUp==="1"){if(!("FEN"in f))throw new Error("Invalid PGN: FEN tag must be supplied with SetUp tag");this.load(f.FEN,{preserveHeaders:!0})}let D=k.root;for(;D;){if(D.move){const Q=this._moveFromSan(D.move,t);if(Q==null)throw new Error(`Invalid move in PGN: ${D.move}`);this._makeMove(Q),this._incPositionCount()}D.comment!==void 0&&(this._comments[this.fen()]=D.comment),D=D.variations[0]}const l=k.result;l&&Object.keys(this._header).length&&this._header.Result!==l&&this.setHeader("Result",l)}_moveToSan(a,t){let d="";if(a.flags&we.KSIDE_CASTLE)d="O-O";else if(a.flags&we.QSIDE_CASTLE)d="O-O-O";else{if(a.flags&we.NULL_MOVE)return ha;if(a.piece!==rt){const k=xn(a,t);d+=a.piece.toUpperCase()+k}a.flags&(we.CAPTURE|we.EP_CAPTURE)&&(a.piece===rt&&(d+=pt(a.from)[0]),d+="x"),d+=pt(a.to),a.promotion&&(d+="="+a.promotion.toUpperCase())}return this._makeMove(a),this.isCheck()&&(this.isCheckmate()?d+="#":d+="+"),this._undoMove(),d}_moveFromSan(a,t=!1){let d=xa(a);if(t||(d==="0-0"?d="O-O":d==="0-0-0"&&(d="O-O-O")),d==ha)return{color:this._turn,from:0,to:0,piece:"k",flags:we.NULL_MOVE};let k=Ea(d),f=this._moves({legal:!0,piece:k});for(let J=0,ae=f.length;J<ae;J++)if(d===xa(this._moveToSan(f[J],f)))return f[J];if(t)return null;let p,D,l,Q,R,U=!1;if(D=d.match(/([pnbrqkPNBRQK])?([a-h][1-8])x?-?([a-h][1-8])([qrbnQRBN])?/),D?(p=D[1],l=D[2],Q=D[3],R=D[4],l.length==1&&(U=!0)):(D=d.match(/([pnbrqkPNBRQK])?([a-h]?[1-8]?)x?-?([a-h][1-8])([qrbnQRBN])?/),D&&(p=D[1],l=D[2],Q=D[3],R=D[4],l.length==1&&(U=!0))),k=Ea(d),f=this._moves({legal:!0,piece:p||k}),!Q)return null;for(let J=0,ae=f.length;J<ae;J++)if(l){if((!p||p.toLowerCase()==f[J].piece)&&ve[l]==f[J].from&&ve[Q]==f[J].to&&(!R||R.toLowerCase()==f[J].promotion))return f[J];if(U){const oe=pt(f[J].from);if((!p||p.toLowerCase()==f[J].piece)&&ve[Q]==f[J].to&&(l==oe[0]||l==oe[1])&&(!R||R.toLowerCase()==f[J].promotion))return f[J]}}else if(d===xa(this._moveToSan(f[J],f)).replace("x",""))return f[J];return null}ascii(){let a=`   +------------------------+
+`;for(let t=ve.a8;t<=ve.h1;t++){if(aa(t)===0&&(a+=" "+"87654321"[Kt(t)]+" |"),this._board[t]){const d=this._board[t].type,f=this._board[t].color===ft?d.toUpperCase():d.toLowerCase();a+=" "+f+" "}else a+=" . ";t+1&136&&(a+=`|
 `,t+=8)}return a+=`   +------------------------+
-`,a+="     a  b  c  d  e  f  g  h",a}perft(a){const t=this._moves({legal:!1});let d=0;const k=this._turn;for(let f=0,p=t.length;f<p;f++)this._makeMove(t[f]),this._isKingAttacked(k)||(a-1>0?d+=this.perft(a-1):d++),this._undoMove();return d}setTurn(a){return this._turn==a?!1:(this.move("--"),!0)}turn(){return this._turn}board(){const a=[];let t=[];for(let d=ue.a8;d<=ue.h1;d++)this._board[d]==null?t.push(null):t.push({square:dt(d),type:this._board[d].type,color:this._board[d].color}),d+1&136&&(a.push(t),t=[],d+=8);return a}squareColor(a){if(a in ue){const t=ue[a];return(Gt(t)+aa(t))%2===0?"light":"dark"}return null}history({verbose:a=!1}={}){const t=[],d=[];for(;this._history.length>0;)t.push(this._undoMove());for(;;){const k=t.pop();if(!k)break;a?d.push(new oa(this,k)):d.push(this._moveToSan(k,this._moves())),this._makeMove(k)}return d}_getPositionCount(a){return this._positionCount.get(a)??0}_incPositionCount(){this._positionCount.set(this._hash,(this._positionCount.get(this._hash)??0)+1)}_decPositionCount(a){const t=this._positionCount.get(a)??0;t===1?this._positionCount.delete(a):this._positionCount.set(a,t-1)}_pruneComments(){const a=[],t={},d=k=>{k in this._comments&&(t[k]=this._comments[k])};for(;this._history.length>0;)a.push(this._undoMove());for(d(this.fen());;){const k=a.pop();if(!k)break;this._makeMove(k),d(this.fen())}this._comments=t}getComment(){return this._comments[this.fen()]}setComment(a){this._comments[this.fen()]=a.replace("{","[").replace("}","]")}deleteComment(){return this.removeComment()}removeComment(){const a=this._comments[this.fen()];return delete this._comments[this.fen()],a}getComments(){return this._pruneComments(),Object.keys(this._comments).map(a=>({fen:a,comment:this._comments[a]}))}deleteComments(){return this.removeComments()}removeComments(){return this._pruneComments(),Object.keys(this._comments).map(a=>{const t=this._comments[a];return delete this._comments[a],{fen:a,comment:t}})}setCastlingRights(a,t){for(const k of[st,jt])t[k]!==void 0&&(t[k]?this._castling[a]|=ra[k]:this._castling[a]&=~ra[k]);this._updateCastlingRights();const d=this.getCastlingRights(a);return(t[st]===void 0||t[st]===d[st])&&(t[jt]===void 0||t[jt]===d[jt])}getCastlingRights(a){return{[st]:(this._castling[a]&ra[st])!==0,[jt]:(this._castling[a]&ra[jt])!==0}}moveNumber(){return this._moveNumber}}async function wn(r,a={}){const t=a.currentUser||{},d=a.userRole||t?.role||"employee";let k="chat",f=[],p=null,D=[],l=[],J=null,q=null,O=!1,Y=null,te=null;r.innerHTML=`
+`,a+="     a  b  c  d  e  f  g  h",a}perft(a){const t=this._moves({legal:!1});let d=0;const k=this._turn;for(let f=0,p=t.length;f<p;f++)this._makeMove(t[f]),this._isKingAttacked(k)||(a-1>0?d+=this.perft(a-1):d++),this._undoMove();return d}setTurn(a){return this._turn==a?!1:(this.move("--"),!0)}turn(){return this._turn}board(){const a=[];let t=[];for(let d=ve.a8;d<=ve.h1;d++)this._board[d]==null?t.push(null):t.push({square:pt(d),type:this._board[d].type,color:this._board[d].color}),d+1&136&&(a.push(t),t=[],d+=8);return a}squareColor(a){if(a in ve){const t=ve[a];return(Kt(t)+aa(t))%2===0?"light":"dark"}return null}history({verbose:a=!1}={}){const t=[],d=[];for(;this._history.length>0;)t.push(this._undoMove());for(;;){const k=t.pop();if(!k)break;a?d.push(new oa(this,k)):d.push(this._moveToSan(k,this._moves())),this._makeMove(k)}return d}_getPositionCount(a){return this._positionCount.get(a)??0}_incPositionCount(){this._positionCount.set(this._hash,(this._positionCount.get(this._hash)??0)+1)}_decPositionCount(a){const t=this._positionCount.get(a)??0;t===1?this._positionCount.delete(a):this._positionCount.set(a,t-1)}_pruneComments(){const a=[],t={},d=k=>{k in this._comments&&(t[k]=this._comments[k])};for(;this._history.length>0;)a.push(this._undoMove());for(d(this.fen());;){const k=a.pop();if(!k)break;this._makeMove(k),d(this.fen())}this._comments=t}getComment(){return this._comments[this.fen()]}setComment(a){this._comments[this.fen()]=a.replace("{","[").replace("}","]")}deleteComment(){return this.removeComment()}removeComment(){const a=this._comments[this.fen()];return delete this._comments[this.fen()],a}getComments(){return this._pruneComments(),Object.keys(this._comments).map(a=>({fen:a,comment:this._comments[a]}))}deleteComments(){return this.removeComments()}removeComments(){return this._pruneComments(),Object.keys(this._comments).map(a=>{const t=this._comments[a];return delete this._comments[a],{fen:a,comment:t}})}setCastlingRights(a,t){for(const k of[dt,Rt])t[k]!==void 0&&(t[k]?this._castling[a]|=ra[k]:this._castling[a]&=~ra[k]);this._updateCastlingRights();const d=this.getCastlingRights(a);return(t[dt]===void 0||t[dt]===d[dt])&&(t[Rt]===void 0||t[Rt]===d[Rt])}getCastlingRights(a){return{[dt]:(this._castling[a]&ra[dt])!==0,[Rt]:(this._castling[a]&ra[Rt])!==0}}moveNumber(){return this._moveNumber}}async function Sn(r,a={}){const t=a.currentUser||{},d=a.userRole||t?.role||"employee";let k="chat",f=[],p=null,D=[],l=[],Q=null,R=null,U=!1,J=null,ae=null;r.innerHTML=`
     <div class="bonding-wrap" id="bonding-app-root">
       <!-- Top Navigation & Header Bar -->
       <div class="bonding-nav-bar">
@@ -3916,15 +3916,15 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
 
     <!-- Modals container -->
     <div id="bonding-modals-root"></div>
-  `,vn(),await At(),He();const oe=r.querySelector("#tab-nav-chat"),Me=r.querySelector("#tab-nav-lounge"),ct=r.querySelector("#bonding-chat-main-wrap"),vt=r.querySelector("#bonding-lounge-main-wrap");oe?.addEventListener("click",async()=>{k="chat",oe.classList.add("active"),Me.classList.remove("active"),ct.style.display="grid",vt.style.display="none",He(),p&&await Ye(p._id)}),Me?.addEventListener("click",async()=>{k="lounge_games",Me.classList.add("active"),oe.classList.remove("active"),ct.style.display="none",vt.style.display="block",await n()}),r.querySelector("#btn-top-new-chat")?.addEventListener("click",M),r.querySelector("#btn-top-new-group")?.addEventListener("click",B),r.querySelector("#btn-top-challenge")?.addEventListener("click",()=>w());const Ct=r.querySelector("#bonding-search-input");Ct&&Ct.addEventListener("input",o=>{const i=o.target.value.toLowerCase().trim();r.querySelectorAll(".bonding-channel-item").forEach(s=>{const g=s.textContent.toLowerCase();s.style.display=g.includes(i)?"flex":"none"})}),Bt(),new MutationObserver((o,i)=>{document.body.contains(r)||(q&&clearInterval(q),te&&clearInterval(te),i.disconnect())}).observe(document.body,{childList:!0,subtree:!0});async function At(){try{const[o,i]=await Promise.all([Ve("/bonding/channels").catch(()=>[]),Ve("/bonding/colleagues").catch(()=>[])]);if(f=o,D=i,f.length>0){const e=localStorage.getItem("ci360_bonding_active_channel");e&&f.some(s=>s._id===e)?p=f.find(s=>s._id===e):p||(p=f.find(s=>s.name.includes("Lounge"))||f[0])}pt(),p&&await Ye(p._id)}catch(o){console.error("Failed to load bonding data",o)}}async function Ye(o,i=!1){if(o)try{localStorage.setItem("ci360_bonding_active_channel",o),l=await Ve(`/bonding/channels/${o}/messages`),i?E():ne()}catch(e){console.error("Failed to load messages",e)}}let It=0;function Bt(){q&&clearInterval(q),q=setInterval(async()=>{try{if(!document.body.contains(r)){clearInterval(q);return}if(It++,It%2===0){const o=await Ve("/bonding/channels").catch(()=>null);o&&JSON.stringify(o.map(i=>i._id+i.lastMessage?.sentAt))!==JSON.stringify(f.map(i=>i._id+i.lastMessage?.sentAt))&&(f=o,pt())}k==="chat"&&p?await Ye(p._id,!0):k==="lounge_games"&&await n(!0)}catch{}},3e3)}function pt(){const o=r.querySelector("#bonding-group-list"),i=r.querySelector("#bonding-direct-list");if(!o||!i)return;const e=f.filter(g=>g.type==="group"),s=f.filter(g=>g.type==="direct");if(e.length===0)o.innerHTML='<div class="bonding-empty-text">No group lounges yet. Click + New Group to start one!</div>';else{const g=t?._id||t?.id,x=d==="superadmin"||t?.role==="superadmin";o.innerHTML=e.map(c=>{const W=p&&p._id===c._id,z=c.createdBy&&c.createdBy.userId&&String(c.createdBy.userId)===String(g)||x;return`
-          <div class="bonding-channel-item ${W?"active":""}" data-channel-id="${c._id}">
+  `,vn(),await It(),Ge();const oe=r.querySelector("#tab-nav-chat"),qe=r.querySelector("#tab-nav-lounge"),gt=r.querySelector("#bonding-chat-main-wrap"),kt=r.querySelector("#bonding-lounge-main-wrap");oe?.addEventListener("click",async()=>{k="chat",oe.classList.add("active"),qe.classList.remove("active"),gt.style.display="grid",kt.style.display="none",Ge(),p&&await Ye(p._id)}),qe?.addEventListener("click",async()=>{k="lounge_games",qe.classList.add("active"),oe.classList.remove("active"),gt.style.display="none",kt.style.display="block",await n()}),r.querySelector("#btn-top-new-chat")?.addEventListener("click",q),r.querySelector("#btn-top-new-group")?.addEventListener("click",N),r.querySelector("#btn-top-challenge")?.addEventListener("click",()=>w());const At=r.querySelector("#bonding-search-input");At&&At.addEventListener("input",o=>{const i=o.target.value.toLowerCase().trim();r.querySelectorAll(".bonding-channel-item").forEach(s=>{const b=s.textContent.toLowerCase();s.style.display=b.includes(i)?"flex":"none"})}),Ot(),new MutationObserver((o,i)=>{document.body.contains(r)||(R&&clearInterval(R),ae&&clearInterval(ae),i.disconnect())}).observe(document.body,{childList:!0,subtree:!0});async function It(){try{const[o,i]=await Promise.all([Ve("/bonding/channels").catch(()=>[]),Ve("/bonding/colleagues").catch(()=>[])]);if(f=o,D=i,f.length>0){const e=localStorage.getItem("ci360_bonding_active_channel");e&&f.some(s=>s._id===e)?p=f.find(s=>s._id===e):p||(p=f.find(s=>s.name.includes("Lounge"))||f[0])}bt(),p&&await Ye(p._id)}catch(o){console.error("Failed to load bonding data",o)}}async function Ye(o,i=!1){if(o)try{localStorage.setItem("ci360_bonding_active_channel",o),l=await Ve(`/bonding/channels/${o}/messages`),i?E():ie()}catch(e){console.error("Failed to load messages",e)}}let Dt=0;function Ot(){R&&clearInterval(R),R=setInterval(async()=>{try{if(!document.body.contains(r)){clearInterval(R);return}if(Dt++,Dt%2===0){const o=await Ve("/bonding/channels").catch(()=>null);o&&JSON.stringify(o.map(i=>i._id+i.lastMessage?.sentAt))!==JSON.stringify(f.map(i=>i._id+i.lastMessage?.sentAt))&&(f=o,bt())}k==="chat"&&p?await Ye(p._id,!0):k==="lounge_games"&&!J&&await n(!0)}catch{}},3e3)}function bt(){const o=r.querySelector("#bonding-group-list"),i=r.querySelector("#bonding-direct-list");if(!o||!i)return;const e=f.filter(b=>b.type==="group"),s=f.filter(b=>b.type==="direct");if(e.length===0)o.innerHTML='<div class="bonding-empty-text">No group lounges yet. Click + New Group to start one!</div>';else{const b=t?._id||t?.id,x=d==="superadmin"||t?.role==="superadmin";o.innerHTML=e.map(c=>{const G=p&&p._id===c._id,M=c.createdBy&&c.createdBy.userId&&String(c.createdBy.userId)===String(b)||x;return`
+          <div class="bonding-channel-item ${G?"active":""}" data-channel-id="${c._id}">
             <div class="bonding-channel-icon">${c.avatar||"👥"}</div>
             <div class="bonding-channel-info">
-              <div class="bonding-channel-name">${u(c.name)}</div>
-              <div class="bonding-channel-preview">${u(c.lastMessage?.content||"No messages yet")}</div>
+              <div class="bonding-channel-name">${g(c.name)}</div>
+              <div class="bonding-channel-preview">${g(c.lastMessage?.content||"No messages yet")}</div>
             </div>
             
-            ${z?`
+            ${M?`
               <button class="bonding-channel-del-btn" data-channel-id="${c._id}" title="Delete Group (Creator only)">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="3 6 5 6 21 6"></polyline>
@@ -3941,27 +3941,27 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               </button>
             `}
           </div>
-        `}).join("")}s.length===0?i.innerHTML='<div class="bonding-empty-text">No direct messages yet. Click + New Chat to start a conversation!</div>':i.innerHTML=s.map(g=>{const x=p&&p._id===g._id,c=g.displayName||g.name||"Colleague",W=c.slice(0,1).toUpperCase();return`
-          <div class="bonding-channel-item ${x?"active":""}" data-channel-id="${g._id}">
-            <div class="bonding-channel-avatar">${W}</div>
+        `}).join("")}s.length===0?i.innerHTML='<div class="bonding-empty-text">No direct messages yet. Click + New Chat to start a conversation!</div>':i.innerHTML=s.map(b=>{const x=p&&p._id===b._id,c=b.displayName||b.name||"Colleague",G=c.slice(0,1).toUpperCase();return`
+          <div class="bonding-channel-item ${x?"active":""}" data-channel-id="${b._id}">
+            <div class="bonding-channel-avatar">${G}</div>
             <div class="bonding-channel-info">
-              <div class="bonding-channel-name">${u(c)}</div>
-              <div class="bonding-channel-preview">${u(g.lastMessage?.content||"Say hello...")}</div>
+              <div class="bonding-channel-name">${g(c)}</div>
+              <div class="bonding-channel-preview">${g(b.lastMessage?.content||"Say hello...")}</div>
             </div>
-            <button class="bonding-channel-del-btn" data-channel-id="${g._id}" title="Delete 1-on-1 Chat">
+            <button class="bonding-channel-del-btn" data-channel-id="${b._id}" title="Delete 1-on-1 Chat">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="3 6 5 6 21 6"></polyline>
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
               </svg>
             </button>
           </div>
-        `}).join(""),Ft()}function Ft(){const o=r.querySelectorAll(".bonding-channel-item");o.forEach(i=>{i.onclick=async e=>{if(e.target.closest(".bonding-channel-del-btn")||e.target.closest(".bonding-channel-leave-btn"))return;const s=i.dataset.channelId,g=f.find(x=>x._id===s);if(g){p=g,o.forEach(c=>c.classList.remove("active")),i.classList.add("active");const x=r.querySelector("#bonding-chat-main-wrap");x&&(x.classList.remove("mobile-view-sidebar"),x.classList.add("mobile-view-chat")),He(),await Ye(g._id)}}}),r.querySelectorAll(".bonding-channel-leave-btn").forEach(i=>{i.onclick=async e=>{e.stopPropagation();const s=i.dataset.channelId,x=f.find(c=>c._id===s)?.name||"this group";if(confirm(`Are you sure you want to leave the group "${x}"?`))try{i.disabled=!0,await $e(`/bonding/channels/${s}/leave`,{}),$(`You left "${x}"`,"info"),f=f.filter(c=>c._id!==s),p&&p._id===s&&(p=f.find(c=>c.type==="group")||f[0]||null,He(),p&&await Ye(p._id)),pt()}catch(c){$(c.message||"Failed to leave group","error"),i.disabled=!1}}}),r.querySelectorAll(".bonding-channel-del-btn").forEach(i=>{i.onclick=async e=>{e.stopPropagation();const s=i.dataset.channelId,g=f.find(W=>W._id===s),x=g&&g.type==="direct",c=x?"this 1-on-1 chat":`the group "${g?.name||""}"`;if(confirm(`Are you sure you want to delete ${c}? All messages will be permanently removed.`))try{i.disabled=!0,await ht(`/bonding/channels/${s}`),$(x?"1-on-1 chat deleted":"Group deleted","success"),f=f.filter(W=>W._id!==s),p&&p._id===s&&(p=f[0]||null,He(),p&&await Ye(p._id)),pt()}catch(W){$(W.message||"Failed to delete conversation","error"),i.disabled=!1}}}),r.querySelector("#btn-create-group")?.addEventListener("click",B),r.querySelector("#btn-new-direct-chat")?.addEventListener("click",M)}function He(){const o=r.querySelector("#bonding-chat-panel");if(!o)return;if(!p){o.innerHTML=`
+        `}).join(""),Pt()}function Pt(){const o=r.querySelectorAll(".bonding-channel-item");o.forEach(i=>{i.onclick=async e=>{if(e.target.closest(".bonding-channel-del-btn")||e.target.closest(".bonding-channel-leave-btn"))return;const s=i.dataset.channelId,b=f.find(x=>x._id===s);if(b){p=b,o.forEach(c=>c.classList.remove("active")),i.classList.add("active");const x=r.querySelector("#bonding-chat-main-wrap");x&&(x.classList.remove("mobile-view-sidebar"),x.classList.add("mobile-view-chat")),Ge(),await Ye(b._id)}}}),r.querySelectorAll(".bonding-channel-leave-btn").forEach(i=>{i.onclick=async e=>{e.stopPropagation();const s=i.dataset.channelId,x=f.find(c=>c._id===s)?.name||"this group";if(confirm(`Are you sure you want to leave the group "${x}"?`))try{i.disabled=!0,await Ae(`/bonding/channels/${s}/leave`,{}),$(`You left "${x}"`,"info"),f=f.filter(c=>c._id!==s),p&&p._id===s&&(p=f.find(c=>c.type==="group")||f[0]||null,Ge(),p&&await Ye(p._id)),bt()}catch(c){$(c.message||"Failed to leave group","error"),i.disabled=!1}}}),r.querySelectorAll(".bonding-channel-del-btn").forEach(i=>{i.onclick=async e=>{e.stopPropagation();const s=i.dataset.channelId,b=f.find(G=>G._id===s),x=b&&b.type==="direct",c=x?"this 1-on-1 chat":`the group "${b?.name||""}"`;if(confirm(`Are you sure you want to delete ${c}? All messages will be permanently removed.`))try{i.disabled=!0,await xt(`/bonding/channels/${s}`),$(x?"1-on-1 chat deleted":"Group deleted","success"),f=f.filter(G=>G._id!==s),p&&p._id===s&&(p=f[0]||null,Ge(),p&&await Ye(p._id)),bt()}catch(G){$(G.message||"Failed to delete conversation","error"),i.disabled=!1}}}),r.querySelector("#btn-create-group")?.addEventListener("click",N),r.querySelector("#btn-new-direct-chat")?.addEventListener("click",q)}function Ge(){const o=r.querySelector("#bonding-chat-panel");if(!o)return;if(!p){o.innerHTML=`
         <div class="bonding-empty-feed">
           <div class="bonding-empty-icon">💬</div>
           <h4>Select a Conversation</h4>
           <p>Choose a group lounge or direct message on the left to start chatting with your colleagues.</p>
         </div>
-      `;return}const i=u(p.displayName||p.name),e=(p.members||[]).length,s=p.type==="group",g=t?._id||t?.id,x=s?null:(p.members||[]).find(z=>z.userId?.toString()!==g?.toString()),c=p.createdBy&&p.createdBy.userId&&String(p.createdBy.userId)===String(g),W=d==="superadmin"||t?.role==="superadmin",K=c||W;o.innerHTML=`
+      `;return}const i=g(p.displayName||p.name),e=(p.members||[]).length,s=p.type==="group",b=t?._id||t?.id,x=s?null:(p.members||[]).find(M=>M.userId?.toString()!==b?.toString()),c=p.createdBy&&p.createdBy.userId&&String(p.createdBy.userId)===String(b),G=d==="superadmin"||t?.role==="superadmin",W=c||G;o.innerHTML=`
       <div class="bonding-chat-header">
         <div class="bonding-chat-header-info">
           <button type="button" class="bonding-header-btn mobile-back-channels-btn" id="btn-mobile-back-channels" title="Back to All Chats">
@@ -3974,7 +3974,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
           <div class="bonding-chat-header-titles">
             <div class="bonding-chat-title">${i}</div>
             <div class="bonding-chat-sub">
-              ${s?`<span>${e} members</span> · <span>${u(p.description||"Public Lounge")}</span>`:'<span>Direct Chat</span> · <span class="status-online">🟢 Active</span>'}
+              ${s?`<span>${e} members</span> · <span>${g(p.description||"Public Lounge")}</span>`:'<span>Direct Chat</span> · <span class="status-online">🟢 Active</span>'}
             </div>
           </div>
         </div>
@@ -3994,7 +3994,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             <button class="bonding-header-btn" id="btn-manage-members">
               <span>👥</span> <span>Members (${e})</span>
             </button>
-            ${K?`
+            ${W?`
               <button class="bonding-header-btn danger" id="btn-delete-group" title="Delete this group (Creator only)">
                 <span>🗑️</span> <span>Delete Group</span>
               </button>
@@ -4012,7 +4012,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
       </div>
 
       <div class="bonding-messages-container" id="bonding-messages-feed">
-        ${Ge()}
+        ${We()}
       </div>
 
       <div class="bonding-chat-input-bar">
@@ -4042,7 +4042,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
           </svg>
         </button>
       </div>
-    `,Dt(x),ze(x),yt(),v()}function Ge(){if(!l||l.length===0)return`
+    `,_t(x),Le(x),wt(),v()}function We(){if(!l||l.length===0)return`
         <div class="bonding-empty-feed">
           <div class="bonding-empty-icon">👋</div>
           <h4>No messages yet</h4>
@@ -4050,12 +4050,12 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
         </div>
       `;const o=t?._id||t?.id;return l.map(i=>{const e=i.sender&&i.sender.userId&&o&&i.sender.userId.toString()===o.toString();if(i.type==="system")return`
           <div class="bonding-msg-system" data-msg-id="${i._id}">
-            <span>ℹ️</span> <span>${u(i.content)}</span>
+            <span>ℹ️</span> <span>${g(i.content)}</span>
             <button class="bonding-msg-del-btn mini" data-msg-id="${i._id}" title="Delete Message">&times;</button>
           </div>
-        `;if(i.type==="challenge"&&i.challengeData){const c=i.challengeData,W=c.gameTitle||"Game Challenge",K=c.gameType||"dotsboxes",z=K==="dotsboxes"?"🎮":K==="scribble"?"🎨":K==="ludo"?"🎲":K==="chess"?"♟️":"❌",_=c.gameState?.invitationId,re=c.targetUserId?.toString(),fe=i.sender?.userId?.toString(),he=o&&re===o.toString(),ae=o&&fe===o.toString();return`
+        `;if(i.type==="challenge"&&i.challengeData){const c=i.challengeData,G=c.gameTitle||"Game Challenge",W=c.gameType||"dotsboxes",M=W==="dotsboxes"?"🎮":W==="scribble"?"🎨":W==="ludo"?"🎲":W==="chess"?"♟️":"❌",_=c.gameState?.invitationId,re=c.targetUserId?.toString(),ye=i.sender?.userId?.toString(),ke=o&&re===o.toString(),ne=o&&ye===o.toString();return`
           <div class="bonding-msg-row ${e?"self":"other"}" data-msg-id="${i._id}">
-            <div class="bonding-msg-avatar" title="${u(i.sender?.name||"Teammate")}">
+            <div class="bonding-msg-avatar" title="${g(i.sender?.name||"Teammate")}">
               ${(i.sender?.name||"U").slice(0,1).toUpperCase()}
             </div>
             <div class="bonding-msg-bubble-wrap">
@@ -4072,26 +4072,26 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               <!-- Interactive Game Card -->
               <div class="bonding-game-card-bubble">
                 <div class="game-bubble-top">
-                  <div class="game-bubble-icon">${z}</div>
+                  <div class="game-bubble-icon">${M}</div>
                   <div class="game-bubble-details">
-                    <h4 class="game-bubble-title">${u(W)}</h4>
-                    <p class="game-bubble-desc">${u(i.content)}</p>
+                    <h4 class="game-bubble-title">${g(G)}</h4>
+                    <p class="game-bubble-desc">${g(i.content)}</p>
                   </div>
                 </div>
 
                 <div class="game-bubble-status">
-                  ${c.status==="pending"?'<span class="badge amber">⏳ Awaiting Response</span>':c.status==="active"||c.status==="accepted"?'<span class="badge green">🟢 Match Active</span>':c.status==="declined"?'<span class="badge red">❌ Challenge Declined</span>':c.status==="cancelled"?'<span class="badge gray">🚫 Challenge Cancelled</span>':`<span class="badge gray">${u(c.status?.toUpperCase()||"COMPLETED")}</span>`}
+                  ${c.status==="pending"?'<span class="badge amber">⏳ Awaiting Response</span>':c.status==="active"||c.status==="accepted"?'<span class="badge green">🟢 Match Active</span>':c.status==="declined"?'<span class="badge red">❌ Challenge Declined</span>':c.status==="cancelled"?'<span class="badge gray">🚫 Challenge Cancelled</span>':`<span class="badge gray">${g(c.status?.toUpperCase()||"COMPLETED")}</span>`}
                 </div>
 
                 <div class="game-bubble-actions">
-                  ${c.status==="pending"&&he?`
+                  ${c.status==="pending"&&ke?`
                       <button class="game-btn-accept btn-respond-invite" data-invite-id="${_}" data-action="accept">
                         ⚔️ Accept Challenge
                       </button>
                       <button class="game-btn-decline btn-respond-invite" data-invite-id="${_}" data-action="decline">
                         Decline
                       </button>
-                    `:c.status==="pending"&&ae?`
+                    `:c.status==="pending"&&ne?`
                         <div class="game-pending-text">Waiting for opponent to accept...</div>
                         <button class="game-btn-cancel btn-respond-invite" data-invite-id="${_}" data-action="cancel">
                           Cancel
@@ -4108,15 +4108,15 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                 </div>
               </div>
 
-              ${Ce(i)}
+              ${Ie(i)}
             </div>
           </div>
-        `}const s=u(i.sender?.name||"Teammate"),g=C(i.createdAt),x=Ce(i);return`
+        `}const s=g(i.sender?.name||"Teammate"),b=C(i.createdAt),x=Ie(i);return`
         <div class="bonding-msg-row ${e?"self":"other"}" data-msg-id="${i._id}">
           <div class="bonding-msg-avatar" title="${s}">${s.slice(0,1).toUpperCase()}</div>
           <div class="bonding-msg-bubble-wrap">
             <div class="bonding-msg-meta">
-              <span class="bonding-msg-time">${g}</span>
+              <span class="bonding-msg-time">${b}</span>
               <button class="bonding-msg-del-btn" data-msg-id="${i._id}" title="Delete Message">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="3 6 5 6 21 6"></polyline>
@@ -4125,20 +4125,20 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               </button>
             </div>
             <div class="bonding-msg-bubble">
-              ${u(i.content).replace(/\n/g,"<br/>")}
+              ${g(i.content).replace(/\n/g,"<br/>")}
             </div>
             ${x}
           </div>
         </div>
-      `}).join("")}function Ce(o){const i=o.reactions||[];return!i||i.length===0?"":`
+      `}).join("")}function Ie(o){const i=o.reactions||[];return!i||i.length===0?"":`
       <div class="bonding-reactions-row">
-        ${i.map(s=>{const g=t?._id||t?.id;return`
-        <button class="bonding-rxn-tag ${(s.users||[]).some(c=>c.toString()===g?.toString())?"active":""}" data-msg-id="${o._id}" data-emoji="${s.emoji}">
+        ${i.map(s=>{const b=t?._id||t?.id;return`
+        <button class="bonding-rxn-tag ${(s.users||[]).some(c=>c.toString()===b?.toString())?"active":""}" data-msg-id="${o._id}" data-emoji="${s.emoji}">
           <span>${s.emoji}</span> <span>${s.users?s.users.length:1}</span>
         </button>
       `}).join("")}
       </div>
-    `}function Dt(o){const i=r.querySelector("#btn-mobile-back-channels");i&&(i.onclick=K=>{K.stopPropagation();const z=r.querySelector("#bonding-chat-main-wrap");z&&(z.classList.remove("mobile-view-chat"),z.classList.add("mobile-view-sidebar"))});const e=r.querySelector("#btn-chat-challenge");e&&(e.onclick=()=>{o?w(null,o.userId||o._id):w()});const s=r.querySelector("#btn-manage-members");s&&(s.onclick=L);const g=r.querySelector("#btn-delete-group");g&&(g.onclick=y);const x=r.querySelector("#btn-leave-group");x&&(x.onclick=N);const c=r.querySelector("#btn-delete-direct");c&&(c.onclick=async()=>{if(p&&confirm("Are you sure you want to delete this 1-on-1 chat? All messages will be permanently removed."))try{c.disabled=!0,await ht(`/bonding/channels/${p._id}`),$("1-on-1 chat deleted successfully","success");const K=p._id;f=f.filter(z=>z._id!==K),p=f[0]||null,pt(),He(),p&&await Ye(p._id)}catch(K){$(K.message||"Could not delete 1-on-1 chat","error"),c.disabled=!1}});const W=r.querySelector("#btn-clear-chat");W&&(W.onclick=async()=>{if(p&&confirm("Are you sure you want to clear all messages in this conversation?"))try{W.disabled=!0,await ht(`/bonding/channels/${p._id}/messages`),$("Chat messages cleared","success"),l=[],ne()}catch(K){$(K.message||"Could not clear chat messages","error")}finally{W.disabled=!1}})}function ze(o){const i=r.querySelector("#bonding-message-input"),e=r.querySelector("#btn-send-message"),s=r.querySelector("#btn-quick-emoji"),g=r.querySelector("#btn-input-challenge");i&&i.addEventListener("keydown",x=>{x.key==="Enter"&&!x.shiftKey&&(x.preventDefault(),kt())}),e&&(e.onclick=kt),g&&(g.onclick=()=>{o?w(null,o.userId||o._id):w()}),s&&(s.onclick=x=>{x.stopPropagation(),i&&b(s,c=>{const W=i.selectionStart??i.value.length,K=i.selectionEnd??i.value.length,z=i.value;i.value=z.substring(0,W)+c+z.substring(K),i.focus();const _=W+c.length;try{i.setSelectionRange(_,_)}catch{}})})}function yt(){r.querySelectorAll(".btn-respond-invite").forEach(s=>{s.onclick=async()=>{const g=s.dataset.inviteId,x=s.dataset.action;await S(g,x)}}),r.querySelectorAll(".btn-launch-match-from-card").forEach(s=>{s.onclick=async()=>{const g=s.dataset.matchId,x=s.dataset.inviteId;if(g){A(g);return}try{s.disabled=!0;const c=await Ve("/bonding/invitations"),K=(c.incoming||[]).concat(c.sent||[]).find(re=>re._id===x||re.matchId&&re.matchId.toString()===x);if(K&&K.matchId){A(K.matchId);return}const _=(await Ve("/bonding/matches").catch(()=>[])||[]).find(re=>re.invitationId===x||re._id===x);if(_){A(_._id);return}$("Match has not started yet or has finished","warning")}catch(c){$(c.message||"Could not load match","error")}finally{s.disabled=!1}}}),r.querySelectorAll(".bonding-msg-del-btn").forEach(s=>{s.onclick=async g=>{g.stopPropagation();const x=s.dataset.msgId;if(confirm("Are you sure you want to delete this message?"))try{s.disabled=!0,await ht(`/bonding/messages/${x}`),l=l.filter(c=>c._id!==x),E(),$("Message deleted","success")}catch(c){$(c.message||"Failed to delete message","error"),s.disabled=!1}}}),r.querySelectorAll(".bonding-rxn-tag").forEach(s=>{s.onclick=async()=>{const g=s.dataset.msgId,x=s.dataset.emoji;await _t(g,x)}}),r.querySelectorAll(".bonding-add-rxn-btn").forEach(s=>{s.onclick=g=>{const x=s.dataset.msgId;j(g.currentTarget,async c=>{await _t(x,c)})}})}async function kt(){const o=r.querySelector("#bonding-message-input");if(!o||!p||O)return;const i=o.value.trim();if(i)try{O=!0,o.value="";const e=await $e(`/bonding/channels/${p._id}/messages`,{content:i,type:"text"});l.push(e),ne(),v()}catch(e){$(e.message||"Failed to send message","error")}finally{O=!1,o.focus()}}async function _t(o,i){try{const e=await $e(`/bonding/messages/${o}/react`,{emoji:i}),s=l.find(g=>g._id===o);s&&(s.reactions=e,E())}catch(e){$(e.message||"Failed to react","error")}}function v(){const o=r.querySelector("#bonding-messages-feed");o&&(o.scrollTop=o.scrollHeight)}function E(){const o=r.querySelector("#bonding-messages-feed");if(!o)return;const i=o.scrollHeight-o.scrollTop<=o.clientHeight+80;o.innerHTML=Ge(),yt(),i&&v()}function ne(){const o=r.querySelector("#bonding-messages-feed");o&&(o.innerHTML=Ge(),yt())}async function n(o=!1){const i=r.querySelector("#bonding-lounge-main-wrap");if(i){o||(i.innerHTML='<div class="bonding-loading-text" style="padding:40px;text-align:center">Loading Games Arena & Live Matches...</div>');try{const e=await Ve("/bonding/games/overview");J=e;const s=e.myStats||{},g=e.availableGames||[],x=e.incomingChallenges||[],c=e.sentChallenges||[],W=e.activeMatches||[],K=e.recentMatches||[],z=t?._id||t?.id;i.innerHTML=`
+    `}function _t(o){const i=r.querySelector("#btn-mobile-back-channels");i&&(i.onclick=W=>{W.stopPropagation();const M=r.querySelector("#bonding-chat-main-wrap");M&&(M.classList.remove("mobile-view-chat"),M.classList.add("mobile-view-sidebar"))});const e=r.querySelector("#btn-chat-challenge");e&&(e.onclick=()=>{o?w(null,o.userId||o._id):w()});const s=r.querySelector("#btn-manage-members");s&&(s.onclick=j);const b=r.querySelector("#btn-delete-group");b&&(b.onclick=y);const x=r.querySelector("#btn-leave-group");x&&(x.onclick=O);const c=r.querySelector("#btn-delete-direct");c&&(c.onclick=async()=>{if(p&&confirm("Are you sure you want to delete this 1-on-1 chat? All messages will be permanently removed."))try{c.disabled=!0,await xt(`/bonding/channels/${p._id}`),$("1-on-1 chat deleted successfully","success");const W=p._id;f=f.filter(M=>M._id!==W),p=f[0]||null,bt(),Ge(),p&&await Ye(p._id)}catch(W){$(W.message||"Could not delete 1-on-1 chat","error"),c.disabled=!1}});const G=r.querySelector("#btn-clear-chat");G&&(G.onclick=async()=>{if(p&&confirm("Are you sure you want to clear all messages in this conversation?"))try{G.disabled=!0,await xt(`/bonding/channels/${p._id}/messages`),$("Chat messages cleared","success"),l=[],ie()}catch(W){$(W.message||"Could not clear chat messages","error")}finally{G.disabled=!1}})}function Le(o){const i=r.querySelector("#bonding-message-input"),e=r.querySelector("#btn-send-message"),s=r.querySelector("#btn-quick-emoji"),b=r.querySelector("#btn-input-challenge");i&&i.addEventListener("keydown",x=>{x.key==="Enter"&&!x.shiftKey&&(x.preventDefault(),St())}),e&&(e.onclick=St),b&&(b.onclick=()=>{o?w(null,o.userId||o._id):w()}),s&&(s.onclick=x=>{x.stopPropagation(),i&&u(s,c=>{const G=i.selectionStart??i.value.length,W=i.selectionEnd??i.value.length,M=i.value;i.value=M.substring(0,G)+c+M.substring(W),i.focus();const _=G+c.length;try{i.setSelectionRange(_,_)}catch{}})})}function wt(){r.querySelectorAll(".btn-respond-invite").forEach(s=>{s.onclick=async()=>{const b=s.dataset.inviteId,x=s.dataset.action;await S(b,x)}}),r.querySelectorAll(".btn-launch-match-from-card").forEach(s=>{s.onclick=async()=>{const b=s.dataset.matchId,x=s.dataset.inviteId;if(b){A(b);return}try{s.disabled=!0;const c=await Ve("/bonding/invitations"),W=(c.incoming||[]).concat(c.sent||[]).find(re=>re._id===x||re.matchId&&re.matchId.toString()===x);if(W&&W.matchId){A(W.matchId);return}const _=(await Ve("/bonding/matches").catch(()=>[])||[]).find(re=>re.invitationId===x||re._id===x);if(_){A(_._id);return}$("Match has not started yet or has finished","warning")}catch(c){$(c.message||"Could not load match","error")}finally{s.disabled=!1}}}),r.querySelectorAll(".bonding-msg-del-btn").forEach(s=>{s.onclick=async b=>{b.stopPropagation();const x=s.dataset.msgId;if(confirm("Are you sure you want to delete this message?"))try{s.disabled=!0,await xt(`/bonding/messages/${x}`),l=l.filter(c=>c._id!==x),E(),$("Message deleted","success")}catch(c){$(c.message||"Failed to delete message","error"),s.disabled=!1}}}),r.querySelectorAll(".bonding-rxn-tag").forEach(s=>{s.onclick=async()=>{const b=s.dataset.msgId,x=s.dataset.emoji;await Et(b,x)}}),r.querySelectorAll(".bonding-add-rxn-btn").forEach(s=>{s.onclick=b=>{const x=s.dataset.msgId;B(b.currentTarget,async c=>{await Et(x,c)})}})}async function St(){const o=r.querySelector("#bonding-message-input");if(!o||!p||U)return;const i=o.value.trim();if(i)try{U=!0,o.value="";const e=await Ae(`/bonding/channels/${p._id}/messages`,{content:i,type:"text"});l.push(e),ie(),v()}catch(e){$(e.message||"Failed to send message","error")}finally{U=!1,o.focus()}}async function Et(o,i){try{const e=await Ae(`/bonding/messages/${o}/react`,{emoji:i}),s=l.find(b=>b._id===o);s&&(s.reactions=e,E())}catch(e){$(e.message||"Failed to react","error")}}function v(){const o=r.querySelector("#bonding-messages-feed");o&&(o.scrollTop=o.scrollHeight)}function E(){const o=r.querySelector("#bonding-messages-feed");if(!o)return;const i=o.scrollHeight-o.scrollTop<=o.clientHeight+80;o.innerHTML=We(),wt(),i&&v()}function ie(){const o=r.querySelector("#bonding-messages-feed");o&&(o.innerHTML=We(),wt())}async function n(o=!1){const i=r.querySelector("#bonding-lounge-main-wrap");if(i){o||(i.innerHTML='<div class="bonding-loading-text" style="padding:40px;text-align:center">Loading Games Arena & Live Matches...</div>');try{const e=await Ve("/bonding/games/overview");Q=e;const s=e.myStats||{},b=e.availableGames||[],x=e.incomingChallenges||[],c=e.sentChallenges||[],G=e.activeMatches||[],W=e.recentMatches||[],M=t?._id||t?.id;i.innerHTML=`
         <div class="lounge-container">
           <!-- Top Stats Ribbon -->
           <div class="lounge-stats-ribbon">
@@ -4172,18 +4172,18 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             </div>
 
             <div class="lounge-games-grid">
-              ${g.map(_=>`
+              ${b.map(_=>`
                 <div class="lounge-game-card" data-game-id="${_.id}">
                   <div class="game-card-icon">${_.icon}</div>
                   <div class="game-card-content">
-                    <h4 class="game-card-title">${u(_.name)}</h4>
-                    <p class="game-card-desc">${u(_.desc)}</p>
+                    <h4 class="game-card-title">${g(_.name)}</h4>
+                    <p class="game-card-desc">${g(_.desc)}</p>
                     <div class="game-card-meta">
                       <span class="meta-pill">⏱️ ${_.duration}</span>
                       ${_.id==="ludo"||_.id==="dotsboxes"||_.id==="scribble"?`<span class="meta-pill">👥 Up to 4 Players</span><span class="meta-pill">${_.id==="dotsboxes"?"🎮 16 Boxes Grid":_.id==="scribble"?"🎨 Draw & Guess":"🎯 4 Pawns / Base"}</span>`:'<span class="meta-pill">👥 2 Players</span>'}
                     </div>
                   </div>
-                  <button class="lounge-card-challenge-btn btn-challenge-game" data-game-id="${_.id}" data-game-title="${u(_.name)}">
+                  <button class="lounge-card-challenge-btn btn-challenge-game" data-game-id="${_.id}" data-game-title="${g(_.name)}">
                     ${_.id==="dotsboxes"?"⚔️ Play Dots & Boxes (2P–4P)":_.id==="scribble"?"🎨 Play Scribble (2P–4P)":_.id==="ludo"?"⚔️ Play Ludo (2P–4P)":"⚔️ Challenge Employee"}
                   </button>
                 </div>
@@ -4209,8 +4209,8 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                         <div class="invite-left">
                           <div class="invite-avatar">${(_.sender.name||"U").slice(0,1).toUpperCase()}</div>
                           <div class="invite-info">
-                            <span class="invite-title">${u(_.gameTitle)}</span>
-                            <span class="invite-sender">from <strong>${u(_.sender.name)}</strong> (${u(_.sender.role)})</span>
+                            <span class="invite-title">${g(_.gameTitle)}</span>
+                            <span class="invite-sender">from <strong>${g(_.sender.name)}</strong> (${g(_.sender.role)})</span>
                           </div>
                         </div>
                         <div class="invite-actions">
@@ -4235,8 +4235,8 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                         <div class="invite-left">
                           <div class="invite-avatar">${(_.recipient.name||"U").slice(0,1).toUpperCase()}</div>
                           <div class="invite-info">
-                            <span class="invite-title">${u(_.gameTitle)}</span>
-                            <span class="invite-sender">sent to <strong>${u(_.recipient.name)}</strong></span>
+                            <span class="invite-title">${g(_.gameTitle)}</span>
+                            <span class="invite-sender">sent to <strong>${g(_.recipient.name)}</strong></span>
                           </div>
                         </div>
                         <div class="invite-actions">
@@ -4255,18 +4255,18 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             <div class="lounge-card-box">
               <div class="lounge-box-title">
                 <span>⚡ Active Multiplayer Matches</span>
-                <span class="badge green">${W.length} Live</span>
+                <span class="badge green">${G.length} Live</span>
               </div>
 
-              ${W.length===0?'<div class="box-empty-text" style="padding: 24px 0">No active matches in progress right now. Accept an invitation or challenge a teammate to begin!</div>':`
+              ${G.length===0?'<div class="box-empty-text" style="padding: 24px 0">No active matches in progress right now. Accept an invitation or challenge a teammate to begin!</div>':`
                   <div class="lounge-active-matches-list">
-                    ${W.map(_=>{const fe=(_.players||_.gameState?.players||[_.player1,_.player2].filter(Boolean)).filter(F=>F.userId&&F.userId.toString()!==z?.toString()),he=_.player1?.userId?.toString()===z?.toString()?_.player2:_.player1,ae=fe.length>0?fe.map(F=>u(F.name)).join(", "):he?.name?u(he.name):"Colleagues",le=z&&_.currentTurnUserId&&_.currentTurnUserId.toString()===z.toString();return`
+                    ${G.map(_=>{const ye=(_.players||_.gameState?.players||[_.player1,_.player2].filter(Boolean)).filter(T=>T.userId&&T.userId.toString()!==M?.toString()),ke=_.player1?.userId?.toString()===M?.toString()?_.player2:_.player1,ne=ye.length>0?ye.map(T=>g(T.name)).join(", "):ke?.name?g(ke.name):"Colleagues",le=M&&_.currentTurnUserId&&_.currentTurnUserId.toString()===M.toString();return`
                         <div class="lounge-active-match-card ${le?"turn-active":""}">
                           <div class="active-match-left">
                             <span class="match-game-icon">${_.gameType==="dotsboxes"?"🎮":_.gameType==="scribble"?"🎨":_.gameType==="ludo"?"🎲":_.gameType==="chess"?"♟️":"❌"}</span>
                             <div>
-                              <div class="match-game-title">${u(_.gameTitle)}</div>
-                              <div class="match-opp-text">Opponent(s): <strong>${ae}</strong></div>
+                              <div class="match-game-title">${g(_.gameTitle)}</div>
+                              <div class="match-opp-text">Opponent(s): <strong>${ne}</strong></div>
                             </div>
                           </div>
 
@@ -4298,7 +4298,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                 <h3>📜 Recent Completed Matches</h3>
                 <p>Audit results, rematch recent opponents, or review match outcomes.</p>
               </div>
-              ${K.length>0?`
+              ${W.length>0?`
                 <button class="btn-clear-matches" id="btn-clear-matches" title="Clear all completed matches">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <polyline points="3 6 5 6 21 6"></polyline>
@@ -4309,12 +4309,12 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               `:""}
             </div>
 
-            ${K.length===0?'<div class="box-empty-text">No recently completed matches found.</div>':`
+            ${W.length===0?'<div class="box-empty-text">No recently completed matches found.</div>':`
                 <div class="lounge-recent-matches-grid">
-                  ${K.map(_=>{const fe=z&&_.player1.userId.toString()===z.toString()?_.player2:_.player1,he=z&&_.winnerId&&_.winnerId.toString()===z.toString(),ae=_.status==="draw";return`
+                  ${W.map(_=>{const ye=M&&_.player1.userId.toString()===M.toString()?_.player2:_.player1,ke=M&&_.winnerId&&_.winnerId.toString()===M.toString(),ne=_.status==="draw";return`
                       <div class="recent-match-card">
                         <div class="recent-card-head">
-                          <span class="recent-game-title">${u(_.gameTitle)}</span>
+                          <span class="recent-game-title">${g(_.gameTitle)}</span>
                           <span class="recent-date">${C(_.completedAt||_.updatedAt)}</span>
                           <button class="btn-delete-match mini" data-match-id="${_._id}" title="Delete Match Record">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -4324,10 +4324,10 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                           </button>
                         </div>
                         <div class="recent-card-body">
-                          <div>Opponent: <strong>${u(fe.name)}</strong></div>
-                          <div class="recent-outcome ${he?"win":ae?"draw":"loss"}">
-                            ${he?"🏆 VICTORY":ae?"🤝 DRAW":"DEFEAT"}
-                            <span style="font-size:11px;font-weight:normal;color:var(--text-3)">(${u(_.winningReason||_.status)})</span>
+                          <div>Opponent: <strong>${g(ye.name)}</strong></div>
+                          <div class="recent-outcome ${ke?"win":ne?"draw":"loss"}">
+                            ${ke?"🏆 VICTORY":ne?"🤝 DRAW":"DEFEAT"}
+                            <span style="font-size:11px;font-weight:normal;color:var(--text-3)">(${g(_.winningReason||_.status)})</span>
                           </div>
                         </div>
                         <div style="display:flex;gap:8px;margin-top:4px;">
@@ -4348,9 +4348,9 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
         <div class="bonding-empty-feed">
           <div class="bonding-empty-icon">⚠️</div>
           <h4>Failed to load Games Arena</h4>
-          <p>${u(e.message)}</p>
+          <p>${g(e.message)}</p>
         </div>
-      `}}}function h(){r.querySelectorAll(".btn-challenge-game").forEach(i=>{i.onclick=()=>{const e=i.dataset.gameId;w(e)}}),r.querySelectorAll(".btn-respond-invite").forEach(i=>{i.onclick=async()=>{const e=i.dataset.inviteId,s=i.dataset.action;await S(e,s),await n()}}),r.querySelectorAll(".btn-resume-match").forEach(i=>{i.onclick=()=>{const e=i.dataset.matchId;A(e)}}),r.querySelectorAll(".btn-recent-rematch").forEach(i=>{i.onclick=async()=>{const e=i.dataset.matchId;try{i.disabled=!0;const s=await $e(`/bonding/matches/${e}/action`,{action:"rematch"});s.match&&($("Rematch created! Opening arena ⚔️","success"),A(s.match._id))}catch(s){$(s.message||"Could not start rematch","error")}finally{i.disabled=!1}}}),r.querySelectorAll(".btn-delete-match").forEach(i=>{i.onclick=async e=>{e.stopPropagation();const s=i.dataset.matchId;if(confirm("Are you sure you want to delete this match record?"))try{i.disabled=!0,await ht(`/bonding/matches/${s}`),$("Match deleted successfully","success"),await n()}catch(g){$(g.message||"Failed to delete match","error")}finally{i.disabled=!1}}});const o=r.querySelector("#btn-clear-matches");o&&(o.onclick=async()=>{if(confirm("Are you sure you want to delete all completed matches in history?"))try{o.disabled=!0,await ht("/bonding/matches?filter=completed"),$("Completed matches history cleared","success"),await n()}catch(i){$(i.message||"Failed to clear matches","error")}finally{o.disabled=!1}})}function w(o=null,i=null){const e=r.querySelector("#bonding-modals-root"),s=t?._id||t?.id,g=new Set(["employee","admin","superadmin"]),x=D.filter(he=>!he.isSelf&&he._id.toString()!==s?.toString()&&g.has(he.role));let c=o||"dotsboxes",W=i?i.toString():null,K=2,z=W?[W]:[],_="none";function re(){const he=x.find(Z=>Z._id.toString()===W),ae=c==="dotsboxes"||c==="ludo"||c==="scribble",le=K-1,F=z.length===le;e.innerHTML=`
+      `}}}function h(){r.querySelectorAll(".btn-challenge-game").forEach(i=>{i.onclick=()=>{const e=i.dataset.gameId;w(e)}}),r.querySelectorAll(".btn-respond-invite").forEach(i=>{i.onclick=async()=>{const e=i.dataset.inviteId,s=i.dataset.action;await S(e,s),await n()}}),r.querySelectorAll(".btn-resume-match").forEach(i=>{i.onclick=()=>{const e=i.dataset.matchId;A(e)}}),r.querySelectorAll(".btn-recent-rematch").forEach(i=>{i.onclick=async()=>{const e=i.dataset.matchId;try{i.disabled=!0;const s=await Ae(`/bonding/matches/${e}/action`,{action:"rematch"});s.match&&($("Rematch created! Opening arena ⚔️","success"),A(s.match._id))}catch(s){$(s.message||"Could not start rematch","error")}finally{i.disabled=!1}}}),r.querySelectorAll(".btn-delete-match").forEach(i=>{i.onclick=async e=>{e.stopPropagation();const s=i.dataset.matchId;if(confirm("Are you sure you want to delete this match record?"))try{i.disabled=!0,await xt(`/bonding/matches/${s}`),$("Match deleted successfully","success"),await n()}catch(b){$(b.message||"Failed to delete match","error")}finally{i.disabled=!1}}});const o=r.querySelector("#btn-clear-matches");o&&(o.onclick=async()=>{if(confirm("Are you sure you want to delete all completed matches in history?"))try{o.disabled=!0,await xt("/bonding/matches?filter=completed"),$("Completed matches history cleared","success"),await n()}catch(i){$(i.message||"Failed to clear matches","error")}finally{o.disabled=!1}})}function w(o=null,i=null){const e=r.querySelector("#bonding-modals-root"),s=t?._id||t?.id,b=new Set(["employee","admin","superadmin"]),x=D.filter(ke=>!ke.isSelf&&ke._id.toString()!==s?.toString()&&b.has(ke.role));let c=o||"dotsboxes",G=i?i.toString():null,W=2,M=G?[G]:[],_="none";function re(){const ke=x.find(te=>te._id.toString()===G),ne=c==="dotsboxes"||c==="ludo"||c==="scribble",le=W-1,T=M.length===le;e.innerHTML=`
         <div class="bonding-modal-backdrop">
           <div class="bonding-modal-card challenge-flow-modal">
             <div class="bonding-modal-header">
@@ -4379,17 +4379,17 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               </div>
 
               <!-- MULTIPLAYER: Step 2 Player Count Selector (2P, 3P, 4P) -->
-              ${ae?`
+              ${ne?`
                 <div class="flow-step-box">
                   <div class="flow-step-lbl">Step 2 — Select Player Mode</div>
                   <div class="ludo-mode-pills">
-                    <button class="ludo-mode-btn ${K===2?"active":""}" data-count="2">
+                    <button class="ludo-mode-btn ${W===2?"active":""}" data-count="2">
                       👥 2P Duel (1v1)
                     </button>
-                    <button class="ludo-mode-btn ${K===3?"active":""}" data-count="3">
+                    <button class="ludo-mode-btn ${W===3?"active":""}" data-count="3">
                       ⚔️ 3P Battle (3 Players)
                     </button>
-                    <button class="ludo-mode-btn ${K===4?"active":""}" data-count="4">
+                    <button class="ludo-mode-btn ${W===4?"active":""}" data-count="4">
                       👑 4P Royale (4 Players)
                     </button>
                   </div>
@@ -4399,22 +4399,22 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               <!-- Step: Opponent Selection -->
               <div class="flow-step-box">
                 <div class="flow-step-lbl">
-                  ${ae?`Step ${ae?3:2} — Select Colleagues to Play With (${z.length}/${le} Selected) *`:"Step 2 — Select Employee to Challenge *"}
+                  ${ne?`Step ${ne?3:2} — Select Colleagues to Play With (${M.length}/${le} Selected) *`:"Step 2 — Select Employee to Challenge *"}
                 </div>
                 <div class="emp-search-wrap">
                   <input type="text" id="flow-emp-search" placeholder="🔍 Search employee by name or role..." class="bonding-input" />
                 </div>
 
                 <div class="eligible-emp-list" id="eligible-emp-list-wrap">
-                  ${x.map(Z=>{const Ae=ae?z.includes(Z._id.toString()):W===Z._id.toString();return`
-                      <div class="eligible-emp-item ${Ae?"selected":""}" data-user-id="${Z._id}">
-                        <div class="emp-item-avatar">${Z.name.slice(0,1).toUpperCase()}</div>
+                  ${x.map(te=>{const De=ne?M.includes(te._id.toString()):G===te._id.toString();return`
+                      <div class="eligible-emp-item ${De?"selected":""}" data-user-id="${te._id}">
+                        <div class="emp-item-avatar">${te.name.slice(0,1).toUpperCase()}</div>
                         <div class="emp-item-info">
-                          <span class="emp-item-name">${u(Z.name)}</span>
-                          <span class="emp-item-role">${u(Z.role==="superadmin"?"Superadmin":Z.role==="admin"?"Admin":"Employee")} · ${u(Z.email||"")}</span>
+                          <span class="emp-item-name">${g(te.name)}</span>
+                          <span class="emp-item-role">${g(te.role==="superadmin"?"Superadmin":te.role==="admin"?"Admin":"Employee")} · ${g(te.email||"")}</span>
                         </div>
-                        <button class="btn-select-opponent ${Ae?"active":""}">
-                          ${Ae?"Selected ✓":"Select"}
+                        <button class="btn-select-opponent ${De?"active":""}">
+                          ${De?"Selected ✓":"Select"}
                         </button>
                       </div>
                     `}).join("")}
@@ -4425,11 +4425,11 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               <div class="flow-confirmation-card">
                 <div class="confirm-head">Match Summary:</div>
                 <div class="confirm-body">
-                  <div><strong>Game:</strong> ${c==="dotsboxes"?`🎮 Dots & Boxes (${K} Players)`:c==="scribble"?`🎨 Scribble Draw & Guess (${K} Players)`:c==="ludo"?`🎲 Ludo (${K} Players · 4 Pawns)`:"❌ Tic-Tac-Toe Challenge"}</div>
-                  ${ae?`
-                    <div><strong>Opponents:</strong> ${z.length>0?z.map(Z=>{const Ae=x.find(ke=>ke._id.toString()===Z);return Ae?`<strong>${u(Ae.name)}</strong>`:"Colleague"}).join(", "):'<span style="color:#ef4444">⚠️ Please select '+le+" colleague(s)</span>"}</div>
+                  <div><strong>Game:</strong> ${c==="dotsboxes"?`🎮 Dots & Boxes (${W} Players)`:c==="scribble"?`🎨 Scribble Draw & Guess (${W} Players)`:c==="ludo"?`🎲 Ludo (${W} Players · 4 Pawns)`:"❌ Tic-Tac-Toe Challenge"}</div>
+                  ${ne?`
+                    <div><strong>Opponents:</strong> ${M.length>0?M.map(te=>{const De=x.find($e=>$e._id.toString()===te);return De?`<strong>${g(De.name)}</strong>`:"Colleague"}).join(", "):'<span style="color:#ef4444">⚠️ Please select '+le+" colleague(s)</span>"}</div>
                   `:`
-                    <div><strong>Opponent:</strong> ${he?`<strong>${u(he.name)}</strong> (${u(he.role)})`:'<span style="color:#ef4444">⚠️ No employee selected yet</span>'}</div>
+                    <div><strong>Opponent:</strong> ${ke?`<strong>${g(ke.name)}</strong> (${g(ke.role)})`:'<span style="color:#ef4444">⚠️ No employee selected yet</span>'}</div>
                   `}
                 </div>
               </div>
@@ -4437,51 +4437,60 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
 
             <div class="bonding-modal-footer">
               <button class="bonding-btn-secondary" id="btn-cancel-challenge-flow">Cancel</button>
-              <button class="bonding-btn-primary" id="btn-submit-challenge-flow" ${(ae?!F:!W)?"disabled":""}>
-                ${c==="dotsboxes"?`Start ${K}P Dots & Boxes 🎮`:c==="scribble"?`Start ${K}P Scribble 🎨`:c==="ludo"?`Start ${K}P Ludo Match 🎲`:"Send Challenge 🚀"}
+              <button class="bonding-btn-primary" id="btn-submit-challenge-flow" ${(ne?!T:!G)?"disabled":""}>
+                ${c==="dotsboxes"?`Start ${W}P Dots & Boxes 🎮`:c==="scribble"?`Start ${W}P Scribble 🎨`:c==="ludo"?`Start ${W}P Ludo Match 🎲`:"Send Challenge 🚀"}
               </button>
             </div>
           </div>
         </div>
-      `,fe()}function fe(){e.querySelector(".bonding-modal-close").onclick=()=>{e.innerHTML=""},e.querySelector("#btn-cancel-challenge-flow").onclick=()=>{e.innerHTML=""},e.querySelectorAll(".game-pill-btn").forEach(le=>{le.onclick=()=>{c=le.dataset.game,re()}}),e.querySelectorAll(".ludo-mode-btn").forEach(le=>{le.onclick=()=>{K=Number(le.dataset.count),z=z.slice(0,K-1),re()}});const he=e.querySelector("#flow-emp-search");he&&(he.oninput=le=>{const F=le.target.value.toLowerCase().trim();e.querySelectorAll(".eligible-emp-item").forEach(Z=>{const Ae=Z.textContent.toLowerCase();Z.style.display=Ae.includes(F)?"flex":"none"})}),e.querySelectorAll(".eligible-emp-item").forEach(le=>{le.onclick=()=>{const F=le.dataset.userId;if(c==="dotsboxes"||c==="ludo"||c==="scribble"){const Ae=K-1;z.includes(F)?z=z.filter(ke=>ke!==F):z.length<Ae?z.push(F):z[Ae-1]=F}else W=F;re()}});const ae=e.querySelector("#btn-submit-challenge-flow");ae&&(ae.onclick=async()=>{if(c==="scribble"){const le=K-1;if(z.length<le){$(`Please select ${le} colleague(s) to play Scribble with`,"warning");return}try{ae.disabled=!0,ae.textContent="Launching Scribble...";const F=await $e("/bonding/matches/instant-scribble",{playerCount:K,targetUserIds:z});e.innerHTML="",F&&F.match&&openMatchModal(F.match._id);return}catch(F){$(F.message||"Failed to launch Scribble","error"),ae.disabled=!1,ae.textContent=`Start ${K}P Scribble 🎨`;return}}if(c==="dotsboxes"){const le=K-1;if(z.length<le){$(`Please select ${le} colleague(s) to play with`,"warning");return}try{ae.disabled=!0,ae.textContent="Launching Dots & Boxes...";const F=await $e("/bonding/matches/instant-dotsboxes",{playerCount:K,targetUserIds:z});e.innerHTML="",$(`Dots & Boxes match started (${K} Players)! 🎮`,"success"),F&&F._id&&A(F._id)}catch(F){$(F.message||"Failed to start Dots & Boxes match","error"),ae.disabled=!1,ae.textContent=`Start ${K}P Dots & Boxes 🎮`}return}if(c==="ludo"){const le=K-1;if(z.length<le){$(`Please select ${le} colleague(s) to play with`,"warning");return}try{ae.disabled=!0,ae.textContent="Launching Match...";const F=await $e("/bonding/matches/instant-ludo",{playerCount:K,targetUserIds:z});e.innerHTML="",$(`Ludo match started (${K} Players)! 🎲`,"success"),F&&F._id&&A(F._id)}catch(F){$(F.message||"Failed to start Ludo match","error"),ae.disabled=!1,ae.textContent=`Start ${K}P Ludo Match 🎲`}return}if(!W){$("Please select an employee to challenge","warning");return}try{ae.disabled=!0,ae.textContent="Sending Challenge...",await $e("/bonding/invitations",{gameType:c,targetUserId:W,matchSettings:{timerMode:_},channelId:null}),$("Game challenge delivered to personal chat! Awaiting acceptance ⚔️","success"),e.innerHTML="",await loadChannels();const le=f.find(F=>F.type==="direct"&&F.members?.some(Z=>(Z.userId||Z._id)?.toString()===W));le?selectChannel(le):p&&await Ye(p._id),k==="lounge_games"&&await n()}catch(le){$(le.message||"Could not send challenge","error"),ae.disabled=!1,ae.textContent="Send Challenge 🚀"}})}re()}async function S(o,i){if(!(!o||!i))try{const e=await sa(`/bonding/invitations/${o}/respond`,{action:i});i==="accept"?($("Challenge accepted! Entering match arena ⚔️","success"),e.match&&A(e.match._id)):i==="decline"?($("Challenge declined","info"),r.querySelectorAll(`[data-invite-id="${o}"]`).forEach(s=>{const g=s.closest(".lounge-invite-item")||s.closest(".bonding-msg-row");g&&g.remove()})):i==="cancel"&&($("Challenge cancelled","info"),r.querySelectorAll(`[data-invite-id="${o}"]`).forEach(s=>{const g=s.closest(".lounge-invite-item")||s.closest(".bonding-msg-row");g&&g.remove()})),p&&await Ye(p._id),k==="lounge_games"&&await n()}catch(e){$(e.message||"Action failed","error")}}async function A(o){if(!o)return;Y=o,te&&clearInterval(te);const i=r.querySelector("#bonding-modals-root");let e=null,s=null,g=[],x="",c=null,W=!1,K=!1,z=0;function _(Q){return Q?JSON.stringify({status:Q.status,turn:Q.currentTurnUserId?.toString(),turnColor:Q.turn,movesCount:Q.moves?.length,dice:Q.gameState?.dice,rolled:Q.gameState?.rolled,lastRoll:Q.gameState?.lastRoll,lastRollColor:Q.gameState?.lastRollColor,lastRollBy:Q.gameState?.lastRollBy,lastActionText:Q.gameState?.lastActionText,tokens:Q.gameState?.tokens,board:Q.gameState?.board,grid:Q.gameState?.grid,fen:Q.gameState?.fen,hLines:Q.gameState?.hLines,vLines:Q.gameState?.vLines,boxes:Q.gameState?.boxes,scores:Q.gameState?.scores,phase:Q.gameState?.phase,turnNumber:Q.gameState?.turnNumber,strokesCount:Q.gameState?.strokes?.length,guessesCount:Q.gameState?.guesses?.length,guessedCount:Q.gameState?.guessedUserIds?.length,hintCount:Q.gameState?.hintCount,maskedWord:Q.gameState?.maskedWord,draw:Q.drawOfferedBy?.toString(),rematchOfferedBy:Q.rematchOfferedBy?.toString(),rematchDeclined:!!Q.rematchDeclined}):""}async function re(){try{return e=await Ve(`/bonding/matches/${o}`),e}catch(Q){return $(Q.message||"Could not load match","error"),ke(),null}}if(e=await re(),!e)return;x=_(e);let fe=!1,he="#111827",ae=4,le=null,F=!1,Z=!0,Ae=!1;function ke(){te&&clearInterval(te),le&&clearInterval(le),c&&clearTimeout(c),W=!1,Y=null,i.innerHTML="",k==="lounge_games"&&n(!0),p&&Ye(p._id,!0)}te=setInterval(async()=>{if(!Y||Y!==o){clearInterval(te);return}if(!(K&&Date.now()-z<2500)&&!fe)try{const Q=await Ve(`/bonding/matches/${o}`);if(!Q)return;const pe=_(Q);if(pe!==x){if(x=pe,e=Q,Q.rematchDeclined){$("Rematch was declined","info"),ke();return}ie()}}catch{}},800);function ie(){if(!e)return;const Q=t?._id||t?.id,pe=Q&&e.player1?.userId?.toString()===Q.toString(),Ee=pe?e.player1:e.player2||e.player1,xe=pe&&e.player2||e.player1,Fe=Q&&e.currentTurnUserId&&e.currentTurnUserId.toString()===Q.toString(),we=e.status!=="active",U=i.querySelector("#scribble-guess-input"),V=U?U.value:"",m=U&&document.activeElement===U;let Ie=[];e.gameState?.players&&Array.isArray(e.gameState.players)&&e.gameState.players.length>0?Ie=e.gameState.players:Ie=[e.player1,e.player2].filter(Boolean);const me=[{emoji:"🐻",name:"Gentle Bear"},{emoji:"🦌",name:"Clever Deer"},{emoji:"🦊",name:"Swift Fox"},{emoji:"🦁",name:"Mighty Lion"}];if(Ae){i.innerHTML=`
+      `,ye()}function ye(){e.querySelector(".bonding-modal-close").onclick=()=>{e.innerHTML=""},e.querySelector("#btn-cancel-challenge-flow").onclick=()=>{e.innerHTML=""},e.querySelectorAll(".game-pill-btn").forEach(le=>{le.onclick=()=>{c=le.dataset.game,re()}}),e.querySelectorAll(".ludo-mode-btn").forEach(le=>{le.onclick=()=>{W=Number(le.dataset.count),M=M.slice(0,W-1),re()}});const ke=e.querySelector("#flow-emp-search");ke&&(ke.oninput=le=>{const T=le.target.value.toLowerCase().trim();e.querySelectorAll(".eligible-emp-item").forEach(te=>{const De=te.textContent.toLowerCase();te.style.display=De.includes(T)?"flex":"none"})}),e.querySelectorAll(".eligible-emp-item").forEach(le=>{le.onclick=()=>{const T=le.dataset.userId;if(c==="dotsboxes"||c==="ludo"||c==="scribble"){const De=W-1;M.includes(T)?M=M.filter($e=>$e!==T):M.length<De?M.push(T):M[De-1]=T}else G=T;re()}});const ne=e.querySelector("#btn-submit-challenge-flow");ne&&(ne.onclick=async()=>{if(c==="scribble"){const le=W-1;if(M.length<le){$(`Please select ${le} colleague(s) to play Scribble with`,"warning");return}try{ne.disabled=!0,ne.textContent="Launching Scribble...";const T=await Ae("/bonding/matches/instant-scribble",{playerCount:W,targetUserIds:M});e.innerHTML="",T&&T.match&&openMatchModal(T.match._id);return}catch(T){$(T.message||"Failed to launch Scribble","error"),ne.disabled=!1,ne.textContent=`Start ${W}P Scribble 🎨`;return}}if(c==="dotsboxes"){const le=W-1;if(M.length<le){$(`Please select ${le} colleague(s) to play with`,"warning");return}try{ne.disabled=!0,ne.textContent="Launching Dots & Boxes...";const T=await Ae("/bonding/matches/instant-dotsboxes",{playerCount:W,targetUserIds:M});e.innerHTML="",$(`Dots & Boxes match started (${W} Players)! 🎮`,"success"),T&&T._id&&A(T._id)}catch(T){$(T.message||"Failed to start Dots & Boxes match","error"),ne.disabled=!1,ne.textContent=`Start ${W}P Dots & Boxes 🎮`}return}if(c==="ludo"){const le=W-1;if(M.length<le){$(`Please select ${le} colleague(s) to play with`,"warning");return}try{ne.disabled=!0,ne.textContent="Launching Match...";const T=await Ae("/bonding/matches/instant-ludo",{playerCount:W,targetUserIds:M});e.innerHTML="",$(`Ludo match started (${W} Players)! 🎲`,"success"),T&&T._id&&A(T._id)}catch(T){$(T.message||"Failed to start Ludo match","error"),ne.disabled=!1,ne.textContent=`Start ${W}P Ludo Match 🎲`}return}if(!G){$("Please select an employee to challenge","warning");return}try{ne.disabled=!0,ne.textContent="Sending Challenge...",await Ae("/bonding/invitations",{gameType:c,targetUserId:G,matchSettings:{timerMode:_},channelId:null}),$("Game challenge delivered to personal chat! Awaiting acceptance ⚔️","success"),e.innerHTML="",await loadChannels();const le=f.find(T=>T.type==="direct"&&T.members?.some(te=>(te.userId||te._id)?.toString()===G));le?selectChannel(le):p&&await Ye(p._id),k==="lounge_games"&&await n()}catch(le){$(le.message||"Could not send challenge","error"),ne.disabled=!1,ne.textContent="Send Challenge 🚀"}})}re()}async function S(o,i){if(!(!o||!i))try{const e=await sa(`/bonding/invitations/${o}/respond`,{action:i});i==="accept"?($("Challenge accepted! Entering match arena ⚔️","success"),e.match&&A(e.match._id)):i==="decline"?($("Challenge declined","info"),r.querySelectorAll(`[data-invite-id="${o}"]`).forEach(s=>{const b=s.closest(".lounge-invite-item")||s.closest(".bonding-msg-row");b&&b.remove()})):i==="cancel"&&($("Challenge cancelled","info"),r.querySelectorAll(`[data-invite-id="${o}"]`).forEach(s=>{const b=s.closest(".lounge-invite-item")||s.closest(".bonding-msg-row");b&&b.remove()})),p&&await Ye(p._id),k==="lounge_games"&&await n()}catch(e){$(e.message||"Action failed","error")}}async function A(o){if(!o)return;J=o,ae&&clearInterval(ae);const i=r.querySelector("#bonding-modals-root");let e=null,s=null,b=[],x="",c=null,G=!1,W=!1,M=0;function _(X){return X?JSON.stringify({status:X.status,turn:X.currentTurnUserId?.toString(),turnColor:X.turn,movesCount:X.moves?.length,dice:X.gameState?.dice,rolled:X.gameState?.rolled,lastRoll:X.gameState?.lastRoll,lastRollColor:X.gameState?.lastRollColor,lastRollBy:X.gameState?.lastRollBy,lastActionText:X.gameState?.lastActionText,tokens:X.gameState?.tokens,board:X.gameState?.board,grid:X.gameState?.grid,fen:X.gameState?.fen,hLines:X.gameState?.hLines,vLines:X.gameState?.vLines,boxes:X.gameState?.boxes,scores:X.gameState?.scores,phase:X.gameState?.phase,turnNumber:X.gameState?.turnNumber,strokesCount:X.gameState?.strokes?.length,guessesCount:X.gameState?.guesses?.length,guessedCount:X.gameState?.guessedUserIds?.length,hintCount:X.gameState?.hintCount,maskedWord:X.gameState?.maskedWord,draw:X.drawOfferedBy?.toString(),rematchOfferedBy:X.rematchOfferedBy?.toString(),rematchDeclined:!!X.rematchDeclined}):""}async function re(){try{return e=await Ve(`/bonding/matches/${o}`),e}catch(X){return $(X.message||"Could not load match","error"),$e(),null}}if(e=await re(),!e)return;x=_(e);let ye=!1,ke="#111827",ne=4,le=null,T=!1,te=!0,De=!1;function $e(){ae&&clearInterval(ae),le&&clearInterval(le),c&&clearTimeout(c),G=!1,J=null,i.innerHTML="",k==="lounge_games"&&n(!0),p&&Ye(p._id,!0)}function Se(X){const Y=X.gameState||{},Oe=Y.players||X.players||[],xe=(t?._id||t?.id||"").toString(),_e=String(Y.drawerUserId||"")===xe,F=Y.scores||{},V=Array.isArray(Y.guessedUserIds)?Y.guessedUserIds:[],m=V.includes(xe),me=i.querySelector("#scribble-canvas");me&&typeof me._drawStrokes=="function"&&me._drawStrokes(Y.strokes||[]);const fe=i.querySelector(".scribble-word-pill");fe&&(fe.innerHTML=_e?Y.secretWord?`Draw: <strong style="color:#60a5fa;letter-spacing:1px;">${g(Y.secretWord.toUpperCase())}</strong>${Y.wordHint?` <span class="scribble-cat-tag">💡 ${g(Y.wordHint)}</span>`:""}`:"Choose a word":m&&Y.secretWord?`Guessed: <strong style="color:#10b981;letter-spacing:1px;">${g(Y.secretWord.toUpperCase())}</strong>`:Y.maskedWord?`<span style="letter-spacing:4px;font-weight:800;font-family:monospace;font-size:16px;">${g(Y.maskedWord)}</span> <small style="opacity:0.75;">(${Y.wordLength||0})</small>${Y.wordHint?` <span class="scribble-cat-tag">💡 ${g(Y.wordHint)}</span>`:""}`:"Waiting for drawer...");const Re=i.querySelector(".scribble-players-strip");Re&&(Re.innerHTML=Oe.map(Fe=>{const K=String(Fe.userId||""),Pe=K===String(Y.drawerUserId||""),Me=V.includes(K),Z=Number(F[K]||0);return`
+            <div class="scribble-player-chip ${Pe?"is-drawing":""} ${Me?"is-guessed":""}">
+              <span class="scribble-p-name">${Pe?"✏️ ":Me?"✅ ":""}${g(Fe.name)}</span>
+              <span class="scribble-p-score">${Z} pts</span>
+            </div>
+          `}).join(""));const L=i.querySelector("#scribble-chat-feed");if(L){const Fe=Y.guesses||[];L.innerHTML=Fe.length===0?'<div class="scribble-chat-empty">Type your guess below when drawing starts!</div>':Fe.map(K=>`
+            <div class="scribble-guess-msg ${K.isCorrect?"is-correct":""}">
+              <strong>${g(K.name)}:</strong> ${g(K.text)}
+            </div>
+          `).join(""),L.scrollTop=L.scrollHeight}const be=i.querySelector("#scribble-guess-input"),Ce=i.querySelector('#scribble-guess-form button[type="submit"]');be&&m&&!_e&&(be.disabled=!0,be.placeholder="You guessed it! ✅",Ce&&(Ce.disabled=!0));const ze=i.querySelector(".scribble-status-note");ze&&Y.lastActionText&&(ze.textContent=Y.lastActionText)}ae=setInterval(async()=>{if(!J||J!==o){clearInterval(ae);return}if(!(W&&Date.now()-M<2500)&&!ye)try{const X=await Ve(`/bonding/matches/${o}`);if(!X)return;const Y=_(X);if(Y!==x){const Oe=e?.gameState?.phase,xe=e?.gameState?.turnNumber,_e=e?.status;if(x=Y,e=X,X.rematchDeclined){$("Rematch was declined","info"),$e();return}X.gameType==="scribble"&&!De&&i.querySelector("#scribble-canvas")&&X.status==="active"&&_e==="active"&&X.gameState?.phase===Oe&&X.gameState?.turnNumber===xe?Se(X):de()}}catch{}},800);function de(){if(!e)return;const X=t?._id||t?.id,Y=X&&e.player1?.userId?.toString()===X.toString(),Oe=Y?e.player1:e.player2||e.player1,xe=Y&&e.player2||e.player1,_e=X&&e.currentTurnUserId&&e.currentTurnUserId.toString()===X.toString(),F=e.status!=="active",V=i.querySelector("#scribble-guess-input"),m=V?V.value:"",me=V&&document.activeElement===V;let fe=[];e.gameState?.players&&Array.isArray(e.gameState.players)&&e.gameState.players.length>0?fe=e.gameState.players:fe=[e.player1,e.player2].filter(Boolean);const Re=[{emoji:"🐻",name:"Gentle Bear"},{emoji:"🦌",name:"Clever Deer"},{emoji:"🦊",name:"Swift Fox"},{emoji:"🦁",name:"Mighty Lion"}];if(De){i.innerHTML=`
           <div class="arena-minimized-dock">
             <button type="button" class="arena-restore-pill" id="btn-restore-arena" title="Click to restore game">
               <span class="arena-min-pulse"></span>
               <span>${e.gameType==="scribble"?"🎨":e.gameType==="dotsboxes"?"🎮":e.gameType==="ludo"?"🎲":"❌"}</span>
-              <strong>${u(e.gameTitle)}</strong>
+              <strong>${g(e.gameTitle)}</strong>
               <span class="arena-min-sub">Click to Resume</span>
             </button>
             <button type="button" class="arena-min-close" id="btn-close-arena" title="Exit Match">&times;</button>
           </div>
-        `;const de=i.querySelector("#btn-restore-arena");de&&(de.onclick=()=>{Ae=!1,ie()});const R=i.querySelector("#btn-close-arena");R&&(R.onclick=ke);return}if(i.innerHTML=`
-        <div class="bonding-modal-backdrop ${Z?"is-fullscreen-backdrop":""}">
-          <div class="bonding-modal-card game-arena-modal arena-split-layout ${Z?"is-fullscreen":""}">
+        `;const L=i.querySelector("#btn-restore-arena");L&&(L.onclick=()=>{De=!1,de()});const be=i.querySelector("#btn-close-arena");be&&(be.onclick=$e);return}if(i.innerHTML=`
+        <div class="bonding-modal-backdrop ${te?"is-fullscreen-backdrop":""}">
+          <div class="bonding-modal-card game-arena-modal arena-split-layout ${te?"is-fullscreen":""}">
             <!-- Top-Right Window Controls: Minimize, Fullscreen Toggle, Close -->
             <div class="arena-window-controls">
               <button type="button" class="arena-win-btn" id="btn-minimize-arena" title="Minimize Game">—</button>
-              <button type="button" class="arena-win-btn" id="btn-toggle-fullscreen-arena" title="${Z?"Windowed Mode":"Full Screen"}">${Z?"🗗":"⛶"}</button>
+              <button type="button" class="arena-win-btn" id="btn-toggle-fullscreen-arena" title="${te?"Windowed Mode":"Full Screen"}">${te?"🗗":"⛶"}</button>
               <button type="button" class="arena-win-btn is-close" id="btn-close-arena" title="Exit Match">&times;</button>
             </div>
 
             <!-- Left Sidebar Panel with Players & Controls -->
             <aside class="arena-sidebar-panel">
               <div class="arena-sidebar-players">
-                ${Ie.map((de,R)=>{const Ne=me[R]||{emoji:"🎮",name:"Challenger"},De=de.userId&&Q&&de.userId.toString()===Q.toString();let _e=!1,X="✕";if(e.gameType==="tictactoe"){const G=de.assignedRole||(R===0?"X":"O");_e=(e.turn===G||e.currentTurnUserId&&de.userId&&e.currentTurnUserId.toString()===de.userId.toString())&&!we,X=G==="O"?"◯":"✕"}else if(e.gameType==="dotsboxes"){const G=e.turn||e.gameState?.turnColor;_e=(de.color&&de.color===G||e.gameState?.turnIndex!==void 0&&e.gameState.turnIndex===R||e.currentTurnUserId&&de.userId&&e.currentTurnUserId.toString()===de.userId.toString())&&!we,X="⏹"}else if(e.gameType==="ludo"){const G=e.turn||e.gameState?.turnColor;_e=(de.color&&de.color===G||e.currentTurnUserId&&de.userId&&e.currentTurnUserId.toString()===de.userId.toString())&&!we,X="🎲"}else{const G=de.assignedRole||(R===0?"white":"black");_e=(e.turn===G||e.currentTurnUserId&&de.userId&&e.currentTurnUserId.toString()===de.userId.toString())&&!we,X="♟"}let Se="";e.gameType==="dotsboxes"&&e.gameState?.scores?Se=` · ${e.gameState.scores[de.color]||0} pts`:e.gameType==="ludo"&&e.gameState?.tokens&&(Se=` · ${(e.gameState.tokens[de.color]||[]).filter(Be=>Be.step>=57).length}/4 Home`);const qe=de.name?de.name:Ne.name,Qe=De?"You":"Opponent";return`
-                    <div class="game-sidebar-player-row ${_e?"active-turn":""}">
+                ${fe.map((L,be)=>{const Ce=Re[be]||{emoji:"🎮",name:"Challenger"},ze=L.userId&&X&&L.userId.toString()===X.toString();let Fe=!1,K="✕";if(e.gameType==="tictactoe"){const ce=L.assignedRole||(be===0?"X":"O");Fe=(e.turn===ce||e.currentTurnUserId&&L.userId&&e.currentTurnUserId.toString()===L.userId.toString())&&!F,K=ce==="O"?"◯":"✕"}else if(e.gameType==="dotsboxes"){const ce=e.turn||e.gameState?.turnColor;Fe=(L.color&&L.color===ce||e.gameState?.turnIndex!==void 0&&e.gameState.turnIndex===be||e.currentTurnUserId&&L.userId&&e.currentTurnUserId.toString()===L.userId.toString())&&!F,K="⏹"}else if(e.gameType==="ludo"){const ce=e.turn||e.gameState?.turnColor;Fe=(L.color&&L.color===ce||e.currentTurnUserId&&L.userId&&e.currentTurnUserId.toString()===L.userId.toString())&&!F,K="🎲"}else{const ce=L.assignedRole||(be===0?"white":"black");Fe=(e.turn===ce||e.currentTurnUserId&&L.userId&&e.currentTurnUserId.toString()===L.userId.toString())&&!F,K="♟"}let Pe="";e.gameType==="dotsboxes"&&e.gameState?.scores?Pe=` · ${e.gameState.scores[L.color]||0} pts`:e.gameType==="ludo"&&e.gameState?.tokens&&(Pe=` · ${(e.gameState.tokens[L.color]||[]).filter(Ne=>Ne.step>=57).length}/4 Home`);const Me=L.name?L.name:Ce.name,Z=ze?"You":"Opponent";return`
+                    <div class="game-sidebar-player-row ${Fe?"active-turn":""}">
                       <div class="turn-indicator-slot">
-                        ${_e?`
+                        ${Fe?`
                           <div class="turn-pointer-pill">
-                            <span class="pill-sym">${X}</span>
+                            <span class="pill-sym">${K}</span>
                             <span class="pill-txt">Turn</span>
                           </div>
                         `:""}
                       </div>
-                      <div class="game-player-avatar-circle p-color-${R}">
-                        <span class="avatar-emoji">${Ne.emoji}</span>
+                      <div class="game-player-avatar-circle p-color-${be}">
+                        <span class="avatar-emoji">${Ce.emoji}</span>
                       </div>
                       <div class="game-player-meta">
-                        <div class="game-player-name" title="${u(qe)}">${u(qe)}</div>
-                        <div class="game-player-role">${Qe}${Se}</div>
+                        <div class="game-player-name" title="${g(Me)}">${g(Me)}</div>
+                        <div class="game-player-role">${Z}${Pe}</div>
                       </div>
                     </div>
                   `}).join("")}
@@ -4492,7 +4501,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                 <div class="game-code-display">Game code: <strong>${(e._id||"7370").slice(-4).toUpperCase()}</strong></div>
                 <div class="arena-sidebar-divider"></div>
                 <div class="arena-sidebar-actions">
-                  ${we?`
+                  ${F?`
                     <button class="sidebar-action-item danger" id="btn-arena-delete-match" type="button" title="Delete Match">
                       <span class="action-icon">🗑️</span>
                       <span>Delete Match</span>
@@ -4518,9 +4527,9 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             <!-- Right Main Arena Canvas -->
             <main class="arena-main-content">
               <!-- Draw Offer Notification -->
-              ${e.drawOfferedBy&&e.drawOfferedBy.toString()!==Q?.toString()&&!we?`
+              ${e.drawOfferedBy&&e.drawOfferedBy.toString()!==X?.toString()&&!F?`
                 <div class="arena-draw-offer-banner">
-                  <span>🤝 ${u(xe?.name||"Opponent")} has offered a draw. Accept?</span>
+                  <span>🤝 ${g(xe?.name||"Opponent")} has offered a draw. Accept?</span>
                   <div style="display:flex;gap:8px;">
                     <button class="btn-accept-draw" id="btn-confirm-accept-draw">Accept Draw</button>
                     <button class="btn-decline-draw" id="btn-confirm-decline-draw">Decline</button>
@@ -4530,23 +4539,23 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
 
               <!-- Main Playing Board -->
               <div class="arena-board-wrap">
-                ${e.gameType==="dotsboxes"?Le(pe):""}
-                ${e.gameType==="scribble"?Pt():""}
-                ${e.gameType==="chess"?tt(pe):""}
-                ${e.gameType==="tictactoe"?Je():""}
-                ${e.gameType==="ludo"?at(pe):""}
+                ${e.gameType==="dotsboxes"?tt(Y):""}
+                ${e.gameType==="scribble"?Tt():""}
+                ${e.gameType==="chess"?Je(Y):""}
+                ${e.gameType==="tictactoe"?at():""}
+                ${e.gameType==="ludo"?zt(Y):""}
               </div>
 
               <!-- Match Result Banner (When finished) -->
-              ${we?`
+              ${F?`
                 <div class="arena-game-over-banner">
-                  <div class="game-over-icon">${e.winnerId&&e.winnerId.toString()===Q?.toString()?"🏆":e.status==="draw"?"🤝":"🎖️"}</div>
+                  <div class="game-over-icon">${e.winnerId&&e.winnerId.toString()===X?.toString()?"🏆":e.status==="draw"?"🤝":"🎖️"}</div>
                   <div class="game-over-text">
-                    <h4>${e.winnerId&&e.winnerId.toString()===Q?.toString()?"VICTORY!":e.status==="draw"?"STALEMATE / DRAW":`${u(e.winnerName)} Wins!`}</h4>
-                    <p>Reason: ${u(e.winningReason||"Match concluded")}</p>
+                    <h4>${e.winnerId&&e.winnerId.toString()===X?.toString()?"VICTORY!":e.status==="draw"?"STALEMATE / DRAW":`${g(e.winnerName)} Wins!`}</h4>
+                    <p>Reason: ${g(e.winningReason||"Match concluded")}</p>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                    ${e.rematchOfferedBy&&e.rematchOfferedBy.toString()===Q?.toString()?`
+                    ${e.rematchOfferedBy&&e.rematchOfferedBy.toString()===X?.toString()?`
                       <div class="game-pending-text" style="font-size:12px;color:var(--text-2);padding:6px 12px;background:rgba(255,255,255,0.06);border-radius:var(--r-md);border:1px solid rgba(255,255,255,0.1);">
                         ⏳ Rematch requested. Waiting for opponent...
                       </div>
@@ -4571,39 +4580,39 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             </main>
           </div>
         </div>
-      `,Et(Fe,pe,Ee),e.gameType==="scribble"){const de=i.querySelector("#scribble-guess-input");if(de&&V&&(de.value=V),de&&m){de.focus();const R=de.value.length;typeof de.setSelectionRange=="function"&&de.setSelectionRange(R,R)}}}function Le(Q,pe,Ee){const xe=e.gameState||{},Fe=xe.rows||4,we=xe.cols||4,U=xe.players||[{...e.player1,color:"red",assignedRole:"red"},{...e.player2,color:"blue",assignedRole:"blue"}],V=xe.activeColors||["red","blue"],m=e.turn||xe.turnColor||"red",Ie=t?._id||t?.id,de=(U.find(Te=>Te.userId&&Te.userId.toString()===Ie?.toString())||U[0])?.color||(Q?"red":"blue"),R=de===m&&e.status==="active",Ne=xe.scores||{red:0,blue:0,green:0,amber:0},De=xe.hLines||Array(Fe+1).fill(null).map(()=>Array(we).fill(null)),_e=xe.vLines||Array(Fe).fill(null).map(()=>Array(we+1).fill(null)),X=xe.boxes||Array(Fe).fill(null).map(()=>Array(we).fill(null)),Se={red:{name:"Red",hex:"#ef4444",light:"rgba(239,68,68,0.18)",border:"#f87171"},blue:{name:"Blue",hex:"#3b82f6",light:"rgba(59,130,246,0.18)",border:"#60a5fa"},green:{name:"Green",hex:"#10b981",light:"rgba(16,185,129,0.18)",border:"#34d399"},amber:{name:"Amber",hex:"#f59e0b",light:"rgba(245,158,11,0.18)",border:"#fbbf24"}},qe=U.find(Te=>Te.color===m),Qe=qe?u(qe.name):m.toUpperCase();let G=[];for(let Te=0;Te<=Fe*2;Te++)for(let Be=0;Be<=we*2;Be++){const Ze=Te%2===0,nt=Be%2===0;if(Ze&&nt)G.push(`
-              <div class="dots-cell dot-intersection" data-r="${Te/2}" data-c="${Be/2}">
+      `,ut(_e,Y,Oe),e.gameType==="scribble"){const L=i.querySelector("#scribble-guess-input");if(L&&m&&(L.value=m),L&&me){L.focus();const be=L.value.length;typeof L.setSelectionRange=="function"&&L.setSelectionRange(be,be)}}}function tt(X,Y,Oe){const xe=e.gameState||{},_e=xe.rows||4,F=xe.cols||4,V=xe.players||[{...e.player1,color:"red",assignedRole:"red"},{...e.player2,color:"blue",assignedRole:"blue"}],m=xe.activeColors||["red","blue"],me=e.turn||xe.turnColor||"red",fe=t?._id||t?.id,L=(V.find(Te=>Te.userId&&Te.userId.toString()===fe?.toString())||V[0])?.color||(X?"red":"blue"),be=L===me&&e.status==="active",Ce=xe.scores||{red:0,blue:0,green:0,amber:0},ze=xe.hLines||Array(_e+1).fill(null).map(()=>Array(F).fill(null)),Fe=xe.vLines||Array(_e).fill(null).map(()=>Array(F+1).fill(null)),K=xe.boxes||Array(_e).fill(null).map(()=>Array(F).fill(null)),Pe={red:{name:"Red",hex:"#ef4444",light:"rgba(239,68,68,0.18)",border:"#f87171"},blue:{name:"Blue",hex:"#3b82f6",light:"rgba(59,130,246,0.18)",border:"#60a5fa"},green:{name:"Green",hex:"#10b981",light:"rgba(16,185,129,0.18)",border:"#34d399"},amber:{name:"Amber",hex:"#f59e0b",light:"rgba(245,158,11,0.18)",border:"#fbbf24"}},Me=V.find(Te=>Te.color===me),Z=Me?g(Me.name):me.toUpperCase();let ce=[];for(let Te=0;Te<=_e*2;Te++)for(let Ne=0;Ne<=F*2;Ne++){const Xe=Te%2===0,st=Ne%2===0;if(Xe&&st)ce.push(`
+              <div class="dots-cell dot-intersection" data-r="${Te/2}" data-c="${Ne/2}">
                 <span class="dots-dot"></span>
               </div>
-            `);else if(Ze&&!nt){const Oe=Te/2,et=Math.floor(Be/2),We=De[Oe]&&De[Oe][et],ee=!!We,be=We?.color||"",ve=R&&!ee&&e.status==="active";G.push(`
+            `);else if(Xe&&!st){const Ue=Te/2,et=Math.floor(Ne/2),He=ze[Ue]&&ze[Ue][et],ee=!!He,he=He?.color||"",ue=be&&!ee&&e.status==="active";ce.push(`
               <div 
-                class="dots-cell dots-line h-line ${ee?"drawn color-"+be:""} ${ve?"clickable my-color-"+de:""}"
+                class="dots-cell dots-line h-line ${ee?"drawn color-"+he:""} ${ue?"clickable my-color-"+L:""}"
                 data-type="h" 
-                data-r="${Oe}" 
+                data-r="${Ue}" 
                 data-c="${et}"
                 role="button"
-                tabindex="${ve?"0":"-1"}"
-                title="${ee?`Drawn by ${u(We.player||be)}`:ve?"Click to draw line":""}"
+                tabindex="${ue?"0":"-1"}"
+                title="${ee?`Drawn by ${g(He.player||he)}`:ue?"Click to draw line":""}"
               >
                 <div class="dots-line-bar"></div>
               </div>
-            `)}else if(!Ze&&nt){const Oe=Math.floor(Te/2),et=Be/2,We=_e[Oe]&&_e[Oe][et],ee=!!We,be=We?.color||"",ve=R&&!ee&&e.status==="active";G.push(`
+            `)}else if(!Xe&&st){const Ue=Math.floor(Te/2),et=Ne/2,He=Fe[Ue]&&Fe[Ue][et],ee=!!He,he=He?.color||"",ue=be&&!ee&&e.status==="active";ce.push(`
               <div 
-                class="dots-cell dots-line v-line ${ee?"drawn color-"+be:""} ${ve?"clickable my-color-"+de:""}"
+                class="dots-cell dots-line v-line ${ee?"drawn color-"+he:""} ${ue?"clickable my-color-"+L:""}"
                 data-type="v" 
-                data-r="${Oe}" 
+                data-r="${Ue}" 
                 data-c="${et}"
                 role="button"
-                tabindex="${ve?"0":"-1"}"
-                title="${ee?`Drawn by ${u(We.player||be)}`:ve?"Click to draw line":""}"
+                tabindex="${ue?"0":"-1"}"
+                title="${ee?`Drawn by ${g(He.player||he)}`:ue?"Click to draw line":""}"
               >
                 <div class="dots-line-bar"></div>
               </div>
-            `)}else{const Oe=Math.floor(Te/2),et=Math.floor(Be/2),We=X[Oe]&&X[Oe][et],ee=!!We,be=We?.owner||"",ve=We?.ownerName?We.ownerName.charAt(0).toUpperCase():be.charAt(0).toUpperCase();G.push(`
-              <div class="dots-cell dots-box ${ee?"claimed color-"+be:""}" data-br="${Oe}" data-bc="${et}">
+            `)}else{const Ue=Math.floor(Te/2),et=Math.floor(Ne/2),He=K[Ue]&&K[Ue][et],ee=!!He,he=He?.owner||"",ue=He?.ownerName?He.ownerName.charAt(0).toUpperCase():he.charAt(0).toUpperCase();ce.push(`
+              <div class="dots-cell dots-box ${ee?"claimed color-"+he:""}" data-br="${Ue}" data-bc="${et}">
                 ${ee?`
                   <div class="dots-box-claim-badge">
-                    <span class="box-owner-initial">${ve}</span>
+                    <span class="box-owner-initial">${ue}</span>
                     <span class="box-score-tag">+1</span>
                   </div>
                 `:""}
@@ -4612,15 +4621,15 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
         <div class="dotsboxes-arena-layout">
           <!-- Scoreboard Header for up to 4 Players -->
           <div class="dotsboxes-scoreboard">
-            ${V.map(Te=>{const Be=U.find(et=>et.color===Te)||{name:Se[Te].name},Ze=m===Te&&e.status==="active",nt=Be.userId&&Be.userId.toString()===Ie?.toString(),Oe=Ne[Te]||0;return`
-                <div class="dots-player-card ${Te} ${Ze?"is-turn-active":""}">
+            ${m.map(Te=>{const Ne=V.find(et=>et.color===Te)||{name:Pe[Te].name},Xe=me===Te&&e.status==="active",st=Ne.userId&&Ne.userId.toString()===fe?.toString(),Ue=Ce[Te]||0;return`
+                <div class="dots-player-card ${Te} ${Xe?"is-turn-active":""}">
                   <div class="dots-player-header">
-                    <span class="dots-player-dot" style="background:${Se[Te].hex}"></span>
-                    <span class="dots-player-name">${u(Be.name)} ${nt?"(You)":""}</span>
-                    ${Ze?'<span class="dots-turn-pill">TURN</span>':""}
+                    <span class="dots-player-dot" style="background:${Pe[Te].hex}"></span>
+                    <span class="dots-player-name">${g(Ne.name)} ${st?"(You)":""}</span>
+                    ${Xe?'<span class="dots-turn-pill">TURN</span>':""}
                   </div>
                   <div class="dots-player-score">
-                    <span class="score-val" style="color:${Se[Te].hex}">${Oe}</span>
+                    <span class="score-val" style="color:${Pe[Te].hex}">${Ue}</span>
                     <span class="score-lbl">boxes</span>
                   </div>
                 </div>
@@ -4630,96 +4639,96 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
           <!-- Board Grid Container (9x9) -->
           <div class="dotsboxes-board-wrapper">
             <div class="dotsboxes-grid">
-              ${G.join("")}
+              ${ce.join("")}
             </div>
           </div>
 
           <!-- Console & Status Bar -->
           <div class="dotsboxes-console-bar">
-            <div class="dots-guidance ${R?"highlight":""}">
-              ${R?`👉 It is your turn (<strong>${Se[de].name}</strong>)! Click any open line between two dots to draw.`:`⏳ Waiting for <strong>${Qe}</strong> (<strong>${Se[m]?.name||m}</strong>) to draw a line...`}
+            <div class="dots-guidance ${be?"highlight":""}">
+              ${be?`👉 It is your turn (<strong>${Pe[L].name}</strong>)! Click any open line between two dots to draw.`:`⏳ Waiting for <strong>${Z}</strong> (<strong>${Pe[me]?.name||me}</strong>) to draw a line...`}
             </div>
             <div class="dots-caption">
-              ${u(xe.lastActionText||"Connect 4 sides to claim a box and earn a bonus turn!")}
+              ${g(xe.lastActionText||"Connect 4 sides to claim a box and earn a bonus turn!")}
             </div>
           </div>
         </div>
-      `}function tt(Q){const pe=e.gameState?.fen||"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",Ee=new Ta(pe),xe=Q?e.player1.assignedRole==="white":e.player2.assignedRole==="white",Fe={p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔"},we=xe?["a","b","c","d","e","f","g","h"]:["h","g","f","e","d","c","b","a"],U=xe?[8,7,6,5,4,3,2,1]:[1,2,3,4,5,6,7,8];let V='<div class="chess-board-grid">';for(const me of U)for(const de of we){const R=`${de}${me}`,Ne=Ee.get(R),De=(de.charCodeAt(0)-97+me)%2!==0,_e=s===R,X=g.includes(R),Se=Ne?Ne.color==="w"?Fe[Ne.type.toUpperCase()]:Fe[Ne.type]:"";V+=`
-            <div class="chess-sq ${De?"light":"dark"} ${_e?"selected":""} ${X?"legal-dot":""}" data-square="${R}">
-              ${Se?`<span class="chess-piece ${Ne.color==="w"?"white-piece":"black-piece"}">${Se}</span>`:""}
+      `}function Je(X){const Y=e.gameState?.fen||"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",Oe=new Ta(Y),xe=X?e.player1.assignedRole==="white":e.player2.assignedRole==="white",_e={p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔"},F=xe?["a","b","c","d","e","f","g","h"]:["h","g","f","e","d","c","b","a"],V=xe?[8,7,6,5,4,3,2,1]:[1,2,3,4,5,6,7,8];let m='<div class="chess-board-grid">';for(const Re of V)for(const L of F){const be=`${L}${Re}`,Ce=Oe.get(be),ze=(L.charCodeAt(0)-97+Re)%2!==0,Fe=s===be,K=b.includes(be),Pe=Ce?Ce.color==="w"?_e[Ce.type.toUpperCase()]:_e[Ce.type]:"";m+=`
+            <div class="chess-sq ${ze?"light":"dark"} ${Fe?"selected":""} ${K?"legal-dot":""}" data-square="${be}">
+              ${Pe?`<span class="chess-piece ${Ce.color==="w"?"white-piece":"black-piece"}">${Pe}</span>`:""}
             </div>
-          `}V+="</div>";const Ie=(e.moves||[]).map(me=>`
-        <span class="chess-move-token">${me.moveNum}. ${me.moveData?.san||""}</span>
+          `}m+="</div>";const fe=(e.moves||[]).map(Re=>`
+        <span class="chess-move-token">${Re.moveNum}. ${Re.moveData?.san||""}</span>
       `).join(" ");return`
         <div class="chess-arena-layout">
-          ${V}
+          ${m}
           <div class="chess-sidebar-notation">
             <div class="notation-head">Move Notation</div>
-            <div class="notation-feed">${Ie||'<span class="muted">No moves yet</span>'}</div>
+            <div class="notation-feed">${fe||'<span class="muted">No moves yet</span>'}</div>
           </div>
         </div>
-      `}function Je(){const Q=e.gameState?.board||Array(9).fill(null),pe=e.winningCells||[];return`
+      `}function at(){const X=e.gameState?.board||Array(9).fill(null),Y=e.winningCells||[];return`
         <div class="ttt-modern-court">
           <div class="ttt-modern-grid">
-            ${Q.map((Ee,xe)=>{const Fe=pe.includes(xe);let we="";return Ee==="X"?we=`
+            ${X.map((Oe,xe)=>{const _e=Y.includes(xe);let F="";return Oe==="X"?F=`
                   <svg class="ttt-svg-symbol x" width="58" height="58" viewBox="0 0 58 58" fill="none">
                     <line x1="15" y1="15" x2="43" y2="43" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
                     <line x1="43" y1="15" x2="15" y2="43" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
                   </svg>
-                `:Ee==="O"&&(we=`
+                `:Oe==="O"&&(F=`
                   <svg class="ttt-svg-symbol o" width="58" height="58" viewBox="0 0 58 58" fill="none">
                     <circle cx="29" cy="29" r="16" stroke="#FF2A5F" stroke-width="8" fill="none"/>
                   </svg>
                 `),`
-                <div class="ttt-cell ttt-modern-tile ${Ee?"filled":"empty"} ${Fe?"win-cell":""}" data-cell-idx="${xe}">
-                  ${we}
+                <div class="ttt-cell ttt-modern-tile ${Oe?"filled":"empty"} ${_e?"win-cell":""}" data-cell-idx="${xe}">
+                  ${F}
                 </div>
               `}).join("")}
           </div>
         </div>
-      `}function at(Q,pe,Ee){const xe=e.gameState||{},Fe=xe.activeColors||["red","green"],we=xe.players||[{...e.player1,color:"red",assignedRole:"red",isBot:!1},{...e.player2,color:"green",assignedRole:"green",isBot:!1}],U=xe.tokens||{},V=H=>{const ge=U[H]||(H==="red"?xe.p1Tokens:H==="green"?xe.p2Tokens:[])||[];return Array.from({length:4},(je,wt)=>ge[wt]||{id:wt,step:-1})},m=V("red"),Ie=V("green"),me=V("yellow"),de=V("blue"),R=t?._id||t?.id,De=(we.find(H=>H.userId&&H.userId.toString()===R?.toString())||we[0])?.color||(Q?"red":"green"),_e=xe.turnColor||e.turn||"red",X=De===_e&&e.status==="active",Se=!!xe.rolled,qe=xe.dice,Qe=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]],G=[[7,1],[7,2],[7,3],[7,4],[7,5]],Te=[[1,7],[2,7],[3,7],[4,7],[5,7]],Be=[[7,13],[7,12],[7,11],[7,10],[7,9]],Ze=[[13,7],[12,7],[11,7],[10,7],[9,7]],nt=[0,8,13,21,26,34,39,47];function Oe(H,ge){return ge<0?null:ge>=56?H==="red"?[7,6]:H==="green"?[6,7]:H==="yellow"?[7,8]:[8,7]:H==="red"?ge<=50?Qe[ge]:G[ge-51]:H==="green"?ge<=50?Qe[(13+ge)%52]:Te[ge-51]:H==="yellow"?ge<=50?Qe[(26+ge)%52]:Be[ge-51]:ge<=50?Qe[(39+ge)%52]:Ze[ge-51]}function et(H,ge){return H!==De||!X||!Se||!qe||e.status!=="active"?!1:ge.step===-1?qe===6:ge.step>=0&&ge.step+qe<=56}const We={},ee=(H,ge)=>{ge.forEach(je=>{if(je.step>=0&&je.step<56){const wt=Oe(H,je.step);if(wt){const zt=wt[0]+","+wt[1];(We[zt]=We[zt]||[]).push({color:H,id:je.id,step:je.step,movable:et(H,je)})}}})};Fe.includes("red")&&ee("red",m),Fe.includes("green")&&ee("green",Ie),Fe.includes("yellow")&&ee("yellow",me),Fe.includes("blue")&&ee("blue",de);const be={};Qe.forEach(([H,ge],je)=>{be[H+","+ge]=je});const ve={};G.forEach(([H,ge],je)=>{ve[H+","+ge]=je+1});const gt={};Te.forEach(([H,ge],je)=>{gt[H+","+ge]=je+1});const Re={};Be.forEach(([H,ge],je)=>{Re[H+","+ge]=je+1});const Ue={};Ze.forEach(([H,ge],je)=>{Ue[H+","+ge]=je+1});const rt=[];for(let H=0;H<15;H++)for(let ge=0;ge<15;ge++){if(H<6&&ge<6||H<6&&ge>8||H>8&&ge<6||H>8&&ge>8||H>=6&&H<=8&&ge>=6&&ge<=8)continue;const je=H+","+ge,wt=be[je],zt=wt!==void 0&&nt.includes(wt),Qt=H===6&&ge===1,Kt=H===1&&ge===8,xt=H===8&&ge===13,na=H===13&&ge===6,za=ve[je],La=gt[je],Ma=Re[je],ja=Ue[je];let Tt="ludo-cell";Qt?Tt+=" cell-red-start":Kt?Tt+=" cell-green-start":xt?Tt+=" cell-yellow-start":na?Tt+=" cell-blue-start":za?Tt+=" cell-red-stretch":La?Tt+=" cell-green-stretch":Ma?Tt+=" cell-yellow-stretch":ja?Tt+=" cell-blue-stretch":zt&&(Tt+=" cell-safe-star");const qa=We[je]||[];rt.push(`
-            <div class="${Tt}" style="grid-row:${H+1};grid-column:${ge+1}" data-pos="${je}">
-              ${zt?'<span class="cell-star-glyph">⭐</span>':""}
-              ${Qt||Kt||xt||na?'<span class="cell-arrow-glyph">➔</span>':""}
-              ${qa.map(Nt=>`
-                <div class="ludo-token token-${Nt.color} ${Nt.movable?"movable":""}" data-token-id="${Nt.id}" data-color="${Nt.color}" title="${Nt.color.toUpperCase()} Pawn ${Nt.id+1}">
-                  <span>${Nt.id+1}</span>
+      `}function zt(X,Y,Oe){const xe=e.gameState||{},_e=xe.activeColors||["red","green"],F=xe.players||[{...e.player1,color:"red",assignedRole:"red",isBot:!1},{...e.player2,color:"green",assignedRole:"green",isBot:!1}],V=xe.tokens||{},m=H=>{const ge=V[H]||(H==="red"?xe.p1Tokens:H==="green"?xe.p2Tokens:[])||[];return Array.from({length:4},(Be,$t)=>ge[$t]||{id:$t,step:-1})},me=m("red"),fe=m("green"),Re=m("yellow"),L=m("blue"),be=t?._id||t?.id,ze=(F.find(H=>H.userId&&H.userId.toString()===be?.toString())||F[0])?.color||(X?"red":"green"),Fe=xe.turnColor||e.turn||"red",K=ze===Fe&&e.status==="active",Pe=!!xe.rolled,Me=xe.dice,Z=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]],ce=[[7,1],[7,2],[7,3],[7,4],[7,5]],Te=[[1,7],[2,7],[3,7],[4,7],[5,7]],Ne=[[7,13],[7,12],[7,11],[7,10],[7,9]],Xe=[[13,7],[12,7],[11,7],[10,7],[9,7]],st=[0,8,13,21,26,34,39,47];function Ue(H,ge){return ge<0?null:ge>=56?H==="red"?[7,6]:H==="green"?[6,7]:H==="yellow"?[7,8]:[8,7]:H==="red"?ge<=50?Z[ge]:ce[ge-51]:H==="green"?ge<=50?Z[(13+ge)%52]:Te[ge-51]:H==="yellow"?ge<=50?Z[(26+ge)%52]:Ne[ge-51]:ge<=50?Z[(39+ge)%52]:Xe[ge-51]}function et(H,ge){return H!==ze||!K||!Pe||!Me||e.status!=="active"?!1:ge.step===-1?Me===6:ge.step>=0&&ge.step+Me<=56}const He={},ee=(H,ge)=>{ge.forEach(Be=>{if(Be.step>=0&&Be.step<56){const $t=Ue(H,Be.step);if($t){const jt=$t[0]+","+$t[1];(He[jt]=He[jt]||[]).push({color:H,id:Be.id,step:Be.step,movable:et(H,Be)})}}})};_e.includes("red")&&ee("red",me),_e.includes("green")&&ee("green",fe),_e.includes("yellow")&&ee("yellow",Re),_e.includes("blue")&&ee("blue",L);const he={};Z.forEach(([H,ge],Be)=>{he[H+","+ge]=Be});const ue={};ce.forEach(([H,ge],Be)=>{ue[H+","+ge]=Be+1});const nt={};Te.forEach(([H,ge],Be)=>{nt[H+","+ge]=Be+1});const Ze={};Ne.forEach(([H,ge],Be)=>{Ze[H+","+ge]=Be+1});const je={};Xe.forEach(([H,ge],Be)=>{je[H+","+ge]=Be+1});const ct=[];for(let H=0;H<15;H++)for(let ge=0;ge<15;ge++){if(H<6&&ge<6||H<6&&ge>8||H>8&&ge<6||H>8&&ge>8||H>=6&&H<=8&&ge>=6&&ge<=8)continue;const Be=H+","+ge,$t=he[Be],jt=$t!==void 0&&st.includes($t),Qt=H===6&&ge===1,Vt=H===1&&ge===8,yt=H===8&&ge===13,na=H===13&&ge===6,za=ue[Be],La=nt[Be],Ma=Ze[Be],ja=je[Be];let Ft="ludo-cell";Qt?Ft+=" cell-red-start":Vt?Ft+=" cell-green-start":yt?Ft+=" cell-yellow-start":na?Ft+=" cell-blue-start":za?Ft+=" cell-red-stretch":La?Ft+=" cell-green-stretch":Ma?Ft+=" cell-yellow-stretch":ja?Ft+=" cell-blue-stretch":jt&&(Ft+=" cell-safe-star");const qa=He[Be]||[];ct.push(`
+            <div class="${Ft}" style="grid-row:${H+1};grid-column:${ge+1}" data-pos="${Be}">
+              ${jt?'<span class="cell-star-glyph">⭐</span>':""}
+              ${Qt||Vt||yt||na?'<span class="cell-arrow-glyph">➔</span>':""}
+              ${qa.map(Ut=>`
+                <div class="ludo-token token-${Ut.color} ${Ut.movable?"movable":""}" data-token-id="${Ut.id}" data-color="${Ut.color}" title="${Ut.color.toUpperCase()} Pawn ${Ut.id+1}">
+                  <span>${Ut.id+1}</span>
                 </div>
               `).join("")}
             </div>
-          `)}function Xe(H,ge=!1){if(ge||!H)return`
+          `)}function Qe(H,ge=!1){if(ge||!H)return`
             <div class="ludo-direct-number-box num-prompt" role="img" aria-label="Dice ready">
               <span class="ludo-direct-num prompt-icon" style="font-size:30px;line-height:1;">🎲</span>
             </div>
-          `;const je=Math.max(1,Math.min(6,Number(H)||1));return`
-          <div class="ludo-direct-number-box num-${je}" role="img" aria-label="Number ${je}">
-            <span class="ludo-direct-num">${je}</span>
+          `;const Be=Math.max(1,Math.min(6,Number(H)||1));return`
+          <div class="ludo-direct-number-box num-${Be}" role="img" aria-label="Number ${Be}">
+            <span class="ludo-direct-num">${Be}</span>
           </div>
-        `}function lt(H,ge,je,wt,zt){const Qt=`${H}-yard`;if(!je)return`
+        `}function lt(H,ge,Be,$t,jt){const Qt=`${H}-yard`;if(!Be)return`
             <div class="ludo-yard ${Qt}">
               <div class="yard-box decorative">
                 <div class="yard-title">${ge} (Inactive)</div>
               </div>
             </div>
-          `;const Kt=zt.filter(xt=>xt.step===56).length;return`
-          <div class="ludo-yard ${Qt} ${_e===H?"yard-active-turn":""}">
+          `;const Vt=jt.filter(yt=>yt.step===56).length;return`
+          <div class="ludo-yard ${Qt} ${Fe===H?"yard-active-turn":""}">
             <div class="yard-box">
               <div class="yard-title">
                 <span>${ge}</span>
-                ${Kt>0?`<span class="yard-home-badge" title="${Kt} of 4 pawns reached Home!">👑 ${Kt}/4 Home</span>`:""}
-                ${wt?`<small class="yard-player-lbl">${u(wt.name)}${wt.isBot?" 🤖":""}</small>`:""}
+                ${Vt>0?`<span class="yard-home-badge" title="${Vt} of 4 pawns reached Home!">👑 ${Vt}/4 Home</span>`:""}
+                ${$t?`<small class="yard-player-lbl">${g($t.name)}${$t.isBot?" 🤖":""}</small>`:""}
               </div>
               <div class="yard-slots">
-                ${zt.map((xt,na)=>`
-                  <div class="yard-token-slot ${xt.step===56?"slot-home":""}">
-                    ${xt.step===-1?`
-                      <div class="ludo-token token-${H} ${et(H,xt)?"movable":""}" data-token-id="${xt.id}" data-color="${H}" title="${H.toUpperCase()} Pawn ${xt.id+1}">
-                        <span>${xt.id+1}</span>
+                ${jt.map((yt,na)=>`
+                  <div class="yard-token-slot ${yt.step===56?"slot-home":""}">
+                    ${yt.step===-1?`
+                      <div class="ludo-token token-${H} ${et(H,yt)?"movable":""}" data-token-id="${yt.id}" data-color="${H}" title="${H.toUpperCase()} Pawn ${yt.id+1}">
+                        <span>${yt.id+1}</span>
                       </div>
-                    `:xt.step===56?`
-                      <div class="ludo-token token-reached-home token-${H}" title="${H.toUpperCase()} Pawn ${xt.id+1} Reached Home! 👑">
+                    `:yt.step===56?`
+                      <div class="ludo-token token-reached-home token-${H}" title="${H.toUpperCase()} Pawn ${yt.id+1} Reached Home! 👑">
                         <span class="home-crown-mini">👑</span>
-                        <span>${xt.id+1}</span>
+                        <span>${yt.id+1}</span>
                       </div>
                     `:`<span class="slot-empty">${na+1}</span>`}
                   </div>
@@ -4727,39 +4736,39 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               </div>
             </div>
           </div>
-        `}const Rt=we.find(H=>H.color==="red"),Wt=we.find(H=>H.color==="green"),bt=we.find(H=>H.color==="yellow"),I=we.find(H=>H.color==="blue"),P=we.find(H=>H.color===_e)||(_e==="red"?Rt:Wt),T=P?u(P.name):_e.toUpperCase(),ce={red:"🔴",green:"🟢",yellow:"🟡",blue:"🔵"}[_e]||"🔴",se=!!(Se&&(qe||xe.lastRoll&&xe.lastRollColor===_e)),Pe=qe||(se?xe.lastRoll:null),$t=X&&!se&&e.status==="active",wa=V(De).filter(H=>et(De,H));return`
+        `}const Lt=F.find(H=>H.color==="red"),it=F.find(H=>H.color==="green"),I=F.find(H=>H.color==="yellow"),z=F.find(H=>H.color==="blue"),P=F.find(H=>H.color===Fe)||(Fe==="red"?Lt:it),se=P?g(P.name):Fe.toUpperCase(),pe={red:"🔴",green:"🟢",yellow:"🟡",blue:"🔵"}[Fe]||"🔴",Ee=!!(Pe&&(Me||xe.lastRoll&&xe.lastRollColor===Fe)),vt=Me||(Ee?xe.lastRoll:null),Mt=K&&!Ee&&e.status==="active",wa=m(ze).filter(H=>et(ze,H));return`
         <div class="ludo-arena-layout">
           <div class="ludo-board-grid">
             <!-- 1. Red Base Yard (Top-Left 6x6) -->
-            ${lt("red","🔴 Red Base",Fe.includes("red"),Rt,m)}
+            ${lt("red","🔴 Red Base",_e.includes("red"),Lt,me)}
 
             <!-- 2. Green Base Yard (Top-Right 6x6) -->
-            ${lt("green","🟢 Green Base",Fe.includes("green"),Wt,Ie)}
+            ${lt("green","🟢 Green Base",_e.includes("green"),it,fe)}
 
             <!-- 3. Blue Base Yard (Bottom-Left 6x6) -->
-            ${lt("blue","🔵 Blue Base",Fe.includes("blue"),I,de)}
+            ${lt("blue","🔵 Blue Base",_e.includes("blue"),z,L)}
 
             <!-- 4. Yellow Base Yard (Bottom-Right 6x6) -->
-            ${lt("yellow","🟡 Yellow Base",Fe.includes("yellow"),bt,me)}
+            ${lt("yellow","🟡 Yellow Base",_e.includes("yellow"),I,Re)}
 
             <!-- 5. Center Home Victory Zone (3x3) with celebratory crowned pawns -->
             <div class="ludo-center-home">
               <div class="home-triangle red-tri">
-                ${m.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn red" title="Red Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
+                ${me.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn red" title="Red Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
               </div>
               <div class="home-triangle green-tri">
-                ${Ie.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn green" title="Green Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
+                ${fe.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn green" title="Green Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
               </div>
               <div class="home-triangle yellow-tri">
-                ${me.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn yellow" title="Yellow Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
+                ${Re.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn yellow" title="Yellow Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
               </div>
               <div class="home-triangle blue-tri">
-                ${de.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn blue" title="Blue Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
+                ${L.filter(H=>H.step===56).map(H=>`<div class="home-tri-pawn blue" title="Blue Pawn ${H.id+1} Home! 👑">👑${H.id+1}</div>`).join("")}
               </div>
               <div class="home-center-core">
                 <span class="home-crown">🏆</span>
                 <div class="home-finished-tokens">
-                  ${[...m.filter(H=>H.step===56).map(H=>({col:"red",id:H.id})),...Ie.filter(H=>H.step===56).map(H=>({col:"green",id:H.id})),...me.filter(H=>H.step===56).map(H=>({col:"yellow",id:H.id})),...de.filter(H=>H.step===56).map(H=>({col:"blue",id:H.id}))].map(H=>`
+                  ${[...me.filter(H=>H.step===56).map(H=>({col:"red",id:H.id})),...fe.filter(H=>H.step===56).map(H=>({col:"green",id:H.id})),...Re.filter(H=>H.step===56).map(H=>({col:"yellow",id:H.id})),...L.filter(H=>H.step===56).map(H=>({col:"blue",id:H.id}))].map(H=>`
                     <div class="tok-home-champion ${H.col}" title="${H.col.toUpperCase()} Pawn ${H.id+1} Reached Home! 👑">
                       <span class="champ-crown">👑</span>
                       <span class="champ-num">${H.id+1}</span>
@@ -4770,56 +4779,56 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             </div>
 
             <!-- 6. All Track Cells -->
-            ${rt.join("")}
+            ${ct.join("")}
           </div>
 
           <!-- Ludo Action & Interactive Dice Console -->
           <div class="ludo-interactive-console">
             <div class="ludo-dice-interactive-box">
               <div 
-                class="ludo-3d-dice ${$t?"clickable":""} ${se?"just-rolled":""} border-${_e}"
+                class="ludo-3d-dice ${Mt?"clickable":""} ${Ee?"just-rolled":""} border-${Fe}"
                 id="btn-interactive-ludo-dice"
                 role="button"
-                tabindex="${$t?"0":"-1"}"
-                title="${$t?"Tap dice to roll!":X?"Choose a pawn to move":se?`${T} rolled ${Pe}`:`Waiting for ${T} to roll`}"
-                style="${$t?"cursor:pointer;touch-action:manipulation;":""}"
+                tabindex="${Mt?"0":"-1"}"
+                title="${Mt?"Tap dice to roll!":K?"Choose a pawn to move":Ee?`${se} rolled ${vt}`:`Waiting for ${se} to roll`}"
+                style="${Mt?"cursor:pointer;touch-action:manipulation;":""}"
               >
-                ${Xe(Pe,!se)}
+                ${Qe(vt,!Ee)}
               </div>
             </div>
 
             <div class="ludo-console-status-pane">
               <div class="ludo-turn-indicator-bar">
-                <span class="ludo-turn-dot ${_e}"></span>
+                <span class="ludo-turn-dot ${Fe}"></span>
                 <span class="ludo-turn-player-tag">
-                  <strong>${T}</strong> (${_e.toUpperCase()})
+                  <strong>${se}</strong> (${Fe.toUpperCase()})
                 </span>
-                ${X?'<span class="badge green" style="font-size:10px;padding:2px 6px;">YOUR TURN</span>':`<span class="badge blue" style="font-size:10px;padding:2px 6px;">OPPONENT'S TURN</span>`}
+                ${K?'<span class="badge green" style="font-size:10px;padding:2px 6px;">YOUR TURN</span>':`<span class="badge blue" style="font-size:10px;padding:2px 6px;">OPPONENT'S TURN</span>`}
               </div>
 
-              <div class="ludo-guidance-message ${X&&se?"highlight":""}">
-                ${X&&!se&&e.status==="active"?"👉 It is your turn! <strong>Click the dice</strong> to roll!":X&&se&&e.status==="active"?wa.length>0?wa.length===1?`🎲 Rolled <strong>${Pe}</strong>! Auto-advancing single pawn...`:`🎲 Rolled <strong>${Pe}</strong>! Tap your <strong>glowing pawn</strong> to move!`:`🎲 Rolled <strong>${Pe}</strong>. No legal moves possible — turn passing...`:e.status==="active"?se?`🎲 ${ce} <strong>${T}</strong> rolled <strong>${Pe}</strong>!`:`⏳ Waiting for <strong>${T}</strong> to roll the dice...`:"🏁 Match Concluded"}
+              <div class="ludo-guidance-message ${K&&Ee?"highlight":""}">
+                ${K&&!Ee&&e.status==="active"?"👉 It is your turn! <strong>Click the dice</strong> to roll!":K&&Ee&&e.status==="active"?wa.length>0?wa.length===1?`🎲 Rolled <strong>${vt}</strong>! Auto-advancing single pawn...`:`🎲 Rolled <strong>${vt}</strong>! Tap your <strong>glowing pawn</strong> to move!`:`🎲 Rolled <strong>${vt}</strong>. No legal moves possible — turn passing...`:e.status==="active"?Ee?`🎲 ${pe} <strong>${se}</strong> rolled <strong>${vt}</strong>!`:`⏳ Waiting for <strong>${se}</strong> to roll the dice...`:"🏁 Match Concluded"}
               </div>
 
               <div class="ludo-last-action-caption">
-                ${u(xe.lastActionText||"Match live!")}
+                ${g(xe.lastActionText||"Match live!")}
               </div>
             </div>
           </div>
         </div>
-      `}function Pt(Q){const pe=e.gameState||{},Ee=pe.players||e.players||[],xe=(t?._id||t?.id||"").toString(),Fe=String(pe.drawerUserId||"")===xe,we=pe.phase||"choosing",U=pe.scores||{},V=Array.isArray(pe.guessedUserIds)?pe.guessedUserIds:[],m=V.includes(xe),Ie=we==="drawing"&&pe.roundEndsAt?Math.max(0,Math.ceil((pe.roundEndsAt-Date.now())/1e3)):0,me=["#111827","#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899","#92400e","#ffffff"],de=Fe?pe.secretWord?`Draw: <strong style="color:#60a5fa;letter-spacing:1px;">${u(pe.secretWord.toUpperCase())}</strong>${pe.wordHint?` <span class="scribble-cat-tag">💡 ${u(pe.wordHint)}</span>`:""}`:"Choose a word":m&&pe.secretWord?`Guessed: <strong style="color:#10b981;letter-spacing:1px;">${u(pe.secretWord.toUpperCase())}</strong>`:pe.maskedWord?`<span style="letter-spacing:4px;font-weight:800;font-family:monospace;font-size:16px;">${u(pe.maskedWord)}</span> <small style="opacity:0.75;">(${pe.wordLength||0})</small>${pe.wordHint?` <span class="scribble-cat-tag">💡 ${u(pe.wordHint)}</span>`:""}`:"Waiting for drawer...";return`
+      `}function Tt(X){const Y=e.gameState||{},Oe=Y.players||e.players||[],xe=(t?._id||t?.id||"").toString(),_e=String(Y.drawerUserId||"")===xe,F=Y.phase||"choosing",V=Y.scores||{},m=Array.isArray(Y.guessedUserIds)?Y.guessedUserIds:[],me=m.includes(xe),fe=F==="drawing"&&Y.roundEndsAt?Math.max(0,Math.ceil((Y.roundEndsAt-Date.now())/1e3)):0,Re=["#111827","#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899","#92400e","#ffffff"],L=_e?Y.secretWord?`Draw: <strong style="color:#60a5fa;letter-spacing:1px;">${g(Y.secretWord.toUpperCase())}</strong>${Y.wordHint?` <span class="scribble-cat-tag">💡 ${g(Y.wordHint)}</span>`:""}`:"Choose a word":me&&Y.secretWord?`Guessed: <strong style="color:#10b981;letter-spacing:1px;">${g(Y.secretWord.toUpperCase())}</strong>`:Y.maskedWord?`<span style="letter-spacing:4px;font-weight:800;font-family:monospace;font-size:16px;">${g(Y.maskedWord)}</span> <small style="opacity:0.75;">(${Y.wordLength||0})</small>${Y.wordHint?` <span class="scribble-cat-tag">💡 ${g(Y.wordHint)}</span>`:""}`:"Waiting for drawer...";return`
         <div class="scribble-arena-wrap">
           <div class="scribble-top-bar">
-            <div class="scribble-round-pill">Turn ${pe.turnNumber||1}/${pe.totalTurns||Ee.length*2}</div>
-            <div class="scribble-word-pill">${de}</div>
-            <div class="scribble-timer-pill" id="scribble-timer-display">${we==="drawing"?`⏱️ ${Ie}s`:we==="choosing"?"🤔 Choosing...":"🏁 Done"}</div>
+            <div class="scribble-round-pill">Turn ${Y.turnNumber||1}/${Y.totalTurns||Oe.length*2}</div>
+            <div class="scribble-word-pill">${L}</div>
+            <div class="scribble-timer-pill" id="scribble-timer-display">${F==="drawing"?`⏱️ ${fe}s`:F==="choosing"?"🤔 Choosing...":"🏁 Done"}</div>
           </div>
 
           <div class="scribble-players-strip">
-            ${Ee.map(R=>{const Ne=String(R.userId||""),De=Ne===String(pe.drawerUserId||""),_e=V.includes(Ne),X=Number(U[Ne]||0);return`
-                <div class="scribble-player-chip ${De?"is-drawing":""} ${_e?"is-guessed":""}">
-                  <span class="scribble-p-name">${De?"✏️ ":_e?"✅ ":""}${u(R.name)}</span>
-                  <span class="scribble-p-score">${X} pts</span>
+            ${Oe.map(be=>{const Ce=String(be.userId||""),ze=Ce===String(Y.drawerUserId||""),Fe=m.includes(Ce),K=Number(V[Ce]||0);return`
+                <div class="scribble-player-chip ${ze?"is-drawing":""} ${Fe?"is-guessed":""}">
+                  <span class="scribble-p-name">${ze?"✏️ ":Fe?"✅ ":""}${g(be.name)}</span>
+                  <span class="scribble-p-score">${K} pts</span>
                 </div>
               `}).join("")}
           </div>
@@ -4828,20 +4837,20 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
             <div class="scribble-canvas-col">
               <div class="scribble-canvas-box">
                 <canvas id="scribble-canvas" width="800" height="500"></canvas>
-                ${we==="choosing"&&e.status==="active"?`
+                ${F==="choosing"&&e.status==="active"?`
                   <div class="scribble-overlay">
-                    ${Fe?`
+                    ${_e?`
                       <div class="scribble-choice-card">
                         <h4>🎨 Pick a word to draw</h4>
                         <div class="scribble-choice-btns">
-                          ${(pe.wordChoices||[]).map(R=>`
-                            <button type="button" class="scribble-word-choice-btn" data-word="${u(R)}">${u(R)}</button>
+                          ${(Y.wordChoices||[]).map(be=>`
+                            <button type="button" class="scribble-word-choice-btn" data-word="${g(be)}">${g(be)}</button>
                           `).join("")}
                         </div>
                       </div>
                     `:`
                       <div class="scribble-choice-card">
-                        <h4>⏳ ${u(pe.drawerName||"Drawer")} is choosing a word...</h4>
+                        <h4>⏳ ${g(Y.drawerName||"Drawer")} is choosing a word...</h4>
                         <p style="margin:6px 0 0;font-size:12.5px;opacity:0.8;">Get ready to guess in the chat!</p>
                       </div>
                     `}
@@ -4849,17 +4858,17 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                 `:""}
               </div>
 
-              ${Fe&&we==="drawing"&&e.status==="active"?`
+              ${_e&&F==="drawing"&&e.status==="active"?`
                 <div class="scribble-tools-bar">
                   <div class="scribble-color-row">
-                    ${me.map(R=>`
-                      <button type="button" class="scribble-color-btn ${he===R?"active":""}" data-color="${R}" style="background:${R};${R==="#ffffff"?"border:1px solid #94a3b8;":""}" title="${R==="#ffffff"?"Eraser":R}"></button>
+                    ${Re.map(be=>`
+                      <button type="button" class="scribble-color-btn ${ke===be?"active":""}" data-color="${be}" style="background:${be};${be==="#ffffff"?"border:1px solid #94a3b8;":""}" title="${be==="#ffffff"?"Eraser":be}"></button>
                     `).join("")}
                   </div>
                   <div class="scribble-action-row">
-                    <button type="button" class="scribble-tool-btn ${ae===3?"active":""}" data-size="3">S</button>
-                    <button type="button" class="scribble-tool-btn ${ae===6?"active":""}" data-size="6">M</button>
-                    <button type="button" class="scribble-tool-btn ${ae===12?"active":""}" data-size="12">L</button>
+                    <button type="button" class="scribble-tool-btn ${ne===3?"active":""}" data-size="3">S</button>
+                    <button type="button" class="scribble-tool-btn ${ne===6?"active":""}" data-size="6">M</button>
+                    <button type="button" class="scribble-tool-btn ${ne===12?"active":""}" data-size="12">L</button>
                     <button type="button" class="scribble-tool-btn" id="btn-scribble-hint" title="Reveal 1 letter hint to guessers">💡 Hint</button>
                     <button type="button" class="scribble-tool-btn" id="btn-scribble-undo">↩️ Undo</button>
                     <button type="button" class="scribble-tool-btn" id="btn-scribble-clear">🗑️ Clear</button>
@@ -4867,31 +4876,31 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
                   </div>
                 </div>
               `:`
-                <div class="scribble-status-note">${u(pe.lastActionText||"Draw & guess live!")}</div>
+                <div class="scribble-status-note">${g(Y.lastActionText||"Draw & guess live!")}</div>
               `}
             </div>
 
             <div class="scribble-chat-col">
               <div class="scribble-chat-header">💬 Live Guesses</div>
               <div class="scribble-chat-feed" id="scribble-chat-feed">
-                ${(pe.guesses||[]).length===0?'<div class="scribble-chat-empty">Type your guess below when drawing starts!</div>':(pe.guesses||[]).map(R=>`
-                    <div class="scribble-guess-msg ${R.isCorrect?"is-correct":""}">
-                      <strong>${u(R.name)}:</strong> ${u(R.text)}
+                ${(Y.guesses||[]).length===0?'<div class="scribble-chat-empty">Type your guess below when drawing starts!</div>':(Y.guesses||[]).map(be=>`
+                    <div class="scribble-guess-msg ${be.isCorrect?"is-correct":""}">
+                      <strong>${g(be.name)}:</strong> ${g(be.text)}
                     </div>
                   `).join("")}
               </div>
               <form id="scribble-guess-form" class="scribble-guess-form">
-                <input type="text" id="scribble-guess-input" class="bonding-input" placeholder="${Fe?"You are drawing...":m?"You guessed it! ✅":"Type your guess..."}" ${Fe||m||we!=="drawing"||e.status!=="active"?"disabled":""} autocomplete="off" />
-                <button type="submit" class="bonding-btn-primary" ${Fe||m||we!=="drawing"||e.status!=="active"?"disabled":""} style="padding:8px 12px;">Send</button>
+                <input type="text" id="scribble-guess-input" class="bonding-input" placeholder="${_e?"You are drawing...":me?"You guessed it! ✅":"Type your guess..."}" ${_e||me||F!=="drawing"||e.status!=="active"?"disabled":""} autocomplete="off" />
+                <button type="submit" class="bonding-btn-primary" ${_e||me||F!=="drawing"||e.status!=="active"?"disabled":""} style="padding:8px 12px;">Send</button>
               </form>
             </div>
           </div>
         </div>
-      `}function Et(Q,pe,Ee){const xe=i.querySelector("#btn-close-arena");xe&&(xe.onclick=ke);const Fe=i.querySelector("#btn-minimize-arena");Fe&&(Fe.onclick=()=>{Ae=!0,ie()});const we=i.querySelector("#btn-toggle-fullscreen-arena");we&&(we.onclick=()=>{Z=!Z,ie()});const U=i.querySelector("#btn-sidebar-leave");U&&(U.onclick=ke);const V=i.querySelector("#btn-arena-settings");V&&(V.onclick=()=>{$(`🎮 ${e.gameTitle} • Code ${(e._id||"7370").slice(-4).toUpperCase()} • Audio & Visual cues enabled`,"info")});const m=i.querySelector("#btn-arena-resign");m&&(m.onclick=async()=>{if(confirm("Are you sure you want to resign this match?"))try{m.disabled=!0,await $e(`/bonding/matches/${o}/action`,{action:"resign"}),await re(),ie()}catch(X){$(X.message||"Resign failed","error"),m.disabled=!1}});const Ie=i.querySelector("#btn-arena-draw");Ie&&(Ie.onclick=async()=>{try{await $e(`/bonding/matches/${o}/action`,{action:"offer_draw"}),$("Draw offer sent to opponent","info"),await re(),ie()}catch(X){$(X.message||"Draw offer failed","error")}});const me=i.querySelector("#btn-confirm-accept-draw");me&&(me.onclick=async()=>{try{await $e(`/bonding/matches/${o}/action`,{action:"accept_draw"}),$("Draw agreed!","info"),await re(),ie()}catch(X){$(X.message,"error")}});const de=i.querySelector("#btn-confirm-decline-draw");de&&(de.onclick=async()=>{try{await $e(`/bonding/matches/${o}/action`,{action:"decline_draw"}),await re(),ie()}catch(X){$(X.message,"error")}}),[i.querySelector("#btn-arena-delete-match"),i.querySelector("#btn-arena-delete-match-ended")].filter(Boolean).forEach(X=>{X.onclick=async()=>{if(confirm("Are you sure you want to permanently delete this match?"))try{X.disabled=!0,await ht(`/bonding/matches/${o}`),$("Match deleted","success"),ke(),k==="lounge_games"&&await n()}catch(Se){$(Se.message||"Failed to delete match","error"),X.disabled=!1}}});const Ne=i.querySelector("#btn-arena-rematch-action");Ne&&(Ne.onclick=async()=>{try{Ne.disabled=!0,Ne.textContent="Requesting...";const X=await $e(`/bonding/matches/${o}/action`,{action:"rematch_request"});X.match&&(e=X.match,x=_(X.match),ie(),$("Rematch request sent! Waiting for opponent ⚔️","info"))}catch(X){$(X.message||"Rematch request failed","error"),Ne.disabled=!1,Ne.textContent="🔄 Request Rematch"}});const De=i.querySelector("#btn-arena-accept-rematch");De&&(De.onclick=async()=>{try{De.disabled=!0,De.textContent="Starting...";const X=await $e(`/bonding/matches/${o}/action`,{action:"rematch_accept"});X.match&&(e=X.match,x=_(X.match),$("Rematch started! Same game is live ⚔️","success"),ie())}catch(X){$(X.message||"Could not accept rematch","error"),De.disabled=!1}});const _e=i.querySelector("#btn-arena-decline-rematch");if(_e&&(_e.onclick=async()=>{try{await $e(`/bonding/matches/${o}/action`,{action:"rematch_decline"}),$("Rematch declined","info"),ke()}catch{ke()}}),e.gameType==="dotsboxes"&&Q&&e.status==="active"&&i.querySelectorAll(".dots-line.clickable").forEach(X=>{X.onclick=async()=>{const Se=X.dataset.type,qe=X.dataset.r,Qe=X.dataset.c;try{X.style.opacity="0.5";const G=await $e(`/bonding/matches/${o}/move`,{type:Se,r:qe,c:Qe});e=G,x=_(G),ie()}catch(G){X.style.opacity="1",$(G.message||"Failed to draw line","error")}}}),e.gameType==="chess"&&Q&&e.status==="active"){const X=e.gameState?.fen||"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",Se=new Ta(X),qe=Ee.assignedRole==="white"?"w":"b";i.querySelectorAll(".chess-sq").forEach(Qe=>{Qe.onclick=async()=>{const G=Qe.dataset.square;if(s){if(s===G){s=null,g=[],ie();return}if(g.includes(G)){const Be=Se.get(s);let Ze;Be&&Be.type==="p"&&(G.endsWith("8")||G.endsWith("1"))&&(Ze=prompt("Pawn Promotion! Choose: q (Queen), r (Rook), b (Bishop), n (Knight)","q")||"q");try{const nt={from:s,to:G,promotion:Ze?Ze.toLowerCase():void 0};s=null,g=[],e=await $e(`/bonding/matches/${o}/move`,{move:nt}),ie()}catch(nt){$(nt.message||"Illegal chess move","error"),s=null,g=[],ie()}return}}const Te=Se.get(G);Te&&Te.color===qe?(s=G,g=Se.moves({square:G,verbose:!0}).map(Ze=>Ze.to),ie()):(s=null,g=[],ie())}})}if(e.gameType==="tictactoe"&&Q&&e.status==="active"&&i.querySelectorAll(".ttt-cell.empty").forEach(X=>{X.onclick=async()=>{const Se=X.dataset.cellIdx;try{X.style.opacity="0.5",e=await $e(`/bonding/matches/${o}/move`,{cellIndex:Number(Se)}),ie()}catch(qe){$(qe.message||"Invalid move","error")}}}),e.gameType==="ludo"&&e.status==="active"){const X=e.gameState||{},Se=!!X.rolled,qe=X.turnColor||e.turn||"red",Qe=!!(Se&&(X.dice||X.lastRoll&&X.lastRollColor===qe)),G=t?._id||t?.id,Te=X.players||[{...e.player1,color:"red",assignedRole:"red",isBot:!1},{...e.player2,color:"green",assignedRole:"green",isBot:!1}],Be=G&&e.player1.userId.toString()===G.toString(),nt=(Te.find(be=>be.userId&&be.userId.toString()===G?.toString())||(Be?Te[0]:Te[1]))?.color||(Be?"red":"green"),Oe=nt===qe&&e.status==="active",et=Te.find(be=>be.color===qe)||(qe==="red"?e.player1:e.player2),We=u(et?.name||(qe==="red"?"Player 1":"Player 2")),ee=i.querySelector("#btn-interactive-ludo-dice");if(ee){const be=async ve=>{if(ve&&(ve.preventDefault(),ve.stopPropagation()),!Oe){$(`${We}'s turn right now`,"info");return}if(Qe){$("Dice already rolled! Tap your glowing pawn to move.","info");return}if(e.status!=="active"){$("Match has ended","info");return}if(K||ee.dataset.rolling==="true")return;K=!0,z=Date.now(),ee.dataset.rolling="true",ee.classList.add("rolling");let gt=0;const Re=setInterval(()=>{gt++;const Ue=Math.floor(Math.random()*6)+1;ee.innerHTML=renderNumberDisplay(Ue),gt>=4&&clearInterval(Re)},50);try{const Ue=await $e(`/bonding/matches/${o}/move`,{action:"roll"});clearInterval(Re),e=Ue,x=_(Ue),ie()}catch(Ue){clearInterval(Re),$(Ue.message||"Failed to roll dice","error"),ee&&(delete ee.dataset.rolling,ee.classList.remove("rolling"))}finally{K=!1}};ee.onclick=be,ee.onkeydown=ve=>{(ve.key==="Enter"||ve.key===" ")&&(ve.preventDefault(),be(ve))}}if(Oe&&Qe){const ve=(X.tokens||{})[nt]||[],gt=X.dice||X.lastRoll||0,Re=ve.filter(Ue=>Ue.step===-1&&gt===6||Ue.step>=0&&Ue.step+gt<=56);if(Re.length===1&&!W){W=!0;const Ue=Re[0];c&&clearTimeout(c),c=setTimeout(async()=>{try{const rt=await $e(`/bonding/matches/${o}/move`,{action:"move",tokenId:Number(Ue.id)});e=rt,x=_(rt),W=!1,ie()}catch(rt){W=!1,$(rt.message||"Auto-move failed","error")}},400)}}Oe&&Se&&i.querySelectorAll(".ludo-token.movable").forEach(be=>{be.onclick=async ve=>{ve.stopPropagation();const gt=be.dataset.tokenId;try{be.style.opacity="0.5";const Re=await $e(`/bonding/matches/${o}/move`,{action:"move",tokenId:Number(gt)});e=Re,x=_(Re),ie()}catch(Re){$(Re.message||"Invalid token move","error"),be.style.opacity="1"}}})}if(e.gameType==="scribble"){const X=e.gameState||{},Se=(t?._id||t?.id||"").toString(),qe=String(X.drawerUserId||"")===Se,Qe=X.phase||"choosing";i.querySelectorAll(".scribble-word-choice-btn").forEach(ee=>{ee.onclick=async()=>{try{ee.disabled=!0;const be=await $e(`/bonding/matches/${o}/move`,{action:"choose_word",word:ee.dataset.word});e=be,x=_(be),F=!1,ie()}catch(be){$(be.message||"Failed to choose word","error"),ee.disabled=!1}}});const G=i.querySelector("#scribble-canvas");if(G){let be=function(ve=null){ee.fillStyle="#ffffff",ee.fillRect(0,0,G.width,G.height);const gt=[...X.strokes||[],...ve?[ve]:[]];for(const Re of gt)if(!(!Re||!Array.isArray(Re.points)||Re.points.length===0)){if(ee.strokeStyle=Re.color||"#111827",ee.lineWidth=Number(Re.size)||4,ee.lineCap="round",ee.lineJoin="round",ee.beginPath(),Re.points.forEach((Ue,rt)=>{const Xe=(Number(Ue[0])||0)*G.width,lt=(Number(Ue[1])||0)*G.height;rt===0?ee.moveTo(Xe,lt):ee.lineTo(Xe,lt)}),Re.points.length===1){const Ue=(Number(Re.points[0][0])||0)*G.width,rt=(Number(Re.points[0][1])||0)*G.height;ee.lineTo(Ue+.1,rt+.1)}ee.stroke()}};const ee=G.getContext("2d");if(be(),qe&&Qe==="drawing"&&e.status==="active"){let gt=function(Xe){const lt=G.getBoundingClientRect(),Rt=Xe.touches?Xe.touches[0].clientX:Xe.clientX,Wt=Xe.touches?Xe.touches[0].clientY:Xe.clientY;return[Math.min(1,Math.max(0,(Rt-lt.left)/lt.width)),Math.min(1,Math.max(0,(Wt-lt.top)/lt.height))]},Re=function(Xe){Xe.preventDefault(),fe=!0,ve=[gt(Xe)],be({color:he,size:ae,points:ve})},Ue=function(Xe){fe&&(Xe.preventDefault(),ve.push(gt(Xe)),be({color:he,size:ae,points:ve}))},ve=[];async function rt(){if(!fe)return;fe=!1;const Xe=ve.slice();if(ve=[],Xe.length>0)try{const lt=await $e(`/bonding/matches/${o}/move`,{action:"stroke",stroke:{color:he,size:ae,points:Xe}});e=lt,x=_(lt)}catch{}}G.onmousedown=Re,G.onmousemove=Ue,window.addEventListener("mouseup",rt,{once:!0}),G.onmouseleave=()=>{fe&&rt()},G.ontouchstart=Re,G.ontouchmove=Ue,G.ontouchend=rt}}i.querySelectorAll(".scribble-color-btn").forEach(ee=>{ee.onclick=()=>{he=ee.dataset.color||"#111827",i.querySelectorAll(".scribble-color-btn").forEach(be=>be.classList.toggle("active",be===ee))}}),i.querySelectorAll(".scribble-tool-btn[data-size]").forEach(ee=>{ee.onclick=()=>{ae=Number(ee.dataset.size)||4,i.querySelectorAll(".scribble-tool-btn[data-size]").forEach(be=>be.classList.toggle("active",be===ee))}});const Te=i.querySelector("#btn-scribble-hint");Te&&(Te.onclick=async()=>{try{const ee=await $e(`/bonding/matches/${o}/move`,{action:"hint"});e=ee,x=_(ee),ie()}catch(ee){$(ee.message||"Hint limit reached","info")}});const Be=i.querySelector("#btn-scribble-undo");Be&&(Be.onclick=async()=>{const ee=await $e(`/bonding/matches/${o}/move`,{action:"undo"});e=ee,x=_(ee),ie()});const Ze=i.querySelector("#btn-scribble-clear");Ze&&(Ze.onclick=async()=>{const ee=await $e(`/bonding/matches/${o}/move`,{action:"clear"});e=ee,x=_(ee),ie()});const nt=i.querySelector("#btn-scribble-skip");nt&&(nt.onclick=async()=>{const ee=await $e(`/bonding/matches/${o}/move`,{action:"skip_turn"});e=ee,x=_(ee),ie()});const Oe=i.querySelector("#scribble-chat-feed");Oe&&(Oe.scrollTop=Oe.scrollHeight);const et=i.querySelector("#scribble-guess-form"),We=i.querySelector("#scribble-guess-input");et&&We&&(et.onsubmit=async ee=>{ee.preventDefault();const be=We.value.trim();if(be){We.value="";try{const ve=await $e(`/bonding/matches/${o}/move`,{action:"guess",text:be});e=ve,x=_(ve),ie()}catch(ve){$(ve.message||"Guess failed","error")}}}),le&&clearInterval(le),Qe==="drawing"&&X.roundEndsAt&&e.status==="active"&&(le=setInterval(async()=>{const ee=i.querySelector("#scribble-timer-display"),be=Math.max(0,Math.ceil((X.roundEndsAt-Date.now())/1e3));if(ee&&(ee.textContent=`⏱️ ${be}s`),be<=0&&!F){F=!0,clearInterval(le);try{const ve=await $e(`/bonding/matches/${o}/move`,{action:"tick_timeout"});e=ve,x=_(ve),F=!1,ie()}catch{F=!1}}},1e3))}}ie()}function L(){if(!p||p.type==="direct")return;const o=r.querySelector("#bonding-modals-root"),i=z=>z==="employee"||z==="admin"||z==="superadmin",e=p.members||[],s=new Set(e.map(z=>z.userId?.toString())),g=D.filter(z=>i(z.role)&&!s.has(z._id.toString()));o.innerHTML=`
+      `}function ut(X,Y,Oe){const xe=i.querySelector("#btn-close-arena");xe&&(xe.onclick=$e);const _e=i.querySelector("#btn-minimize-arena");_e&&(_e.onclick=()=>{De=!0,de()});const F=i.querySelector("#btn-toggle-fullscreen-arena");F&&(F.onclick=()=>{te=!te,de()});const V=i.querySelector("#btn-sidebar-leave");V&&(V.onclick=$e);const m=i.querySelector("#btn-arena-settings");m&&(m.onclick=()=>{$(`🎮 ${e.gameTitle} • Code ${(e._id||"7370").slice(-4).toUpperCase()} • Audio & Visual cues enabled`,"info")});const me=i.querySelector("#btn-arena-resign");me&&(me.onclick=async()=>{if(confirm("Are you sure you want to resign this match?"))try{me.disabled=!0,await Ae(`/bonding/matches/${o}/action`,{action:"resign"}),await re(),de()}catch(K){$(K.message||"Resign failed","error"),me.disabled=!1}});const fe=i.querySelector("#btn-arena-draw");fe&&(fe.onclick=async()=>{try{await Ae(`/bonding/matches/${o}/action`,{action:"offer_draw"}),$("Draw offer sent to opponent","info"),await re(),de()}catch(K){$(K.message||"Draw offer failed","error")}});const Re=i.querySelector("#btn-confirm-accept-draw");Re&&(Re.onclick=async()=>{try{await Ae(`/bonding/matches/${o}/action`,{action:"accept_draw"}),$("Draw agreed!","info"),await re(),de()}catch(K){$(K.message,"error")}});const L=i.querySelector("#btn-confirm-decline-draw");L&&(L.onclick=async()=>{try{await Ae(`/bonding/matches/${o}/action`,{action:"decline_draw"}),await re(),de()}catch(K){$(K.message,"error")}}),[i.querySelector("#btn-arena-delete-match"),i.querySelector("#btn-arena-delete-match-ended")].filter(Boolean).forEach(K=>{K.onclick=async()=>{if(confirm("Are you sure you want to permanently delete this match?"))try{K.disabled=!0,await xt(`/bonding/matches/${o}`),$("Match deleted","success"),$e(),k==="lounge_games"&&await n()}catch(Pe){$(Pe.message||"Failed to delete match","error"),K.disabled=!1}}});const Ce=i.querySelector("#btn-arena-rematch-action");Ce&&(Ce.onclick=async()=>{try{Ce.disabled=!0,Ce.textContent="Requesting...";const K=await Ae(`/bonding/matches/${o}/action`,{action:"rematch_request"});K.match&&(e=K.match,x=_(K.match),de(),$("Rematch request sent! Waiting for opponent ⚔️","info"))}catch(K){$(K.message||"Rematch request failed","error"),Ce.disabled=!1,Ce.textContent="🔄 Request Rematch"}});const ze=i.querySelector("#btn-arena-accept-rematch");ze&&(ze.onclick=async()=>{try{ze.disabled=!0,ze.textContent="Starting...";const K=await Ae(`/bonding/matches/${o}/action`,{action:"rematch_accept"});K.match&&(e=K.match,x=_(K.match),$("Rematch started! Same game is live ⚔️","success"),de())}catch(K){$(K.message||"Could not accept rematch","error"),ze.disabled=!1}});const Fe=i.querySelector("#btn-arena-decline-rematch");if(Fe&&(Fe.onclick=async()=>{try{await Ae(`/bonding/matches/${o}/action`,{action:"rematch_decline"}),$("Rematch declined","info"),$e()}catch{$e()}}),e.gameType==="dotsboxes"&&X&&e.status==="active"&&i.querySelectorAll(".dots-line.clickable").forEach(K=>{K.onclick=async()=>{const Pe=K.dataset.type,Me=K.dataset.r,Z=K.dataset.c;try{K.style.opacity="0.5";const ce=await Ae(`/bonding/matches/${o}/move`,{type:Pe,r:Me,c:Z});e=ce,x=_(ce),de()}catch(ce){K.style.opacity="1",$(ce.message||"Failed to draw line","error")}}}),e.gameType==="chess"&&X&&e.status==="active"){const K=e.gameState?.fen||"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",Pe=new Ta(K),Me=Oe.assignedRole==="white"?"w":"b";i.querySelectorAll(".chess-sq").forEach(Z=>{Z.onclick=async()=>{const ce=Z.dataset.square;if(s){if(s===ce){s=null,b=[],de();return}if(b.includes(ce)){const Ne=Pe.get(s);let Xe;Ne&&Ne.type==="p"&&(ce.endsWith("8")||ce.endsWith("1"))&&(Xe=prompt("Pawn Promotion! Choose: q (Queen), r (Rook), b (Bishop), n (Knight)","q")||"q");try{const st={from:s,to:ce,promotion:Xe?Xe.toLowerCase():void 0};s=null,b=[],e=await Ae(`/bonding/matches/${o}/move`,{move:st}),de()}catch(st){$(st.message||"Illegal chess move","error"),s=null,b=[],de()}return}}const Te=Pe.get(ce);Te&&Te.color===Me?(s=ce,b=Pe.moves({square:ce,verbose:!0}).map(Xe=>Xe.to),de()):(s=null,b=[],de())}})}if(e.gameType==="tictactoe"&&X&&e.status==="active"&&i.querySelectorAll(".ttt-cell.empty").forEach(K=>{K.onclick=async()=>{const Pe=K.dataset.cellIdx;try{K.style.opacity="0.5",e=await Ae(`/bonding/matches/${o}/move`,{cellIndex:Number(Pe)}),de()}catch(Me){$(Me.message||"Invalid move","error")}}}),e.gameType==="ludo"&&e.status==="active"){const K=e.gameState||{},Pe=!!K.rolled,Me=K.turnColor||e.turn||"red",Z=!!(Pe&&(K.dice||K.lastRoll&&K.lastRollColor===Me)),ce=t?._id||t?.id,Te=K.players||[{...e.player1,color:"red",assignedRole:"red",isBot:!1},{...e.player2,color:"green",assignedRole:"green",isBot:!1}],Ne=ce&&e.player1.userId.toString()===ce.toString(),st=(Te.find(he=>he.userId&&he.userId.toString()===ce?.toString())||(Ne?Te[0]:Te[1]))?.color||(Ne?"red":"green"),Ue=st===Me&&e.status==="active",et=Te.find(he=>he.color===Me)||(Me==="red"?e.player1:e.player2),He=g(et?.name||(Me==="red"?"Player 1":"Player 2")),ee=i.querySelector("#btn-interactive-ludo-dice");if(ee){const he=async ue=>{if(ue&&(ue.preventDefault(),ue.stopPropagation()),!Ue){$(`${He}'s turn right now`,"info");return}if(Z){$("Dice already rolled! Tap your glowing pawn to move.","info");return}if(e.status!=="active"){$("Match has ended","info");return}if(W||ee.dataset.rolling==="true")return;W=!0,M=Date.now(),ee.dataset.rolling="true",ee.classList.add("rolling");let nt=0;const Ze=setInterval(()=>{nt++;const je=Math.floor(Math.random()*6)+1;ee.innerHTML=renderNumberDisplay(je),nt>=4&&clearInterval(Ze)},50);try{const je=await Ae(`/bonding/matches/${o}/move`,{action:"roll"});clearInterval(Ze),e=je,x=_(je),de()}catch(je){clearInterval(Ze),$(je.message||"Failed to roll dice","error"),ee&&(delete ee.dataset.rolling,ee.classList.remove("rolling"))}finally{W=!1}};ee.onclick=he,ee.onkeydown=ue=>{(ue.key==="Enter"||ue.key===" ")&&(ue.preventDefault(),he(ue))}}if(Ue&&Z){const ue=(K.tokens||{})[st]||[],nt=K.dice||K.lastRoll||0,Ze=ue.filter(je=>je.step===-1&&nt===6||je.step>=0&&je.step+nt<=56);if(Ze.length===1&&!G){G=!0;const je=Ze[0];c&&clearTimeout(c),c=setTimeout(async()=>{try{const ct=await Ae(`/bonding/matches/${o}/move`,{action:"move",tokenId:Number(je.id)});e=ct,x=_(ct),G=!1,de()}catch(ct){G=!1,$(ct.message||"Auto-move failed","error")}},400)}}Ue&&Pe&&i.querySelectorAll(".ludo-token.movable").forEach(he=>{he.onclick=async ue=>{ue.stopPropagation();const nt=he.dataset.tokenId;try{he.style.opacity="0.5";const Ze=await Ae(`/bonding/matches/${o}/move`,{action:"move",tokenId:Number(nt)});e=Ze,x=_(Ze),de()}catch(Ze){$(Ze.message||"Invalid token move","error"),he.style.opacity="1"}}})}if(e.gameType==="scribble"){const K=e.gameState||{},Pe=(t?._id||t?.id||"").toString(),Me=String(K.drawerUserId||"")===Pe,Z=K.phase||"choosing";i.querySelectorAll(".scribble-word-choice-btn").forEach(ee=>{ee.onclick=async()=>{try{ee.disabled=!0;const he=await Ae(`/bonding/matches/${o}/move`,{action:"choose_word",word:ee.dataset.word});e=he,x=_(he),T=!1,de()}catch(he){$(he.message||"Failed to choose word","error"),ee.disabled=!1}}});const ce=i.querySelector("#scribble-canvas");if(ce){let he=function(ue=K.strokes||[],nt=null){ee.fillStyle="#ffffff",ee.fillRect(0,0,ce.width,ce.height);const Ze=[...ue,...nt?[nt]:[]];for(const je of Ze)if(!(!je||!Array.isArray(je.points)||je.points.length===0)){if(ee.strokeStyle=je.color||"#111827",ee.lineWidth=Number(je.size)||4,ee.lineCap="round",ee.lineJoin="round",ee.beginPath(),je.points.forEach((ct,Qe)=>{const lt=(Number(ct[0])||0)*ce.width,Lt=(Number(ct[1])||0)*ce.height;Qe===0?ee.moveTo(lt,Lt):ee.lineTo(lt,Lt)}),je.points.length===1){const ct=(Number(je.points[0][0])||0)*ce.width,Qe=(Number(je.points[0][1])||0)*ce.height;ee.lineTo(ct+.1,Qe+.1)}ee.stroke()}};const ee=ce.getContext("2d");if(ce._drawStrokes=ue=>he(ue,null),he(K.strokes||[]),Me&&Z==="drawing"&&e.status==="active"){let nt=function(Qe){const lt=ce.getBoundingClientRect(),Lt=Qe.touches?Qe.touches[0].clientX:Qe.clientX,it=Qe.touches?Qe.touches[0].clientY:Qe.clientY;return[Math.min(1,Math.max(0,(Lt-lt.left)/lt.width)),Math.min(1,Math.max(0,(it-lt.top)/lt.height))]},Ze=function(Qe){Qe.preventDefault(),ye=!0,ue=[nt(Qe)],he(e.gameState?.strokes||[],{color:ke,size:ne,points:ue})},je=function(Qe){ye&&(Qe.preventDefault(),ue.push(nt(Qe)),he(e.gameState?.strokes||[],{color:ke,size:ne,points:ue}))},ue=[];async function ct(){if(!ye)return;ye=!1;const Qe=ue.slice();if(ue=[],Qe.length>0)try{const lt=await Ae(`/bonding/matches/${o}/move`,{action:"stroke",stroke:{color:ke,size:ne,points:Qe}});e=lt,x=_(lt)}catch{}}ce.onmousedown=Ze,ce.onmousemove=je,window.addEventListener("mouseup",ct),ce.onmouseleave=()=>{ye&&ct()},ce.ontouchstart=Ze,ce.ontouchmove=je,ce.ontouchend=ct}}i.querySelectorAll(".scribble-color-btn").forEach(ee=>{ee.onclick=()=>{ke=ee.dataset.color||"#111827",i.querySelectorAll(".scribble-color-btn").forEach(he=>he.classList.toggle("active",he===ee))}}),i.querySelectorAll(".scribble-tool-btn[data-size]").forEach(ee=>{ee.onclick=()=>{ne=Number(ee.dataset.size)||4,i.querySelectorAll(".scribble-tool-btn[data-size]").forEach(he=>he.classList.toggle("active",he===ee))}});const Te=i.querySelector("#btn-scribble-hint");Te&&(Te.onclick=async()=>{try{const ee=await Ae(`/bonding/matches/${o}/move`,{action:"hint"});e=ee,x=_(ee),Se(ee)}catch(ee){$(ee.message||"Hint limit reached","info")}});const Ne=i.querySelector("#btn-scribble-undo");Ne&&(Ne.onclick=async()=>{const ee=await Ae(`/bonding/matches/${o}/move`,{action:"undo"});e=ee,x=_(ee),Se(ee)});const Xe=i.querySelector("#btn-scribble-clear");Xe&&(Xe.onclick=async()=>{const ee=await Ae(`/bonding/matches/${o}/move`,{action:"clear"});e=ee,x=_(ee),Se(ee)});const st=i.querySelector("#btn-scribble-skip");st&&(st.onclick=async()=>{const ee=await Ae(`/bonding/matches/${o}/move`,{action:"skip_turn"});e=ee,x=_(ee),de()});const Ue=i.querySelector("#scribble-chat-feed");Ue&&(Ue.scrollTop=Ue.scrollHeight);const et=i.querySelector("#scribble-guess-form"),He=i.querySelector("#scribble-guess-input");et&&He&&(et.onsubmit=async ee=>{ee.preventDefault();const he=He.value.trim();if(he){He.value="";try{const ue=await Ae(`/bonding/matches/${o}/move`,{action:"guess",text:he}),nt=ue.status==="active"&&ue.gameState?.phase===e.gameState?.phase&&ue.gameState?.turnNumber===e.gameState?.turnNumber;e=ue,x=_(ue),nt?Se(ue):de()}catch(ue){$(ue.message||"Guess failed","error")}}}),le&&clearInterval(le),Z==="drawing"&&K.roundEndsAt&&e.status==="active"&&(le=setInterval(async()=>{const ee=i.querySelector("#scribble-timer-display"),he=Math.max(0,Math.ceil((K.roundEndsAt-Date.now())/1e3));if(ee&&(ee.textContent=`⏱️ ${he}s`),he<=0&&!T){T=!0,clearInterval(le);try{const ue=await Ae(`/bonding/matches/${o}/move`,{action:"tick_timeout"});e=ue,x=_(ue),T=!1,de()}catch{T=!1}}},1e3))}}de()}function j(){if(!p||p.type==="direct")return;const o=r.querySelector("#bonding-modals-root"),i=M=>M==="employee"||M==="admin"||M==="superadmin",e=p.members||[],s=new Set(e.map(M=>M.userId?.toString())),b=D.filter(M=>i(M.role)&&!s.has(M._id.toString()));o.innerHTML=`
       <div class="bonding-modal-backdrop">
         <div class="bonding-modal-card">
           <div class="bonding-modal-header">
-            <h3>👥 Group Members · ${u(p.name)}</h3>
+            <h3>👥 Group Members · ${g(p.name)}</h3>
             <button class="bonding-modal-close">&times;</button>
           </div>
 
@@ -4902,37 +4911,37 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               <div class="bonding-add-member-row">
                 <select id="sel-add-colleague" class="bonding-select">
                   <option value="">Select an employee or admin to add...</option>
-                  ${g.map(z=>`
-                    <option value="${z._id}">${u(z.name)} (${u(z.role==="superadmin"?"Superadmin":z.role==="admin"?"Admin":"Employee")})</option>
+                  ${b.map(M=>`
+                    <option value="${M._id}">${g(M.name)} (${g(M.role==="superadmin"?"Superadmin":M.role==="admin"?"Admin":"Employee")})</option>
                   `).join("")}
                 </select>
-                <button class="bonding-btn-primary" id="btn-submit-add-member" ${g.length===0?"disabled":""}>
+                <button class="bonding-btn-primary" id="btn-submit-add-member" ${b.length===0?"disabled":""}>
                   Add to Group
                 </button>
               </div>
-              ${g.length===0?'<div class="bonding-hint-text">All active employees and administrators are already members of this group!</div>':""}
+              ${b.length===0?'<div class="bonding-hint-text">All active employees and administrators are already members of this group!</div>':""}
             </div>
 
             <!-- Current Members List -->
             <div class="bonding-form-section" style="margin-top: 20px;">
               <label class="bonding-form-label">Current Members (${e.length}):</label>
               <div class="bonding-members-list">
-                ${e.map(z=>{const _=t?._id||t?.id,re=_&&z.userId&&z.userId.toString()===_.toString(),fe=p.createdBy&&p.createdBy.userId&&String(p.createdBy.userId)===String(_),he=d==="superadmin"||t?.role==="superadmin",ae=fe||he;return`
+                ${e.map(M=>{const _=t?._id||t?.id,re=_&&M.userId&&M.userId.toString()===_.toString(),ye=p.createdBy&&p.createdBy.userId&&String(p.createdBy.userId)===String(_),ke=d==="superadmin"||t?.role==="superadmin",ne=ye||ke;return`
                     <div class="bonding-member-item">
                       <div class="bonding-member-left">
-                        <div class="bonding-member-avatar">${(z.name||"U").slice(0,1).toUpperCase()}</div>
+                        <div class="bonding-member-avatar">${(M.name||"U").slice(0,1).toUpperCase()}</div>
                         <div class="bonding-member-info">
-                          <span class="bonding-member-name">${u(z.name)} ${re?'<span class="you-badge">(You)</span>':""}</span>
-                          <span class="bonding-member-role">${u(z.role||"Member")}</span>
+                          <span class="bonding-member-name">${g(M.name)} ${re?'<span class="you-badge">(You)</span>':""}</span>
+                          <span class="bonding-member-role">${g(M.role||"Member")}</span>
                         </div>
                       </div>
                       <div class="bonding-member-actions">
                         ${re?`
-                          <button class="bonding-btn-danger btn-leave-group-action" data-user-id="${z.userId}">
+                          <button class="bonding-btn-danger btn-leave-group-action" data-user-id="${M.userId}">
                             🚪 Leave Group
                           </button>
-                        `:ae?`
-                          <button class="bonding-btn-danger btn-remove-member" data-user-id="${z.userId}" data-name="${u(z.name)}">
+                        `:ne?`
+                          <button class="bonding-btn-danger btn-remove-member" data-user-id="${M.userId}" data-name="${g(M.name)}">
                             Remove
                           </button>
                         `:""}
@@ -4942,7 +4951,7 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
               </div>
             </div>
 
-            ${(()=>{const z=t?._id||t?.id,_=p.createdBy&&p.createdBy.userId&&String(p.createdBy.userId)===String(z),re=d==="superadmin"||t?.role==="superadmin";return _||re?`
+            ${(()=>{const M=t?._id||t?.id,_=p.createdBy&&p.createdBy.userId&&String(p.createdBy.userId)===String(M),re=d==="superadmin"||t?.role==="superadmin";return _||re?`
                 <!-- Delete Group Option in Modal (Creator only) -->
                 <div class="bonding-danger-zone">
                   <div class="danger-zone-text">
@@ -4968,9 +4977,9 @@ In Brave or Chrome, click the lock or shield icon on the left of the address bar
           </div>
         </div>
       </div>
-    `,o.querySelector(".bonding-modal-close").onclick=()=>{o.innerHTML=""};const x=o.querySelector("#btn-modal-delete-group");x&&(x.onclick=()=>{o.innerHTML="",y()});const c=o.querySelector("#btn-modal-leave-group");c&&(c.onclick=()=>{o.innerHTML="",N()}),o.querySelectorAll(".btn-leave-group-action").forEach(z=>{z.onclick=()=>{o.innerHTML="",N()}});const W=o.querySelector("#btn-submit-add-member");W&&(W.onclick=async()=>{const _=o.querySelector("#sel-add-colleague").value;if(!_){$("Please select a colleague to add","warning");return}try{W.disabled=!0,W.textContent="Adding...";const re=await sa(`/bonding/channels/${p._id}/members`,{action:"add",userIds:[_]});$("Colleague added to group! 🎉","success"),p=re.channel,o.innerHTML="",await Ye(p._id),He()}catch(re){$(re.message||"Failed to add member","error"),W.disabled=!1,W.textContent="Add to Group"}}),o.querySelectorAll(".btn-remove-member").forEach(z=>{z.onclick=async()=>{const _=z.dataset.userId,re=z.dataset.name;if(confirm(`Are you sure you want to remove ${re} from this group?`))try{z.disabled=!0;const fe=await sa(`/bonding/channels/${p._id}/members`,{action:"remove",userId:_});$(`${re} removed from group`,"info"),p=fe.channel,o.innerHTML="",await Ye(p._id),He()}catch(fe){$(fe.message||"Failed to remove member","error"),z.disabled=!1}}})}async function N(){if(!p||p.type==="direct")return;const o=p.name;if(confirm(`Are you sure you want to leave the group "${o}"?`))try{await $e(`/bonding/channels/${p._id}/leave`,{}),$(`You left "${o}"`,"info"),f=await Ve("/bonding/channels").catch(()=>[]),p=f.find(e=>e.type==="group")||f[0]||null,pt(),He(),p&&await Ye(p._id)}catch(e){$(e.message||"Failed to leave group","error")}}async function y(){if(!p||p.type==="direct")return;const o=p.name;if(confirm(`Are you sure you want to delete the group "${o}"?
+    `,o.querySelector(".bonding-modal-close").onclick=()=>{o.innerHTML=""};const x=o.querySelector("#btn-modal-delete-group");x&&(x.onclick=()=>{o.innerHTML="",y()});const c=o.querySelector("#btn-modal-leave-group");c&&(c.onclick=()=>{o.innerHTML="",O()}),o.querySelectorAll(".btn-leave-group-action").forEach(M=>{M.onclick=()=>{o.innerHTML="",O()}});const G=o.querySelector("#btn-submit-add-member");G&&(G.onclick=async()=>{const _=o.querySelector("#sel-add-colleague").value;if(!_){$("Please select a colleague to add","warning");return}try{G.disabled=!0,G.textContent="Adding...";const re=await sa(`/bonding/channels/${p._id}/members`,{action:"add",userIds:[_]});$("Colleague added to group! 🎉","success"),p=re.channel,o.innerHTML="",await Ye(p._id),Ge()}catch(re){$(re.message||"Failed to add member","error"),G.disabled=!1,G.textContent="Add to Group"}}),o.querySelectorAll(".btn-remove-member").forEach(M=>{M.onclick=async()=>{const _=M.dataset.userId,re=M.dataset.name;if(confirm(`Are you sure you want to remove ${re} from this group?`))try{M.disabled=!0;const ye=await sa(`/bonding/channels/${p._id}/members`,{action:"remove",userId:_});$(`${re} removed from group`,"info"),p=ye.channel,o.innerHTML="",await Ye(p._id),Ge()}catch(ye){$(ye.message||"Failed to remove member","error"),M.disabled=!1}}})}async function O(){if(!p||p.type==="direct")return;const o=p.name;if(confirm(`Are you sure you want to leave the group "${o}"?`))try{await Ae(`/bonding/channels/${p._id}/leave`,{}),$(`You left "${o}"`,"info"),f=await Ve("/bonding/channels").catch(()=>[]),p=f.find(e=>e.type==="group")||f[0]||null,bt(),Ge(),p&&await Ye(p._id)}catch(e){$(e.message||"Failed to leave group","error")}}async function y(){if(!p||p.type==="direct")return;const o=p.name;if(confirm(`Are you sure you want to delete the group "${o}"?
 
-All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/${p._id}`),$(`Group "${o}" deleted successfully`,"success"),f=await Ve("/bonding/channels").catch(()=>[]),p=f.find(e=>e.type==="group")||f[0]||null,pt(),He(),p&&await Ye(p._id)}catch(e){$(e.message||"Failed to delete group","error")}}function M(){const o=r.querySelector("#bonding-modals-root"),i=g=>g==="employee"||g==="admin"||g==="superadmin",e=D.filter(g=>!g.isSelf&&i(g.role));o.innerHTML=`
+All messages in this lounge will be deleted.`))try{await xt(`/bonding/channels/${p._id}`),$(`Group "${o}" deleted successfully`,"success"),f=await Ve("/bonding/channels").catch(()=>[]),p=f.find(e=>e.type==="group")||f[0]||null,bt(),Ge(),p&&await Ye(p._id)}catch(e){$(e.message||"Failed to delete group","error")}}function q(){const o=r.querySelector("#bonding-modals-root"),i=b=>b==="employee"||b==="admin"||b==="superadmin",e=D.filter(b=>!b.isSelf&&i(b.role));o.innerHTML=`
       <div class="bonding-modal-backdrop">
         <div class="bonding-modal-card">
           <div class="bonding-modal-header">
@@ -4980,12 +4989,12 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
           <div class="bonding-modal-body">
             <p class="bonding-hint-text">Choose any employee or administrator to start a 1-on-1 private conversation.</p>
             <div class="bonding-user-pick-list">
-              ${e.map(g=>`
-                <div class="bonding-user-pick-item" data-user-id="${g._id}" data-name="${u(g.name)}">
-                  <div class="bonding-member-avatar">${g.name.slice(0,1).toUpperCase()}</div>
+              ${e.map(b=>`
+                <div class="bonding-user-pick-item" data-user-id="${b._id}" data-name="${g(b.name)}">
+                  <div class="bonding-member-avatar">${b.name.slice(0,1).toUpperCase()}</div>
                   <div class="bonding-user-pick-info">
-                    <span class="user-pick-name">${u(g.name)}</span>
-                    <span class="user-pick-role">${u(g.role==="superadmin"?"Superadmin":g.role==="admin"?"Admin":"Employee")} · ${u(g.email||"")}</span>
+                    <span class="user-pick-name">${g(b.name)}</span>
+                    <span class="user-pick-role">${g(b.role==="superadmin"?"Superadmin":b.role==="admin"?"Admin":"Employee")} · ${g(b.email||"")}</span>
                   </div>
                   <button class="bonding-btn-primary">Chat Now</button>
                 </div>
@@ -4994,7 +5003,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
           </div>
         </div>
       </div>
-    `,o.querySelector(".bonding-modal-close").onclick=()=>{o.innerHTML=""},o.querySelectorAll(".bonding-user-pick-item").forEach(g=>{g.onclick=async()=>{const x=g.dataset.userId;try{const c=await $e("/bonding/channels",{type:"direct",targetUserId:x});o.innerHTML="",f=await Ve("/bonding/channels"),p=f.find(W=>W._id===c._id)||c,pt(),He(),await Ye(p._id)}catch(c){$(c.message||"Failed to open personal chat","error")}}})}function B(){const o=r.querySelector("#bonding-modals-root"),i=c=>c==="employee"||c==="admin"||c==="superadmin",e=D.filter(c=>!c.isSelf&&i(c.role));o.innerHTML=`
+    `,o.querySelector(".bonding-modal-close").onclick=()=>{o.innerHTML=""},o.querySelectorAll(".bonding-user-pick-item").forEach(b=>{b.onclick=async()=>{const x=b.dataset.userId;try{const c=await Ae("/bonding/channels",{type:"direct",targetUserId:x});o.innerHTML="",f=await Ve("/bonding/channels"),p=f.find(G=>G._id===c._id)||c,bt(),Ge(),await Ye(p._id)}catch(c){$(c.message||"Failed to open personal chat","error")}}})}function N(){const o=r.querySelector("#bonding-modals-root"),i=c=>c==="employee"||c==="admin"||c==="superadmin",e=D.filter(c=>!c.isSelf&&i(c.role));o.innerHTML=`
       <div class="bonding-modal-backdrop">
         <div class="bonding-modal-card">
           <div class="bonding-modal-header">
@@ -5032,7 +5041,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 ${e.map(c=>`
                   <label class="bonding-check-label">
                     <input type="checkbox" class="new-group-member-chk" value="${c._id}" />
-                    <span>${u(c.name)} (${u(c.role==="superadmin"?"Superadmin":c.role==="admin"?"Admin":"Employee")})</span>
+                    <span>${g(c.name)} (${g(c.role==="superadmin"?"Superadmin":c.role==="admin"?"Admin":"Employee")})</span>
                   </label>
                 `).join("")}
               </div>
@@ -5045,24 +5054,24 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
           </div>
         </div>
       </div>
-    `,o.querySelector(".bonding-modal-close").onclick=()=>{o.innerHTML=""},o.querySelector("#btn-cancel-create-grp").onclick=()=>{o.innerHTML=""};let s="👥";const g=o.querySelectorAll(".avatar-opt");g.forEach(c=>{c.onclick=()=>{g.forEach(W=>W.classList.remove("active")),c.classList.add("active"),s=c.textContent.trim()}});const x=o.querySelector("#btn-confirm-create-grp");x.onclick=async()=>{const c=o.querySelector("#new-group-name"),W=o.querySelector("#new-group-desc"),K=c.value.trim();if(!K){$("Please enter a group name","warning"),c.focus();return}const z=o.querySelectorAll(".new-group-member-chk:checked"),_=Array.from(z).map(re=>re.value);try{x.disabled=!0,x.textContent="Creating...";const re=await $e("/bonding/channels",{type:"group",name:K,description:W.value.trim(),avatar:s,memberIds:_});$(`Group "${K}" created! 🎉`,"success"),o.innerHTML="",f=await Ve("/bonding/channels"),p=f.find(fe=>fe._id===re._id)||re,pt(),He(),await Ye(p._id)}catch(re){$(re.message||"Failed to create group","error"),x.disabled=!1,x.textContent="Create Group 🎉"}}}function b(o,i){const e=document.querySelector(".bonding-chat-emoji-palette");if(e){e.remove();return}const s=[{name:"Smileys & Faces",icon:"😀",emojis:["😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","😉","😍","🥰","😘","😋","😎","🤔","🤨","😐","😴","🤯","🥳","🥺"]},{name:"Hands & People",icon:"👍",emojis:["👍","👎","👏","🙌","👐","🤝","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","💪","🫡","🙏","🙋","🙆"]},{name:"Celebration & Work",icon:"🎉",emojis:["🎉","🎊","🔥","✨","💯","🚀","🎯","🏆","🥇","⭐","🌟","💡","📌","💼","📊","📈","⏱️","⏳","✅","❌","⚡"]},{name:"Break & Fun",icon:"☕",emojis:["☕","🍵","🍕","🍔","🍟","🎂","🍰","🍩","🍿","🍺","🍻","🎮","🎲","🎯","🧩","🎵","🏖️","⚽","❤️","💖","💙"]}];let g=0;const x=document.createElement("div");x.className="bonding-chat-emoji-palette";function c(){const z=s[g];x.innerHTML=`
+    `,o.querySelector(".bonding-modal-close").onclick=()=>{o.innerHTML=""},o.querySelector("#btn-cancel-create-grp").onclick=()=>{o.innerHTML=""};let s="👥";const b=o.querySelectorAll(".avatar-opt");b.forEach(c=>{c.onclick=()=>{b.forEach(G=>G.classList.remove("active")),c.classList.add("active"),s=c.textContent.trim()}});const x=o.querySelector("#btn-confirm-create-grp");x.onclick=async()=>{const c=o.querySelector("#new-group-name"),G=o.querySelector("#new-group-desc"),W=c.value.trim();if(!W){$("Please enter a group name","warning"),c.focus();return}const M=o.querySelectorAll(".new-group-member-chk:checked"),_=Array.from(M).map(re=>re.value);try{x.disabled=!0,x.textContent="Creating...";const re=await Ae("/bonding/channels",{type:"group",name:W,description:G.value.trim(),avatar:s,memberIds:_});$(`Group "${W}" created! 🎉`,"success"),o.innerHTML="",f=await Ve("/bonding/channels"),p=f.find(ye=>ye._id===re._id)||re,bt(),Ge(),await Ye(p._id)}catch(re){$(re.message||"Failed to create group","error"),x.disabled=!1,x.textContent="Create Group 🎉"}}}function u(o,i){const e=document.querySelector(".bonding-chat-emoji-palette");if(e){e.remove();return}const s=[{name:"Smileys & Faces",icon:"😀",emojis:["😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","😉","😍","🥰","😘","😋","😎","🤔","🤨","😐","😴","🤯","🥳","🥺"]},{name:"Hands & People",icon:"👍",emojis:["👍","👎","👏","🙌","👐","🤝","✌️","🤞","🤟","🤘","🤙","👈","👉","👆","👇","💪","🫡","🙏","🙋","🙆"]},{name:"Celebration & Work",icon:"🎉",emojis:["🎉","🎊","🔥","✨","💯","🚀","🎯","🏆","🥇","⭐","🌟","💡","📌","💼","📊","📈","⏱️","⏳","✅","❌","⚡"]},{name:"Break & Fun",icon:"☕",emojis:["☕","🍵","🍕","🍔","🍟","🎂","🍰","🍩","🍿","🍺","🍻","🎮","🎲","🎯","🧩","🎵","🏖️","⚽","❤️","💖","💙"]}];let b=0;const x=document.createElement("div");x.className="bonding-chat-emoji-palette";function c(){const M=s[b];x.innerHTML=`
         <div class="emoji-palette-tabs">
           ${s.map((_,re)=>`
-            <button class="emoji-tab-btn ${re===g?"active":""}" data-cat-idx="${re}" title="${_.name}">
+            <button class="emoji-tab-btn ${re===b?"active":""}" data-cat-idx="${re}" title="${_.name}">
               ${_.icon}
             </button>
           `).join("")}
         </div>
         <div class="emoji-palette-header">
-          <span>${z.name}</span>
+          <span>${M.name}</span>
           <button class="emoji-palette-close" type="button">&times;</button>
         </div>
         <div class="emoji-palette-grid">
-          ${z.emojis.map(_=>`
+          ${M.emojis.map(_=>`
             <button class="chat-emoji-cell" data-e="${_}" type="button">${_}</button>
           `).join("")}
         </div>
-      `,x.querySelectorAll(".emoji-tab-btn").forEach(_=>{_.onclick=re=>{re.stopPropagation(),g=Number(_.dataset.catIdx),c()}}),x.querySelector(".emoji-palette-close").onclick=_=>{_.stopPropagation(),x.remove()},x.querySelectorAll(".chat-emoji-cell").forEach(_=>{_.onclick=re=>{re.stopPropagation(),i(_.dataset.e),x.remove()}})}c();const W=o.getBoundingClientRect();x.style.position="fixed",x.style.bottom=`${window.innerHeight-W.top+8}px`,x.style.left=`${Math.max(12,Math.min(window.innerWidth-300,W.left-40))}px`,document.body.appendChild(x);const K=z=>{!x.contains(z.target)&&z.target!==o&&!o.contains(z.target)&&(x.remove(),document.removeEventListener("click",K))};setTimeout(()=>document.addEventListener("click",K),10)}function j(o,i){const e=document.querySelector(".bonding-emoji-popup");e&&e.remove();const s=["👍","❤️","🔥","😂","🎉","👏","🎯","✨","🙌","💯","🚀","💡"],g=document.createElement("div");g.className="bonding-emoji-popup",g.innerHTML=s.map(W=>`<button class="emoji-opt-btn" data-e="${W}">${W}</button>`).join("");const x=o.getBoundingClientRect();g.style.top=`${x.bottom+window.scrollY+6}px`,g.style.left=`${x.left+window.scrollX}px`,document.body.appendChild(g),g.querySelectorAll(".emoji-opt-btn").forEach(W=>{W.onclick=K=>{K.stopPropagation(),i(W.dataset.e),g.remove()}});const c=W=>{g.contains(W.target)||(g.remove(),document.removeEventListener("click",c))};setTimeout(()=>document.addEventListener("click",c),10)}function C(o){if(!o)return"";try{return new Date(o).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}catch{return""}}}function vn(){const r=document.getElementById("ci360-bonding-styles");r&&r.remove();const a=document.createElement("style");a.id="ci360-bonding-styles",a.textContent=`
+      `,x.querySelectorAll(".emoji-tab-btn").forEach(_=>{_.onclick=re=>{re.stopPropagation(),b=Number(_.dataset.catIdx),c()}}),x.querySelector(".emoji-palette-close").onclick=_=>{_.stopPropagation(),x.remove()},x.querySelectorAll(".chat-emoji-cell").forEach(_=>{_.onclick=re=>{re.stopPropagation(),i(_.dataset.e),x.remove()}})}c();const G=o.getBoundingClientRect();x.style.position="fixed",x.style.bottom=`${window.innerHeight-G.top+8}px`,x.style.left=`${Math.max(12,Math.min(window.innerWidth-300,G.left-40))}px`,document.body.appendChild(x);const W=M=>{!x.contains(M.target)&&M.target!==o&&!o.contains(M.target)&&(x.remove(),document.removeEventListener("click",W))};setTimeout(()=>document.addEventListener("click",W),10)}function B(o,i){const e=document.querySelector(".bonding-emoji-popup");e&&e.remove();const s=["👍","❤️","🔥","😂","🎉","👏","🎯","✨","🙌","💯","🚀","💡"],b=document.createElement("div");b.className="bonding-emoji-popup",b.innerHTML=s.map(G=>`<button class="emoji-opt-btn" data-e="${G}">${G}</button>`).join("");const x=o.getBoundingClientRect();b.style.top=`${x.bottom+window.scrollY+6}px`,b.style.left=`${x.left+window.scrollX}px`,document.body.appendChild(b),b.querySelectorAll(".emoji-opt-btn").forEach(G=>{G.onclick=W=>{W.stopPropagation(),i(G.dataset.e),b.remove()}});const c=G=>{b.contains(G.target)||(b.remove(),document.removeEventListener("click",c))};setTimeout(()=>document.addEventListener("click",c),10)}function C(o){if(!o)return"";try{return new Date(o).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}catch{return""}}}function vn(){const r=document.getElementById("ci360-bonding-styles");r&&r.remove();const a=document.createElement("style");a.id="ci360-bonding-styles",a.textContent=`
     /* Root Wrap */
     .bonding-wrap {
       display: flex;
@@ -9754,11 +9763,11 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
       .scribble-chat-col { max-height: 220px; }
     }
 
-    `,document.head.appendChild(a)}function Fa(r){if(!r)return"";const a=u(r),t=/(https?:\/\/[^\s<]+[^<.,:;"')\]\s])/g;return a.replace(t,d=>`<a href="${d}" target="_blank" rel="noopener noreferrer" class="ci-360-inline-link">${d} ↗</a>`)}const va=[{key:"To Do",label:"To Do",badgeClass:"todo"},{key:"Content",label:"Content",badgeClass:"content"},{key:"Design",label:"Design",badgeClass:"design"},{key:"Under Review",label:"Under Review",badgeClass:"review"},{key:"Ready to Leave",label:"Ready to Leave",badgeClass:"ready"}],Ht=[{key:"Task",label:"Task",icon:"📝",slug:"task"},{key:"Bug",label:"Bug",icon:"🐛",slug:"bug"},{key:"Feature",label:"Feature",icon:"✨",slug:"feature"},{key:"Internal",label:"Internal",icon:"🏢",slug:"internal"},{key:"Infrastructure",label:"Infrastructure",icon:"⚙️",slug:"infrastructure"},{key:"Client Request",label:"Client Request",icon:"💼",slug:"client-request"},{key:"General",label:"General",icon:"📌",slug:"general"}],ea=[{key:"Critical",label:"Critical",icon:"🔴 ⬆⬆",color:"#ef4444"},{key:"High",label:"High",icon:"🟠 ⬆",color:"#f97316"},{key:"Medium",label:"Medium",icon:"🟡 〓",color:"#eab308"},{key:"Low",label:"Low",icon:"🟢 ⬇",color:"#22c55e"}];async function Sn(r,a={}){const{userRole:t="employee",currentUser:d=null,initialTicketId:k=null}=a,f=t==="superadmin"||t==="admin";if(t==="client"||d&&d.role==="client"){r.innerHTML=`
+    `,document.head.appendChild(a)}function Fa(r){if(!r)return"";const a=g(r),t=/(https?:\/\/[^\s<]+[^<.,:;"')\]\s])/g;return a.replace(t,d=>`<a href="${d}" target="_blank" rel="noopener noreferrer" class="ci-360-inline-link">${d} ↗</a>`)}const va=[{key:"To Do",label:"To Do",badgeClass:"todo"},{key:"Content",label:"Content",badgeClass:"content"},{key:"Design",label:"Design",badgeClass:"design"},{key:"Under Review",label:"Under Review",badgeClass:"review"},{key:"Ready to Leave",label:"Ready to Leave",badgeClass:"ready"}],Wt=[{key:"Task",label:"Task",icon:"📝",slug:"task"},{key:"Bug",label:"Bug",icon:"🐛",slug:"bug"},{key:"Feature",label:"Feature",icon:"✨",slug:"feature"},{key:"Internal",label:"Internal",icon:"🏢",slug:"internal"},{key:"Infrastructure",label:"Infrastructure",icon:"⚙️",slug:"infrastructure"},{key:"Client Request",label:"Client Request",icon:"💼",slug:"client-request"},{key:"General",label:"General",icon:"📌",slug:"general"}],ea=[{key:"Critical",label:"Critical",icon:"🔴 ⬆⬆",color:"#ef4444"},{key:"High",label:"High",icon:"🟠 ⬆",color:"#f97316"},{key:"Medium",label:"Medium",icon:"🟡 〓",color:"#eab308"},{key:"Low",label:"Low",icon:"🟢 ⬇",color:"#22c55e"}];async function $n(r,a={}){const{userRole:t="employee",currentUser:d=null,initialTicketId:k=null}=a,f=t==="superadmin"||t==="admin";if(t==="client"||d&&d.role==="client"){r.innerHTML=`
       <div style="padding:40px;text-align:center;color:#ef4444;font-size:16px;font-weight:700;">
         ⛔ Access Denied: Support Tickets are internal to company staff only.
       </div>
-    `;return}let p=[],D={},l=[],J=[],q={search:"",status:"all",priority:"all",category:"all",assigneeId:"all",reporterId:"all",scope:"all",jobId:a.initialJobId||"all",myIssuesOnly:!1},O=null,Y="comments",te=!1;r.innerHTML=`
+    `;return}let p=[],D={},l=[],Q=[],R={search:"",status:"all",priority:"all",category:"all",assigneeId:"all",reporterId:"all",scope:"all",jobId:a.initialJobId||"all",myIssuesOnly:!1},U=null,J="comments",ae=!1;r.innerHTML=`
     <div class="ci-360-module-wrap">
       <!-- Top Header Toolbar -->
       <div class="ci-360-header-bar">
@@ -9809,7 +9818,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
 
           <select id="ci-360-filter-category" class="ci-360-filter-select">
             <option value="all">Category: All</option>
-            ${Ht.map(v=>`<option value="${v.key}">${v.icon} ${v.label}</option>`).join("")}
+            ${Wt.map(v=>`<option value="${v.key}">${v.icon} ${v.label}</option>`).join("")}
           </select>
 
           <select id="ci-360-filter-job" class="ci-360-filter-select">
@@ -9839,28 +9848,28 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
       <!-- Modal Injection Root -->
       <div id="ci-360-modals-root"></div>
     </div>
-  `,await Promise.all([vt(),ct(),Ct(),qt()]),At(),It(),Ye(),He(),k&&Dt(k);const oe=setInterval(()=>{if(!document.contains(r)){clearInterval(oe);return}!(r.querySelector(".dragging")||r.querySelector("input:focus")||r.querySelector("textarea:focus"))&&!O&&Ce()},12e3),Me=()=>{document.contains(r)&&!O&&Ce()};window.addEventListener("focus",Me);async function ct(){try{const v=new URLSearchParams;q.search&&v.set("search",q.search),q.priority!=="all"&&v.set("priority",q.priority),q.category!=="all"&&v.set("category",q.category),q.assigneeId!=="all"&&v.set("assigneeId",q.assigneeId),q.jobId&&q.jobId!=="all"&&v.set("jobId",q.jobId),q.reporterId&&q.reporterId!=="all"&&v.set("reporterId",q.reporterId),q.scope==="created"&&v.set("reporterId",d?._id||d?.id),q.scope==="assigned"&&v.set("assigneeId",d?._id||d?.id),q.myIssuesOnly&&v.set("myIssuesOnly","true");const E=await Ve("/tickets?"+v.toString());p=Array.isArray(E)?E:[]}catch(v){$(v.message||"Failed to load tickets",!0),p=[]}}async function vt(){try{D=await Ve("/tickets/stats")}catch(v){console.warn("Could not fetch ticket stats:",v)}}async function Ct(){try{let v;try{v=await Ve("/tickets/staff")}catch{v=await Ve("/users")}l=(v||[]).filter(E=>E.active!==!1&&E.role!=="client")}catch(v){console.warn("Could not fetch employees:",v),l=[]}}async function qt(){try{const v=await Ve("/jobs?limit=250");J=Array.isArray(v)?v:v?.jobs||[]}catch(v){console.warn("Could not fetch jobs:",v)}}function At(){const v=r.querySelector("#ci-360-stats-root");v&&(v.innerHTML=`
-      <div class="ci-360-stat-card ${q.status==="all"&&!q.myIssuesOnly?"active":""}" data-stat-filter="all">
+  `,await Promise.all([kt(),gt(),At(),Nt()]),It(),Dt(),Ye(),Ge(),k&&_t(k);const oe=setInterval(()=>{if(!document.contains(r)){clearInterval(oe);return}!(r.querySelector(".dragging")||r.querySelector("input:focus")||r.querySelector("textarea:focus"))&&!U&&Ie()},12e3),qe=()=>{document.contains(r)&&!U&&Ie()};window.addEventListener("focus",qe);async function gt(){try{const v=new URLSearchParams;R.search&&v.set("search",R.search),R.priority!=="all"&&v.set("priority",R.priority),R.category!=="all"&&v.set("category",R.category),R.assigneeId!=="all"&&v.set("assigneeId",R.assigneeId),R.jobId&&R.jobId!=="all"&&v.set("jobId",R.jobId),R.reporterId&&R.reporterId!=="all"&&v.set("reporterId",R.reporterId),R.scope==="created"&&v.set("reporterId",d?._id||d?.id),R.scope==="assigned"&&v.set("assigneeId",d?._id||d?.id),R.myIssuesOnly&&v.set("myIssuesOnly","true");const E=await Ve("/tickets?"+v.toString());p=Array.isArray(E)?E:[]}catch(v){$(v.message||"Failed to load tickets",!0),p=[]}}async function kt(){try{D=await Ve("/tickets/stats")}catch(v){console.warn("Could not fetch ticket stats:",v)}}async function At(){try{let v;try{v=await Ve("/tickets/staff")}catch{v=await Ve("/users")}l=(v||[]).filter(E=>E.active!==!1&&E.role!=="client")}catch(v){console.warn("Could not fetch employees:",v),l=[]}}async function Nt(){try{const v=await Ve("/jobs?limit=250");Q=Array.isArray(v)?v:v?.jobs||[]}catch(v){console.warn("Could not fetch jobs:",v)}}function It(){const v=r.querySelector("#ci-360-stats-root");v&&(v.innerHTML=`
+      <div class="ci-360-stat-card ${R.status==="all"&&!R.myIssuesOnly?"active":""}" data-stat-filter="all">
         <span class="ci-360-stat-val">${D.total||0}</span>
         <span class="ci-360-stat-lbl">Total Tickets</span>
       </div>
-      <div class="ci-360-stat-card ${q.status==="To Do"?"active":""}" data-stat-filter="To Do">
+      <div class="ci-360-stat-card ${R.status==="To Do"?"active":""}" data-stat-filter="To Do">
         <span class="ci-360-stat-val">${D.toDo||0}</span>
         <span class="ci-360-stat-lbl">To Do</span>
       </div>
-      <div class="ci-360-stat-card content ${q.status==="Content"?"active":""}" data-stat-filter="Content">
+      <div class="ci-360-stat-card content ${R.status==="Content"?"active":""}" data-stat-filter="Content">
         <span class="ci-360-stat-val">${D.content??(D.inProgress||0)}</span>
         <span class="ci-360-stat-lbl">Content</span>
       </div>
-      <div class="ci-360-stat-card design ${q.status==="Design"?"active":""}" data-stat-filter="Design">
+      <div class="ci-360-stat-card design ${R.status==="Design"?"active":""}" data-stat-filter="Design">
         <span class="ci-360-stat-val">${D.design||0}</span>
         <span class="ci-360-stat-lbl">Design</span>
       </div>
-      <div class="ci-360-stat-card review ${q.status==="Under Review"?"active":""}" data-stat-filter="Under Review">
+      <div class="ci-360-stat-card review ${R.status==="Under Review"?"active":""}" data-stat-filter="Under Review">
         <span class="ci-360-stat-val">${D.underReview||0}</span>
         <span class="ci-360-stat-lbl">Under Review</span>
       </div>
-      <div class="ci-360-stat-card ready ${q.status==="Ready to Leave"?"active":""}" data-stat-filter="Ready to Leave">
+      <div class="ci-360-stat-card ready ${R.status==="Ready to Leave"?"active":""}" data-stat-filter="Ready to Leave">
         <span class="ci-360-stat-val">${D.readyToLeave??(D.resolved||D.closed||0)}</span>
         <span class="ci-360-stat-lbl">Ready to Leave</span>
       </div>
@@ -9872,47 +9881,47 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
         <span class="ci-360-stat-val">${D.overdue||0}</span>
         <span class="ci-360-stat-lbl">Overdue ⚠️</span>
       </div>
-    `,v.querySelectorAll(".ci-360-stat-card").forEach(E=>{E.onclick=async()=>{const ne=E.dataset.statFilter;ne==="all"?(q.status="all",q.priority="all"):ne==="critical"?(q.priority="Critical",q.status="all"):(q.status=ne,q.priority="all"),await Ce()}}))}function Ye(){const v=r.querySelector("#ci-360-filter-assignee");v&&(v.innerHTML=`
+    `,v.querySelectorAll(".ci-360-stat-card").forEach(E=>{E.onclick=async()=>{const ie=E.dataset.statFilter;ie==="all"?(R.status="all",R.priority="all"):ie==="critical"?(R.priority="Critical",R.status="all"):(R.status=ie,R.priority="all"),await Ie()}}))}function Ye(){const v=r.querySelector("#ci-360-filter-assignee");v&&(v.innerHTML=`
         <option value="all">Assignee: All</option>
         <option value="unassigned">Unassigned</option>
-        ${l.map(ne=>`
-          <option value="${ne._id}" ${q.assigneeId===ne._id.toString()?"selected":""}>
-            ${u(ne.name)} (${u(ne.role)})
+        ${l.map(ie=>`
+          <option value="${ie._id}" ${R.assigneeId===ie._id.toString()?"selected":""}>
+            ${g(ie.name)} (${g(ie.role)})
           </option>
         `).join("")}
       `);const E=r.querySelector("#ci-360-filter-job");E&&(E.innerHTML=`
         <option value="all">Linked Job: All</option>
-        ${J.map(ne=>`
-          <option value="${ne._id}" ${q.jobId===ne._id.toString()?"selected":""}>
-            📁 ${u(ne.title||"Untitled Job")}
+        ${Q.map(ie=>`
+          <option value="${ie._id}" ${R.jobId===ie._id.toString()?"selected":""}>
+            📁 ${g(ie.title||"Untitled Job")}
           </option>
         `).join("")}
-      `)}function It(){const v=r.querySelector("#ci-360-board-columns-root");if(!v)return;const E={};va.forEach(ne=>{E[ne.key]=[]}),p.forEach(ne=>{let n=ne.status||"To Do";n==="In Progress"?n="Content":n==="Resolved"?n="Under Review":n==="Closed"&&(n="Ready to Leave"),E[n]||(E[n]=[]),E[n].push(ne)}),v.innerHTML=va.map(ne=>{const n=E[ne.key]||[];return`
-        <div class="ci-360-board-column" data-status="${ne.key}">
+      `)}function Dt(){const v=r.querySelector("#ci-360-board-columns-root");if(!v)return;const E={};va.forEach(ie=>{E[ie.key]=[]}),p.forEach(ie=>{let n=ie.status||"To Do";n==="In Progress"?n="Content":n==="Resolved"?n="Under Review":n==="Closed"&&(n="Ready to Leave"),E[n]||(E[n]=[]),E[n].push(ie)}),v.innerHTML=va.map(ie=>{const n=E[ie.key]||[];return`
+        <div class="ci-360-board-column" data-status="${ie.key}">
           <div class="ci-360-column-header">
             <div class="ci-360-col-title-wrap">
-              <span class="ci-360-col-title">${u(ne.label)}</span>
+              <span class="ci-360-col-title">${g(ie.label)}</span>
               <span class="ci-360-col-badge">${n.length}</span>
             </div>
           </div>
-          <div class="ci-360-cards-list" data-column-status="${ne.key}">
+          <div class="ci-360-cards-list" data-column-status="${ie.key}">
             ${n.length===0?`
               <div style="padding:18px 6px;text-align:center;color:#475569;font-size:11px;font-style:italic;">
                 No tickets
               </div>
-            `:n.map(h=>Bt(h)).join("")}
+            `:n.map(h=>Ot(h)).join("")}
           </div>
         </div>
-      `}).join(""),pt(),Ft()}function Bt(v){const E=Ht.find(B=>B.key===v.category)||Ht[0],ne=ea.find(B=>B.key===v.priority)||ea[2],n=v.dueDate&&new Date(v.dueDate)<new Date&&v.status!=="Ready to Leave"&&v.status!=="Closed",h=(v.subtasks||[]).filter(B=>B.completed).length,w=(v.subtasks||[]).length,S=Array.isArray(v.assignees)&&v.assignees.length>0?v.assignees:v.assignee&&v.assignee.userId?[v.assignee]:[],A=d?._id||d?.id,L=v.reporter&&v.reporter.userId&&String(v.reporter.userId)===String(A)||v.userId&&String(v.userId)===String(A),N=t==="superadmin"||d?.role==="superadmin",y=L||N;let M="";if(S.length===0)M='<div class="ci-360-avatar unassigned" title="Unassigned">?</div>';else{const B=S.slice(0,3),b=S.length-3;M=`
+      `}).join(""),bt(),Pt()}function Ot(v){const E=Wt.find(N=>N.key===v.category)||Wt[0],ie=ea.find(N=>N.key===v.priority)||ea[2],n=v.dueDate&&new Date(v.dueDate)<new Date&&v.status!=="Ready to Leave"&&v.status!=="Closed",h=(v.subtasks||[]).filter(N=>N.completed).length,w=(v.subtasks||[]).length,S=Array.isArray(v.assignees)&&v.assignees.length>0?v.assignees:v.assignee&&v.assignee.userId?[v.assignee]:[],A=d?._id||d?.id,j=v.reporter&&v.reporter.userId&&String(v.reporter.userId)===String(A)||v.userId&&String(v.userId)===String(A),O=t==="superadmin"||d?.role==="superadmin",y=j||O;let q="";if(S.length===0)q='<div class="ci-360-avatar unassigned" title="Unassigned">?</div>';else{const N=S.slice(0,3),u=S.length-3;q=`
         <div class="ci-360-avatar-group">
-          ${B.map(j=>`
-            <div class="ci-360-avatar" title="Assignee: ${u(j.name||"Member")} (${u(j.role||"")})">
-              ${(j.avatar||j.name?.slice(0,1)||"U").toUpperCase()}
+          ${N.map(B=>`
+            <div class="ci-360-avatar" title="Assignee: ${g(B.name||"Member")} (${g(B.role||"")})">
+              ${(B.avatar||B.name?.slice(0,1)||"U").toUpperCase()}
             </div>
           `).join("")}
-          ${b>0?`
-            <div class="ci-360-avatar extra-count" title="${b} more assignees: ${u(S.slice(3).map(j=>j.name).join(", "))}">
-              +${b}
+          ${u>0?`
+            <div class="ci-360-avatar extra-count" title="${u} more assignees: ${g(S.slice(3).map(B=>B.name).join(", "))}">
+              +${u}
             </div>
           `:""}
         </div>
@@ -9923,7 +9932,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
             <span class="ci-360-category-pill ${E.slug}">
               ${E.icon} ${E.label}
             </span>
-            ${L?`
+            ${j?`
               <span class="ci-360-reporter-tag" title="You created this ticket">
                 ✍️ By You
               </span>
@@ -9936,34 +9945,34 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
             `:""}
           </div>
           ${y?`
-            <button type="button" class="ci-360-card-quick-del btn-delete-card-ticket" data-ticket-id="${v._id}" data-ticket-num="${u(v.ticketId)}" title="Delete Ticket (${N?"Superadmin":"Creator"})">
+            <button type="button" class="ci-360-card-quick-del btn-delete-card-ticket" data-ticket-id="${v._id}" data-ticket-num="${g(v.ticketId)}" title="Delete Ticket (${O?"Superadmin":"Creator"})">
               🗑️
             </button>
           `:""}
         </div>
 
-        <div class="ci-360-card-title" title="${u(v.title)}">
-          ${u(v.title)}
+        <div class="ci-360-card-title" title="${g(v.title)}">
+          ${g(v.title)}
         </div>
 
         ${v.jobTitle||v.jobId&&v.jobId.title?`
-          <div class="ci-360-card-job-link" title="Linked Internal Job: ${u(v.jobTitle||v.jobId.title)}">
-            📁 ${u(v.jobTitle||v.jobId.title)}
+          <div class="ci-360-card-job-link" title="Linked Internal Job: ${g(v.jobTitle||v.jobId.title)}">
+            📁 ${g(v.jobTitle||v.jobId.title)}
           </div>
         `:""}
 
         ${v.linkUrl||v.links&&v.links.length>0?`
           <div style="margin: 4px 0 2px 0;">
-            <a href="${u(v.linkUrl||v.links[0]?.url)}" target="_blank" rel="noopener noreferrer" class="ci-360-card-link-badge" onclick="event.stopPropagation();" title="Open URL: ${u(v.linkUrl||v.links[0]?.url)}">
-              🔗 ${v.links&&v.links[0]?.title?u(v.links[0].title):"External Link"} ↗
+            <a href="${g(v.linkUrl||v.links[0]?.url)}" target="_blank" rel="noopener noreferrer" class="ci-360-card-link-badge" onclick="event.stopPropagation();" title="Open URL: ${g(v.linkUrl||v.links[0]?.url)}">
+              🔗 ${v.links&&v.links[0]?.title?g(v.links[0].title):"External Link"} ↗
             </a>
           </div>
         `:""}
 
         <div class="ci-360-card-bottom">
           <div class="ci-360-card-id-row">
-            <span class="ci-360-pri-icon" title="Priority: ${ne.label}">${ne.icon}</span>
-            <span class="ci-360-ticket-id">${u(v.ticketId)}</span>
+            <span class="ci-360-pri-icon" title="Priority: ${ie.label}">${ie.icon}</span>
+            <span class="ci-360-ticket-id">${g(v.ticketId)}</span>
           </div>
 
           <div class="ci-360-card-assignee-row">
@@ -9972,24 +9981,24 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 ☑ ${h}/${w}
               </span>
             `:""}
-            ${M}
+            ${q}
           </div>
         </div>
       </div>
-    `}function pt(){const v=r.querySelectorAll(".ci-360-card"),E=r.querySelectorAll(".ci-360-board-column");v.forEach(ne=>{ne.ondragstart=n=>{n.dataTransfer.setData("text/plain",ne.dataset.ticketId),ne.classList.add("dragging")},ne.ondragend=()=>{ne.classList.remove("dragging")}}),E.forEach(ne=>{ne.ondragover=n=>{n.preventDefault(),ne.classList.add("drag-over")},ne.ondragleave=()=>{ne.classList.remove("drag-over")},ne.ondrop=async n=>{n.preventDefault(),ne.classList.remove("drag-over");const h=n.dataTransfer.getData("text/plain"),w=ne.dataset.status;if(!h||!w)return;const S=p.find(y=>y._id.toString()===h);if(!S||S.status===w)return;const A=S.status,L=S.assignees?[...S.assignees]:[],N=S.assignee?{...S.assignee}:null;if(S.status=w,w==="Under Review"){const y={name:"John",role:"Staff",email:"john@ci360.local",avatar:"J"};S.assignee=y,S.assignees=[y]}It();try{const y=await ft(`/tickets/${h}/status`,{status:w}),M=w==="Under Review"?`Moved ${y.ticketId} to Under Review (Default assigned to John)`:`Moved ${y.ticketId} to ${w}`;$(M,!1),await Ce()}catch(y){$(y.message||"Status update failed",!0),S.status=A,S.assignees=L,S.assignee=N,await Ce()}}})}function Ft(){r.querySelectorAll(".btn-delete-card-ticket").forEach(v=>{v.onclick=async E=>{E.stopPropagation(),E.preventDefault();const ne=v.dataset.ticketId,n=v.dataset.ticketNum||"ticket";if(confirm(`Are you sure you want to permanently delete ticket ${n}?`)){v.disabled=!0;try{await ht(`/tickets/${ne}`),$(`Ticket ${n} deleted`,!1),await Ce()}catch(h){$(h.message||"Failed to delete ticket",!0),v.disabled=!1}}}}),r.querySelectorAll(".ci-360-card").forEach(v=>{v.onclick=E=>{if(E.target.tagName==="A"||E.target.closest(".btn-delete-card-ticket"))return;const ne=v.dataset.ticketId;Dt(ne)}})}function He(){const v=r.querySelector("#btn-ci-360-refresh");v&&(v.onclick=async()=>{await Ce(),$("Board updated",!1)});const E=r.querySelector("#btn-ci-360-create-ticket");E&&(E.onclick=()=>{_t()});const ne=r.querySelector("#ci-360-search-input");let n=null;ne&&(ne.oninput=j=>{clearTimeout(n),n=setTimeout(async()=>{q.search=j.target.value.trim(),Ge(),await Ce()},300)});const h=r.querySelector("#ci-360-filter-priority");h&&(h.onchange=async j=>{q.priority=j.target.value,Ge(),await Ce()});const w=r.querySelector("#ci-360-filter-category");w&&(w.onchange=async j=>{q.category=j.target.value,Ge(),await Ce()});const S=r.querySelector("#ci-360-filter-job");S&&(S.onchange=async j=>{q.jobId=j.target.value,Ge(),await Ce()});const A=r.querySelector("#ci-360-filter-assignee");A&&(A.onchange=async j=>{q.assigneeId=j.target.value,Ge(),await Ce()});const L=r.querySelector("#ci-360-pill-my-issues");L&&(L.onclick=async()=>{q.myIssuesOnly=!q.myIssuesOnly,L.classList.toggle("active",q.myIssuesOnly),Ge(),await Ce()});const N=r.querySelector("#ci-360-pill-scope-all"),y=r.querySelector("#ci-360-pill-scope-assigned"),M=r.querySelector("#ci-360-pill-scope-created"),B=async j=>{q.scope=j,N&&N.classList.toggle("active",j==="all"),y&&y.classList.toggle("active",j==="assigned"),M&&M.classList.toggle("active",j==="created"),Ge(),await Ce()};N&&(N.onclick=()=>B("all")),y&&(y.onclick=()=>B("assigned")),M&&(M.onclick=()=>B("created"));const b=r.querySelector("#ci-360-clear-filters");b&&(b.onclick=async()=>{q={search:"",status:"all",priority:"all",category:"all",assigneeId:"all",reporterId:"all",scope:"all",jobId:"all",myIssuesOnly:!1},ne&&(ne.value=""),h&&(h.value="all"),w&&(w.value="all");const j=r.querySelector("#ci-360-filter-job");j&&(j.value="all"),A&&(A.value="all"),L&&L.classList.remove("active"),N&&N.classList.add("active"),y&&y.classList.remove("active"),M&&M.classList.remove("active"),Ge(),await Ce()})}function Ge(){const v=r.querySelector("#ci-360-clear-filters");if(!v)return;const E=q.search||q.priority!=="all"||q.category!=="all"||q.jobId&&q.jobId!=="all"||q.assigneeId!=="all"||q.myIssuesOnly||q.scope&&q.scope!=="all";v.style.display=E?"inline":"none"}async function Ce(){await ct(),It()}async function Dt(v){const E=r.querySelector("#ci-360-modals-root");if(E){E.innerHTML=`
+    `}function bt(){const v=r.querySelectorAll(".ci-360-card"),E=r.querySelectorAll(".ci-360-board-column");v.forEach(ie=>{ie.ondragstart=n=>{n.dataTransfer.setData("text/plain",ie.dataset.ticketId),ie.classList.add("dragging")},ie.ondragend=()=>{ie.classList.remove("dragging")}}),E.forEach(ie=>{ie.ondragover=n=>{n.preventDefault(),ie.classList.add("drag-over")},ie.ondragleave=()=>{ie.classList.remove("drag-over")},ie.ondrop=async n=>{n.preventDefault(),ie.classList.remove("drag-over");const h=n.dataTransfer.getData("text/plain"),w=ie.dataset.status;if(!h||!w)return;const S=p.find(y=>y._id.toString()===h);if(!S||S.status===w)return;const A=S.status,j=S.assignees?[...S.assignees]:[],O=S.assignee?{...S.assignee}:null;if(S.status=w,w==="Under Review"){const y={name:"John",role:"Staff",email:"john@ci360.local",avatar:"J"};S.assignee=y,S.assignees=[y]}Dt();try{const y=await ht(`/tickets/${h}/status`,{status:w}),q=w==="Under Review"?`Moved ${y.ticketId} to Under Review (Default assigned to John)`:`Moved ${y.ticketId} to ${w}`;$(q,!1),await Ie()}catch(y){$(y.message||"Status update failed",!0),S.status=A,S.assignees=j,S.assignee=O,await Ie()}}})}function Pt(){r.querySelectorAll(".btn-delete-card-ticket").forEach(v=>{v.onclick=async E=>{E.stopPropagation(),E.preventDefault();const ie=v.dataset.ticketId,n=v.dataset.ticketNum||"ticket";if(confirm(`Are you sure you want to permanently delete ticket ${n}?`)){v.disabled=!0;try{await xt(`/tickets/${ie}`),$(`Ticket ${n} deleted`,!1),await Ie()}catch(h){$(h.message||"Failed to delete ticket",!0),v.disabled=!1}}}}),r.querySelectorAll(".ci-360-card").forEach(v=>{v.onclick=E=>{if(E.target.tagName==="A"||E.target.closest(".btn-delete-card-ticket"))return;const ie=v.dataset.ticketId;_t(ie)}})}function Ge(){const v=r.querySelector("#btn-ci-360-refresh");v&&(v.onclick=async()=>{await Ie(),$("Board updated",!1)});const E=r.querySelector("#btn-ci-360-create-ticket");E&&(E.onclick=()=>{Et()});const ie=r.querySelector("#ci-360-search-input");let n=null;ie&&(ie.oninput=B=>{clearTimeout(n),n=setTimeout(async()=>{R.search=B.target.value.trim(),We(),await Ie()},300)});const h=r.querySelector("#ci-360-filter-priority");h&&(h.onchange=async B=>{R.priority=B.target.value,We(),await Ie()});const w=r.querySelector("#ci-360-filter-category");w&&(w.onchange=async B=>{R.category=B.target.value,We(),await Ie()});const S=r.querySelector("#ci-360-filter-job");S&&(S.onchange=async B=>{R.jobId=B.target.value,We(),await Ie()});const A=r.querySelector("#ci-360-filter-assignee");A&&(A.onchange=async B=>{R.assigneeId=B.target.value,We(),await Ie()});const j=r.querySelector("#ci-360-pill-my-issues");j&&(j.onclick=async()=>{R.myIssuesOnly=!R.myIssuesOnly,j.classList.toggle("active",R.myIssuesOnly),We(),await Ie()});const O=r.querySelector("#ci-360-pill-scope-all"),y=r.querySelector("#ci-360-pill-scope-assigned"),q=r.querySelector("#ci-360-pill-scope-created"),N=async B=>{R.scope=B,O&&O.classList.toggle("active",B==="all"),y&&y.classList.toggle("active",B==="assigned"),q&&q.classList.toggle("active",B==="created"),We(),await Ie()};O&&(O.onclick=()=>N("all")),y&&(y.onclick=()=>N("assigned")),q&&(q.onclick=()=>N("created"));const u=r.querySelector("#ci-360-clear-filters");u&&(u.onclick=async()=>{R={search:"",status:"all",priority:"all",category:"all",assigneeId:"all",reporterId:"all",scope:"all",jobId:"all",myIssuesOnly:!1},ie&&(ie.value=""),h&&(h.value="all"),w&&(w.value="all");const B=r.querySelector("#ci-360-filter-job");B&&(B.value="all"),A&&(A.value="all"),j&&j.classList.remove("active"),O&&O.classList.add("active"),y&&y.classList.remove("active"),q&&q.classList.remove("active"),We(),await Ie()})}function We(){const v=r.querySelector("#ci-360-clear-filters");if(!v)return;const E=R.search||R.priority!=="all"||R.category!=="all"||R.jobId&&R.jobId!=="all"||R.assigneeId!=="all"||R.myIssuesOnly||R.scope&&R.scope!=="all";v.style.display=E?"inline":"none"}async function Ie(){await gt(),Dt()}async function _t(v){const E=r.querySelector("#ci-360-modals-root");if(E){E.innerHTML=`
       <div class="ci-360-modal-backdrop">
         <div class="ci-360-modal-card" style="align-items:center;justify-content:center;">
           <div style="color:#94a3b8;font-size:15px;font-weight:600;">Loading Issue Details...</div>
         </div>
       </div>
-    `;try{O=await Ve(`/tickets/${v}`)}catch(ne){$(ne.message||"Could not load ticket",!0),E.innerHTML="";return}ze()}}function ze(){const v=r.querySelector("#ci-360-modals-root");if(!v||!O)return;const E=O,ne=Ht.find(e=>e.key===E.category)||Ht[0];ea.find(e=>e.key===E.priority)||ea[2];const n=E.subtasks||[],h=n.filter(e=>e.completed).length,w=n.length>0?Math.round(h/n.length*100):0,S=E.attachments||[],A=E.comments||[],L=(E.history||[]).slice().reverse(),N=E.workLogs||[],y=E.linkedTickets||[],M=d?._id||d?.id,B=E.reporter&&E.reporter.userId&&String(E.reporter.userId)===String(M)||E.userId&&String(E.userId)===String(M),b=t==="superadmin"||d?.role==="superadmin",j=B||b,C=Array.isArray(E.assignees)&&E.assignees.length>0?E.assignees:E.assignee&&E.assignee.userId?[E.assignee]:[];C.some(e=>e&&e.userId&&String(e.userId)===String(M));const o=E.jobId?._id?E.jobId._id.toString():E.jobId?E.jobId.toString():"",i=E.jobTitle||E.jobId&&E.jobId.title||"";v.innerHTML=`
+    `;try{U=await Ve(`/tickets/${v}`)}catch(ie){$(ie.message||"Could not load ticket",!0),E.innerHTML="";return}Le()}}function Le(){const v=r.querySelector("#ci-360-modals-root");if(!v||!U)return;const E=U,ie=Wt.find(e=>e.key===E.category)||Wt[0];ea.find(e=>e.key===E.priority)||ea[2];const n=E.subtasks||[],h=n.filter(e=>e.completed).length,w=n.length>0?Math.round(h/n.length*100):0,S=E.attachments||[],A=E.comments||[],j=(E.history||[]).slice().reverse(),O=E.workLogs||[],y=E.linkedTickets||[],q=d?._id||d?.id,N=E.reporter&&E.reporter.userId&&String(E.reporter.userId)===String(q)||E.userId&&String(E.userId)===String(q),u=t==="superadmin"||d?.role==="superadmin",B=N||u,C=Array.isArray(E.assignees)&&E.assignees.length>0?E.assignees:E.assignee&&E.assignee.userId?[E.assignee]:[];C.some(e=>e&&e.userId&&String(e.userId)===String(q));const o=E.jobId?._id?E.jobId._id.toString():E.jobId?E.jobId.toString():"",i=E.jobTitle||E.jobId&&E.jobId.title||"";v.innerHTML=`
       <div class="ci-360-modal-backdrop" id="ci-360-detail-backdrop">
         <div class="ci-360-modal-card">
           <!-- Top Bar -->
           <div class="ci-360-modal-header">
             <div class="ci-360-modal-title-row">
-              <span class="ci-360-category-pill ${ne.slug}">${ne.icon} ${ne.label}</span>
-              <span class="ci-360-ticket-id" style="font-size:13px;color:#38bdf8;">${u(E.ticketId)}</span>
+              <span class="ci-360-category-pill ${ie.slug}">${ie.icon} ${ie.label}</span>
+              <span class="ci-360-ticket-id" style="font-size:13px;color:#38bdf8;">${g(E.ticketId)}</span>
             </div>
             <button class="ci-360-modal-close" id="btn-close-ci-360-modal" title="Close (Esc)">&times;</button>
           </div>
@@ -10000,7 +10009,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
             <div class="ci-360-detail-main">
               <!-- Issue Title Header -->
               <div class="ci-360-issue-header-wrap">
-                <input type="text" class="ci-360-editable-title" id="inp-detail-title" value="${u(E.title)}" title="Click to edit title" />
+                <input type="text" class="ci-360-editable-title" id="inp-detail-title" value="${g(E.title)}" title="Click to edit title" />
               </div>
 
               <!-- Description Section -->
@@ -10008,18 +10017,18 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 <div class="ci-360-sec-title">
                   <span>Description</span>
                   <button type="button" class="ci-360-tool-btn" id="btn-toggle-desc-edit">
-                    ${te?"Cancel":"✏️ Edit"}
+                    ${ae?"Cancel":"✏️ Edit"}
                   </button>
                 </div>
 
-                ${te?`
+                ${ae?`
                   <div class="ci-360-editor-toolbar">
                     <button type="button" class="ci-360-tool-btn" data-fmt="bold"><strong>B</strong></button>
                     <button type="button" class="ci-360-tool-btn" data-fmt="italic"><em>I</em></button>
                     <button type="button" class="ci-360-tool-btn" data-fmt="bullet">• List</button>
                     <button type="button" class="ci-360-tool-btn" data-fmt="code">&lt;/&gt;</button>
                   </div>
-                  <textarea id="inp-detail-desc" class="ci-360-desc-editor" rows="6">${u(E.description||"")}</textarea>
+                  <textarea id="inp-detail-desc" class="ci-360-desc-editor" rows="6">${g(E.description||"")}</textarea>
                   <div style="display:flex;gap:8px;margin-top:6px;">
                     <button class="btn-ci-360-primary" id="btn-save-desc">Save Description</button>
                     <button class="btn-ci-360-secondary" id="btn-cancel-desc">Cancel</button>
@@ -10058,15 +10067,15 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
                           <span style="font-size:16px;">🔗</span>
                           <div style="min-width:0;flex:1;">
-                            <a href="${u(E.linkUrl)}" target="_blank" rel="noopener noreferrer" class="ci-360-link-anchor" style="font-size:12.5px;font-weight:700;color:#38bdf8;text-decoration:none;display:inline-flex;align-items:center;gap:4px;word-break:break-all;">
-                              ${u(E.linkUrl)} <span>↗</span>
+                            <a href="${g(E.linkUrl)}" target="_blank" rel="noopener noreferrer" class="ci-360-link-anchor" style="font-size:12.5px;font-weight:700;color:#38bdf8;text-decoration:none;display:inline-flex;align-items:center;gap:4px;word-break:break-all;">
+                              ${g(E.linkUrl)} <span>↗</span>
                             </a>
                             <div style="font-size:11px;color:#94a3b8;">Primary Reference Link</div>
                           </div>
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
-                          <button type="button" class="btn-ci-360-secondary btn-copy-link" data-url="${u(E.linkUrl)}" style="font-size:11px;padding:3px 8px;">Copy</button>
-                          <a href="${u(E.linkUrl)}" target="_blank" rel="noopener noreferrer" class="btn-ci-360-primary" style="font-size:11px;padding:3px 9px;text-decoration:none;">Open ↗</a>
+                          <button type="button" class="btn-ci-360-secondary btn-copy-link" data-url="${g(E.linkUrl)}" style="font-size:11px;padding:3px 8px;">Copy</button>
+                          <a href="${g(E.linkUrl)}" target="_blank" rel="noopener noreferrer" class="btn-ci-360-primary" style="font-size:11px;padding:3px 9px;text-decoration:none;">Open ↗</a>
                         </div>
                       </div>
                     `:""}
@@ -10075,17 +10084,17 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
                           <span style="font-size:16px;">🔗</span>
                           <div style="min-width:0;flex:1;">
-                            <a href="${u(e.url)}" target="_blank" rel="noopener noreferrer" class="ci-360-link-anchor" style="font-size:12.5px;font-weight:700;color:#38bdf8;text-decoration:none;display:inline-flex;align-items:center;gap:4px;word-break:break-all;">
-                              ${u(e.title||e.url)} <span>↗</span>
+                            <a href="${g(e.url)}" target="_blank" rel="noopener noreferrer" class="ci-360-link-anchor" style="font-size:12.5px;font-weight:700;color:#38bdf8;text-decoration:none;display:inline-flex;align-items:center;gap:4px;word-break:break-all;">
+                              ${g(e.title||e.url)} <span>↗</span>
                             </a>
                             <div style="font-size:11px;color:#94a3b8;">
-                              ${e.title?`<span style="word-break:break-all;">${u(e.url)}</span> · `:""}Added by ${u(e.addedBy||"Staff")}
+                              ${e.title?`<span style="word-break:break-all;">${g(e.url)}</span> · `:""}Added by ${g(e.addedBy||"Staff")}
                             </div>
                           </div>
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
-                          <button type="button" class="btn-ci-360-secondary btn-copy-link" data-url="${u(e.url)}" style="font-size:11px;padding:3px 8px;">Copy</button>
-                          <a href="${u(e.url)}" target="_blank" rel="noopener noreferrer" class="btn-ci-360-primary" style="font-size:11px;padding:3px 9px;text-decoration:none;">Open ↗</a>
+                          <button type="button" class="btn-ci-360-secondary btn-copy-link" data-url="${g(e.url)}" style="font-size:11px;padding:3px 8px;">Copy</button>
+                          <a href="${g(e.url)}" target="_blank" rel="noopener noreferrer" class="btn-ci-360-primary" style="font-size:11px;padding:3px 9px;text-decoration:none;">Open ↗</a>
                           <button type="button" class="ci-360-att-del btn-del-link" data-link-id="${e.id}" title="Remove Link">&times;</button>
                         </div>
                       </div>
@@ -10118,8 +10127,8 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                             <div class="ci-360-att-left">
                               <span style="font-size:${s?"16px":"13px"};">${s?"🎬":"📎"}</span>
                               <div style="display:flex;flex-direction:column;min-width:0;">
-                                <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="ci-360-att-name" title="${u(e.name)}">
-                                  ${u(e.name)}
+                                <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="ci-360-att-name" title="${g(e.name)}">
+                                  ${g(e.name)}
                                 </a>
                                 <span style="font-size:10.5px;color:#94a3b8;">${$a(e.size)} ${s?"• MP4 Video":""}</span>
                               </div>
@@ -10130,7 +10139,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                                   ▶ Play Video
                                 </button>
                               `:""}
-                              <a href="${e.url}" download="${u(e.name)}" class="btn-ci-360-secondary" style="font-size:11px;padding:3px 7px;text-decoration:none;" title="Download">⬇</a>
+                              <a href="${e.url}" download="${g(e.name)}" class="btn-ci-360-secondary" style="font-size:11px;padding:3px 7px;text-decoration:none;" title="Download">⬇</a>
                               <button type="button" class="ci-360-att-del btn-del-att" data-att-id="${e.id}" title="Delete file">&times;</button>
                             </div>
                           </div>
@@ -10164,7 +10173,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                     <div class="ci-360-subtask-item">
                       <div class="ci-360-subtask-left">
                         <input type="checkbox" class="ci-360-subtask-cb cb-subtask-toggle" data-subtask-id="${e.id}" ${e.completed?"checked":""} />
-                        <span class="ci-360-subtask-title ${e.completed?"done":""}">${u(e.title)}</span>
+                        <span class="ci-360-subtask-title ${e.completed?"done":""}">${g(e.title)}</span>
                       </div>
                       <button type="button" class="ci-360-att-del btn-del-subtask" data-subtask-id="${e.id}" title="Remove subtask">&times;</button>
                     </div>
@@ -10193,12 +10202,12 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                     ${y.map(e=>`
                       <div class="ci-360-subtask-item">
                         <div style="display:flex;align-items:center;gap:8px;">
-                          <span style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;">${u(e.relationship)}</span>
-                          <span class="ci-360-ticket-id" style="color:#38bdf8;">${u(e.ticketId)}</span>
-                          <span class="ci-360-linked-title" style="font-size:12.5px;">${u(e.title)}</span>
+                          <span style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;">${g(e.relationship)}</span>
+                          <span class="ci-360-ticket-id" style="color:#38bdf8;">${g(e.ticketId)}</span>
+                          <span class="ci-360-linked-title" style="font-size:12.5px;">${g(e.title)}</span>
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
-                          <span class="ci-360-col-badge">${u(e.status||"Open")}</span>
+                          <span class="ci-360-col-badge">${g(e.status||"Open")}</span>
                           <button type="button" class="ci-360-att-del btn-del-link" data-link-id="${e.id}" title="Remove link">&times;</button>
                         </div>
                       </div>
@@ -10234,8 +10243,8 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                     <div style="display:flex;align-items:center;gap:10px;">
                       <span style="font-size:22px;">📁</span>
                       <div>
-                        <div class="ci-360-job-card-title" style="font-weight:700;font-size:13px;">${u(i)}</div>
-                        <div style="font-size:11px;color:#38bdf8;">CI360 Job ID: ${u(o)}</div>
+                        <div class="ci-360-job-card-title" style="font-weight:700;font-size:13px;">${g(i)}</div>
+                        <div style="font-size:11px;color:#38bdf8;">CI360 Job ID: ${g(o)}</div>
                       </div>
                     </div>
                     <button type="button" class="ci-360-tool-btn" id="btn-unlink-job" style="color:#ef4444;border-color:rgba(239,68,68,0.3);" title="Remove job link">
@@ -10253,9 +10262,9 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <select id="inp-modal-job-select" class="ci-360-select-field" style="flex:1;min-width:220px;">
                       <option value="">-- Select a Job --</option>
-                      ${J.map(e=>`
+                      ${Q.map(e=>`
                         <option value="${e._id}" ${o===e._id.toString()?"selected":""}>
-                          📁 ${u(e.title||"Untitled Job")}
+                          📁 ${g(e.title||"Untitled Job")}
                         </option>
                       `).join("")}
                     </select>
@@ -10269,19 +10278,19 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
               <div class="ci-360-section-block" style="margin-top:10px;">
                 <div class="ci-360-sec-title">Activity</div>
                 <div class="ci-360-activity-tabs">
-                  <button type="button" class="ci-360-act-tab ${Y==="comments"?"active":""}" data-act-tab="comments">
+                  <button type="button" class="ci-360-act-tab ${J==="comments"?"active":""}" data-act-tab="comments">
                     Comments (${A.length})
                   </button>
-                  <button type="button" class="ci-360-act-tab ${Y==="history"?"active":""}" data-act-tab="history">
-                    History (${L.length})
+                  <button type="button" class="ci-360-act-tab ${J==="history"?"active":""}" data-act-tab="history">
+                    History (${j.length})
                   </button>
-                  <button type="button" class="ci-360-act-tab ${Y==="worklog"?"active":""}" data-act-tab="worklog">
-                    Work Log (${N.length})
+                  <button type="button" class="ci-360-act-tab ${J==="worklog"?"active":""}" data-act-tab="worklog">
+                    Work Log (${O.length})
                   </button>
                 </div>
 
                 <!-- A. Comments Tab -->
-                ${Y==="comments"?`
+                ${J==="comments"?`
                   <div class="ci-360-comments-feed">
                     ${A.map(e=>`
                       <div class="ci-360-comment-item">
@@ -10290,7 +10299,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                         </div>
                         <div class="ci-360-comment-main">
                           <div class="ci-360-comment-head">
-                            <span class="ci-360-comment-author">${u(e.userName)} <span style="font-size:10px;color:#94a3b8;font-weight:400;">(${u(e.userRole)})</span></span>
+                            <span class="ci-360-comment-author">${g(e.userName)} <span style="font-size:10px;color:#94a3b8;font-weight:400;">(${g(e.userRole)})</span></span>
                             <span class="ci-360-comment-time">${pa(e.createdAt)}</span>
                           </div>
                           <div class="ci-360-comment-body">${Fa(e.content)}</div>
@@ -10314,24 +10323,24 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 `:""}
 
                 <!-- B. History Tab -->
-                ${Y==="history"?`
+                ${J==="history"?`
                   <div class="ci-360-history-feed">
-                    ${L.length===0?`
+                    ${j.length===0?`
                       <div style="color:#64748b;font-size:12px;font-style:italic;">No recorded history.</div>
-                    `:L.map(e=>`
+                    `:j.map(e=>`
                       <div class="ci-360-history-item">
                         <div class="ci-360-avatar unassigned" style="width:20px;height:20px;font-size:9px;">
                           ${(e.userName||"S").slice(0,1).toUpperCase()}
                         </div>
                         <div class="ci-360-history-main">
                           <div class="ci-360-history-head">
-                            <span class="ci-360-comment-author" style="font-size:12px;">${u(e.userName)}</span>
+                            <span class="ci-360-comment-author" style="font-size:12px;">${g(e.userName)}</span>
                             <span class="ci-360-comment-time">${pa(e.timestamp)}</span>
                           </div>
                           <div style="font-size:12px;color:#94a3b8;">
-                            Changed <strong class="ci-360-history-field">${u(e.field)}</strong>:
-                            ${e.from?`<span style="text-decoration:line-through;color:#ef4444;">${u(e.from)}</span> ➔ `:""}
-                            <span style="color:#10b981;font-weight:600;">${u(e.to)}</span>
+                            Changed <strong class="ci-360-history-field">${g(e.field)}</strong>:
+                            ${e.from?`<span style="text-decoration:line-through;color:#ef4444;">${g(e.from)}</span> ➔ `:""}
+                            <span style="color:#10b981;font-weight:600;">${g(e.to)}</span>
                           </div>
                         </div>
                       </div>
@@ -10340,7 +10349,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 `:""}
 
                 <!-- C. Work Log Tab -->
-                ${Y==="worklog"?`
+                ${J==="worklog"?`
                   <div class="ci-360-worklog-feed">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
                       <span style="font-size:12px;color:#94a3b8;">Total Logged: <strong>${E.loggedHours||0} hrs</strong></span>
@@ -10360,19 +10369,19 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                       </div>
                     </div>
 
-                    ${N.length===0?`
+                    ${O.length===0?`
                       <div style="color:#64748b;font-size:12px;font-style:italic;">No work logged yet.</div>
-                    `:N.map(e=>`
+                    `:O.map(e=>`
                       <div class="ci-360-worklog-item">
                         <div class="ci-360-avatar" style="background:#10b981;width:20px;height:20px;font-size:9px;">
                           ${(e.userName||"U").slice(0,1).toUpperCase()}
                         </div>
                         <div class="ci-360-worklog-main">
                           <div class="ci-360-worklog-head">
-                            <span class="ci-360-comment-author" style="font-size:12px;">${u(e.userName)} logged <strong style="color:#38bdf8;">${u(e.timeSpent)}</strong></span>
+                            <span class="ci-360-comment-author" style="font-size:12px;">${g(e.userName)} logged <strong style="color:#38bdf8;">${g(e.timeSpent)}</strong></span>
                             <span class="ci-360-comment-time">${pa(e.loggedAt)}</span>
                           </div>
-                          ${e.description?`<div class="ci-360-comment-body" style="font-size:12px;">${u(e.description)}</div>`:""}
+                          ${e.description?`<div class="ci-360-comment-body" style="font-size:12px;">${g(e.description)}</div>`:""}
                         </div>
                       </div>
                     `).join("")}
@@ -10426,9 +10435,9 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                       <div class="ci-360-avatar" style="width:20px;height:20px;font-size:10px;">
                         ${(e.avatar||e.name?.slice(0,1)||"U").toUpperCase()}
                       </div>
-                      <span class="ci-360-assignee-chip-name" title="${u(e.name)}">${u(e.name)}</span>
+                      <span class="ci-360-assignee-chip-name" title="${g(e.name)}">${g(e.name)}</span>
                       ${`
-                        <button type="button" class="ci-360-assignee-chip-remove btn-remove-assignee" data-user-id="${e.userId}" title="Remove ${u(e.name)}">&times;</button>
+                        <button type="button" class="ci-360-assignee-chip-remove btn-remove-assignee" data-user-id="${e.userId}" title="Remove ${g(e.name)}">&times;</button>
                       `}
                     </div>
                   `).join("")}
@@ -10441,12 +10450,12 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                     <button type="button" id="btn-close-detail-assignee-box" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:13px;">✕</button>
                   </div>
                   <div class="ci-360-emp-checklist" style="max-height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;">
-                    ${l.map(e=>{const s=C.some(g=>g&&g.userId&&String(g.userId)===String(e._id));return`
+                    ${l.map(e=>{const s=C.some(b=>b&&b.userId&&String(b.userId)===String(e._id));return`
                         <label class="ci-360-emp-check-item ${s?"selected":""}">
                           <input type="checkbox" class="chk-detail-emp" value="${e._id}" ${s?"checked":""} />
                           <div class="ci-360-avatar" style="width:18px;height:18px;font-size:9px;">${(e.name||"U").slice(0,1).toUpperCase()}</div>
                           <span class="ci-360-emp-name" style="font-size:12px;flex:1;">
-                            ${u(e.name)} <span class="ci-360-emp-role" style="font-size:10.5px;color:#94a3b8;">(${u(e.role)})</span>
+                            ${g(e.name)} <span class="ci-360-emp-role" style="font-size:10.5px;color:#94a3b8;">(${g(e.role)})</span>
                           </span>
                         </label>
                       `}).join("")}
@@ -10467,8 +10476,8 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                     ${(E.reporter?.name||"U").slice(0,1).toUpperCase()}
                   </div>
                   <div>
-                    <div style="font-size:12.5px;font-weight:600;color:#f8fafc;">${u(E.reporter?.name||"Staff")}</div>
-                    <div style="font-size:11px;color:#94a3b8;">${u(E.reporter?.role||"employee")}</div>
+                    <div style="font-size:12.5px;font-weight:600;color:#f8fafc;">${g(E.reporter?.name||"Staff")}</div>
+                    <div style="font-size:11px;color:#94a3b8;">${g(E.reporter?.role||"employee")}</div>
                   </div>
                 </div>
               </div>
@@ -10477,7 +10486,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
               <div class="ci-360-side-field">
                 <span class="ci-360-side-lbl">Category</span>
                 <select id="sel-detail-category" class="ci-360-select-field">
-                  ${Ht.map(e=>`
+                  ${Wt.map(e=>`
                     <option value="${e.key}" ${E.category===e.key?"selected":""}>
                       ${e.icon} ${e.label}
                     </option>
@@ -10496,9 +10505,9 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 <span class="ci-360-side-lbl">Linked Internal Project / Job</span>
                 <select id="sel-detail-job" class="ci-360-select-field">
                   <option value="">None (Workspace General)</option>
-                  ${J.map(e=>`
+                  ${Q.map(e=>`
                     <option value="${e._id}" ${o===e._id.toString()?"selected":""}>
-                      📁 ${u(e.title||"Untitled Job")}
+                      📁 ${g(e.title||"Untitled Job")}
                     </option>
                   `).join("")}
                 </select>
@@ -10521,7 +10530,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
               </div>
 
               <!-- Actions (Delete - Creator or Superadmin) -->
-              ${j?`
+              ${B?`
                 <div style="padding-top:10px;">
                   <button type="button" class="ci-360-tool-btn" id="btn-delete-ticket" style="color:#ef4444;border-color:rgba(239,68,68,0.4);width:100%;padding:6px;">
                     🗑️ Delete Ticket
@@ -10532,15 +10541,15 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
           </div>
         </div>
       </div>
-    `,yt()}function yt(){const v=r.querySelector("#ci-360-modals-root");if(!v||!O)return;const E=v.querySelector("#btn-close-ci-360-modal");E&&(E.onclick=kt);const ne=v.querySelector("#ci-360-detail-backdrop");ne&&(ne.onclick=U=>{U.target===ne&&kt()});const n=v.querySelector("#inp-detail-title");n&&(n.onchange=async()=>{const U=n.value.trim();if(U)try{O=await ft(`/tickets/${O._id}`,{title:U}),await Ce()}catch(V){$(V.message||"Failed to update title",!0)}});const h=v.querySelector("#btn-toggle-desc-edit");h&&(h.onclick=()=>{te=!te,ze()});const w=v.querySelector("#btn-cancel-desc");w&&(w.onclick=()=>{te=!1,ze()});const S=v.querySelector("#btn-save-desc");S&&(S.onclick=async()=>{const U=v.querySelector("#inp-detail-desc")?.value;try{O=await ft(`/tickets/${O._id}`,{description:U}),te=!1,ze(),await Ce(),$("Description saved",!1)}catch(V){$(V.message||"Failed to save description",!0)}});const A=v.querySelector("#sel-detail-status");A&&(A.onchange=async U=>{try{const V=await ft(`/tickets/${O._id}/status`,{status:U.target.value});O=V,ze(),await vt(),At(),await Ce();const m=V.status==="Under Review"?"Status changed to Under Review (Default assigned to John)":`Status changed to ${V.status}`;$(m,!1)}catch(V){$(V.message||"Status change failed",!0)}});const L=v.querySelector("#sel-detail-priority");L&&(L.onchange=async U=>{try{O=await ft(`/tickets/${O._id}`,{priority:U.target.value}),ze(),await Ce()}catch(V){$(V.message,!0)}});const N=v.querySelector("#btn-toggle-assignee-picker"),y=v.querySelector("#ci-360-detail-assignee-box"),M=v.querySelector("#btn-close-detail-assignee-box"),B=v.querySelector("#btn-save-detail-assignees");N&&y&&(N.onclick=()=>{const U=y.style.display==="none";y.style.display=U?"block":"none"}),M&&y&&(M.onclick=()=>{y.style.display="none"}),v.querySelectorAll(".chk-detail-emp").forEach(U=>{U.onchange=()=>{U.closest(".ci-360-emp-check-item")?.classList.toggle("selected",U.checked)}}),B&&(B.onclick=async()=>{const U=Array.from(v.querySelectorAll(".chk-detail-emp:checked")).map(V=>V.value);try{B.disabled=!0,O=await ft(`/tickets/${O._id}`,{assigneeIds:U}),ze(),await Ce(),$("Assignees updated!",!1)}catch(V){$(V.message,!0),B.disabled=!1}}),v.querySelectorAll(".btn-remove-assignee").forEach(U=>{U.onclick=async()=>{const V=U.dataset.userId,Ie=(Array.isArray(O.assignees)&&O.assignees.length>0?O.assignees:O.assignee?.userId?[O.assignee]:[]).filter(me=>me&&me.userId&&String(me.userId)!==String(V)).map(me=>String(me.userId));try{O=await ft(`/tickets/${O._id}`,{assigneeIds:Ie}),ze(),await Ce(),$("Assignee removed",!1)}catch(me){$(me.message,!0)}}});const b=v.querySelector("#sel-detail-category");b&&(b.onchange=async U=>{try{O=await ft(`/tickets/${O._id}`,{category:U.target.value}),ze(),await Ce()}catch(V){$(V.message,!0)}});const j=v.querySelector("#inp-detail-duedate");j&&(j.onchange=async U=>{try{O=await ft(`/tickets/${O._id}`,{dueDate:U.target.value||null}),ze(),await Ce()}catch(V){$(V.message,!0)}});const C=v.querySelector("#sel-detail-job");C&&(C.onchange=async U=>{try{O=await ft(`/tickets/${O._id}`,{jobId:U.target.value||null}),ze(),await Ce(),$(U.target.value?"Job linked to ticket! 📁":"Job unlinked",!1)}catch(V){$(V.message,!0)}});const o=v.querySelector("#btn-toggle-job-link"),i=v.querySelector("#ci-360-job-link-box");o&&i&&(o.onclick=()=>{i.style.display=i.style.display==="none"?"block":"none"});const e=v.querySelector("#btn-cancel-job-link");e&&i&&(e.onclick=()=>{i.style.display="none"});const s=v.querySelector("#btn-save-job-link");s&&(s.onclick=async()=>{const U=v.querySelector("#inp-modal-job-select")?.value||null;try{O=await ft(`/tickets/${O._id}`,{jobId:U}),ze(),await Ce(),$(U?"Job linked to ticket! 📁":"Job unlinked",!1)}catch(V){$(V.message,!0)}});const g=v.querySelector("#btn-unlink-job");g&&(g.onclick=async()=>{if(confirm("Unlink this job from the support ticket?"))try{O=await ft(`/tickets/${O._id}`,{jobId:null}),ze(),await Ce(),$("Job unlinked",!1)}catch(U){$(U.message,!0)}});const x=v.querySelector("#inp-detail-esthours");x&&(x.onchange=async U=>{try{O=await ft(`/tickets/${O._id}`,{estimatedHours:Number(U.target.value)||0})}catch(V){$(V.message,!0)}}),v.querySelectorAll(".cb-subtask-toggle").forEach(U=>{U.onchange=async()=>{const V=U.dataset.subtaskId;try{O=await ft(`/tickets/${O._id}/subtasks/${V}`,{completed:U.checked}),ze(),await Ce()}catch(m){$(m.message,!0)}}}),v.querySelectorAll(".btn-del-subtask").forEach(U=>{U.onclick=async()=>{const V=U.dataset.subtaskId;try{O=await ht(`/tickets/${O._id}/subtasks/${V}`),ze(),await Ce()}catch(m){$(m.message,!0)}}});const c=v.querySelector("#inp-new-subtask"),W=v.querySelector("#btn-add-subtask"),K=async()=>{const U=c?.value.trim();if(U)try{O=await $e(`/tickets/${O._id}/subtasks`,{title:U}),ze(),await Ce()}catch(V){$(V.message,!0)}};W&&(W.onclick=K),c&&(c.onkeydown=U=>{U.key==="Enter"&&(U.preventDefault(),K())});const z=v.querySelector("#btn-toggle-add-link"),_=v.querySelector("#add-link-form"),re=v.querySelector("#btn-cancel-new-link"),fe=v.querySelector("#btn-save-new-link"),he=v.querySelector("#inp-new-link-url"),ae=v.querySelector("#inp-new-link-title");z&&_&&(z.onclick=()=>{const U=_.style.display==="none";_.style.display=U?"block":"none",U&&he&&he.focus()}),re&&_&&(re.onclick=()=>{_.style.display="none",he&&(he.value=""),ae&&(ae.value="")}),fe&&he&&(fe.onclick=async()=>{const U=he.value.trim(),V=ae?.value.trim()||"";if(!U){$("Please enter a valid URL link",!0);return}try{fe.disabled=!0,fe.textContent="Saving...",O=await $e(`/tickets/${O._id}/links`,{url:U,title:V}),ze(),await Ce(),$("Reference link added! 🔗",!1)}catch(m){$(m.message||"Failed to save link",!0),fe.disabled=!1,fe.textContent="Save Link 🔗"}}),v.querySelectorAll(".btn-copy-link").forEach(U=>{U.onclick=()=>{const V=U.dataset.url;V&&(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(V).then(()=>{$("Link copied to clipboard! 📋")}).catch(()=>{$("Link: "+V)}):$("Link: "+V))}}),v.querySelectorAll(".btn-del-link").forEach(U=>{U.onclick=async()=>{const V=U.dataset.linkId;try{O=await ht(`/tickets/${O._id}/links/${V}`),ze(),await Ce(),$("Link removed")}catch(m){$(m.message||"Failed to remove link",!0)}}});const le=v.querySelector("#btn-trigger-detail-upload"),F=v.querySelector("#inp-detail-att-upload"),Z=v.querySelector("#detail-att-upload-progress");le&&F&&(le.onclick=U=>{U.preventDefault(),F.click()}),F&&(F.onchange=async()=>{const U=Array.from(F.files||[]);if(F.value="",!!U.length){Z&&(Z.style.display="block",Z.innerHTML=`
+    `,wt()}function wt(){const v=r.querySelector("#ci-360-modals-root");if(!v||!U)return;const E=v.querySelector("#btn-close-ci-360-modal");E&&(E.onclick=St);const ie=v.querySelector("#ci-360-detail-backdrop");ie&&(ie.onclick=F=>{F.target===ie&&St()});const n=v.querySelector("#inp-detail-title");n&&(n.onchange=async()=>{const F=n.value.trim();if(F)try{U=await ht(`/tickets/${U._id}`,{title:F}),await Ie()}catch(V){$(V.message||"Failed to update title",!0)}});const h=v.querySelector("#btn-toggle-desc-edit");h&&(h.onclick=()=>{ae=!ae,Le()});const w=v.querySelector("#btn-cancel-desc");w&&(w.onclick=()=>{ae=!1,Le()});const S=v.querySelector("#btn-save-desc");S&&(S.onclick=async()=>{const F=v.querySelector("#inp-detail-desc")?.value;try{U=await ht(`/tickets/${U._id}`,{description:F}),ae=!1,Le(),await Ie(),$("Description saved",!1)}catch(V){$(V.message||"Failed to save description",!0)}});const A=v.querySelector("#sel-detail-status");A&&(A.onchange=async F=>{try{const V=await ht(`/tickets/${U._id}/status`,{status:F.target.value});U=V,Le(),await kt(),It(),await Ie();const m=V.status==="Under Review"?"Status changed to Under Review (Default assigned to John)":`Status changed to ${V.status}`;$(m,!1)}catch(V){$(V.message||"Status change failed",!0)}});const j=v.querySelector("#sel-detail-priority");j&&(j.onchange=async F=>{try{U=await ht(`/tickets/${U._id}`,{priority:F.target.value}),Le(),await Ie()}catch(V){$(V.message,!0)}});const O=v.querySelector("#btn-toggle-assignee-picker"),y=v.querySelector("#ci-360-detail-assignee-box"),q=v.querySelector("#btn-close-detail-assignee-box"),N=v.querySelector("#btn-save-detail-assignees");O&&y&&(O.onclick=()=>{const F=y.style.display==="none";y.style.display=F?"block":"none"}),q&&y&&(q.onclick=()=>{y.style.display="none"}),v.querySelectorAll(".chk-detail-emp").forEach(F=>{F.onchange=()=>{F.closest(".ci-360-emp-check-item")?.classList.toggle("selected",F.checked)}}),N&&(N.onclick=async()=>{const F=Array.from(v.querySelectorAll(".chk-detail-emp:checked")).map(V=>V.value);try{N.disabled=!0,U=await ht(`/tickets/${U._id}`,{assigneeIds:F}),Le(),await Ie(),$("Assignees updated!",!1)}catch(V){$(V.message,!0),N.disabled=!1}}),v.querySelectorAll(".btn-remove-assignee").forEach(F=>{F.onclick=async()=>{const V=F.dataset.userId,me=(Array.isArray(U.assignees)&&U.assignees.length>0?U.assignees:U.assignee?.userId?[U.assignee]:[]).filter(fe=>fe&&fe.userId&&String(fe.userId)!==String(V)).map(fe=>String(fe.userId));try{U=await ht(`/tickets/${U._id}`,{assigneeIds:me}),Le(),await Ie(),$("Assignee removed",!1)}catch(fe){$(fe.message,!0)}}});const u=v.querySelector("#sel-detail-category");u&&(u.onchange=async F=>{try{U=await ht(`/tickets/${U._id}`,{category:F.target.value}),Le(),await Ie()}catch(V){$(V.message,!0)}});const B=v.querySelector("#inp-detail-duedate");B&&(B.onchange=async F=>{try{U=await ht(`/tickets/${U._id}`,{dueDate:F.target.value||null}),Le(),await Ie()}catch(V){$(V.message,!0)}});const C=v.querySelector("#sel-detail-job");C&&(C.onchange=async F=>{try{U=await ht(`/tickets/${U._id}`,{jobId:F.target.value||null}),Le(),await Ie(),$(F.target.value?"Job linked to ticket! 📁":"Job unlinked",!1)}catch(V){$(V.message,!0)}});const o=v.querySelector("#btn-toggle-job-link"),i=v.querySelector("#ci-360-job-link-box");o&&i&&(o.onclick=()=>{i.style.display=i.style.display==="none"?"block":"none"});const e=v.querySelector("#btn-cancel-job-link");e&&i&&(e.onclick=()=>{i.style.display="none"});const s=v.querySelector("#btn-save-job-link");s&&(s.onclick=async()=>{const F=v.querySelector("#inp-modal-job-select")?.value||null;try{U=await ht(`/tickets/${U._id}`,{jobId:F}),Le(),await Ie(),$(F?"Job linked to ticket! 📁":"Job unlinked",!1)}catch(V){$(V.message,!0)}});const b=v.querySelector("#btn-unlink-job");b&&(b.onclick=async()=>{if(confirm("Unlink this job from the support ticket?"))try{U=await ht(`/tickets/${U._id}`,{jobId:null}),Le(),await Ie(),$("Job unlinked",!1)}catch(F){$(F.message,!0)}});const x=v.querySelector("#inp-detail-esthours");x&&(x.onchange=async F=>{try{U=await ht(`/tickets/${U._id}`,{estimatedHours:Number(F.target.value)||0})}catch(V){$(V.message,!0)}}),v.querySelectorAll(".cb-subtask-toggle").forEach(F=>{F.onchange=async()=>{const V=F.dataset.subtaskId;try{U=await ht(`/tickets/${U._id}/subtasks/${V}`,{completed:F.checked}),Le(),await Ie()}catch(m){$(m.message,!0)}}}),v.querySelectorAll(".btn-del-subtask").forEach(F=>{F.onclick=async()=>{const V=F.dataset.subtaskId;try{U=await xt(`/tickets/${U._id}/subtasks/${V}`),Le(),await Ie()}catch(m){$(m.message,!0)}}});const c=v.querySelector("#inp-new-subtask"),G=v.querySelector("#btn-add-subtask"),W=async()=>{const F=c?.value.trim();if(F)try{U=await Ae(`/tickets/${U._id}/subtasks`,{title:F}),Le(),await Ie()}catch(V){$(V.message,!0)}};G&&(G.onclick=W),c&&(c.onkeydown=F=>{F.key==="Enter"&&(F.preventDefault(),W())});const M=v.querySelector("#btn-toggle-add-link"),_=v.querySelector("#add-link-form"),re=v.querySelector("#btn-cancel-new-link"),ye=v.querySelector("#btn-save-new-link"),ke=v.querySelector("#inp-new-link-url"),ne=v.querySelector("#inp-new-link-title");M&&_&&(M.onclick=()=>{const F=_.style.display==="none";_.style.display=F?"block":"none",F&&ke&&ke.focus()}),re&&_&&(re.onclick=()=>{_.style.display="none",ke&&(ke.value=""),ne&&(ne.value="")}),ye&&ke&&(ye.onclick=async()=>{const F=ke.value.trim(),V=ne?.value.trim()||"";if(!F){$("Please enter a valid URL link",!0);return}try{ye.disabled=!0,ye.textContent="Saving...",U=await Ae(`/tickets/${U._id}/links`,{url:F,title:V}),Le(),await Ie(),$("Reference link added! 🔗",!1)}catch(m){$(m.message||"Failed to save link",!0),ye.disabled=!1,ye.textContent="Save Link 🔗"}}),v.querySelectorAll(".btn-copy-link").forEach(F=>{F.onclick=()=>{const V=F.dataset.url;V&&(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(V).then(()=>{$("Link copied to clipboard! 📋")}).catch(()=>{$("Link: "+V)}):$("Link: "+V))}}),v.querySelectorAll(".btn-del-link").forEach(F=>{F.onclick=async()=>{const V=F.dataset.linkId;try{U=await xt(`/tickets/${U._id}/links/${V}`),Le(),await Ie(),$("Link removed")}catch(m){$(m.message||"Failed to remove link",!0)}}});const le=v.querySelector("#btn-trigger-detail-upload"),T=v.querySelector("#inp-detail-att-upload"),te=v.querySelector("#detail-att-upload-progress");le&&T&&(le.onclick=F=>{F.preventDefault(),T.click()}),T&&(T.onchange=async()=>{const F=Array.from(T.files||[]);if(T.value="",!!F.length){te&&(te.style.display="block",te.innerHTML=`
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11.5px;color:#cbd5e1;">
-              <span>Fast uploading <strong>${U.length} file(s)</strong> in parallel...</span>
+              <span>Fast uploading <strong>${F.length} file(s)</strong> in parallel...</span>
               <span id="att-prog-pct" style="font-weight:700;color:#38bdf8;">0%</span>
             </div>
             <div style="width:100%;height:4px;background:#334155;border-radius:2px;overflow:hidden;">
               <div id="att-prog-bar" style="width:0%;height:100%;background:linear-gradient(90deg, #38bdf8, #0ea5e9);transition:width 0.15s ease;"></div>
             </div>
-          `);try{const m=(await Ca(U,Ie=>{const me=v.querySelector("#att-prog-pct"),de=v.querySelector("#att-prog-bar");me&&(me.textContent=`${Ie}%`),de&&(de.style.width=`${Ie}%`)})).map(Ie=>({name:Ie.name,url:Ie.url,size:Ie.size||0,type:Ie.type||"application/octet-stream"}));m.length&&(O=await $e(`/tickets/${O._id}/attachments`,{attachments:m}),ze(),$(`Successfully attached ${m.length} file(s)! 📎`,!1))}catch(V){console.error("Upload error:",V),$(`Upload failed: ${V.message}`,!0)}finally{Z&&(Z.style.display="none")}}}),v.querySelectorAll(".btn-play-att-video").forEach(U=>{U.onclick=()=>{const V=U.dataset.slot,m=v.querySelector("#"+V);if(m){const Ie=m.style.display==="none";m.style.display=Ie?"block":"none",U.textContent=Ie?"⏸ Close Video":"▶ Play Video";const me=m.querySelector("video");me&&Ie?me.play().catch(()=>{}):me&&me.pause()}}}),v.querySelectorAll(".btn-del-att").forEach(U=>{U.onclick=async()=>{const V=U.dataset.attId;try{O=await ht(`/tickets/${O._id}/attachments/${V}`),ze()}catch(m){$(m.message,!0)}}}),v.querySelectorAll(".ci-360-act-tab").forEach(U=>{U.onclick=()=>{Y=U.dataset.actTab,ze()}});const Ae=v.querySelector("#inp-new-comment"),ke=v.querySelector("#btn-submit-comment");ke&&Ae&&(ke.onclick=async()=>{const U=Ae.value.trim();if(U)try{ke.disabled=!0,ke.textContent="Saving...",O=await $e(`/tickets/${O._id}/comments`,{content:U}),ze(),$("Comment added",!1)}catch(V){$(V.message||"Failed to add comment",!0)}finally{ke.disabled=!1}});const ie=v.querySelector("#btn-open-link-dialog"),Le=v.querySelector("#ci-360-link-box"),tt=v.querySelector("#btn-cancel-link"),Je=v.querySelector("#btn-submit-link"),at=v.querySelector("#inp-link-target"),Pt=v.querySelector("#sel-link-rel");ie&&Le&&(ie.onclick=()=>{Le.style.display="block"}),tt&&Le&&(tt.onclick=()=>{Le.style.display="none"}),Je&&Le&&(Je.onclick=async()=>{const U=at?.value.trim(),V=Pt?.value||"relates to";if(U)try{Je.disabled=!0,O=await $e(`/tickets/${O._id}/links`,{targetTicketId:U,relationship:V}),ze(),$(`Linked with ${U}`,!1)}catch(m){$(m.message||"Failed to link ticket",!0)}finally{Je.disabled=!1}}),v.querySelectorAll(".btn-del-link").forEach(U=>{U.onclick=async()=>{const V=U.dataset.linkId;try{O=await ht(`/tickets/${O._id}/links/${V}`),ze()}catch(m){$(m.message,!0)}}});const Et=v.querySelector("#btn-open-worklog-dialog"),Q=v.querySelector("#ci-360-worklog-box"),pe=v.querySelector("#btn-cancel-worklog"),Ee=v.querySelector("#btn-submit-worklog"),xe=v.querySelector("#inp-worklog-time"),Fe=v.querySelector("#inp-worklog-desc");Et&&Q&&(Et.onclick=()=>{Q.style.display="block"}),pe&&Q&&(pe.onclick=()=>{Q.style.display="none"}),Ee&&Q&&(Ee.onclick=async()=>{const U=xe?.value.trim(),V=Fe?.value.trim();if(!U){$("Enter time spent (e.g. 2h 30m)",!0);return}try{Ee.disabled=!0,O=await $e(`/tickets/${O._id}/worklogs`,{timeSpent:U,description:V}),ze(),$("Work logged",!1)}catch(m){$(m.message||"Failed to log work",!0)}finally{Ee.disabled=!1}});const we=v.querySelector("#btn-delete-ticket");we&&(we.onclick=async()=>{if(confirm(`Are you sure you want to permanently delete ticket ${O.ticketId}?`))try{we.disabled=!0,await ht(`/tickets/${O._id}`),$(`Ticket ${O.ticketId} deleted`,!1),kt(),await vt(),At(),await Ce()}catch(U){$(U.message||"Failed to delete ticket",!0),we.disabled=!1}})}function kt(){O=null,te=!1;const v=r.querySelector("#ci-360-modals-root");v&&(v.innerHTML="")}function _t(v=null){const E=r.querySelector("#ci-360-modals-root");if(!E)return;const ne=v||(q.jobId&&q.jobId!=="all"?q.jobId:null);E.innerHTML=`
+          `);try{const m=(await Ca(F,me=>{const fe=v.querySelector("#att-prog-pct"),Re=v.querySelector("#att-prog-bar");fe&&(fe.textContent=`${me}%`),Re&&(Re.style.width=`${me}%`)})).map(me=>({name:me.name,url:me.url,size:me.size||0,type:me.type||"application/octet-stream"}));m.length&&(U=await Ae(`/tickets/${U._id}/attachments`,{attachments:m}),Le(),$(`Successfully attached ${m.length} file(s)! 📎`,!1))}catch(V){console.error("Upload error:",V),$(`Upload failed: ${V.message}`,!0)}finally{te&&(te.style.display="none")}}}),v.querySelectorAll(".btn-play-att-video").forEach(F=>{F.onclick=()=>{const V=F.dataset.slot,m=v.querySelector("#"+V);if(m){const me=m.style.display==="none";m.style.display=me?"block":"none",F.textContent=me?"⏸ Close Video":"▶ Play Video";const fe=m.querySelector("video");fe&&me?fe.play().catch(()=>{}):fe&&fe.pause()}}}),v.querySelectorAll(".btn-del-att").forEach(F=>{F.onclick=async()=>{const V=F.dataset.attId;try{U=await xt(`/tickets/${U._id}/attachments/${V}`),Le()}catch(m){$(m.message,!0)}}}),v.querySelectorAll(".ci-360-act-tab").forEach(F=>{F.onclick=()=>{J=F.dataset.actTab,Le()}});const De=v.querySelector("#inp-new-comment"),$e=v.querySelector("#btn-submit-comment");$e&&De&&($e.onclick=async()=>{const F=De.value.trim();if(F)try{$e.disabled=!0,$e.textContent="Saving...",U=await Ae(`/tickets/${U._id}/comments`,{content:F}),Le(),$("Comment added",!1)}catch(V){$(V.message||"Failed to add comment",!0)}finally{$e.disabled=!1}});const Se=v.querySelector("#btn-open-link-dialog"),de=v.querySelector("#ci-360-link-box"),tt=v.querySelector("#btn-cancel-link"),Je=v.querySelector("#btn-submit-link"),at=v.querySelector("#inp-link-target"),zt=v.querySelector("#sel-link-rel");Se&&de&&(Se.onclick=()=>{de.style.display="block"}),tt&&de&&(tt.onclick=()=>{de.style.display="none"}),Je&&de&&(Je.onclick=async()=>{const F=at?.value.trim(),V=zt?.value||"relates to";if(F)try{Je.disabled=!0,U=await Ae(`/tickets/${U._id}/links`,{targetTicketId:F,relationship:V}),Le(),$(`Linked with ${F}`,!1)}catch(m){$(m.message||"Failed to link ticket",!0)}finally{Je.disabled=!1}}),v.querySelectorAll(".btn-del-link").forEach(F=>{F.onclick=async()=>{const V=F.dataset.linkId;try{U=await xt(`/tickets/${U._id}/links/${V}`),Le()}catch(m){$(m.message,!0)}}});const Tt=v.querySelector("#btn-open-worklog-dialog"),ut=v.querySelector("#ci-360-worklog-box"),X=v.querySelector("#btn-cancel-worklog"),Y=v.querySelector("#btn-submit-worklog"),Oe=v.querySelector("#inp-worklog-time"),xe=v.querySelector("#inp-worklog-desc");Tt&&ut&&(Tt.onclick=()=>{ut.style.display="block"}),X&&ut&&(X.onclick=()=>{ut.style.display="none"}),Y&&ut&&(Y.onclick=async()=>{const F=Oe?.value.trim(),V=xe?.value.trim();if(!F){$("Enter time spent (e.g. 2h 30m)",!0);return}try{Y.disabled=!0,U=await Ae(`/tickets/${U._id}/worklogs`,{timeSpent:F,description:V}),Le(),$("Work logged",!1)}catch(m){$(m.message||"Failed to log work",!0)}finally{Y.disabled=!1}});const _e=v.querySelector("#btn-delete-ticket");_e&&(_e.onclick=async()=>{if(confirm(`Are you sure you want to permanently delete ticket ${U.ticketId}?`))try{_e.disabled=!0,await xt(`/tickets/${U._id}`),$(`Ticket ${U.ticketId} deleted`,!1),St(),await kt(),It(),await Ie()}catch(F){$(F.message||"Failed to delete ticket",!0),_e.disabled=!1}})}function St(){U=null,ae=!1;const v=r.querySelector("#ci-360-modals-root");v&&(v.innerHTML="")}function Et(v=null){const E=r.querySelector("#ci-360-modals-root");if(!E)return;const ie=v||(R.jobId&&R.jobId!=="all"?R.jobId:null);E.innerHTML=`
       <div class="ci-360-modal-backdrop" id="ci-360-create-backdrop">
         <div class="ci-360-modal-card" style="max-width:680px;height:auto;max-height:92vh;">
           <div class="ci-360-modal-header">
@@ -10555,7 +10564,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
               <div class="ci-360-form-group">
                 <label class="ci-360-form-label">Issue Type / Category *</label>
                 <select id="create-ticket-cat" class="ci-360-select-field">
-                  ${Ht.map(i=>`<option value="${i.key}">${i.icon} ${i.label}</option>`).join("")}
+                  ${Wt.map(i=>`<option value="${i.key}">${i.icon} ${i.label}</option>`).join("")}
                 </select>
               </div>
 
@@ -10602,7 +10611,7 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                           ${(i.name||"U").slice(0,1).toUpperCase()}
                         </div>
                         <span class="ci-360-emp-name" style="font-size:12px;flex:1;">
-                          ${u(i.name)} <span class="ci-360-emp-role" style="font-size:10.5px;color:#94a3b8;">(${u(i.role)})${e?" — (You)":""}</span>
+                          ${g(i.name)} <span class="ci-360-emp-role" style="font-size:10.5px;color:#94a3b8;">(${g(i.role)})${e?" — (You)":""}</span>
                         </span>
                       </label>
                     `}).join("")}
@@ -10623,9 +10632,9 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
                 <label class="ci-360-form-label">Related Job / Internal Project (Optional)</label>
                 <select id="create-ticket-job" class="ci-360-select-field">
                   <option value="">None (General Workspace Issue)</option>
-                  ${J.map(i=>`
-                    <option value="${i._id}" ${ne&&String(ne)===String(i._id)?"selected":""}>
-                      📁 ${u(i.title||"Untitled Job")}
+                  ${Q.map(i=>`
+                    <option value="${i._id}" ${ie&&String(ie)===String(i._id)?"selected":""}>
+                      📁 ${g(i.title||"Untitled Job")}
                     </option>
                   `).join("")}
                 </select>
@@ -10661,18 +10670,18 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
           </div>
         </div>
       </div>
-    `;const n=()=>{E.querySelectorAll(".ci-360-emp-check-item").forEach(i=>{const e=i.querySelector(".chk-create-emp");i.classList.toggle("selected",!!e?.checked)})};E.querySelectorAll(".chk-create-emp").forEach(i=>{i.onchange=n});const h=E.querySelector("#btn-create-assign-self");h&&d&&(h.onclick=()=>{const i=String(d._id||d.id);E.querySelectorAll(".chk-create-emp").forEach(e=>{e.value===i&&(e.checked=!0)}),n()});const w=E.querySelector("#btn-create-clear-assign");w&&(w.onclick=()=>{E.querySelectorAll(".chk-create-emp").forEach(i=>{i.checked=!1}),n()});const S=[],A=E.querySelector("#inp-create-ticket-att"),L=E.querySelector("#create-att-list"),N=E.querySelector("#create-att-count"),y=E.querySelector("#create-att-progress"),M=()=>{N&&(N.textContent=`${S.length} file(s) attached`),L&&(L.innerHTML=S.map((i,e)=>{const s=i.type&&i.type.includes("video")||i.name&&i.name.match(/\.(mp4|mov|webm|avi|mkv)$/i);return`
+    `;const n=()=>{E.querySelectorAll(".ci-360-emp-check-item").forEach(i=>{const e=i.querySelector(".chk-create-emp");i.classList.toggle("selected",!!e?.checked)})};E.querySelectorAll(".chk-create-emp").forEach(i=>{i.onchange=n});const h=E.querySelector("#btn-create-assign-self");h&&d&&(h.onclick=()=>{const i=String(d._id||d.id);E.querySelectorAll(".chk-create-emp").forEach(e=>{e.value===i&&(e.checked=!0)}),n()});const w=E.querySelector("#btn-create-clear-assign");w&&(w.onclick=()=>{E.querySelectorAll(".chk-create-emp").forEach(i=>{i.checked=!1}),n()});const S=[],A=E.querySelector("#inp-create-ticket-att"),j=E.querySelector("#create-att-list"),O=E.querySelector("#create-att-count"),y=E.querySelector("#create-att-progress"),q=()=>{O&&(O.textContent=`${S.length} file(s) attached`),j&&(j.innerHTML=S.map((i,e)=>{const s=i.type&&i.type.includes("video")||i.name&&i.name.match(/\.(mp4|mov|webm|avi|mkv)$/i);return`
           <div class="ci-360-att-card">
             <div class="ci-360-att-left">
               <span>${s?"🎬":"📎"}</span>
               <div style="display:flex;flex-direction:column;min-width:0;">
-                <span class="ci-360-att-name" title="${u(i.name)}">${u(i.name)}</span>
+                <span class="ci-360-att-name" title="${g(i.name)}">${g(i.name)}</span>
                 <span style="font-size:10px;color:#94a3b8;">${$a(i.size)} ${s?"• MP4":""}</span>
               </div>
             </div>
             <button type="button" class="ci-360-att-del btn-del-pending-att" data-idx="${e}" title="Remove">&times;</button>
           </div>
-        `}).join(""),L.querySelectorAll(".btn-del-pending-att").forEach(i=>{i.onclick=()=>{S.splice(Number(i.dataset.idx),1),M()}}))};A&&(A.onchange=async()=>{const i=Array.from(A.files||[]);if(A.value="",!!i.length){y&&(y.style.display="block",y.innerHTML=`
+        `}).join(""),j.querySelectorAll(".btn-del-pending-att").forEach(i=>{i.onclick=()=>{S.splice(Number(i.dataset.idx),1),q()}}))};A&&(A.onchange=async()=>{const i=Array.from(A.files||[]);if(A.value="",!!i.length){y&&(y.style.display="block",y.innerHTML=`
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:11.5px;color:#cbd5e1;">
               <span>Fast uploading <strong>${i.length} file(s)</strong> in parallel...</span>
               <span id="create-prog-pct" style="font-weight:700;color:#38bdf8;">0%</span>
@@ -10680,4 +10689,4 @@ All messages in this lounge will be deleted.`))try{await ht(`/bonding/channels/$
             <div style="width:100%;height:4px;background:#334155;border-radius:2px;overflow:hidden;">
               <div id="create-prog-bar" style="width:0%;height:100%;background:linear-gradient(90deg, #38bdf8, #0ea5e9);transition:width 0.15s ease;"></div>
             </div>
-          `);try{(await Ca(i,s=>{const g=E.querySelector("#create-prog-pct"),x=E.querySelector("#create-prog-bar");g&&(g.textContent=`${s}%`),x&&(x.style.width=`${s}%`)})).forEach(s=>{S.push({name:s.name,url:s.url,size:s.size||0,type:s.type||"application/octet-stream"})}),M()}catch(e){$(`Failed to upload files: ${e.message}`,!0)}finally{y&&(y.style.display="none"),A.value=""}}});const B=()=>{E.innerHTML=""},b=E.querySelector("#btn-close-create-modal");b&&(b.onclick=B);const j=E.querySelector("#btn-cancel-create-ticket");j&&(j.onclick=B);const C=E.querySelector("#ci-360-create-backdrop");C&&(C.onclick=i=>{i.target===C&&B()});const o=E.querySelector("#btn-submit-create-ticket");o&&(o.onclick=async()=>{const i=E.querySelector("#create-ticket-title")?.value.trim(),e=E.querySelector("#create-ticket-desc")?.value.trim(),s=E.querySelector("#create-ticket-cat")?.value||"Task",g=E.querySelector("#create-ticket-pri")?.value||"Medium",c=Array.from(E.querySelectorAll(".chk-create-emp:checked")).map(_=>_.value),W=E.querySelector("#create-ticket-duedate")?.value||null,K=E.querySelector("#create-ticket-job")?.value||null,z=E.querySelector("#create-ticket-url")?.value.trim()||"";if(!i){$("Ticket summary / title is required",!0);return}try{o.disabled=!0,o.textContent="Creating...";const _=await $e("/tickets",{title:i,description:e,category:s,priority:g,assigneeIds:c,assigneeId:c[0]||null,dueDate:W,jobId:K,linkUrl:z,attachments:S});$(`Ticket ${_.ticketId} created! 🎫`,!1),B(),await vt(),At(),await Ce(),Dt(_._id)}catch(_){$(_.message||"Could not create ticket",!0),o.disabled=!1,o.textContent="Create Ticket 🚀"}})}r._openCreateTicketModal=_t,r._openTicketDetailModal=Dt,r._setJobFilter=async v=>{q.jobId=v||"all";const E=r.querySelector("#ci-360-filter-job");E&&(E.value=q.jobId),Ge(),await Ce()}}export{Sn as a,wn as b,kn as i};
+          `);try{(await Ca(i,s=>{const b=E.querySelector("#create-prog-pct"),x=E.querySelector("#create-prog-bar");b&&(b.textContent=`${s}%`),x&&(x.style.width=`${s}%`)})).forEach(s=>{S.push({name:s.name,url:s.url,size:s.size||0,type:s.type||"application/octet-stream"})}),q()}catch(e){$(`Failed to upload files: ${e.message}`,!0)}finally{y&&(y.style.display="none"),A.value=""}}});const N=()=>{E.innerHTML=""},u=E.querySelector("#btn-close-create-modal");u&&(u.onclick=N);const B=E.querySelector("#btn-cancel-create-ticket");B&&(B.onclick=N);const C=E.querySelector("#ci-360-create-backdrop");C&&(C.onclick=i=>{i.target===C&&N()});const o=E.querySelector("#btn-submit-create-ticket");o&&(o.onclick=async()=>{const i=E.querySelector("#create-ticket-title")?.value.trim(),e=E.querySelector("#create-ticket-desc")?.value.trim(),s=E.querySelector("#create-ticket-cat")?.value||"Task",b=E.querySelector("#create-ticket-pri")?.value||"Medium",c=Array.from(E.querySelectorAll(".chk-create-emp:checked")).map(_=>_.value),G=E.querySelector("#create-ticket-duedate")?.value||null,W=E.querySelector("#create-ticket-job")?.value||null,M=E.querySelector("#create-ticket-url")?.value.trim()||"";if(!i){$("Ticket summary / title is required",!0);return}try{o.disabled=!0,o.textContent="Creating...";const _=await Ae("/tickets",{title:i,description:e,category:s,priority:b,assigneeIds:c,assigneeId:c[0]||null,dueDate:G,jobId:W,linkUrl:M,attachments:S});$(`Ticket ${_.ticketId} created! 🎫`,!1),N(),await kt(),It(),await Ie(),_t(_._id)}catch(_){$(_.message||"Could not create ticket",!0),o.disabled=!1,o.textContent="Create Ticket 🚀"}})}r._openCreateTicketModal=Et,r._openTicketDetailModal=_t,r._setJobFilter=async v=>{R.jobId=v||"all";const E=r.querySelector("#ci-360-filter-job");E&&(E.value=R.jobId),We(),await Ie()}}export{$n as a,Sn as b,wn as i};
