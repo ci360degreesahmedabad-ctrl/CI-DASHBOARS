@@ -1360,18 +1360,23 @@ function pickScribbleWords(count = 3, exclude = []) {
   return picked;
 }
 
-function buildInitialScribbleState(playersList) {
+function buildInitialScribbleState(playersList, rounds = 2, drawTime = 75) {
   const numPlayers = playersList.length;
+  const safeRounds = Math.min(5, Math.max(1, Number(rounds) || 2));
+  const safeDrawTime = Math.min(180, Math.max(30, Number(drawTime) || 75));
   const scores = {};
   playersList.forEach(p => { scores[p.userId.toString()] = 0; });
   return {
+    version: 1,
     playerCount: numPlayers,
+    rounds: safeRounds,
+    drawTime: safeDrawTime,
     players: playersList,
     drawerIndex: 0,
     drawerUserId: playersList[0].userId.toString(),
     drawerName: playersList[0].name,
     turnNumber: 1,
-    totalTurns: numPlayers * 2,
+    totalTurns: numPlayers * safeRounds,
     phase: 'choosing',
     wordChoices: pickScribbleWords(3),
     secretWord: '',
@@ -1385,7 +1390,7 @@ function buildInitialScribbleState(playersList) {
     guesses: [],
     usedWords: [],
     scores,
-    lastActionText: `Scribble (${numPlayers} Players)! ${playersList[0].name} is choosing a word to draw.`
+    lastActionText: `Scribble (${numPlayers}P · ${safeRounds} Rounds · ${safeDrawTime}s)! ${playersList[0].name} is choosing a word.`
   };
 }
 
@@ -1412,7 +1417,7 @@ function sanitizeScribbleMatchForUser(matchDoc, userId) {
 // POST /api/bonding/matches/instant-scribble - Instant launch for 2P, 3P, or 4P Scribble
 router.post('/matches/instant-scribble', async (req, res) => {
   try {
-    const { playerCount = 2, targetUserIds = [] } = req.body;
+    const { playerCount = 2, targetUserIds = [], rounds = 2, drawTime = 75 } = req.body;
     const numPlayers = Math.min(4, Math.max(2, Number(playerCount) || 2));
     const now = new Date();
     const activeColors = ['red', 'blue', 'green', 'amber'].slice(0, numPlayers);
@@ -1445,7 +1450,7 @@ router.post('/matches/instant-scribble', async (req, res) => {
       return res.status(400).json({ error: 'Please select at least 1 colleague to play Scribble with.' });
     }
 
-    const initialGameState = buildInitialScribbleState(playersList);
+    const initialGameState = buildInitialScribbleState(playersList, rounds, drawTime);
 
     const match = new GameMatch({
       gameType: 'scribble',
@@ -2424,7 +2429,8 @@ router.post('/matches/:id/move', async (req, res) => {
           state.lastActionText = `${req.user.name} (${turnColor.toUpperCase()}) rolled a ${dice}! Select a pawn to advance.`;
         }
 
-        match.gameState = state;
+        state.version = (Number(state.version) || 1) + 1;
+      match.gameState = state;
         match.drawOfferedBy = null;
         match.markModified('gameState');
         match.markModified('matchSettings');
@@ -2506,7 +2512,8 @@ router.post('/matches/:id/move', async (req, res) => {
           match.winningReason = 'All 4 pawns reached Home! 🏆';
           match.completedAt = now;
           state.lastActionText = `🏆 ${req.user.name} (${turnColor.toUpperCase()}) reached Home with all 4 pawns and won!`;
-          match.gameState = state;
+          state.version = (Number(state.version) || 1) + 1;
+      match.gameState = state;
           await awardGameMatchResult(match);
           match.drawOfferedBy = null;
           match.markModified('gameState');
@@ -2535,7 +2542,8 @@ router.post('/matches/:id/move', async (req, res) => {
           match.currentTurnUserId = nextPl ? nextPl.userId : req.user._id;
         }
 
-        match.gameState = state;
+        state.version = (Number(state.version) || 1) + 1;
+      match.gameState = state;
       } else {
         return res.status(400).json({ error: 'Unknown Ludo action. Use roll or move.' });
       }
@@ -2686,6 +2694,7 @@ router.post('/matches/:id/move', async (req, res) => {
         }
       }
 
+      state.version = (Number(state.version) || 1) + 1;
       match.gameState = state;
     }
 
@@ -2764,7 +2773,7 @@ router.post('/matches/:id/move', async (req, res) => {
         state.usedWords = [...(state.usedWords || []), chosen].slice(-40);
         state.wordChoices = [];
         state.phase = 'drawing';
-        state.roundEndsAt = Date.now() + 75000;
+        state.roundEndsAt = Date.now() + ((Number(state.drawTime) || 75) * 1000);
         state.strokes = [];
         state.guessedUserIds = [];
         state.lastActionText = `${state.drawerName} is drawing! (${chosen.length} letters · ${state.wordHint})`;
@@ -2862,6 +2871,7 @@ router.post('/matches/:id/move', async (req, res) => {
         }
       }
 
+      state.version = (Number(state.version) || 1) + 1;
       match.gameState = state;
     }
 
@@ -3054,7 +3064,7 @@ router.post('/matches/:id/action', async (req, res) => {
           { userId: match.player1.userId, name: match.player1.name, role: match.player1.role, color: 'red', assignedRole: 'red' },
           { userId: match.player2.userId, name: match.player2.name, role: match.player2.role, color: 'blue', assignedRole: 'blue' }
         ];
-        initialGameState = buildInitialScribbleState(scribblePlayers);
+        initialGameState = buildInitialScribbleState(scribblePlayers, match.gameState?.rounds || 2, match.gameState?.drawTime || 75);
       }
 
       match.turn = initialTurn;

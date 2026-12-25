@@ -1365,6 +1365,8 @@ export async function initTeamBonding(container, options = {}) {
     let selectedPlayerCount = 2; // Default to 2P Duel
     let selectedMultiTargetUserIds = selectedTargetUserId ? [selectedTargetUserId] : [];
     let selectedTimerMode = 'none';
+    let selectedScribbleRounds = 2;
+    let selectedScribbleDrawTime = 75;
 
     function renderModalContent() {
       const targetUserObj = eligibleEmployees.find(e => e._id.toString() === selectedTargetUserId);
@@ -1414,6 +1416,26 @@ export async function initTeamBonding(container, options = {}) {
                     <button class="ludo-mode-btn ${selectedPlayerCount === 4 ? 'active' : ''}" data-count="4">
                       👑 4P Royale (4 Players)
                     </button>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${selectedGame === 'scribble' ? `
+                <div class="flow-step-box">
+                  <div class="flow-step-lbl">Scribble Settings — Rounds & Draw Time</div>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:140px;">
+                      <label style="display:block;font-size:11.5px;color:var(--text-3);margin-bottom:4px;">Rounds</label>
+                      <select id="flow-scribble-rounds" class="bonding-input" style="width:100%;padding:8px 10px;">
+                        ${[1, 2, 3, 4, 5].map(r => `<option value="${r}" ${selectedScribbleRounds === r ? 'selected' : ''}>${r} ${r === 1 ? 'Round' : 'Rounds'}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div style="flex:1;min-width:140px;">
+                      <label style="display:block;font-size:11.5px;color:var(--text-3);margin-bottom:4px;">Draw Time per Turn</label>
+                      <select id="flow-scribble-time" class="bonding-input" style="width:100%;padding:8px 10px;">
+                        ${[45, 60, 75, 90, 120].map(sec => `<option value="${sec}" ${selectedScribbleDrawTime === sec ? 'selected' : ''}>${sec} Seconds</option>`).join('')}
+                      </select>
+                    </div>
                   </div>
                 </div>
               ` : ''}
@@ -1506,6 +1528,15 @@ export async function initTeamBonding(container, options = {}) {
         };
       });
 
+      const scribbleRoundsEl = modalRoot.querySelector('#flow-scribble-rounds');
+      if (scribbleRoundsEl) {
+        scribbleRoundsEl.onchange = (e) => { selectedScribbleRounds = Number(e.target.value) || 2; };
+      }
+      const scribbleTimeEl = modalRoot.querySelector('#flow-scribble-time');
+      if (scribbleTimeEl) {
+        scribbleTimeEl.onchange = (e) => { selectedScribbleDrawTime = Number(e.target.value) || 75; };
+      }
+
       // Search filter
       const searchInp = modalRoot.querySelector('#flow-emp-search');
       if (searchInp) {
@@ -1556,7 +1587,9 @@ export async function initTeamBonding(container, options = {}) {
               submitBtn.textContent = 'Launching Scribble...';
               const res = await apiPost('/bonding/matches/instant-scribble', {
                 playerCount: selectedPlayerCount,
-                targetUserIds: selectedMultiTargetUserIds
+                targetUserIds: selectedMultiTargetUserIds,
+                rounds: selectedScribbleRounds,
+                drawTime: selectedScribbleDrawTime
               });
               modalRoot.innerHTML = '';
               flashToast(`Scribble match started (${selectedPlayerCount} Players)! 🎨`, 'success');
@@ -1740,6 +1773,7 @@ export async function initTeamBonding(container, options = {}) {
         vLines: m.gameState?.vLines,
         boxes: m.gameState?.boxes,
         scores: m.gameState?.scores,
+        version: m.gameState?.version,
         phase: m.gameState?.phase,
         turnNumber: m.gameState?.turnNumber,
         strokesCount: m.gameState?.strokes?.length,
@@ -1878,6 +1912,9 @@ export async function initTeamBonding(container, options = {}) {
       try {
         const updated = await apiGet(`/bonding/matches/${matchId}`);
         if (!updated) return;
+        if (updated.gameType === 'scribble' && (updated.gameState?.version || 0) <= (match.gameState?.version || 0) && updated.status === match.status) {
+          return;
+        }
         const newFp = getMatchFingerprint(updated);
         if (newFp !== prevFingerprint) {
           const prevPhase = match?.gameState?.phase;
@@ -2771,9 +2808,9 @@ export async function initTeamBonding(container, options = {}) {
       return `
         <div class="scribble-arena-wrap">
           <div class="scribble-top-bar">
-            <div class="scribble-round-pill">Turn ${state.turnNumber || 1}/${state.totalTurns || (players.length * 2)}</div>
+            <div class="scribble-round-pill">Turn ${state.turnNumber || 1}/${state.totalTurns || (players.length * (state.rounds || 2))} · ${state.rounds || 2}R</div>
             <div class="scribble-word-pill">${wordDisplay}</div>
-            <div class="scribble-timer-pill" id="scribble-timer-display">${phase === 'drawing' ? `⏱️ ${secsLeft}s` : (phase === 'choosing' ? '🤔 Choosing...' : '🏁 Done')}</div>
+            <div class="scribble-timer-pill ${phase === 'drawing' && secsLeft <= 10 ? 'is-urgent' : (phase === 'drawing' && secsLeft <= 20 ? 'is-warn' : '')}" id="scribble-timer-display">${phase === 'drawing' ? `⏱️ ${secsLeft}s` : (phase === 'choosing' ? `🤔 Choosing (${state.drawTime || 75}s)` : '🏁 Done')}</div>
           </div>
 
           <div class="scribble-players-strip">
@@ -3349,6 +3386,7 @@ export async function initTeamBonding(container, options = {}) {
               const segStroke = { color: scribbleColor, size: scribbleSize, points: pts };
               if (match.gameState) {
                 match.gameState.strokes = [...(match.gameState.strokes || []), segStroke];
+                match.gameState.version = (Number(match.gameState.version) || 1) + 1;
                 canvas._lastDrawnCount = match.gameState.strokes.length;
               }
               isScribbleSending = true;
@@ -3497,7 +3535,11 @@ export async function initTeamBonding(container, options = {}) {
           scribbleTimerInterval = setInterval(async () => {
             const timerEl = modalRoot.querySelector('#scribble-timer-display');
             const left = Math.max(0, Math.ceil((state.roundEndsAt - Date.now()) / 1000));
-            if (timerEl) timerEl.textContent = `⏱️ ${left}s`;
+            if (timerEl) {
+              timerEl.textContent = `⏱️ ${left}s`;
+              timerEl.classList.toggle('is-urgent', left <= 10);
+              timerEl.classList.toggle('is-warn', left > 10 && left <= 20);
+            }
             if (left <= 0 && !scribbleTimeoutTriggered) {
               scribbleTimeoutTriggered = true;
               clearInterval(scribbleTimerInterval);
@@ -8727,6 +8769,9 @@ function injectBondingStyles() {
     .scribble-arena-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; flex: 1; padding-top: 26px; }
     .scribble-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.05); padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
     .scribble-round-pill, .scribble-timer-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(59,130,246,0.16); color: #93c5fd; }
+    .scribble-timer-pill { font-size: 14px; font-weight: 800; padding: 5px 12px; }
+    .scribble-timer-pill.is-warn { background: rgba(245,158,11,0.22); color: #fcd34d; }
+    .scribble-timer-pill.is-urgent { background: rgba(239,68,68,0.25); color: #fca5a5; }
     .scribble-word-pill { font-size: 14px; font-weight: 600; color: #f8fafc; }
     .scribble-players-strip { display: flex; flex-wrap: wrap; gap: 8px; }
     .scribble-player-chip { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
