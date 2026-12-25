@@ -1803,10 +1803,10 @@ export async function initTeamBonding(container, options = {}) {
       const guessedIds = Array.isArray(gs.guessedUserIds) ? gs.guessedUserIds : [];
       const alreadyGuessed = guessedIds.includes(myId);
 
-      // 1. Redraw canvas strokes smoothly without replacing DOM
+      // 1. Incrementally draw only new strokes on canvas (zero flicker!)
       const canvas = modalRoot.querySelector('#scribble-canvas');
       if (canvas && typeof canvas._drawStrokes === 'function') {
-        canvas._drawStrokes(gs.strokes || []);
+        canvas._drawStrokes(gs.strokes || [], null, true);
       }
 
       // 2. Update word / hint pill
@@ -1866,7 +1866,8 @@ export async function initTeamBonding(container, options = {}) {
       }
     }
 
-    // Start 0.8s active match polling for live opponent moves and dice rolls
+    // Fast live polling (350ms for Scribble live drawing, 800ms for turn-based games)
+    const pollMs = match.gameType === 'scribble' ? 350 : 800;
     matchPollInterval = setInterval(async () => {
       if (!activeMatchModalId || activeMatchModalId !== matchId) {
         clearInterval(matchPollInterval);
@@ -1898,6 +1899,19 @@ export async function initTeamBonding(container, options = {}) {
             && updated.gameState?.turnNumber === prevTurn;
           if (canPatchScribble) {
             patchScribbleInPlace(updated);
+          } else if (updated.gameType === 'scribble' && !isArenaMinimized && updated.status === 'active' && prevStatus === 'active' && modalRoot.querySelector('.arena-board-wrap')) {
+            // Smoothly update only the Scribble board container between turns/phases without flashing the whole modal
+            const boardWrap = modalRoot.querySelector('.arena-board-wrap');
+            const myId2 = (currentUser?._id || currentUser?.id || '').toString();
+            const isP1_2 = myId2 && updated.player1?.userId?.toString() === myId2;
+            const me2 = isP1_2 ? updated.player1 : (updated.player2 || updated.player1);
+            const isMyTurn2 = myId2 && updated.currentTurnUserId && updated.currentTurnUserId.toString() === myId2;
+            if (boardWrap) {
+              boardWrap.innerHTML = renderScribbleBoardHtml(me2);
+              bindArenaEvents(isMyTurn2, isP1_2, me2);
+            } else {
+              renderArena();
+            }
           } else {
             renderArena();
           }
@@ -1905,7 +1919,7 @@ export async function initTeamBonding(container, options = {}) {
       } catch (e) {
         // quiet polling error
       }
-    }, 800);
+    }, pollMs);
 
     function renderArena() {
       if (!match) return;
@@ -3269,36 +3283,52 @@ export async function initTeamBonding(container, options = {}) {
         const canvas = modalRoot.querySelector('#scribble-canvas');
         if (canvas) {
           const ctx = canvas.getContext('2d');
-          function drawAllStrokes(strokesList = state.strokes || [], extraStroke = null) {
+          if (typeof canvas._lastDrawnCount !== 'number') canvas._lastDrawnCount = -1;
+
+          function renderStrokeObj(st) {
+            if (!st || !Array.isArray(st.points) || st.points.length === 0) return;
+            ctx.strokeStyle = st.color || '#111827';
+            ctx.lineWidth = Number(st.size) || 4;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            st.points.forEach((pt, idx) => {
+              const px = (Number(pt[0]) || 0) * canvas.width;
+              const py = (Number(pt[1]) || 0) * canvas.height;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            if (st.points.length === 1) {
+              const px = (Number(st.points[0][0]) || 0) * canvas.width;
+              const py = (Number(st.points[0][1]) || 0) * canvas.height;
+              ctx.lineTo(px + 0.1, py + 0.1);
+            }
+            ctx.stroke();
+          }
+
+          function drawAllStrokes(strokesList = state.strokes || [], extraStroke = null, incremental = false) {
+            if (incremental && !extraStroke && canvas._lastDrawnCount >= 0 && strokesList.length >= canvas._lastDrawnCount) {
+              for (let i = canvas._lastDrawnCount; i < strokesList.length; i++) {
+                renderStrokeObj(strokesList[i]);
+              }
+              canvas._lastDrawnCount = strokesList.length;
+              return;
+            }
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            const all = [...strokesList, ...(extraStroke ? [extraStroke] : [])];
-            for (const st of all) {
-              if (!st || !Array.isArray(st.points) || st.points.length === 0) continue;
-              ctx.strokeStyle = st.color || '#111827';
-              ctx.lineWidth = Number(st.size) || 4;
-              ctx.lineCap = 'round';
-              ctx.lineJoin = 'round';
-              ctx.beginPath();
-              st.points.forEach((pt, idx) => {
-                const px = (Number(pt[0]) || 0) * canvas.width;
-                const py = (Number(pt[1]) || 0) * canvas.height;
-                if (idx === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-              });
-              if (st.points.length === 1) {
-                const px = (Number(st.points[0][0]) || 0) * canvas.width;
-                const py = (Number(st.points[0][1]) || 0) * canvas.height;
-                ctx.lineTo(px + 0.1, py + 0.1);
-              }
-              ctx.stroke();
+            for (const st of strokesList) {
+              renderStrokeObj(st);
             }
+            if (extraStroke) renderStrokeObj(extraStroke);
+            canvas._lastDrawnCount = strokesList.length;
           }
-          canvas._drawStrokes = (strokesList) => drawAllStrokes(strokesList, null);
-          drawAllStrokes(state.strokes || []);
+          canvas._drawStrokes = (strokesList, extra = null, incremental = false) => drawAllStrokes(strokesList, extra, incremental);
+          drawAllStrokes(state.strokes || [], null, false);
 
           if (isDrawer && phase === 'drawing' && match.status === 'active') {
             let currentPoints = [];
+            let lastFlushAt = 0;
+
             function getNormCoords(evt) {
               const rect = canvas.getBoundingClientRect();
               const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
@@ -3309,44 +3339,60 @@ export async function initTeamBonding(container, options = {}) {
               ];
             }
 
+            async function flushLiveSegment(isFinal = false) {
+              if (currentPoints.length === 0) return;
+              if (!isFinal && currentPoints.length < 2) return;
+              const pts = currentPoints.slice();
+              // Keep last point to connect seamlessly with next live segment
+              currentPoints = isFinal ? [] : [pts[pts.length - 1]];
+              lastFlushAt = Date.now();
+              const segStroke = { color: scribbleColor, size: scribbleSize, points: pts };
+              if (match.gameState) {
+                match.gameState.strokes = [...(match.gameState.strokes || []), segStroke];
+                canvas._lastDrawnCount = match.gameState.strokes.length;
+              }
+              isScribbleSending = true;
+              try {
+                const updated = await apiPost(`/bonding/matches/${matchId}/move`, {
+                  action: 'stroke',
+                  stroke: segStroke
+                });
+                match = updated;
+                prevFingerprint = getMatchFingerprint(updated);
+              } catch (err) {
+                // quiet stroke sync error
+              } finally {
+                isScribbleSending = false;
+              }
+            }
+
             function startStroke(evt) {
               evt.preventDefault();
               isScribbleDrawing = true;
+              lastFlushAt = Date.now();
               currentPoints = [getNormCoords(evt)];
-              drawAllStrokes(match.gameState?.strokes || [], { color: scribbleColor, size: scribbleSize, points: currentPoints });
+              renderStrokeObj({ color: scribbleColor, size: scribbleSize, points: currentPoints });
             }
 
             function moveStroke(evt) {
               if (!isScribbleDrawing) return;
               evt.preventDefault();
-              currentPoints.push(getNormCoords(evt));
-              drawAllStrokes(match.gameState?.strokes || [], { color: scribbleColor, size: scribbleSize, points: currentPoints });
+              const pt = getNormCoords(evt);
+              const prevPt = currentPoints[currentPoints.length - 1];
+              currentPoints.push(pt);
+              if (prevPt) {
+                renderStrokeObj({ color: scribbleColor, size: scribbleSize, points: [prevPt, pt] });
+              }
+              // Stream live stroke segments every 180ms so the other computer sees it in real time
+              if (!isScribbleSending && Date.now() - lastFlushAt >= 180 && currentPoints.length >= 2) {
+                flushLiveSegment(false);
+              }
             }
 
             async function endStroke() {
               if (!isScribbleDrawing) return;
               isScribbleDrawing = false;
-              const pts = currentPoints.slice();
-              currentPoints = [];
-              if (pts.length > 0) {
-                const newStroke = { color: scribbleColor, size: scribbleSize, points: pts };
-                if (match.gameState) {
-                  match.gameState.strokes = [...(match.gameState.strokes || []), newStroke];
-                }
-                isScribbleSending = true;
-                try {
-                  const updated = await apiPost(`/bonding/matches/${matchId}/move`, {
-                    action: 'stroke',
-                    stroke: newStroke
-                  });
-                  match = updated;
-                  prevFingerprint = getMatchFingerprint(updated);
-                } catch (err) {
-                  // quiet stroke sync error
-                } finally {
-                  isScribbleSending = false;
-                }
-              }
+              await flushLiveSegment(true);
             }
 
             if (window.__ci360ScribbleMouseUp) {

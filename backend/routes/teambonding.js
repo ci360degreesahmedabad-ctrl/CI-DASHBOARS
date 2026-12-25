@@ -2796,7 +2796,7 @@ router.post('/matches/:id/move', async (req, res) => {
               Math.round(Math.min(1, Math.max(0, Number(pt[1]) || 0)) * 1000) / 1000
             ])
           };
-          state.strokes = [...(state.strokes || []), cleanStroke].slice(-300);
+          state.strokes = [...(state.strokes || []), cleanStroke].slice(-1200);
         }
       } else if (action === 'clear') {
         if (!isDrawer) return res.status(403).json({ error: 'Only the drawer can clear the canvas.' });
