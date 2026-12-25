@@ -1441,24 +1441,29 @@ router.post('/matches/instant-scribble', async (req, res) => {
           name: `${req.user.name} & ${opp.name}`,
           type: 'direct',
           members: [
-            { userId: req.user._id, name: req.user.name, role: req.user.role },
-            { userId: opp.userId, name: opp.name, role: opp.role }
-          ],
-          createdBy: { userId: req.user._id, name: req.user.name }
+            { userId: req.user._id, name: req.user.name, role: req.user.role, email: req.user.email },
+            { userId: opp.userId, name: opp.name, role: opp.role, email: opp.email || '' }
+          ]
         });
       }
       await BondingMessage.create({
         channelId: directChan._id,
-        sender: { userId: req.user._id, name: req.user.name, role: req.user.role },
-        text: `🎨 ${req.user.name} started a ${playersList.length}-Player Scribble match with you! Click "Join Match" to draw & guess.`,
-        type: 'game_challenge',
-        cardData: {
+        sender: {
+          userId: req.user._id,
+          name: req.user.name,
+          role: req.user.role,
+          email: req.user.email
+        },
+        type: 'challenge',
+        content: `🎨 ${req.user.name} started a ${playersList.length}-Player Scribble match with you!`,
+        challengeData: {
           gameType: 'scribble',
-          gameTitle: `Scribble ${playersList.length}P Draw & Guess`,
-          challengeStatus: 'accepted',
+          gameTitle: `Scribble (${playersList.length}P)`,
+          status: 'active',
+          targetUserId: opp.userId,
+          targetUserName: opp.name,
           gameState: {
-            matchId: match._id.toString(),
-            status: 'active'
+            matchId: match._id
           }
         }
       });
