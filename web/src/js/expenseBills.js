@@ -454,6 +454,7 @@ export async function initExpenseBills(container) {
               ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
             </select>
             <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:230px;font-size:12.5px;">
+            ${filtered.length > 0 ? `<button type="button" id="ebDuplicateAllBtn" class="btn ghost" title="Duplicate all displayed records">📋 Duplicate All</button>` : ''}
             <button type="button" id="ebNewBtn" class="btn primary">+ New Expense Bill Sheet</button>
           </div>
         </div>
@@ -525,6 +526,7 @@ export async function initExpenseBills(container) {
                       <td style="text-align:right;white-space:nowrap;">
                         <div style="display:inline-flex;gap:6px;">
                           <button type="button" class="btn small ghost eb-edit-btn" data-id="${b._id}">✏️ Edit</button>
+                          <button type="button" class="btn small ghost eb-dup-btn" data-id="${b._id}" title="Duplicate this record">📋 Duplicate</button>
                           <button type="button" class="btn small primary eb-pdf-btn" data-id="${b._id}">📄 PDF</button>
                           <button type="button" class="btn small ghost eb-print-btn" data-id="${b._id}" title="Print">🖨️</button>
                           <button type="button" class="btn small danger eb-del-btn" data-id="${b._id}" title="Delete">🗑️</button>
@@ -570,6 +572,49 @@ export async function initExpenseBills(container) {
       };
     }
 
+    function buildDuplicatePayload(b) {
+      return {
+        sheetDate: b.sheetDate || '',
+        clientId: b.clientId || null,
+        clientName: b.clientName || '',
+        totalRevenue: Number(b.totalRevenue) || 0,
+        rows: (b.rows || []).map((r, idx) => ({
+          srNo: idx + 1,
+          date: r.date || '',
+          vendorName: r.vendorName || '',
+          billNo: r.billNo || '',
+          amount: (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : null,
+          particulars: r.particulars || '',
+          originalBillReceived: r.originalBillReceived || '',
+          remarks: r.remarks || ''
+        })),
+        description: b.description || '',
+        attachmentNote: b.attachmentNote !== undefined ? b.attachmentNote : 'Attachment Vendor Bill',
+        attachments: Array.isArray(b.attachments) ? b.attachments : []
+      };
+    }
+
+    const dupAllBtn = container.querySelector('#ebDuplicateAllBtn');
+    if (dupAllBtn) {
+      dupAllBtn.onclick = async () => {
+        if (!filtered.length) return;
+        if (!confirm(`Duplicate all ${filtered.length} displayed Expense Against Revenue Bill record(s)?`)) return;
+        try {
+          dupAllBtn.disabled = true;
+          dupAllBtn.textContent = 'Duplicating...';
+          for (const b of filtered) {
+            await apiPost('/expense-bills', buildDuplicatePayload(b));
+          }
+          flashToast(`Duplicated ${filtered.length} record(s)`);
+          await loadBills();
+        } catch (err) {
+          flashToast('Duplicate all failed: ' + err.message, true);
+          dupAllBtn.disabled = false;
+          dupAllBtn.textContent = '📋 Duplicate All';
+        }
+      };
+    }
+
     const newBtn = container.querySelector('#ebNewBtn');
     const emptyNewBtn = container.querySelector('#ebEmptyNewBtn');
     if (newBtn) newBtn.onclick = startNewSheet;
@@ -579,6 +624,22 @@ export async function initExpenseBills(container) {
       btn.onclick = () => {
         const b = state.bills.find(x => String(x._id) === String(btn.dataset.id));
         if (b) startEditSheet(b);
+      };
+    });
+
+    container.querySelectorAll('.eb-dup-btn').forEach(btn => {
+      btn.onclick = async () => {
+        const b = state.bills.find(x => String(x._id) === String(btn.dataset.id));
+        if (!b) return;
+        try {
+          btn.disabled = true;
+          await apiPost('/expense-bills', buildDuplicatePayload(b));
+          flashToast('Record duplicated');
+          await loadBills();
+        } catch (err) {
+          flashToast('Duplicate failed: ' + err.message, true);
+          btn.disabled = false;
+        }
       };
     });
 
