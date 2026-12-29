@@ -15,7 +15,8 @@ import { PROPOSAL_LOGO_DATA_URI } from '/src/js/proposalLogo.js';
 
 const CDN = {
   html2canvas: 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
-  jspdf: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+  jspdf: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+  xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
 };
 
 function loadScript(src, globalName) {
@@ -66,6 +67,330 @@ function formatAmountCell(val) {
   if (val === '' || val === null || val === undefined || isNaN(Number(val))) return '';
   const num = Number(val);
   return '₹ ' + num.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function getBillMonthKey(b) {
+  const raw = (b.sheetDate || (b.createdAt ? new Date(b.createdAt).toISOString().slice(0, 10) : '')).trim();
+  const m = raw.match(/^(\d{4}-\d{2})/);
+  return m ? m[1] : '';
+}
+
+function formatBillMonthLabel(ym) {
+  if (!ym) return 'Unspecified';
+  const [y, m] = ym.split('-');
+  const dt = new Date(Number(y), Number(m) - 1, 1);
+  return isNaN(dt.getTime()) ? ym : dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
+function sanitizeFilePart(str) {
+  return String(str || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 48) || 'Sheet';
+}
+
+function sanitizeSheetTabName(name, fallback = 'Sheet') {
+  const cleaned = String(name || '')
+    .replace(/[\[\]:*?/\\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 31);
+  return cleaned || fallback;
+}
+
+function computeColWidths(aoa) {
+  const widths = [];
+  for (const row of aoa) {
+    if (!Array.isArray(row)) continue;
+    row.forEach((cell, idx) => {
+      const len = cell === null || cell === undefined ? 0 : String(cell).length;
+      widths[idx] = Math.max(widths[idx] || 10, Math.min(44, len + 3));
+    });
+  }
+  return widths.map(wch => ({ wch }));
+}
+
+function downloadHtmlExcelFallback(sheets, baseFilename) {
+  const htmlParts = sheets.map(s => {
+    const rowsHtml = s.aoa.map((row, rIdx) => {
+      const cells = (row || []).map(v => {
+        const tag = rIdx === 0 ? 'th' : 'td';
+        return `<${tag} style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(v === null || v === undefined ? '' : String(v))}</${tag}>`;
+      }).join('');
+      return `<tr>${cells}</tr>`;
+    }).join('');
+    return `<h3>${escapeHtml(s.name)}</h3><table border="1" style="border-collapse:collapse;margin-bottom:20px;">${rowsHtml}</table>`;
+  }).join('');
+
+  const doc = `<!doctype html><html><head><meta charset="UTF-8"></head><body>${htmlParts}</body></html>`;
+  const blob = new Blob(['\ufeff' + doc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${baseFilename}.xls`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function writeExcelWorkbook(sheets, baseFilename) {
+  try {
+    const XLSX = await loadScript(CDN.xlsx, 'XLSX');
+    if (XLSX && XLSX.utils && typeof XLSX.writeFile === 'function') {
+      const wb = XLSX.utils.book_new();
+      const usedNames = new Set();
+      sheets.forEach((s, idx) => {
+        let tabName = sanitizeSheetTabName(s.name, `Sheet${idx + 1}`);
+        let suffix = 2;
+        while (usedNames.has(tabName.toLowerCase())) {
+          const tail = `_${suffix++}`;
+          tabName = tabName.slice(0, 31 - tail.length) + tail;
+        }
+        usedNames.add(tabName.toLowerCase());
+        const ws = XLSX.utils.aoa_to_sheet(s.aoa);
+        ws['!cols'] = computeColWidths(s.aoa);
+        XLSX.utils.book_append_sheet(wb, ws, tabName);
+      });
+      XLSX.writeFile(wb, `${baseFilename}.xlsx`);
+      return '.xlsx';
+    }
+  } catch (err) {
+    console.warn('SheetJS CDN unavailable, falling back to .xls export:', err);
+  }
+  downloadHtmlExcelFallback(sheets, baseFilename);
+  return '.xls';
+}
+
+async function downloadSingleBillExcel(bill, btn) {
+  const oldText = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Exporting…';
+  }
+  try {
+    const rawRows = Array.isArray(bill.rows) ? bill.rows : [];
+    const filledRows = rawRows.filter(r => r && (r.date || r.vendorName || r.billNo || (r.amount !== '' && r.amount != null) || r.particulars || r.originalBillReceived || r.remarks));
+    const exportRows = filledRows.length > 0 ? filledRows : rawRows;
+    const totalAmt = rawRows.reduce((s, r) => s + (r && r.amount !== '' && r.amount != null && !isNaN(Number(r.amount)) ? Number(r.amount) : 0), 0);
+    const rev = Number(bill.totalRevenue) || 0;
+    const net = rev - totalAmt;
+    const monthLabel = formatBillMonthLabel(getBillMonthKey(bill));
+
+    const aoa = [
+      ['EXPENSES AGAINST REVENUE BILL'],
+      ['Client Name', bill.clientName || 'Unassigned', '', 'Sheet Date', formatDisplayDate(bill.sheetDate || ''), '', 'Month', monthLabel],
+      ['Total Revenue (₹)', rev, '', 'Total Expense (₹)', totalAmt, '', 'Net Revenue (₹)', net],
+      [],
+      ['Sr. No.', 'Date', 'Vendor Name', 'Bill No.', 'Amount (₹)', 'Activity / Particulars', 'Original Bill Received (Yes / No)', 'Remarks']
+    ];
+
+    if (exportRows.length === 0) {
+      aoa.push([1, '', 'Empty draft', '', 0, '', '', '']);
+    } else {
+      exportRows.forEach((r, idx) => {
+        const amt = (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : '';
+        aoa.push([
+          idx + 1,
+          formatDisplayDate(r.date || ''),
+          r.vendorName || '',
+          r.billNo || '',
+          amt,
+          r.particulars || '',
+          r.originalBillReceived || '',
+          r.remarks || ''
+        ]);
+      });
+    }
+
+    aoa.push([]);
+    aoa.push(['', '', '', 'Total Expense (₹)', totalAmt, 'Total Revenue (₹): ' + rev, 'Net Revenue (₹)', net]);
+    if (bill.description) {
+      aoa.push(['Description', bill.description]);
+    }
+
+    const safeClient = sanitizeFilePart(bill.clientName || 'Unassigned');
+    const safeDate = sanitizeFilePart(bill.sheetDate || new Date().toISOString().slice(0, 10));
+    const ext = await writeExcelWorkbook(
+      [{ name: bill.clientName || 'Expense Bill', aoa }],
+      `Expenses_Against_Revenue_${safeClient}_${safeDate}`
+    );
+    flashToast(`Excel sheet downloaded (${ext}) 📊`);
+  } catch (err) {
+    console.error('Expense Bill Excel Error:', err);
+    flashToast('Failed to export Excel: ' + err.message, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  }
+}
+
+async function downloadMultiBillsExcel(bills, meta = {}, btn) {
+  if (!Array.isArray(bills) || bills.length === 0) {
+    flashToast('No expense bill records to export', true);
+    return;
+  }
+  const oldText = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Exporting Excel…';
+  }
+  try {
+    const scopeLabel = meta.monthFilter && meta.monthFilter !== 'all'
+      ? formatBillMonthLabel(meta.monthFilter)
+      : 'All Months';
+    const clientLabel = meta.clientFilter && meta.clientFilter !== 'all'
+      ? (meta.clientFilter === '__unassigned__' ? 'Unassigned Client' : meta.clientFilter)
+      : 'All Clients';
+
+    // Sheet 1: Summary of all sheets
+    const summaryAoa = [
+      ['EXPENSES AGAINST REVENUE BILL — SUMMARY'],
+      ['Month Filter', scopeLabel, 'Client Filter', clientLabel, 'Exported On', formatDisplayDate(new Date().toISOString().slice(0, 10)), 'Total Sheets', bills.length],
+      [],
+      ['Sr. No.', 'Month', 'Sheet Date', 'Client Name', 'Total Revenue (₹)', 'Total Expense (₹)', 'Net Revenue (₹)', 'Entries Count', 'Vendors', 'Description', 'Last Updated']
+    ];
+
+    let grandRev = 0;
+    let grandExp = 0;
+    let grandEntries = 0;
+    const monthBuckets = new Map();
+
+    // Sheet 2: Detailed line items across all exported sheets
+    const detailsAoa = [
+      ['EXPENSES AGAINST REVENUE BILL — ALL LINE ITEMS'],
+      ['Month Filter', scopeLabel, 'Client Filter', clientLabel, 'Exported On', formatDisplayDate(new Date().toISOString().slice(0, 10))],
+      [],
+      ['Sr. No.', 'Month', 'Sheet Date', 'Client Name', 'Sheet Total Revenue (₹)', 'Item Date', 'Vendor Name', 'Bill No.', 'Amount (₹)', 'Activity / Particulars', 'Original Bill Received', 'Remarks', 'Description']
+    ];
+    let detailSr = 1;
+    let detailTotalAmt = 0;
+
+    bills.forEach((b, idx) => {
+      const mKey = getBillMonthKey(b) || '0000-00';
+      const mLabel = formatBillMonthLabel(getBillMonthKey(b));
+      const rev = Number(b.totalRevenue) || 0;
+      const rawRows = Array.isArray(b.rows) ? b.rows : [];
+      const filledRows = rawRows.filter(r => r && (r.vendorName || r.billNo || (r.amount !== '' && r.amount != null) || r.particulars || r.remarks));
+      const exp = (b.totalAmount !== undefined && b.totalAmount !== null && !isNaN(Number(b.totalAmount)))
+        ? Number(b.totalAmount)
+        : rawRows.reduce((s, r) => s + (r && r.amount !== '' && r.amount != null && !isNaN(Number(r.amount)) ? Number(r.amount) : 0), 0);
+      const net = rev - exp;
+      const vendors = filledRows.map(r => r.vendorName).filter(Boolean).join(', ') || 'Empty draft';
+      const updatedStr = b.updatedAt ? new Date(b.updatedAt).toLocaleDateString('en-IN') : '';
+
+      grandRev += rev;
+      grandExp += exp;
+      grandEntries += filledRows.length;
+
+      summaryAoa.push([
+        idx + 1,
+        mLabel,
+        formatDisplayDate(b.sheetDate || ''),
+        b.clientName || 'Unassigned',
+        rev,
+        exp,
+        net,
+        filledRows.length,
+        vendors,
+        b.description || '',
+        updatedStr
+      ]);
+
+      if (!monthBuckets.has(mKey)) {
+        monthBuckets.set(mKey, { key: mKey, label: mLabel, sheets: 0, revenue: 0, expense: 0 });
+      }
+      const bucket = monthBuckets.get(mKey);
+      bucket.sheets += 1;
+      bucket.revenue += rev;
+      bucket.expense += exp;
+
+      if (filledRows.length === 0) {
+        detailsAoa.push([
+          detailSr++,
+          mLabel,
+          formatDisplayDate(b.sheetDate || ''),
+          b.clientName || 'Unassigned',
+          rev,
+          '',
+          'Empty draft',
+          '',
+          0,
+          '',
+          '',
+          '',
+          b.description || ''
+        ]);
+      } else {
+        filledRows.forEach(r => {
+          const amt = (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : 0;
+          detailTotalAmt += amt;
+          detailsAoa.push([
+            detailSr++,
+            mLabel,
+            formatDisplayDate(b.sheetDate || ''),
+            b.clientName || 'Unassigned',
+            rev,
+            formatDisplayDate(r.date || ''),
+            r.vendorName || '',
+            r.billNo || '',
+            amt,
+            r.particulars || '',
+            r.originalBillReceived || '',
+            r.remarks || '',
+            b.description || ''
+          ]);
+        });
+      }
+    });
+
+    summaryAoa.push([]);
+    summaryAoa.push(['', '', '', 'GRAND TOTAL', grandRev, grandExp, grandRev - grandExp, grandEntries, '', '', '']);
+
+    detailsAoa.push([]);
+    detailsAoa.push(['', '', '', '', '', '', '', 'TOTAL EXPENSE', detailTotalAmt, '', '', '', '']);
+
+    // Sheet 3: Month-wise Summary
+    const sortedMonths = Array.from(monthBuckets.values()).sort((a, b) => b.key.localeCompare(a.key));
+    const monthAoa = [
+      ['MONTH-WISE SUMMARY — EXPENSES AGAINST REVENUE BILL'],
+      ['Client Filter', clientLabel, 'Exported On', formatDisplayDate(new Date().toISOString().slice(0, 10))],
+      [],
+      ['Sr. No.', 'Month', 'Saved Sheets', 'Total Revenue (₹)', 'Total Expense (₹)', 'Net Revenue (₹)']
+    ];
+    sortedMonths.forEach((m, i) => {
+      monthAoa.push([i + 1, m.label, m.sheets, m.revenue, m.expense, m.revenue - m.expense]);
+    });
+    monthAoa.push([]);
+    monthAoa.push(['', 'GRAND TOTAL', bills.length, grandRev, grandExp, grandRev - grandExp]);
+
+    const parts = ['Expenses_Against_Revenue', sanitizeFilePart(scopeLabel)];
+    if (meta.clientFilter && meta.clientFilter !== 'all') {
+      parts.push(sanitizeFilePart(clientLabel));
+    }
+    parts.push(new Date().toISOString().slice(0, 10));
+
+    const ext = await writeExcelWorkbook(
+      [
+        { name: 'Summary', aoa: summaryAoa },
+        { name: 'All Entries', aoa: detailsAoa },
+        { name: 'Month-wise Summary', aoa: monthAoa }
+      ],
+      parts.join('_')
+    );
+    flashToast(`Exported ${bills.length} sheet(s) for ${scopeLabel} to Excel (${ext}) 📊`);
+  } catch (err) {
+    console.error('Multi Expense Bills Excel Error:', err);
+    flashToast('Failed to export Excel: ' + err.message, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  }
 }
 
 function buildPrintableSheetHTML(bill, logoSrc) {
@@ -441,7 +766,7 @@ export async function initExpenseBills(container) {
               <span>🧾</span> Expenses Against Revenue Bill
             </h2>
             <div style="font-size:12.5px;color:var(--text-3);margin-top:2px;">
-              Client-wise expense voucher sheets — fill, edit, track Total Revenue & export landscape PDF with CI 360° logo
+              Client-wise expense voucher sheets — fill, edit, track Total Revenue & export Excel or landscape PDF with CI 360° logo
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -455,7 +780,7 @@ export async function initExpenseBills(container) {
               ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
             </select>
             <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:230px;font-size:12.5px;">
-            ${filtered.length > 0 ? `<button type="button" id="ebDuplicateAllBtn" class="btn ghost" title="Duplicate all displayed records">📋 Duplicate All</button>` : ''}
+            ${filtered.length > 0 ? `<button type="button" id="ebExportExcelBtn" class="btn ghost" style="border-color:#10b981;color:#10b981;font-weight:700;" title="Export ${state.monthFilter === 'all' ? 'All Months' : escapeHtml(formatMonthLabel(state.monthFilter))} data to Excel (.xlsx) without creating duplicates in the dashboard">📊 Export Excel${state.monthFilter === 'all' ? ' (All Months)' : ''}</button>` : ''}
             <button type="button" id="ebNewBtn" class="btn primary">+ New Expense Bill Sheet</button>
           </div>
         </div>
@@ -532,7 +857,7 @@ export async function initExpenseBills(container) {
                       <td style="text-align:right;white-space:nowrap;">
                         <div style="display:inline-flex;gap:6px;">
                           <button type="button" class="btn small ghost eb-edit-btn" data-id="${b._id}">✏️ Edit</button>
-                          <button type="button" class="btn small ghost eb-dup-btn" data-id="${b._id}" title="Duplicate this record">📋 Duplicate</button>
+                          <button type="button" class="btn small ghost eb-excel-btn" data-id="${b._id}" style="color:#10b981;" title="Export this sheet to Excel (.xlsx)">📊 Excel</button>
                           <button type="button" class="btn small primary eb-pdf-btn" data-id="${b._id}">📄 PDF</button>
                           <button type="button" class="btn small ghost eb-print-btn" data-id="${b._id}" title="Print">🖨️</button>
                           <button type="button" class="btn small danger eb-del-btn" data-id="${b._id}" title="Delete">🗑️</button>
@@ -578,28 +903,6 @@ export async function initExpenseBills(container) {
       };
     }
 
-    function buildDuplicatePayload(b, overrideSheetDate) {
-      return {
-        sheetDate: overrideSheetDate !== undefined ? overrideSheetDate : (b.sheetDate || ''),
-        clientId: b.clientId || null,
-        clientName: b.clientName || '',
-        totalRevenue: Number(b.totalRevenue) || 0,
-        rows: (b.rows || []).map((r, idx) => ({
-          srNo: idx + 1,
-          date: r.date || '',
-          vendorName: r.vendorName || '',
-          billNo: r.billNo || '',
-          amount: (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : null,
-          particulars: r.particulars || '',
-          originalBillReceived: r.originalBillReceived || '',
-          remarks: r.remarks || ''
-        })),
-        description: b.description || '',
-        attachmentNote: b.attachmentNote !== undefined ? b.attachmentNote : 'Attachment Vendor Bill',
-        attachments: Array.isArray(b.attachments) ? b.attachments : []
-      };
-    }
-
     function openSheetDateModal({ title, subtitle, initialDate, confirmLabel, onConfirm }) {
       const bg = openModal(`
         <div style="padding:6px 4px;max-width:400px;">
@@ -633,24 +936,13 @@ export async function initExpenseBills(container) {
       }
     }
 
-    const dupAllBtn = container.querySelector('#ebDuplicateAllBtn');
-    if (dupAllBtn) {
-      dupAllBtn.onclick = () => {
-        if (!filtered.length) return;
-        const todayIso = new Date().toISOString().slice(0, 10);
-        openSheetDateModal({
-          title: `Duplicate All (${filtered.length} Record${filtered.length === 1 ? '' : 's'})`,
-          subtitle: 'Choose the Sheet Date for the duplicated Expense Against Revenue Bill records.',
-          initialDate: todayIso,
-          confirmLabel: `📋 Duplicate All (${filtered.length})`,
-          onConfirm: async (newDate) => {
-            for (const b of filtered) {
-              await apiPost('/expense-bills', buildDuplicatePayload(b, newDate || b.sheetDate || ''));
-            }
-            flashToast(`Duplicated ${filtered.length} record(s)`);
-            await loadBills();
-          }
-        });
+    const exportExcelBtn = container.querySelector('#ebExportExcelBtn');
+    if (exportExcelBtn) {
+      exportExcelBtn.onclick = () => {
+        downloadMultiBillsExcel(filtered, {
+          monthFilter: state.monthFilter,
+          clientFilter: state.clientFilter
+        }, exportExcelBtn);
       };
     }
 
@@ -684,21 +976,10 @@ export async function initExpenseBills(container) {
       };
     });
 
-    container.querySelectorAll('.eb-dup-btn').forEach(btn => {
+    container.querySelectorAll('.eb-excel-btn').forEach(btn => {
       btn.onclick = () => {
         const b = state.bills.find(x => String(x._id) === String(btn.dataset.id));
-        if (!b) return;
-        openSheetDateModal({
-          title: 'Duplicate Record',
-          subtitle: `Client: ${b.clientName || 'Unassigned'} — set the Sheet Date for the duplicate.`,
-          initialDate: b.sheetDate || new Date().toISOString().slice(0, 10),
-          confirmLabel: '📋 Duplicate',
-          onConfirm: async (newDate) => {
-            await apiPost('/expense-bills', buildDuplicatePayload(b, newDate || b.sheetDate || ''));
-            flashToast('Record duplicated');
-            await loadBills();
-          }
-        });
+        if (b) downloadSingleBillExcel(b, btn);
       };
     });
 
@@ -802,6 +1083,7 @@ export async function initExpenseBills(container) {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="ebPrintEditorBtn" class="btn ghost small">🖨️ Print</button>
+            <button type="button" id="ebExcelEditorBtn" class="btn ghost small" style="border-color:#10b981;color:#10b981;">📊 Export Excel</button>
             <button type="button" id="ebPdfEditorBtn" class="btn ghost small" style="border-color:var(--accent);color:var(--accent);">📄 Download PDF</button>
             <button type="button" id="ebSaveBtn" class="btn primary small">💾 Save Sheet</button>
           </div>
@@ -1033,6 +1315,14 @@ export async function initExpenseBills(container) {
     };
 
     container.querySelector('#ebSaveBtn').onclick = saveSheet;
+
+    const excelEditorBtn = container.querySelector('#ebExcelEditorBtn');
+    if (excelEditorBtn) {
+      excelEditorBtn.onclick = async (e) => {
+        readEditorDOMIntoState();
+        await downloadSingleBillExcel(b, e.currentTarget);
+      };
+    }
 
     container.querySelector('#ebPdfEditorBtn').onclick = async (e) => {
       readEditorDOMIntoState();
