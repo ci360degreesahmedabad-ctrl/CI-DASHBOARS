@@ -3,6 +3,7 @@ import {
   apiPost,
   apiPut,
   apiDelete,
+  getUser,
   escapeHtml,
   flashToast,
   fmtINR,
@@ -672,6 +673,9 @@ async function printExpenseBill(bill) {
 export async function initExpenseBills(container) {
   if (!container) return;
 
+  const currentUser = getUser();
+  const isSuperAdmin = !!(currentUser && currentUser.role === 'superadmin');
+
   const state = {
     bills: [],
     clients: [],
@@ -681,19 +685,24 @@ export async function initExpenseBills(container) {
     search: '',
     clientFilter: 'all',
     monthFilter: 'all',
-    selectedIds: new Set()
+    selectedIds: new Set(),
+    deletedCount: 0
   };
 
   async function loadBills() {
     state.loading = true;
     render();
     try {
-      const [data, clients] = await Promise.all([
+      const [data, clients, deletedMeta] = await Promise.all([
         apiGet('/expense-bills'),
-        apiGet('/clients').catch(() => [])
+        apiGet('/clients').catch(() => []),
+        isSuperAdmin ? apiGet('/expense-bills/deleted').catch(() => null) : Promise.resolve(null)
       ]);
       state.bills = Array.isArray(data) ? data : [];
       state.clients = Array.isArray(clients) ? clients : [];
+      if (isSuperAdmin && deletedMeta && typeof deletedMeta.total === 'number') {
+        state.deletedCount = deletedMeta.total;
+      }
       const validIds = new Set(state.bills.map(b => String(b._id)));
       state.selectedIds.forEach(id => {
         if (!validIds.has(id)) state.selectedIds.delete(id);
@@ -819,6 +828,9 @@ export async function initExpenseBills(container) {
     const selectedFilteredBills = filtered.filter(b => state.selectedIds.has(String(b._id)));
     const selectedAllCount = state.selectedIds.size;
     const allFilteredSelected = filtered.length > 0 && selectedFilteredBills.length === filtered.length;
+    const selectedMonthBills = state.monthFilter !== 'all'
+      ? state.bills.filter(b => getMonthKey(b) === state.monthFilter)
+      : [];
 
     container.innerHTML = `
       <div class="eb-wrap" style="max-width:1280px;margin:0 auto;">
@@ -841,9 +853,11 @@ export async function initExpenseBills(container) {
               ${uniqueClients.map(c => `<option value="${escapeHtml(c)}" ${state.clientFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
               ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
             </select>
-            <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:220px;font-size:12.5px;">
+            <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:210px;font-size:12.5px;">
+            ${state.monthFilter !== 'all' && selectedMonthBills.length > 0 ? `<button type="button" id="ebDeleteMonthBtn" class="btn danger" title="Delete all ${selectedMonthBills.length} sheet(s) in ${escapeHtml(formatMonthLabel(state.monthFilter))} (restorable by Super Admin for 7 days)">🗑️ Delete ${escapeHtml(formatMonthLabel(state.monthFilter))}</button>` : ''}
             ${state.bills.length > 0 ? `<button type="button" id="ebCopyToMonthBtn" class="btn ghost" style="border-color:var(--accent);color:var(--accent);font-weight:700;" title="Duplicate full month or selected sheets into next / future month(s)">📅 Duplicate to Month</button>` : ''}
             ${filtered.length > 0 ? `<button type="button" id="ebExportExcelBtn" class="btn ghost" style="border-color:#10b981;color:#10b981;font-weight:700;" title="Export ${state.monthFilter === 'all' ? 'All Months' : escapeHtml(formatMonthLabel(state.monthFilter))} data to Excel (.xlsx)">📊 Export Excel${state.monthFilter === 'all' ? ' (All Months)' : ''}</button>` : ''}
+            ${isSuperAdmin ? `<button type="button" id="ebRestoreTrashBtn" class="btn ghost" style="border-color:#f59e0b;color:#f59e0b;font-weight:700;" title="Super Admin Only: Restore deleted sheets within 7 days">♻️ Restore Deleted${state.deletedCount > 0 ? ` (${state.deletedCount})` : ''}</button>` : ''}
             <button type="button" id="ebNewBtn" class="btn primary">+ New Expense Bill Sheet</button>
           </div>
         </div>
@@ -880,6 +894,7 @@ export async function initExpenseBills(container) {
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button type="button" id="ebBulkCopyMonthBtn" class="btn small primary">📅 Duplicate Selected to Month</button>
               <button type="button" id="ebBulkExportExcelBtn" class="btn small ghost" style="border-color:#10b981;color:#10b981;font-weight:700;">📊 Export Selected Excel</button>
+              <button type="button" id="ebBulkDeleteBtn" class="btn small danger">🗑️ Delete Selected (${selectedAllCount})</button>
               <button type="button" id="ebClearSelBtn" class="btn small ghost">Clear Selection</button>
             </div>
           </div>
@@ -1438,6 +1453,312 @@ export async function initExpenseBills(container) {
       };
     }
 
+    function openConfirmDeleteModal({ title, subtitle, billsToDelete = [], requireCheckbox = false, checkboxLabel = '', confirmLabel = '🗑️ Confirm Delete', onConfirm }) {
+      const count = billsToDelete.length;
+      const totRev = billsToDelete.reduce((s, b) => s + (Number(b.totalRevenue) || 0), 0);
+      const totExp = billsToDelete.reduce((s, b) => s + (Number(b.totalAmount) || 0), 0);
+
+      const bg = openModal(`
+        <div style="padding:6px 4px;max-width:460px;width:92vw;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(239,68,68,0.16);color:#ef4444;font-size:18px;">🗑️</span>
+            <div>
+              <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--text-1);">${escapeHtml(title)}</h3>
+              ${subtitle ? `<div style="font-size:12px;color:var(--text-3);margin-top:2px;">${escapeHtml(subtitle)}</div>` : ''}
+            </div>
+          </div>
+
+          <div style="padding:10px 12px;border-radius:8px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);margin-bottom:12px;font-size:12.5px;color:var(--text-1);line-height:1.6;">
+            <div><strong>Sheets to delete:</strong> ${count}</div>
+            <div><strong>Total Revenue:</strong> ${fmtINR(totRev)} &nbsp;|&nbsp; <strong>Total Expense:</strong> ${fmtINR(totExp)}</div>
+          </div>
+
+          <div style="padding:10px 12px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);margin-bottom:14px;font-size:12px;color:#f59e0b;line-height:1.5;">
+            ♻️ <strong>7-Day Recovery:</strong> Deleted sheets are retained for <strong>7 days</strong> and can only be restored by a <strong>Super Admin</strong>. After 7 days, they are permanently deleted.
+          </div>
+
+          ${requireCheckbox ? `
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:600;color:var(--text-1);margin-bottom:14px;cursor:pointer;">
+              <input type="checkbox" id="ebConfirmDeleteChk" style="width:16px;height:16px;margin-top:2px;accent-color:#ef4444;cursor:pointer;">
+              <span>${escapeHtml(checkboxLabel || `Yes, I confirm I want to delete these ${count} sheet(s).`)}</span>
+            </label>
+          ` : ''}
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" id="ebDelCancelBtn" class="btn ghost">Cancel</button>
+            <button type="button" id="ebDelConfirmBtn" class="btn danger" ${requireCheckbox ? 'disabled' : ''}>${escapeHtml(confirmLabel)}</button>
+          </div>
+        </div>
+      `);
+
+      const cancelBtn = bg.querySelector('#ebDelCancelBtn');
+      const confirmBtn = bg.querySelector('#ebDelConfirmBtn');
+      const chk = bg.querySelector('#ebConfirmDeleteChk');
+
+      if (cancelBtn) cancelBtn.onclick = () => bg.remove();
+      if (chk && confirmBtn) {
+        chk.onchange = () => {
+          confirmBtn.disabled = !chk.checked;
+        };
+      }
+      if (confirmBtn) {
+        confirmBtn.onclick = async () => {
+          confirmBtn.disabled = true;
+          if (cancelBtn) cancelBtn.disabled = true;
+          confirmBtn.textContent = 'Deleting…';
+          try {
+            await onConfirm();
+            bg.remove();
+          } catch (err) {
+            flashToast('Delete failed: ' + (err.message || 'Unknown error'), true);
+            confirmBtn.disabled = requireCheckbox && chk ? !chk.checked : false;
+            if (cancelBtn) cancelBtn.disabled = false;
+            confirmBtn.textContent = confirmLabel;
+          }
+        };
+      }
+    }
+
+    async function openRestoreDeletedModal() {
+      if (!isSuperAdmin) {
+        flashToast('Only Super Admin can restore deleted expense bill data.', true);
+        return;
+      }
+
+      const bg = openModal(`
+        <div id="ebRestoreModal" style="padding:6px 4px;max-width:780px;width:94vw;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0 0 4px;font-size:17px;font-weight:800;color:var(--text-1);">♻️ Deleted Expense Bills — 7-Day Super Admin Recovery</h3>
+              <p style="margin:0;font-size:12.5px;color:var(--text-3);">Deleted sheets remain recoverable here for 7 days. After 7 days, they are automatically permanently removed.</p>
+            </div>
+            <button type="button" id="ebRestoreCloseX" class="btn ghost small" style="padding:4px 8px;">✕</button>
+          </div>
+          <div id="ebRestoreBody"><div class="empty" style="padding:28px;">Loading deleted sheets…</div></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+            <button type="button" id="ebRestoreDoneBtn" class="btn ghost">Close</button>
+          </div>
+        </div>
+      `);
+
+      const closeModal = () => bg.remove();
+      const closeX = bg.querySelector('#ebRestoreCloseX');
+      const doneBtn = bg.querySelector('#ebRestoreDoneBtn');
+      if (closeX) closeX.onclick = closeModal;
+      if (doneBtn) doneBtn.onclick = closeModal;
+
+      async function refreshDeletedView() {
+        const bodyEl = bg.querySelector('#ebRestoreBody');
+        if (!bodyEl) return;
+        try {
+          const resp = await apiGet('/expense-bills/deleted');
+          const items = Array.isArray(resp?.items) ? resp.items : [];
+          state.deletedCount = items.length;
+
+          if (items.length === 0) {
+            bodyEl.innerHTML = `
+              <div style="padding:36px 20px;text-align:center;border:1px dashed var(--border-md);border-radius:8px;color:var(--text-3);">
+                <div style="font-size:30px;margin-bottom:6px;">✨</div>
+                <div style="font-weight:700;color:var(--text-1);margin-bottom:4px;">No Recently Deleted Expense Bills</div>
+                <div style="font-size:12.5px;">Any sheets deleted within the last 7 days will appear here for Super Admin recovery.</div>
+              </div>
+            `;
+            return;
+          }
+
+          // Group deleted sheets by month for 1-click full-month restore
+          const monthGroups = new Map();
+          items.forEach(it => {
+            const mk = getMonthKey(it);
+            if (!mk) return;
+            if (!monthGroups.has(mk)) monthGroups.set(mk, { ym: mk, label: formatMonthLabel(mk), count: 0 });
+            monthGroups.get(mk).count += 1;
+          });
+          const sortedMonths = Array.from(monthGroups.values()).sort((a, b) => b.ym.localeCompare(a.ym));
+
+          bodyEl.innerHTML = `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border-sm);margin-bottom:12px;">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span style="font-size:11.5px;font-weight:700;color:var(--text-3);margin-right:4px;">Restore Full Month:</span>
+                ${sortedMonths.map(m => `
+                  <button type="button" class="btn small ghost eb-restore-month-btn" data-ym="${escapeHtml(m.ym)}" style="border-color:#10b981;color:#10b981;font-weight:700;font-size:11.5px;">
+                    ♻️ ${escapeHtml(m.label)} (${m.count})
+                  </button>
+                `).join('')}
+              </div>
+              <button type="button" id="ebRestoreAllBtn" class="btn small primary" style="background:#10b981;border-color:#10b981;">♻️ Restore All (${items.length})</button>
+            </div>
+
+            <div style="max-height:380px;overflow:auto;border:1px solid var(--border-sm);border-radius:8px;">
+              <table class="table" style="width:100%;min-width:640px;">
+                <thead>
+                  <tr>
+                    <th>Client Name</th>
+                    <th>Sheet Date</th>
+                    <th>Revenue / Expense</th>
+                    <th>Deleted By</th>
+                    <th>Expires In</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map(it => {
+            const daysLeft = Number(it.daysRemaining) || 1;
+            const badgeColor = daysLeft <= 2 ? '#ef4444' : '#f59e0b';
+            const delDateStr = it.deletedAt ? new Date(it.deletedAt).toLocaleDateString('en-IN') : '—';
+            return `
+                      <tr>
+                        <td style="font-weight:700;color:var(--text-1);">${escapeHtml(it.clientName || 'Unassigned')}</td>
+                        <td style="white-space:nowrap;">
+                          <div style="font-weight:600;">${escapeHtml(formatDisplayDate(it.sheetDate) || '—')}</div>
+                          <div style="font-size:11px;color:var(--text-3);">${escapeHtml(formatMonthLabel(getMonthKey(it)) || '')}</div>
+                        </td>
+                        <td style="white-space:nowrap;font-size:12px;">
+                          <div style="color:#10b981;font-weight:700;">Rev: ${fmtINR(Number(it.totalRevenue) || 0)}</div>
+                          <div style="color:var(--text-3);">Exp: ${fmtINR(Number(it.totalAmount) || 0)}</div>
+                        </td>
+                        <td style="font-size:12px;">
+                          <div style="font-weight:600;color:var(--text-1);">${escapeHtml(it.deletedByName || 'Admin')}</div>
+                          <div style="font-size:11px;color:var(--text-3);">${escapeHtml(delDateStr)}</div>
+                        </td>
+                        <td style="white-space:nowrap;">
+                          <span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${daysLeft <= 2 ? 'rgba(239,68,68,0.14)' : 'rgba(245,158,11,0.14)'};color:${badgeColor};">
+                            ${daysLeft} day${daysLeft === 1 ? '' : 's'} left
+                          </span>
+                        </td>
+                        <td style="text-align:right;white-space:nowrap;">
+                          <div style="display:inline-flex;gap:6px;">
+                            <button type="button" class="btn small ghost eb-restore-one-btn" data-id="${it._id}" style="border-color:#10b981;color:#10b981;font-weight:700;">♻️ Restore</button>
+                            <button type="button" class="btn small danger eb-perm-del-btn" data-id="${it._id}" title="Permanently Delete">🗑️</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+          }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+
+          const restoreAllBtn = bodyEl.querySelector('#ebRestoreAllBtn');
+          if (restoreAllBtn) {
+            restoreAllBtn.onclick = async () => {
+              restoreAllBtn.disabled = true;
+              restoreAllBtn.textContent = 'Restoring…';
+              try {
+                const res = await apiPost('/expense-bills/restore-bulk', { all: true });
+                flashToast(`Restored ${res.restoredCount || items.length} sheet(s)! ♻️`);
+                await Promise.all([refreshDeletedView(), loadBills()]);
+              } catch (err) {
+                flashToast('Restore failed: ' + err.message, true);
+                restoreAllBtn.disabled = false;
+                restoreAllBtn.textContent = `♻️ Restore All (${items.length})`;
+              }
+            };
+          }
+
+          bodyEl.querySelectorAll('.eb-restore-month-btn').forEach(btn => {
+            btn.onclick = async () => {
+              const ym = btn.dataset.ym;
+              btn.disabled = true;
+              try {
+                const res = await apiPost('/expense-bills/restore-bulk', { month: ym });
+                flashToast(`Restored ${res.restoredCount || 0} sheet(s) for ${formatMonthLabel(ym)}! ♻️`);
+                await Promise.all([refreshDeletedView(), loadBills()]);
+              } catch (err) {
+                flashToast('Restore failed: ' + err.message, true);
+                btn.disabled = false;
+              }
+            };
+          });
+
+          bodyEl.querySelectorAll('.eb-restore-one-btn').forEach(btn => {
+            btn.onclick = async () => {
+              btn.disabled = true;
+              try {
+                await apiPost(`/expense-bills/restore/${btn.dataset.id}`, {});
+                flashToast('Expense bill sheet restored! ♻️');
+                await Promise.all([refreshDeletedView(), loadBills()]);
+              } catch (err) {
+                flashToast('Restore failed: ' + err.message, true);
+                btn.disabled = false;
+              }
+            };
+          });
+
+          bodyEl.querySelectorAll('.eb-perm-del-btn').forEach(btn => {
+            btn.onclick = async () => {
+              if (!confirm('Permanently delete this sheet forever? This cannot be undone.')) return;
+              btn.disabled = true;
+              try {
+                await apiDelete(`/expense-bills/permanent/${btn.dataset.id}`);
+                flashToast('Sheet permanently deleted.');
+                await Promise.all([refreshDeletedView(), loadBills()]);
+              } catch (err) {
+                flashToast('Permanent delete failed: ' + err.message, true);
+                btn.disabled = false;
+              }
+            };
+          });
+        } catch (err) {
+          bodyEl.innerHTML = `<div style="padding:20px;color:#ef4444;font-weight:600;">Failed to load deleted sheets: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      await refreshDeletedView();
+    }
+
+    const deleteMonthBtn = container.querySelector('#ebDeleteMonthBtn');
+    if (deleteMonthBtn) {
+      deleteMonthBtn.onclick = () => {
+        if (state.monthFilter === 'all' || selectedMonthBills.length === 0) return;
+        const mLabel = formatMonthLabel(state.monthFilter);
+        const targetYm = state.monthFilter;
+        openConfirmDeleteModal({
+          title: `Delete All Data for ${mLabel}?`,
+          subtitle: `This will remove all ${selectedMonthBills.length} Expense Against Revenue Bill sheet(s) in ${mLabel}.`,
+          billsToDelete: selectedMonthBills,
+          requireCheckbox: true,
+          checkboxLabel: `Yes, I confirm I want to delete all ${selectedMonthBills.length} sheet(s) for ${mLabel}.`,
+          confirmLabel: `🗑️ Delete ${mLabel}`,
+          onConfirm: async () => {
+            const res = await apiPost('/expense-bills/bulk-delete', { month: targetYm });
+            state.selectedIds.clear();
+            state.monthFilter = 'all';
+            flashToast(`Deleted ${res.deletedCount || selectedMonthBills.length} sheet(s) from ${mLabel}. Super Admin can restore within 7 days.`);
+            await loadBills();
+          }
+        });
+      };
+    }
+
+    const bulkDeleteBtn = container.querySelector('#ebBulkDeleteBtn');
+    if (bulkDeleteBtn) {
+      bulkDeleteBtn.onclick = () => {
+        const selBills = state.bills.filter(b => state.selectedIds.has(String(b._id)));
+        if (selBills.length === 0) return;
+        openConfirmDeleteModal({
+          title: `Delete ${selBills.length} Selected Sheet${selBills.length === 1 ? '' : 's'}?`,
+          subtitle: 'The selected Expense Against Revenue Bill sheets will be moved to 7-day Super Admin recovery.',
+          billsToDelete: selBills,
+          requireCheckbox: selBills.length > 1,
+          checkboxLabel: `Yes, I confirm I want to delete ${selBills.length} selected sheet(s).`,
+          confirmLabel: `🗑️ Delete Selected (${selBills.length})`,
+          onConfirm: async () => {
+            const res = await apiPost('/expense-bills/bulk-delete', { ids: selBills.map(b => b._id) });
+            state.selectedIds.clear();
+            flashToast(`Deleted ${res.deletedCount || selBills.length} selected sheet(s). Super Admin can restore within 7 days.`);
+            await loadBills();
+          }
+        });
+      };
+    }
+
+    const restoreTrashBtn = container.querySelector('#ebRestoreTrashBtn');
+    if (restoreTrashBtn) {
+      restoreTrashBtn.onclick = () => openRestoreDeletedModal();
+    }
+
     const clearSelBtn = container.querySelector('#ebClearSelBtn');
     if (clearSelBtn) {
       clearSelBtn.onclick = () => {
@@ -1508,15 +1829,22 @@ export async function initExpenseBills(container) {
     });
 
     container.querySelectorAll('.eb-del-btn').forEach(btn => {
-      btn.onclick = async () => {
-        if (!confirm('Are you sure you want to delete this Expense Against Revenue Bill sheet?')) return;
-        try {
-          await apiDelete(`/expense-bills/${btn.dataset.id}`);
-          flashToast('Expense bill sheet deleted');
-          await loadBills();
-        } catch (err) {
-          flashToast('Delete failed: ' + err.message, true);
-        }
+      btn.onclick = () => {
+        const b = state.bills.find(x => String(x._id) === String(btn.dataset.id));
+        if (!b) return;
+        openConfirmDeleteModal({
+          title: 'Delete Expense Bill Sheet?',
+          subtitle: `${b.clientName || 'Unassigned'} — ${formatDisplayDate(b.sheetDate) || 'No date'}`,
+          billsToDelete: [b],
+          requireCheckbox: false,
+          confirmLabel: '🗑️ Confirm Delete',
+          onConfirm: async () => {
+            await apiDelete(`/expense-bills/${b._id}`);
+            state.selectedIds.delete(String(b._id));
+            flashToast('Expense bill sheet deleted. Super Admin can restore within 7 days.');
+            await loadBills();
+          }
+        });
       };
     });
   }

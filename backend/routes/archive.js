@@ -8,6 +8,7 @@ const Client = mongoose.models.Client || require('../models/Client');
 const Personnel = mongoose.models.Personnel || require('../models/Personnel');
 const Service = mongoose.models.Service || require('../models/Service');
 const Proposal = mongoose.models.Proposal || require('../models/Proposal');
+const ExpenseBill = mongoose.models.ExpenseBill || require('../models/ExpenseBill');
 const { verifyToken, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
@@ -24,6 +25,7 @@ function getModel(type) {
     case 'personnel': return Personnel;
     case 'services': return Service;
     case 'proposals': return Proposal;
+    case 'expense-bills': return ExpenseBill;
     default: return null;
   }
 }
@@ -170,6 +172,32 @@ router.get('/', async (req, res) => {
       });
     }
 
+    if (type === 'all' || type === 'expense-bills') {
+      if (req.user && req.user.role === 'superadmin') {
+        const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+        const expenseBills = await ExpenseBill.find({
+          isDeleted: true,
+          $or: [
+            { deletedAt: { $gt: cutoff } },
+            { deletedAt: null, updatedAt: { $gt: cutoff } }
+          ]
+        }).sort('-deletedAt -updatedAt').lean();
+        expenseBills.forEach(eb => {
+          items.push({
+            _id: eb._id,
+            type: 'expense-bills',
+            typeLabel: 'Expense Bill',
+            title: eb.clientName || 'Unassigned Client',
+            subtitle: `Sheet Date: ${eb.sheetDate || '—'} · Revenue: ₹${(eb.totalRevenue || 0).toLocaleString('en-IN')}`,
+            meta: `Exp: ₹${(eb.totalAmount || 0).toLocaleString('en-IN')}`,
+            deletedAt: eb.deletedAt || eb.updatedAt,
+            deletedByName: eb.deletedByName || 'Admin',
+            originalCreatedAt: eb.createdAt
+          });
+        });
+      }
+    }
+
     let filtered = items;
     if (search && search.trim()) {
       const q = search.trim().toLowerCase();
@@ -196,11 +224,21 @@ router.get('/', async (req, res) => {
 router.post('/restore/:type/:id', async (req, res) => {
   try {
     const { type, id } = req.params;
+    if (type === 'expense-bills' && (!req.user || req.user.role !== 'superadmin')) {
+      return res.status(403).json({ error: 'Only Super Admin can restore deleted expense bills.' });
+    }
     const Model = getModel(type);
     if (!Model) return res.status(400).json({ error: 'Invalid record type: ' + type });
 
     const item = await Model.findById(id);
     if (!item) return res.status(404).json({ error: 'Record not found in database' });
+
+    if (type === 'expense-bills') {
+      const delTime = new Date(item.deletedAt || item.updatedAt || 0).getTime();
+      if (Date.now() - delTime > 7 * 24 * 60 * 60 * 1000) {
+        return res.status(410).json({ error: 'This expense bill is past the 7-day restore window.' });
+      }
+    }
 
     item.isDeleted = false;
     item.deletedAt = null;

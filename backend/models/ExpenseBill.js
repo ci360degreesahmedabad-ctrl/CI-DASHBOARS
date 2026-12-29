@@ -25,7 +25,10 @@ const ExpenseBillSchema = new mongoose.Schema({
   createdByName: { type: String, default: '' },
   updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
   updatedByName: { type: String, default: '' },
-  isDeleted: { type: Boolean, default: false }
+  isDeleted: { type: Boolean, default: false },
+  deletedAt: { type: Date, default: null },
+  deletedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+  deletedByName: { type: String, default: '' }
 }, { timestamps: true });
 
 module.exports = mongoose.models.ExpenseBill || mongoose.model('ExpenseBill', ExpenseBillSchema);
