@@ -237,6 +237,50 @@ function formatBillMonthShortName(ym) {
   return isNaN(dt.getTime()) ? ym : dt.toLocaleDateString('en-US', { month: 'long' });
 }
 
+function shiftYearMonth(ym, offsetMonths) {
+  let y;
+  let m;
+  if (ym && /^\d{4}-\d{2}$/.test(ym)) {
+    [y, m] = ym.split('-').map(Number);
+  } else {
+    const now = new Date();
+    y = now.getFullYear();
+    m = now.getMonth() + 1;
+  }
+  const dt = new Date(y, (m - 1) + Number(offsetMonths || 0), 1);
+  const yy = dt.getFullYear();
+  const mm = String(dt.getMonth() + 1).padStart(2, '0');
+  return `${yy}-${mm}`;
+}
+
+function buildTargetSheetDate(sourceSheetDate, targetYm, dateMode = 'same-day', customDay = 1) {
+  if (!targetYm || !/^\d{4}-\d{2}$/.test(targetYm)) return sourceSheetDate || '';
+  const [y, m] = targetYm.split('-').map(Number);
+  const maxDay = new Date(y, m, 0).getDate();
+  let day = 1;
+  if (dateMode === 'first') {
+    day = 1;
+  } else if (dateMode === 'custom') {
+    const parsed = parseInt(customDay, 10);
+    day = Math.min(maxDay, Math.max(1, isNaN(parsed) ? 1 : parsed));
+  } else {
+    const match = String(sourceSheetDate || '').trim().match(/^\d{4}-\d{2}-(\d{2})$/);
+    const srcDay = match ? parseInt(match[1], 10) : 1;
+    day = Math.min(maxDay, Math.max(1, isNaN(srcDay) ? 1 : srcDay));
+  }
+  return `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function shiftLineItemDateToMonth(itemDate, targetYm) {
+  const s = String(itemDate || '').trim();
+  const match = s.match(/^\d{4}-\d{2}-(\d{2})$/);
+  if (!match || !targetYm || !/^\d{4}-\d{2}$/.test(targetYm)) return s;
+  const [y, m] = targetYm.split('-').map(Number);
+  const maxDay = new Date(y, m, 0).getDate();
+  const day = Math.min(maxDay, Math.max(1, parseInt(match[1], 10)));
+  return `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 function buildEntriesSheetAoa(titleText, bills, { includeMonthCol = false, clientLabel = 'All Clients', exportedOn = '' } = {}) {
   const aoa = [
     [titleText],
@@ -636,7 +680,8 @@ export async function initExpenseBills(container) {
     editingBill: null,
     search: '',
     clientFilter: 'all',
-    monthFilter: 'all'
+    monthFilter: 'all',
+    selectedIds: new Set()
   };
 
   async function loadBills() {
@@ -649,6 +694,10 @@ export async function initExpenseBills(container) {
       ]);
       state.bills = Array.isArray(data) ? data : [];
       state.clients = Array.isArray(clients) ? clients : [];
+      const validIds = new Set(state.bills.map(b => String(b._id)));
+      state.selectedIds.forEach(id => {
+        if (!validIds.has(id)) state.selectedIds.delete(id);
+      });
     } catch (err) {
       flashToast('Failed to load expense bills: ' + err.message, true);
       state.bills = [];
@@ -659,9 +708,13 @@ export async function initExpenseBills(container) {
   }
 
   function startNewSheet() {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const defaultDate = (state.monthFilter !== 'all' && /^\d{4}-\d{2}$/.test(state.monthFilter) && !todayIso.startsWith(state.monthFilter))
+      ? `${state.monthFilter}-01`
+      : todayIso;
     state.editingBill = {
       _id: null,
-      sheetDate: new Date().toISOString().slice(0, 10),
+      sheetDate: defaultDate,
       clientId: null,
       clientName: '',
       totalRevenue: '',
@@ -763,6 +816,10 @@ export async function initExpenseBills(container) {
       return sum + filled;
     }, 0);
 
+    const selectedFilteredBills = filtered.filter(b => state.selectedIds.has(String(b._id)));
+    const selectedAllCount = state.selectedIds.size;
+    const allFilteredSelected = filtered.length > 0 && selectedFilteredBills.length === filtered.length;
+
     container.innerHTML = `
       <div class="eb-wrap" style="max-width:1280px;margin:0 auto;">
         <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
@@ -771,7 +828,7 @@ export async function initExpenseBills(container) {
               <span>🧾</span> Expenses Against Revenue Bill
             </h2>
             <div style="font-size:12.5px;color:var(--text-3);margin-top:2px;">
-              Client-wise expense voucher sheets — fill, edit, track Total Revenue & export Excel or landscape PDF with CI 360° logo
+              Client-wise expense voucher sheets — fill, edit, duplicate month-wise to future months & export Excel or PDF
             </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -784,8 +841,9 @@ export async function initExpenseBills(container) {
               ${uniqueClients.map(c => `<option value="${escapeHtml(c)}" ${state.clientFilter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
               ${state.bills.some(b => !(b.clientName || '').trim()) ? `<option value="__unassigned__" ${state.clientFilter === '__unassigned__' ? 'selected' : ''}>Unassigned Client</option>` : ''}
             </select>
-            <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:230px;font-size:12.5px;">
-            ${filtered.length > 0 ? `<button type="button" id="ebExportExcelBtn" class="btn ghost" style="border-color:#10b981;color:#10b981;font-weight:700;" title="Export ${state.monthFilter === 'all' ? 'All Months' : escapeHtml(formatMonthLabel(state.monthFilter))} data to Excel (.xlsx) without creating duplicates in the dashboard">📊 Export Excel${state.monthFilter === 'all' ? ' (All Months)' : ''}</button>` : ''}
+            <input type="text" id="ebSearchInput" class="input" placeholder="🔍 Search client, vendor, bill no..." value="${escapeHtml(state.search)}" style="width:220px;font-size:12.5px;">
+            ${state.bills.length > 0 ? `<button type="button" id="ebCopyToMonthBtn" class="btn ghost" style="border-color:var(--accent);color:var(--accent);font-weight:700;" title="Duplicate full month or selected sheets into next / future month(s)">📅 Duplicate to Month</button>` : ''}
+            ${filtered.length > 0 ? `<button type="button" id="ebExportExcelBtn" class="btn ghost" style="border-color:#10b981;color:#10b981;font-weight:700;" title="Export ${state.monthFilter === 'all' ? 'All Months' : escapeHtml(formatMonthLabel(state.monthFilter))} data to Excel (.xlsx)">📊 Export Excel${state.monthFilter === 'all' ? ' (All Months)' : ''}</button>` : ''}
             <button type="button" id="ebNewBtn" class="btn primary">+ New Expense Bill Sheet</button>
           </div>
         </div>
@@ -813,18 +871,35 @@ export async function initExpenseBills(container) {
           </div>
         </div>
 
+        ${selectedAllCount > 0 ? `
+          <div class="card" style="padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--accent);background:rgba(59,130,246,0.08);">
+            <div style="font-size:13px;font-weight:700;color:var(--text-1);display:flex;align-items:center;gap:8px;">
+              <span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;">${selectedAllCount}</span>
+              <span>sheet${selectedAllCount === 1 ? '' : 's'} selected</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" id="ebBulkCopyMonthBtn" class="btn small primary">📅 Duplicate Selected to Month</button>
+              <button type="button" id="ebBulkExportExcelBtn" class="btn small ghost" style="border-color:#10b981;color:#10b981;font-weight:700;">📊 Export Selected Excel</button>
+              <button type="button" id="ebClearSelBtn" class="btn small ghost">Clear Selection</button>
+            </div>
+          </div>
+        ` : ''}
+
         ${state.loading ? `<div class="empty">Loading expense bill sheets…</div>` : filtered.length === 0 ? `
           <div class="card" style="padding:42px 24px;text-align:center;">
             <div style="font-size:36px;margin-bottom:10px;">🧾</div>
             <h3 style="margin:0 0 6px;color:var(--text-1);">No Expense Against Revenue Bills Yet</h3>
-            <p style="margin:0 0 16px;color:var(--text-3);font-size:13px;">Create your first sheet to log client revenue, vendor bills, and export a formatted landscape PDF.</p>
+            <p style="margin:0 0 16px;color:var(--text-3);font-size:13px;">Create your first sheet to log client revenue, vendor bills, and export Excel or landscape PDF.</p>
             <button type="button" id="ebEmptyNewBtn" class="btn primary">+ Create First Sheet</button>
           </div>
         ` : `
           <div class="card" style="overflow-x:auto;">
-            <table class="table" style="width:100%;min-width:840px;">
+            <table class="table" style="width:100%;min-width:880px;">
               <thead>
                 <tr>
+                  <th style="width:36px;text-align:center;">
+                    <input type="checkbox" id="ebSelectAllChk" ${allFilteredSelected ? 'checked' : ''} title="Select / Deselect all displayed sheets" style="width:15px;height:15px;cursor:pointer;accent-color:var(--accent);">
+                  </th>
                   <th>Client Name</th>
                   <th>Total Revenue</th>
                   <th>Total Expense</th>
@@ -842,8 +917,12 @@ export async function initExpenseBills(container) {
       const rev = Number(b.totalRevenue) || 0;
       const exp = Number(b.totalAmount) || 0;
       const net = rev - exp;
+      const isSelected = state.selectedIds.has(String(b._id));
       return `
-                    <tr>
+                    <tr style="${isSelected ? 'background:rgba(59,130,246,0.08);' : ''}">
+                      <td style="text-align:center;">
+                        <input type="checkbox" class="eb-row-chk" data-id="${b._id}" ${isSelected ? 'checked' : ''} title="Select this sheet" style="width:15px;height:15px;cursor:pointer;accent-color:var(--accent);">
+                      </td>
                       <td style="font-weight:800;color:var(--text-1);">${escapeHtml(b.clientName || '— Unassigned —')}</td>
                       <td style="font-weight:800;color:#10b981;white-space:nowrap;">${fmtINR(rev)}</td>
                       <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${fmtINR(exp)}</td>
@@ -939,6 +1018,432 @@ export async function initExpenseBills(container) {
           }
         };
       }
+    }
+
+    function openCopyToMonthModal(initialMode = null) {
+      const selectedBills = state.bills.filter(b => state.selectedIds.has(String(b._id)));
+      const hasSelected = selectedBills.length > 0;
+      const defaultSourceMonth = (state.monthFilter !== 'all' && uniqueMonths.includes(state.monthFilter))
+        ? state.monthFilter
+        : (uniqueMonths[0] || new Date().toISOString().slice(0, 7));
+
+      const monthCounts = new Map();
+      state.bills.forEach(b => {
+        const mk = getMonthKey(b);
+        if (mk) monthCounts.set(mk, (monthCounts.get(mk) || 0) + 1);
+      });
+
+      const modalState = {
+        sourceMode: initialMode || (hasSelected ? 'selected' : (uniqueMonths.length > 0 ? 'month' : 'displayed')),
+        sourceMonth: defaultSourceMonth,
+        targetMonths: new Set([shiftYearMonth(defaultSourceMonth, 1)]),
+        dateMode: 'same-day', // 'same-day' | 'first' | 'custom'
+        customDay: 1,
+        copyMode: 'full', // 'full' | 'template'
+        skipExisting: true
+      };
+
+      const bg = openModal(`
+        <div id="ebCopyMonthModal" style="padding:6px 4px;max-width:580px;width:92vw;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0 0 4px;font-size:17px;font-weight:800;color:var(--text-1);">📅 Duplicate Expense Bills to Future Month</h3>
+              <p style="margin:0;font-size:12.5px;color:var(--text-3);">Copy a full month or multi-selected sheets into next month or multiple future months at once.</p>
+            </div>
+            <button type="button" id="ebCopyCloseX" class="btn ghost small" style="padding:4px 8px;">✕</button>
+          </div>
+
+          <!-- Step 1: Source -->
+          <div style="padding:12px;border:1px solid var(--border-sm);border-radius:8px;background:var(--bg-elevated);margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:var(--text-2);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">1. Select Source Data</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:${hasSelected ? 'var(--text-1)' : 'var(--text-3)'};cursor:${hasSelected ? 'pointer' : 'not-allowed'};">
+                <input type="radio" name="ebCopySourceMode" value="selected" ${modalState.sourceMode === 'selected' ? 'checked' : ''} ${hasSelected ? '' : 'disabled'}>
+                <span>Selected Sheets (${selectedBills.length})</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--text-1);cursor:pointer;">
+                <input type="radio" name="ebCopySourceMode" value="month" ${modalState.sourceMode === 'month' ? 'checked' : ''} ${uniqueMonths.length === 0 ? 'disabled' : ''}>
+                <span>Full Month Data</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--text-1);cursor:pointer;">
+                <input type="radio" name="ebCopySourceMode" value="displayed" ${modalState.sourceMode === 'displayed' ? 'checked' : ''}>
+                <span>Currently Displayed (${filtered.length})</span>
+              </label>
+            </div>
+            <div id="ebCopySourceMonthWrap" style="margin-top:10px;display:${modalState.sourceMode === 'month' ? 'flex' : 'none'};align-items:center;gap:8px;flex-wrap:wrap;">
+              <label for="ebCopySourceMonth" style="font-size:12px;font-weight:700;color:var(--text-2);">Source Month:</label>
+              <select id="ebCopySourceMonth" class="input" style="max-width:240px;font-size:12.5px;">
+                ${uniqueMonths.map(ym => `<option value="${escapeHtml(ym)}" ${ym === modalState.sourceMonth ? 'selected' : ''}>${escapeHtml(formatMonthLabel(ym))} (${monthCounts.get(ym) || 0} sheets)</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 2: Target Future Month(s) -->
+          <div style="padding:12px;border:1px solid var(--border-sm);border-radius:8px;background:var(--bg-elevated);margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:var(--text-2);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">2. Select Target Future Month(s)</div>
+            <div id="ebQuickMonthChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="month" id="ebCopyCustomMonth" class="input" style="max-width:190px;font-size:12.5px;" value="${escapeHtml(shiftYearMonth(defaultSourceMonth, 2))}">
+              <button type="button" id="ebAddCustomMonthBtn" class="btn small ghost" style="border-color:var(--accent);color:var(--accent);font-weight:700;">+ Add Future Month</button>
+            </div>
+            <div id="ebSelectedTargetTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;"></div>
+          </div>
+
+          <!-- Step 3: Options -->
+          <div style="padding:12px;border:1px solid var(--border-sm);border-radius:8px;background:var(--bg-elevated);margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:var(--text-2);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">3. Sheet Date & Content Options</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+              <div>
+                <label for="ebCopyDateMode" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-2);margin-bottom:4px;">Sheet Date in Target Month</label>
+                <select id="ebCopyDateMode" class="input" style="width:100%;font-size:12px;">
+                  <option value="same-day" selected>Keep original day of month</option>
+                  <option value="first">1st of target month</option>
+                  <option value="custom">Custom day of month</option>
+                </select>
+              </div>
+              <div id="ebCopyCustomDayWrap" style="display:none;">
+                <label for="ebCopyCustomDay" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-2);margin-bottom:4px;">Day (1–31)</label>
+                <input type="number" id="ebCopyCustomDay" class="input" min="1" max="31" value="1" style="width:100%;font-size:12px;">
+              </div>
+              <div>
+                <label for="ebCopyContentMode" style="display:block;font-size:11.5px;font-weight:700;color:var(--text-2);margin-bottom:4px;">What to Copy</label>
+                <select id="ebCopyContentMode" class="input" style="width:100%;font-size:12px;">
+                  <option value="full" selected>Full sheet (Revenue + vendor rows)</option>
+                  <option value="template">Client & Revenue only (blank vendor rows)</option>
+                </select>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-1);cursor:pointer;">
+              <input type="checkbox" id="ebCopySkipExisting" checked style="width:15px;height:15px;accent-color:var(--accent);">
+              <span>Skip clients that already have a sheet in the target month (prevents duplicates)</span>
+            </label>
+          </div>
+
+          <!-- Live Preview -->
+          <div id="ebCopyPreviewBox" style="padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:600;margin-bottom:14px;"></div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" id="ebCopyCancelBtn" class="btn ghost">Cancel</button>
+            <button type="button" id="ebCopyConfirmBtn" class="btn primary">📅 Duplicate to Month</button>
+          </div>
+        </div>
+      `);
+
+      function getSourceBills() {
+        if (modalState.sourceMode === 'selected') return selectedBills;
+        if (modalState.sourceMode === 'month') {
+          return state.bills.filter(b => getMonthKey(b) === modalState.sourceMonth);
+        }
+        return filtered;
+      }
+
+      function getBaseMonth() {
+        if (modalState.sourceMode === 'month' && modalState.sourceMonth) return modalState.sourceMonth;
+        const src = getSourceBills();
+        const srcMonths = src.map(getMonthKey).filter(Boolean).sort((a, b) => b.localeCompare(a));
+        return srcMonths[0] || defaultSourceMonth;
+      }
+
+      function computePlan() {
+        const srcBills = getSourceBills();
+        const sortedTargets = Array.from(modalState.targetMonths).filter(Boolean).sort();
+        const tasks = [];
+        let skipped = 0;
+
+        sortedTargets.forEach(targetYm => {
+          const existingClients = new Set();
+          if (modalState.skipExisting) {
+            state.bills.forEach(b => {
+              if (getMonthKey(b) === targetYm) {
+                const key = (b.clientName || '').trim().toLowerCase();
+                if (key) existingClients.add(key);
+              }
+            });
+          }
+
+          srcBills.forEach(b => {
+            const clientKey = (b.clientName || '').trim().toLowerCase();
+            if (modalState.skipExisting) {
+              if (getMonthKey(b) === targetYm) {
+                skipped++;
+                return;
+              }
+              if (clientKey && existingClients.has(clientKey)) {
+                skipped++;
+                return;
+              }
+              if (clientKey) existingClients.add(clientKey);
+            }
+            tasks.push({ bill: b, targetYm });
+          });
+        });
+
+        return { srcBills, sortedTargets, tasks, skipped };
+      }
+
+      function renderModalDynamic() {
+        const baseYm = getBaseMonth();
+        const quickChipsEl = bg.querySelector('#ebQuickMonthChips');
+        const tagsEl = bg.querySelector('#ebSelectedTargetTags');
+        const previewEl = bg.querySelector('#ebCopyPreviewBox');
+        const confirmBtn = bg.querySelector('#ebCopyConfirmBtn');
+        const srcMonthWrap = bg.querySelector('#ebCopySourceMonthWrap');
+        const customDayWrap = bg.querySelector('#ebCopyCustomDayWrap');
+
+        if (srcMonthWrap) srcMonthWrap.style.display = modalState.sourceMode === 'month' ? 'flex' : 'none';
+        if (customDayWrap) customDayWrap.style.display = modalState.dateMode === 'custom' ? 'block' : 'none';
+
+        if (quickChipsEl) {
+          const offsets = [1, 2, 3, 4, 5, 6];
+          quickChipsEl.innerHTML = offsets.map(off => {
+            const ym = shiftYearMonth(baseYm, off);
+            const active = modalState.targetMonths.has(ym);
+            const label = off === 1 ? `${formatMonthLabel(ym)} (Next)` : formatMonthLabel(ym);
+            return `<button type="button" class="btn small ${active ? 'primary' : 'ghost'} eb-quick-ym" data-ym="${escapeHtml(ym)}" style="font-size:11.5px;padding:4px 10px;">${active ? '✓ ' : '+ '}${escapeHtml(label)}</button>`;
+          }).join('');
+          quickChipsEl.querySelectorAll('.eb-quick-ym').forEach(btn => {
+            btn.onclick = () => {
+              const ym = btn.dataset.ym;
+              if (modalState.targetMonths.has(ym)) modalState.targetMonths.delete(ym);
+              else modalState.targetMonths.add(ym);
+              renderModalDynamic();
+            };
+          });
+        }
+
+        const sortedTargets = Array.from(modalState.targetMonths).filter(Boolean).sort();
+        if (tagsEl) {
+          if (sortedTargets.length === 0) {
+            tagsEl.innerHTML = `<span style="font-size:12px;color:#f59e0b;">Select at least one target month above.</span>`;
+          } else {
+            tagsEl.innerHTML = sortedTargets.map(ym => `
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(59,130,246,0.16);border:1px solid var(--accent);color:var(--text-1);font-size:12px;font-weight:700;">
+                <span>${escapeHtml(formatMonthLabel(ym))}</span>
+                <button type="button" class="eb-remove-ym" data-ym="${escapeHtml(ym)}" style="border:none;background:none;color:var(--text-2);cursor:pointer;font-weight:800;padding:0;line-height:1;">×</button>
+              </span>
+            `).join('');
+            tagsEl.querySelectorAll('.eb-remove-ym').forEach(btn => {
+              btn.onclick = () => {
+                modalState.targetMonths.delete(btn.dataset.ym);
+                renderModalDynamic();
+              };
+            });
+          }
+        }
+
+        const plan = computePlan();
+        if (previewEl) {
+          if (plan.srcBills.length === 0) {
+            previewEl.style.cssText = 'padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:600;margin-bottom:14px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#f59e0b;';
+            previewEl.textContent = 'No source sheets available for the selected option.';
+          } else if (plan.sortedTargets.length === 0) {
+            previewEl.style.cssText = 'padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:600;margin-bottom:14px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#f59e0b;';
+            previewEl.textContent = 'Please select at least one target future month.';
+          } else if (plan.tasks.length === 0) {
+            previewEl.style.cssText = 'padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:600;margin-bottom:14px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);color:#f59e0b;';
+            previewEl.textContent = `All ${plan.skipped} sheet(s) already exist in the selected target month(s). Uncheck "Skip clients..." only if you intentionally want extra copies.`;
+          } else {
+            previewEl.style.cssText = 'padding:10px 12px;border-radius:8px;font-size:12.5px;font-weight:600;margin-bottom:14px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#10b981;';
+            const monthNames = plan.sortedTargets.map(formatMonthLabel).join(', ');
+            previewEl.textContent = `Ready to create ${plan.tasks.length} sheet(s) across ${plan.sortedTargets.length} month(s): ${monthNames}${plan.skipped > 0 ? ` (${plan.skipped} duplicate/existing skipped)` : ''}.`;
+          }
+        }
+
+        if (confirmBtn) {
+          confirmBtn.disabled = plan.tasks.length === 0;
+          confirmBtn.textContent = plan.tasks.length > 0
+            ? `📅 Duplicate ${plan.tasks.length} Sheet${plan.tasks.length === 1 ? '' : 's'}`
+            : '📅 Duplicate to Month';
+        }
+      }
+
+      bg.querySelectorAll('input[name="ebCopySourceMode"]').forEach(radio => {
+        radio.onchange = () => {
+          modalState.sourceMode = radio.value;
+          renderModalDynamic();
+        };
+      });
+
+      const srcMonthEl = bg.querySelector('#ebCopySourceMonth');
+      if (srcMonthEl) {
+        srcMonthEl.onchange = () => {
+          modalState.sourceMonth = srcMonthEl.value;
+          modalState.targetMonths = new Set([shiftYearMonth(modalState.sourceMonth, 1)]);
+          const customInp = bg.querySelector('#ebCopyCustomMonth');
+          if (customInp) customInp.value = shiftYearMonth(modalState.sourceMonth, 2);
+          renderModalDynamic();
+        };
+      }
+
+      const addCustomMonthBtn = bg.querySelector('#ebAddCustomMonthBtn');
+      const customMonthInp = bg.querySelector('#ebCopyCustomMonth');
+      if (addCustomMonthBtn && customMonthInp) {
+        addCustomMonthBtn.onclick = () => {
+          const val = (customMonthInp.value || '').trim();
+          if (!/^\d{4}-\d{2}$/.test(val)) {
+            flashToast('Please choose a valid month (YYYY-MM)', true);
+            return;
+          }
+          modalState.targetMonths.add(val);
+          customMonthInp.value = shiftYearMonth(val, 1);
+          renderModalDynamic();
+        };
+      }
+
+      const dateModeEl = bg.querySelector('#ebCopyDateMode');
+      if (dateModeEl) {
+        dateModeEl.onchange = () => {
+          modalState.dateMode = dateModeEl.value;
+          renderModalDynamic();
+        };
+      }
+
+      const customDayEl = bg.querySelector('#ebCopyCustomDay');
+      if (customDayEl) {
+        customDayEl.oninput = () => {
+          modalState.customDay = parseInt(customDayEl.value, 10) || 1;
+        };
+      }
+
+      const contentModeEl = bg.querySelector('#ebCopyContentMode');
+      if (contentModeEl) {
+        contentModeEl.onchange = () => {
+          modalState.copyMode = contentModeEl.value;
+        };
+      }
+
+      const skipExistingEl = bg.querySelector('#ebCopySkipExisting');
+      if (skipExistingEl) {
+        skipExistingEl.onchange = () => {
+          modalState.skipExisting = !!skipExistingEl.checked;
+          renderModalDynamic();
+        };
+      }
+
+      const closeModal = () => bg.remove();
+      const closeX = bg.querySelector('#ebCopyCloseX');
+      const cancelBtn = bg.querySelector('#ebCopyCancelBtn');
+      if (closeX) closeX.onclick = closeModal;
+      if (cancelBtn) cancelBtn.onclick = closeModal;
+
+      const confirmBtn = bg.querySelector('#ebCopyConfirmBtn');
+      if (confirmBtn) {
+        confirmBtn.onclick = async () => {
+          const plan = computePlan();
+          if (plan.tasks.length === 0) return;
+
+          confirmBtn.disabled = true;
+          if (cancelBtn) cancelBtn.disabled = true;
+          let created = 0;
+
+          try {
+            for (let i = 0; i < plan.tasks.length; i++) {
+              const { bill, targetYm } = plan.tasks[i];
+              confirmBtn.textContent = `Duplicating ${i + 1} / ${plan.tasks.length}…`;
+
+              const newSheetDate = buildTargetSheetDate(
+                bill.sheetDate,
+                targetYm,
+                modalState.dateMode,
+                modalState.customDay
+              );
+
+              const rowsPayload = modalState.copyMode === 'template'
+                ? []
+                : (Array.isArray(bill.rows) ? bill.rows : []).map((r, idx) => ({
+                  srNo: idx + 1,
+                  date: shiftLineItemDateToMonth(r.date || '', targetYm),
+                  vendorName: r.vendorName || '',
+                  billNo: r.billNo || '',
+                  amount: (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : null,
+                  particulars: r.particulars || '',
+                  originalBillReceived: r.originalBillReceived || '',
+                  remarks: r.remarks || ''
+                }));
+
+              await apiPost('/expense-bills', {
+                sheetDate: newSheetDate,
+                clientId: bill.clientId || null,
+                clientName: bill.clientName || '',
+                totalRevenue: Number(bill.totalRevenue) || 0,
+                rows: rowsPayload,
+                description: bill.description || '',
+                attachmentNote: bill.attachmentNote !== undefined ? bill.attachmentNote : 'Attachment Vendor Bill',
+                attachments: modalState.copyMode === 'template' ? [] : (Array.isArray(bill.attachments) ? bill.attachments : [])
+              });
+              created++;
+            }
+
+            state.selectedIds.clear();
+            if (plan.sortedTargets.length === 1) {
+              state.monthFilter = plan.sortedTargets[0];
+            }
+            bg.remove();
+            flashToast(
+              `Duplicated ${created} sheet(s) to ${plan.sortedTargets.map(formatMonthLabel).join(', ')}${plan.skipped > 0 ? ` (${plan.skipped} skipped)` : ''}! 📅`
+            );
+            await loadBills();
+          } catch (err) {
+            flashToast(`Duplicated ${created} of ${plan.tasks.length} before error: ${err.message}`, true);
+            confirmBtn.disabled = false;
+            if (cancelBtn) cancelBtn.disabled = false;
+            renderModalDynamic();
+            if (created > 0) await loadBills();
+          }
+        };
+      }
+
+      renderModalDynamic();
+    }
+
+    const selectAllChk = container.querySelector('#ebSelectAllChk');
+    if (selectAllChk) {
+      selectAllChk.onchange = () => {
+        if (selectAllChk.checked) {
+          filtered.forEach(b => state.selectedIds.add(String(b._id)));
+        } else {
+          filtered.forEach(b => state.selectedIds.delete(String(b._id)));
+        }
+        render();
+      };
+    }
+
+    container.querySelectorAll('.eb-row-chk').forEach(chk => {
+      chk.onchange = () => {
+        const id = String(chk.dataset.id);
+        if (chk.checked) state.selectedIds.add(id);
+        else state.selectedIds.delete(id);
+        render();
+      };
+    });
+
+    const copyToMonthBtn = container.querySelector('#ebCopyToMonthBtn');
+    if (copyToMonthBtn) {
+      copyToMonthBtn.onclick = () => openCopyToMonthModal();
+    }
+
+    const bulkCopyMonthBtn = container.querySelector('#ebBulkCopyMonthBtn');
+    if (bulkCopyMonthBtn) {
+      bulkCopyMonthBtn.onclick = () => openCopyToMonthModal('selected');
+    }
+
+    const bulkExportExcelBtn = container.querySelector('#ebBulkExportExcelBtn');
+    if (bulkExportExcelBtn) {
+      bulkExportExcelBtn.onclick = () => {
+        const sel = state.bills.filter(b => state.selectedIds.has(String(b._id)));
+        downloadMultiBillsExcel(sel, {
+          monthFilter: 'all',
+          clientFilter: state.clientFilter
+        }, bulkExportExcelBtn);
+      };
+    }
+
+    const clearSelBtn = container.querySelector('#ebClearSelBtn');
+    if (clearSelBtn) {
+      clearSelBtn.onclick = () => {
+        state.selectedIds.clear();
+        render();
+      };
     }
 
     const exportExcelBtn = container.querySelector('#ebExportExcelBtn');
