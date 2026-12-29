@@ -6,6 +6,7 @@ import {
   escapeHtml,
   flashToast,
   fmtINR,
+  openModal,
   renderAttachmentUploader,
   bindAttachmentUploader,
   getUploaderAttachments
@@ -517,7 +518,12 @@ export async function initExpenseBills(container) {
                       <td style="font-weight:800;color:#10b981;white-space:nowrap;">${fmtINR(rev)}</td>
                       <td style="font-weight:800;color:var(--accent);white-space:nowrap;">${fmtINR(exp)}</td>
                       <td style="font-weight:800;color:${net >= 0 ? '#10b981' : '#ef4444'};white-space:nowrap;">${fmtINR(net)}</td>
-                      <td style="font-weight:600;white-space:nowrap;">${escapeHtml(formatDisplayDate(b.sheetDate) || '—')}</td>
+                      <td style="font-weight:600;white-space:nowrap;">
+                        <div style="display:inline-flex;align-items:center;gap:6px;">
+                          <span>${escapeHtml(formatDisplayDate(b.sheetDate) || '—')}</span>
+                          <button type="button" class="btn small ghost eb-edit-date-btn" data-id="${b._id}" title="Edit Sheet Date" style="padding:2px 6px;font-size:11px;">📅</button>
+                        </div>
+                      </td>
                       <td>
                         <div style="font-weight:600;color:var(--text-1);">${escapeHtml(vendorsPreview)}${filledRows.length > 3 ? ` +${filledRows.length - 3} more` : ''}</div>
                         <div style="font-size:11.5px;color:var(--text-3);">${filledRows.length} item${filledRows.length === 1 ? '' : 's'}</div>
@@ -572,9 +578,9 @@ export async function initExpenseBills(container) {
       };
     }
 
-    function buildDuplicatePayload(b) {
+    function buildDuplicatePayload(b, overrideSheetDate) {
       return {
-        sheetDate: b.sheetDate || '',
+        sheetDate: overrideSheetDate !== undefined ? overrideSheetDate : (b.sheetDate || ''),
         clientId: b.clientId || null,
         clientName: b.clientName || '',
         totalRevenue: Number(b.totalRevenue) || 0,
@@ -594,24 +600,57 @@ export async function initExpenseBills(container) {
       };
     }
 
+    function openSheetDateModal({ title, subtitle, initialDate, confirmLabel, onConfirm }) {
+      const bg = openModal(`
+        <div style="padding:6px 4px;max-width:400px;">
+          <h3 style="margin:0 0 6px;font-size:16px;font-weight:800;color:var(--text-1);">${escapeHtml(title)}</h3>
+          ${subtitle ? `<p style="margin:0 0 14px;font-size:12.5px;color:var(--text-3);">${escapeHtml(subtitle)}</p>` : ''}
+          <div style="margin-bottom:16px;">
+            <label for="ebModalSheetDate" style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:6px;">Sheet Date</label>
+            <input type="date" id="ebModalSheetDate" class="input" value="${escapeHtml(initialDate || '')}" style="width:100%;">
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" id="ebDateCancelBtn" class="btn ghost">Cancel</button>
+            <button type="button" id="ebDateConfirmBtn" class="btn primary">${escapeHtml(confirmLabel || 'Save Date')}</button>
+          </div>
+        </div>
+      `);
+      const cancelBtn = bg.querySelector('#ebDateCancelBtn');
+      const confirmBtn = bg.querySelector('#ebDateConfirmBtn');
+      const dateInp = bg.querySelector('#ebModalSheetDate');
+      if (cancelBtn) cancelBtn.onclick = () => bg.remove();
+      if (confirmBtn) {
+        confirmBtn.onclick = async () => {
+          confirmBtn.disabled = true;
+          try {
+            await onConfirm(dateInp ? dateInp.value : '');
+            bg.remove();
+          } catch (err) {
+            flashToast(err.message || 'Action failed', true);
+            confirmBtn.disabled = false;
+          }
+        };
+      }
+    }
+
     const dupAllBtn = container.querySelector('#ebDuplicateAllBtn');
     if (dupAllBtn) {
-      dupAllBtn.onclick = async () => {
+      dupAllBtn.onclick = () => {
         if (!filtered.length) return;
-        if (!confirm(`Duplicate all ${filtered.length} displayed Expense Against Revenue Bill record(s)?`)) return;
-        try {
-          dupAllBtn.disabled = true;
-          dupAllBtn.textContent = 'Duplicating...';
-          for (const b of filtered) {
-            await apiPost('/expense-bills', buildDuplicatePayload(b));
+        const todayIso = new Date().toISOString().slice(0, 10);
+        openSheetDateModal({
+          title: `Duplicate All (${filtered.length} Record${filtered.length === 1 ? '' : 's'})`,
+          subtitle: 'Choose the Sheet Date for the duplicated Expense Against Revenue Bill records.',
+          initialDate: todayIso,
+          confirmLabel: `📋 Duplicate All (${filtered.length})`,
+          onConfirm: async (newDate) => {
+            for (const b of filtered) {
+              await apiPost('/expense-bills', buildDuplicatePayload(b, newDate || b.sheetDate || ''));
+            }
+            flashToast(`Duplicated ${filtered.length} record(s)`);
+            await loadBills();
           }
-          flashToast(`Duplicated ${filtered.length} record(s)`);
-          await loadBills();
-        } catch (err) {
-          flashToast('Duplicate all failed: ' + err.message, true);
-          dupAllBtn.disabled = false;
-          dupAllBtn.textContent = '📋 Duplicate All';
-        }
+        });
       };
     }
 
@@ -619,6 +658,24 @@ export async function initExpenseBills(container) {
     const emptyNewBtn = container.querySelector('#ebEmptyNewBtn');
     if (newBtn) newBtn.onclick = startNewSheet;
     if (emptyNewBtn) emptyNewBtn.onclick = startNewSheet;
+
+    container.querySelectorAll('.eb-edit-date-btn').forEach(btn => {
+      btn.onclick = () => {
+        const b = state.bills.find(x => String(x._id) === String(btn.dataset.id));
+        if (!b) return;
+        openSheetDateModal({
+          title: 'Edit Sheet Date',
+          subtitle: `Client: ${b.clientName || 'Unassigned'}`,
+          initialDate: b.sheetDate || '',
+          confirmLabel: '💾 Save Date',
+          onConfirm: async (newDate) => {
+            await apiPut(`/expense-bills/${b._id}`, { sheetDate: newDate });
+            flashToast('Sheet date updated');
+            await loadBills();
+          }
+        });
+      };
+    });
 
     container.querySelectorAll('.eb-edit-btn').forEach(btn => {
       btn.onclick = () => {
@@ -628,18 +685,20 @@ export async function initExpenseBills(container) {
     });
 
     container.querySelectorAll('.eb-dup-btn').forEach(btn => {
-      btn.onclick = async () => {
+      btn.onclick = () => {
         const b = state.bills.find(x => String(x._id) === String(btn.dataset.id));
         if (!b) return;
-        try {
-          btn.disabled = true;
-          await apiPost('/expense-bills', buildDuplicatePayload(b));
-          flashToast('Record duplicated');
-          await loadBills();
-        } catch (err) {
-          flashToast('Duplicate failed: ' + err.message, true);
-          btn.disabled = false;
-        }
+        openSheetDateModal({
+          title: 'Duplicate Record',
+          subtitle: `Client: ${b.clientName || 'Unassigned'} — set the Sheet Date for the duplicate.`,
+          initialDate: b.sheetDate || new Date().toISOString().slice(0, 10),
+          confirmLabel: '📋 Duplicate',
+          onConfirm: async (newDate) => {
+            await apiPost('/expense-bills', buildDuplicatePayload(b, newDate || b.sheetDate || ''));
+            flashToast('Record duplicated');
+            await loadBills();
+          }
+        });
       };
     });
 
