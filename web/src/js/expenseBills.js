@@ -101,13 +101,15 @@ function sanitizeSheetTabName(name, fallback = 'Sheet') {
 
 function computeColWidths(aoa) {
   const widths = [];
-  for (const row of aoa) {
-    if (!Array.isArray(row)) continue;
+  aoa.forEach((row, rIdx) => {
+    if (!Array.isArray(row)) return;
     row.forEach((cell, idx) => {
+      // Avoid letting a single long banner title in A1 stretch column A excessively
+      if (rIdx === 0 && idx === 0 && row.length === 1) return;
       const len = cell === null || cell === undefined ? 0 : String(cell).length;
-      widths[idx] = Math.max(widths[idx] || 10, Math.min(44, len + 3));
+      widths[idx] = Math.max(widths[idx] || 10, Math.min(42, len + 3));
     });
-  }
+  });
   return widths.map(wch => ({ wch }));
 }
 
@@ -228,6 +230,91 @@ async function downloadSingleBillExcel(bill, btn) {
   }
 }
 
+function formatBillMonthShortName(ym) {
+  if (!ym) return 'Unspecified';
+  const [y, m] = ym.split('-');
+  const dt = new Date(Number(y), Number(m) - 1, 1);
+  return isNaN(dt.getTime()) ? ym : dt.toLocaleDateString('en-US', { month: 'long' });
+}
+
+function buildEntriesSheetAoa(titleText, bills, { includeMonthCol = false, clientLabel = 'All Clients', exportedOn = '' } = {}) {
+  const aoa = [
+    [titleText],
+    ['Client Filter', clientLabel, 'Exported On', exportedOn, 'Total Sheets', bills.length],
+    [],
+    includeMonthCol
+      ? ['Sr. No.', 'Month', 'Sheet Date', 'Client Name', 'Total Revenue (₹)', 'Item Date', 'Vendor Name', 'Bill No.', 'Expense Amount (₹)', 'Activity / Particulars', 'Original Bill Received', 'Remarks', 'Net Revenue (₹)', 'Description']
+      : ['Sr. No.', 'Sheet Date', 'Client Name', 'Total Revenue (₹)', 'Item Date', 'Vendor Name', 'Bill No.', 'Expense Amount (₹)', 'Activity / Particulars', 'Original Bill Received', 'Remarks', 'Net Revenue (₹)', 'Description']
+  ];
+
+  let sr = 1;
+  let totalRev = 0;
+  let totalExp = 0;
+
+  bills.forEach(b => {
+    const mLabel = formatBillMonthLabel(getBillMonthKey(b));
+    const rev = Number(b.totalRevenue) || 0;
+    const rawRows = Array.isArray(b.rows) ? b.rows : [];
+    const filledRows = rawRows.filter(r => r && (r.vendorName || r.billNo || (r.amount !== '' && r.amount != null) || r.particulars || r.remarks));
+    const sheetExp = (b.totalAmount !== undefined && b.totalAmount !== null && !isNaN(Number(b.totalAmount)))
+      ? Number(b.totalAmount)
+      : rawRows.reduce((s, r) => s + (r && r.amount !== '' && r.amount != null && !isNaN(Number(r.amount)) ? Number(r.amount) : 0), 0);
+    const sheetNet = rev - sheetExp;
+
+    totalRev += rev;
+    totalExp += sheetExp;
+
+    if (filledRows.length === 0) {
+      const row = [
+        sr++,
+        ...(includeMonthCol ? [mLabel] : []),
+        formatDisplayDate(b.sheetDate || ''),
+        b.clientName || 'Unassigned',
+        rev,
+        '',
+        'Empty draft',
+        '',
+        0,
+        '',
+        '',
+        '',
+        sheetNet,
+        b.description || ''
+      ];
+      aoa.push(row);
+    } else {
+      filledRows.forEach((r, idx) => {
+        const amt = (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : 0;
+        const row = [
+          sr++,
+          ...(includeMonthCol ? [mLabel] : []),
+          formatDisplayDate(b.sheetDate || ''),
+          b.clientName || 'Unassigned',
+          idx === 0 ? rev : '',
+          formatDisplayDate(r.date || ''),
+          r.vendorName || '',
+          r.billNo || '',
+          amt,
+          r.particulars || '',
+          r.originalBillReceived || '',
+          r.remarks || '',
+          idx === 0 ? sheetNet : '',
+          idx === 0 ? (b.description || '') : ''
+        ];
+        aoa.push(row);
+      });
+    }
+  });
+
+  aoa.push([]);
+  if (includeMonthCol) {
+    aoa.push(['', '', '', 'GRAND TOTAL', totalRev, '', '', '', totalExp, '', '', '', totalRev - totalExp, '']);
+  } else {
+    aoa.push(['', '', 'TOTAL', totalRev, '', '', '', totalExp, '', '', '', totalRev - totalExp, '']);
+  }
+  return aoa;
+}
+
 async function downloadMultiBillsExcel(bills, meta = {}, btn) {
   if (!Array.isArray(bills) || bills.length === 0) {
     flashToast('No expense bill records to export', true);
@@ -239,133 +326,58 @@ async function downloadMultiBillsExcel(bills, meta = {}, btn) {
     btn.textContent = 'Exporting Excel…';
   }
   try {
-    const scopeLabel = meta.monthFilter && meta.monthFilter !== 'all'
-      ? formatBillMonthLabel(meta.monthFilter)
-      : 'All Months';
+    const isAllMonths = !meta.monthFilter || meta.monthFilter === 'all';
+    const scopeLabel = isAllMonths ? 'All Months' : formatBillMonthLabel(meta.monthFilter);
     const clientLabel = meta.clientFilter && meta.clientFilter !== 'all'
       ? (meta.clientFilter === '__unassigned__' ? 'Unassigned Client' : meta.clientFilter)
       : 'All Clients';
+    const exportedOn = formatDisplayDate(new Date().toISOString().slice(0, 10));
 
-    // Sheet 1: Summary of all sheets
-    const summaryAoa = [
-      ['EXPENSES AGAINST REVENUE BILL — SUMMARY'],
-      ['Month Filter', scopeLabel, 'Client Filter', clientLabel, 'Exported On', formatDisplayDate(new Date().toISOString().slice(0, 10)), 'Total Sheets', bills.length],
-      [],
-      ['Sr. No.', 'Month', 'Sheet Date', 'Client Name', 'Total Revenue (₹)', 'Total Expense (₹)', 'Net Revenue (₹)', 'Entries Count', 'Vendors', 'Description', 'Last Updated']
-    ];
-
-    let grandRev = 0;
-    let grandExp = 0;
-    let grandEntries = 0;
-    const monthBuckets = new Map();
-
-    // Sheet 2: Detailed line items across all exported sheets
-    const detailsAoa = [
-      ['EXPENSES AGAINST REVENUE BILL — ALL LINE ITEMS'],
-      ['Month Filter', scopeLabel, 'Client Filter', clientLabel, 'Exported On', formatDisplayDate(new Date().toISOString().slice(0, 10))],
-      [],
-      ['Sr. No.', 'Month', 'Sheet Date', 'Client Name', 'Sheet Total Revenue (₹)', 'Item Date', 'Vendor Name', 'Bill No.', 'Amount (₹)', 'Activity / Particulars', 'Original Bill Received', 'Remarks', 'Description']
-    ];
-    let detailSr = 1;
-    let detailTotalAmt = 0;
-
-    bills.forEach((b, idx) => {
+    // Group bills by month (YYYY-MM)
+    const monthGroups = new Map();
+    bills.forEach(b => {
       const mKey = getBillMonthKey(b) || '0000-00';
-      const mLabel = formatBillMonthLabel(getBillMonthKey(b));
-      const rev = Number(b.totalRevenue) || 0;
-      const rawRows = Array.isArray(b.rows) ? b.rows : [];
-      const filledRows = rawRows.filter(r => r && (r.vendorName || r.billNo || (r.amount !== '' && r.amount != null) || r.particulars || r.remarks));
-      const exp = (b.totalAmount !== undefined && b.totalAmount !== null && !isNaN(Number(b.totalAmount)))
-        ? Number(b.totalAmount)
-        : rawRows.reduce((s, r) => s + (r && r.amount !== '' && r.amount != null && !isNaN(Number(r.amount)) ? Number(r.amount) : 0), 0);
-      const net = rev - exp;
-      const vendors = filledRows.map(r => r.vendorName).filter(Boolean).join(', ') || 'Empty draft';
-      const updatedStr = b.updatedAt ? new Date(b.updatedAt).toLocaleDateString('en-IN') : '';
-
-      grandRev += rev;
-      grandExp += exp;
-      grandEntries += filledRows.length;
-
-      summaryAoa.push([
-        idx + 1,
-        mLabel,
-        formatDisplayDate(b.sheetDate || ''),
-        b.clientName || 'Unassigned',
-        rev,
-        exp,
-        net,
-        filledRows.length,
-        vendors,
-        b.description || '',
-        updatedStr
-      ]);
-
-      if (!monthBuckets.has(mKey)) {
-        monthBuckets.set(mKey, { key: mKey, label: mLabel, sheets: 0, revenue: 0, expense: 0 });
-      }
-      const bucket = monthBuckets.get(mKey);
-      bucket.sheets += 1;
-      bucket.revenue += rev;
-      bucket.expense += exp;
-
-      if (filledRows.length === 0) {
-        detailsAoa.push([
-          detailSr++,
-          mLabel,
-          formatDisplayDate(b.sheetDate || ''),
-          b.clientName || 'Unassigned',
-          rev,
-          '',
-          'Empty draft',
-          '',
-          0,
-          '',
-          '',
-          '',
-          b.description || ''
-        ]);
-      } else {
-        filledRows.forEach(r => {
-          const amt = (r.amount !== '' && r.amount !== null && r.amount !== undefined && !isNaN(Number(r.amount))) ? Number(r.amount) : 0;
-          detailTotalAmt += amt;
-          detailsAoa.push([
-            detailSr++,
-            mLabel,
-            formatDisplayDate(b.sheetDate || ''),
-            b.clientName || 'Unassigned',
-            rev,
-            formatDisplayDate(r.date || ''),
-            r.vendorName || '',
-            r.billNo || '',
-            amt,
-            r.particulars || '',
-            r.originalBillReceived || '',
-            r.remarks || '',
-            b.description || ''
-          ]);
+      if (!monthGroups.has(mKey)) {
+        monthGroups.set(mKey, {
+          key: mKey,
+          shortName: formatBillMonthShortName(getBillMonthKey(b)),
+          fullLabel: formatBillMonthLabel(getBillMonthKey(b)),
+          bills: []
         });
       }
+      monthGroups.get(mKey).bills.push(b);
     });
 
-    summaryAoa.push([]);
-    summaryAoa.push(['', '', '', 'GRAND TOTAL', grandRev, grandExp, grandRev - grandExp, grandEntries, '', '', '']);
+    const sortedGroups = Array.from(monthGroups.values()).sort((a, b) => b.key.localeCompare(a.key));
 
-    detailsAoa.push([]);
-    detailsAoa.push(['', '', '', '', '', '', '', 'TOTAL EXPENSE', detailTotalAmt, '', '', '', '']);
-
-    // Sheet 3: Month-wise Summary
-    const sortedMonths = Array.from(monthBuckets.values()).sort((a, b) => b.key.localeCompare(a.key));
-    const monthAoa = [
-      ['MONTH-WISE SUMMARY — EXPENSES AGAINST REVENUE BILL'],
-      ['Client Filter', clientLabel, 'Exported On', formatDisplayDate(new Date().toISOString().slice(0, 10))],
-      [],
-      ['Sr. No.', 'Month', 'Saved Sheets', 'Total Revenue (₹)', 'Total Expense (₹)', 'Net Revenue (₹)']
-    ];
-    sortedMonths.forEach((m, i) => {
-      monthAoa.push([i + 1, m.label, m.sheets, m.revenue, m.expense, m.revenue - m.expense]);
+    // Count how many times each month short name appears across years
+    const shortNameCounts = new Map();
+    sortedGroups.forEach(g => {
+      shortNameCounts.set(g.shortName, (shortNameCounts.get(g.shortName) || 0) + 1);
     });
-    monthAoa.push([]);
-    monthAoa.push(['', 'GRAND TOTAL', bills.length, grandRev, grandExp, grandRev - grandExp]);
+
+    const sheets = [];
+
+    // One tab per month named after that month (e.g. "December", or "December 2026" if multiple years share the month)
+    sortedGroups.forEach(g => {
+      const tabName = (shortNameCounts.get(g.shortName) || 0) > 1 ? g.fullLabel : g.shortName;
+      const aoa = buildEntriesSheetAoa(
+        `${g.fullLabel.toUpperCase()} — EXPENSES AGAINST REVENUE BILL`,
+        g.bills,
+        { includeMonthCol: false, clientLabel, exportedOn }
+      );
+      sheets.push({ name: tabName, aoa });
+    });
+
+    // When exporting All Months, also include the combined "All Months Entries" sheet
+    if (isAllMonths) {
+      const allEntriesAoa = buildEntriesSheetAoa(
+        'ALL MONTHS ENTRIES — EXPENSES AGAINST REVENUE BILL',
+        bills,
+        { includeMonthCol: true, clientLabel, exportedOn }
+      );
+      sheets.push({ name: 'All Months Entries', aoa: allEntriesAoa });
+    }
 
     const parts = ['Expenses_Against_Revenue', sanitizeFilePart(scopeLabel)];
     if (meta.clientFilter && meta.clientFilter !== 'all') {
@@ -373,14 +385,7 @@ async function downloadMultiBillsExcel(bills, meta = {}, btn) {
     }
     parts.push(new Date().toISOString().slice(0, 10));
 
-    const ext = await writeExcelWorkbook(
-      [
-        { name: 'Summary', aoa: summaryAoa },
-        { name: 'All Entries', aoa: detailsAoa },
-        { name: 'Month-wise Summary', aoa: monthAoa }
-      ],
-      parts.join('_')
-    );
+    const ext = await writeExcelWorkbook(sheets, parts.join('_'));
     flashToast(`Exported ${bills.length} sheet(s) for ${scopeLabel} to Excel (${ext}) 📊`);
   } catch (err) {
     console.error('Multi Expense Bills Excel Error:', err);
