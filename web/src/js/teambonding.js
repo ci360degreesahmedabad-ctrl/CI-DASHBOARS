@@ -3460,6 +3460,7 @@ export async function initTeamBonding(container, options = {}) {
             if (isDrawer && phase === 'drawing' && match.status === 'active') {
               let currentPoints = [];
               let lastFlushAt = 0;
+              let activePointerId = null;
 
               function getNormCoords(evt) {
                 const rect = canvas.getBoundingClientRect();
@@ -3499,7 +3500,12 @@ export async function initTeamBonding(container, options = {}) {
               }
 
               function startStroke(evt) {
+                if (evt.button !== undefined && evt.button !== 0 && evt.pointerType === 'mouse') return;
                 evt.preventDefault();
+                activePointerId = evt.pointerId !== undefined ? evt.pointerId : null;
+                if (activePointerId !== null && typeof canvas.setPointerCapture === 'function') {
+                  try { canvas.setPointerCapture(activePointerId); } catch {}
+                }
                 isScribbleDrawing = true;
                 lastFlushAt = Date.now();
                 currentPoints = [getNormCoords(evt)];
@@ -3508,6 +3514,7 @@ export async function initTeamBonding(container, options = {}) {
 
               function moveStroke(evt) {
                 if (!isScribbleDrawing) return;
+                if (activePointerId !== null && evt.pointerId !== undefined && evt.pointerId !== activePointerId) return;
                 evt.preventDefault();
                 const pt = getNormCoords(evt);
                 const prevPt = currentPoints[currentPoints.length - 1];
@@ -3520,30 +3527,33 @@ export async function initTeamBonding(container, options = {}) {
                 }
               }
 
-              async function endStroke() {
+              async function endStroke(evt) {
                 if (!isScribbleDrawing) return;
+                if (evt && activePointerId !== null && evt.pointerId !== undefined && evt.pointerId !== activePointerId) return;
+                if (activePointerId !== null && typeof canvas.releasePointerCapture === 'function') {
+                  try { canvas.releasePointerCapture(activePointerId); } catch {}
+                }
+                activePointerId = null;
                 isScribbleDrawing = false;
                 await flushLiveSegment(true);
               }
 
               if (window.__ci360ScribbleMouseUp) {
+                window.removeEventListener('pointerup', window.__ci360ScribbleMouseUp);
                 window.removeEventListener('mouseup', window.__ci360ScribbleMouseUp);
               }
               window.__ci360ScribbleMouseUp = endStroke;
-              canvas.onmousedown = startStroke;
-              canvas.onmousemove = moveStroke;
-              window.addEventListener('mouseup', endStroke);
-              canvas.onmouseleave = () => { if (isScribbleDrawing) endStroke(); };
-              canvas.ontouchstart = startStroke;
-              canvas.ontouchmove = moveStroke;
-              canvas.ontouchend = endStroke;
+              canvas.style.touchAction = 'none';
+              canvas.onpointerdown = startStroke;
+              canvas.onpointermove = moveStroke;
+              canvas.onpointerup = endStroke;
+              canvas.onpointercancel = endStroke;
+              window.addEventListener('pointerup', endStroke);
             } else {
-              canvas.onmousedown = null;
-              canvas.onmousemove = null;
-              canvas.onmouseleave = null;
-              canvas.ontouchstart = null;
-              canvas.ontouchmove = null;
-              canvas.ontouchend = null;
+              canvas.onpointerdown = null;
+              canvas.onpointermove = null;
+              canvas.onpointerup = null;
+              canvas.onpointercancel = null;
             }
           }
 
